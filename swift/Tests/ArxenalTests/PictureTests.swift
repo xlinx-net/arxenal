@@ -76,7 +76,10 @@ import Testing
         // Nothing moves in a window that isn't on a screen, so it has to be there at once
         host = NSHostingView(rootView: StageView(stage, shape: shape, content: content)
             .frame(width: size.width, height: size.height)
-            .transaction { $0.disablesAnimations = true })
+            .transaction { $0.disablesAnimations = true }
+            // The test says whether motion is reduced, and not the computer that it runs on: a machine that has it
+            // switched on would hold the words still, and what moves could never be tested there
+            .environment(\._accessibilityReduceMotion, false))
         host.frame = CGRect(origin: .zero, size: size)
         window = UnseenWindow(host)
         host.layoutSubtreeIfNeeded()
