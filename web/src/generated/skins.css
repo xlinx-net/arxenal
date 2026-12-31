@@ -1,0 +1,7 @@
+/* Written by scripts/generate.ts from ../catalogue. Change that, and run it again. */
+@import "./skins/graphite.css";
+@import "./skins/paper.css";
+@import "./skins/hairline.css";
+@import "./skins/bubble.css";
+@import "./skins/ink.css";
+@import "./skins/console.css";

@@ -1,0 +1,366 @@
+{
+  "name": "sections",
+  "options": [
+    {
+      "component": "page",
+      "title": "Patch",
+      "children": [
+        {
+          "component": "button",
+          "label": "Save",
+          "primary": true,
+          "on_press": true
+        },
+        {
+          "component": "dial",
+          "label": "Filter, Cutoff",
+          "id": "cutoff",
+          "value": 1000,
+          "min": 20,
+          "max": 20000,
+          "unit": "Hz",
+          "size": 200,
+          "on_change": true,
+          "marks": [
+            {
+              "value": 1000,
+              "word": "1k"
+            }
+          ],
+          "scale": "log"
+        },
+        {
+          "component": "slider",
+          "label": "Drive",
+          "value": 30,
+          "on_change": true
+        },
+        {
+          "component": "envelope",
+          "label": "Filter envelope",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 10,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 200
+            },
+            {
+              "id": "sustain",
+              "level": 0.6
+            },
+            {
+              "id": "release",
+              "time": 400,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Echo, Time",
+          "id": "echo-time",
+          "value": 300,
+          "max": 1000,
+          "unit": "ms",
+          "on_change": true,
+          "hidden": true
+        },
+        {
+          "component": "fader",
+          "label": "Amp, Level",
+          "id": "amp-level",
+          "value": null,
+          "min": -60,
+          "max": 6,
+          "unit": "dB",
+          "on_change": true,
+          "default_value": 0
+        },
+        {
+          "component": "segmented",
+          "label": "Amp, Wave",
+          "id": "wave",
+          "choices": [
+            {
+              "label": "Sine"
+            },
+            {
+              "label": "Saw"
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Amp, Glide",
+          "id": "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets-a-hash-at-its-end",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "filter",
+      "label": "Filter",
+      "has": {
+        "cutoff": "Cutoff",
+        "drive": "Drive",
+        "filter-envelope-attack": "Attack",
+        "filter-envelope-decay": "Decay",
+        "filter-envelope-sustain": "Sustain",
+        "filter-envelope-release": "Release"
+      }
+    },
+    {
+      "id": "echo",
+      "label": "Echo",
+      "has": {
+        "echo-time": "Time",
+        "nobody": "Nobody"
+      }
+    },
+    {
+      "id": "amp",
+      "label": "Amp",
+      "has": {
+        "amp-level": "Level",
+        "wave": "Wave",
+        "drive": "Drive",
+        "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets-a-hash-at-its-end": "Glide"
+      }
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 20,
+    "title": "Patch",
+    "source": {
+      "kind": "app",
+      "id": "sections"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "save",
+        "focused": null
+      }
+    ],
+    "groups": [
+      {
+        "id": "filter",
+        "label": "Filter",
+        "context": "main"
+      },
+      {
+        "id": "amp",
+        "label": "Amp",
+        "context": "main"
+      }
+    ],
+    "affordances": [
+      {
+        "id": "save",
+        "kind": "action",
+        "context": "main",
+        "label": "Save",
+        "emphasis": "primary",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "cutoff",
+        "kind": "range",
+        "context": "main",
+        "label": "Cutoff",
+        "group": "filter",
+        "state": {
+          "value": 1000,
+          "min": 20,
+          "max": 20000,
+          "steps": 200,
+          "at": 113,
+          "unit": "Hz",
+          "marks": [
+            {
+              "value": 1000,
+              "at": 113,
+              "word": "1k"
+            }
+          ]
+        }
+      },
+      {
+        "id": "drive",
+        "kind": "range",
+        "context": "main",
+        "label": "Drive",
+        "group": "amp",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "filter-envelope-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Attack",
+        "group": "filter",
+        "state": {
+          "value": 10,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 50,
+          "unit": "ms",
+          "says": "10 ms"
+        }
+      },
+      {
+        "id": "filter-envelope-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Decay",
+        "group": "filter",
+        "state": {
+          "value": 200,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 115,
+          "unit": "ms",
+          "says": "200 ms"
+        }
+      },
+      {
+        "id": "filter-envelope-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Sustain",
+        "group": "filter",
+        "state": {
+          "value": 0.6,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "60%"
+        }
+      },
+      {
+        "id": "filter-envelope-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Release",
+        "group": "filter",
+        "state": {
+          "value": 400,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 130,
+          "unit": "ms",
+          "says": "400 ms"
+        }
+      },
+      {
+        "id": "amp-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Level",
+        "group": "amp",
+        "state": {
+          "value": null,
+          "min": -60,
+          "max": 6,
+          "step": 1,
+          "default": 0,
+          "unit": "dB"
+        }
+      },
+      {
+        "id": "wave",
+        "kind": "choice",
+        "context": "main",
+        "label": "Wave",
+        "group": "amp",
+        "state": {
+          "options": [
+            {
+              "id": "sine",
+              "label": "Sine"
+            },
+            {
+              "id": "saw",
+              "label": "Saw"
+            }
+          ],
+          "selected": "sine"
+        }
+      },
+      {
+        "id": "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets--5daf6cf3",
+        "kind": "range",
+        "context": "main",
+        "label": "Glide",
+        "group": "amp",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {
+    "cutoff": {
+      "scale": "log"
+    },
+    "filter-envelope-attack": {
+      "together": "filter-envelope",
+      "scale": "log"
+    },
+    "filter-envelope-decay": {
+      "together": "filter-envelope",
+      "scale": "log"
+    },
+    "filter-envelope-sustain": {
+      "together": "filter-envelope"
+    },
+    "filter-envelope-release": {
+      "together": "filter-envelope",
+      "scale": "log"
+    }
+  },
+  "reads": {
+    "amp-level": "Amp, Level: not known",
+    "filter-envelope": "Filter envelope: Attack 10 ms, Decay 200 ms, Sustain 60%, Release 400 ms"
+  },
+  "dial": {
+    "stops": [
+      "save/1",
+      "cutoff/1",
+      "drive/1",
+      "filter-envelope/1",
+      "filter-envelope/2",
+      "filter-envelope/3",
+      "filter-envelope/4",
+      "amp-level/1",
+      "wave/1",
+      "wave/2",
+      "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets-a-hash-at-its-end/1"
+    ]
+  }
+}

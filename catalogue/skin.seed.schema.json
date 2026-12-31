@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A seed",
+  "description": "A skin of one's own, as a person writes it. `arxenal-skin make` makes the whole skin of it: README.md of the catalogue. The six in seeds/ give exactly what skins.json has.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "v": {
+      "const": 1,
+      "description": "The version of this format."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Names the file, and the skin in code. With both forms the skins are <id>_dark and <id>_light."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What people call it."
+    },
+    "shape": {
+      "enum": [
+        "filled",
+        "paper",
+        "hairline",
+        "bubble",
+        "ink",
+        "console"
+      ],
+      "default": "filled",
+      "description": "How boxes are drawn, and everything else that this file leaves out besides colours: as in Graphite, Paper, Hairline, Bubble, Ink and Console. filled: flat colours. paper: a thin border and a soft shadow. hairline: only borders. bubble: a thick lower edge that a press pushes in. ink: one bit, with patterns. console: borders that shine."
+    },
+    "font": {
+      "type": "object",
+      "description": "The app brings it: a skin only names it.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "small": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 255,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. Left out: 20."
+        },
+        "text": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 255,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. Left out: 26."
+        },
+        "title": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 255,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. Left out: 34."
+        },
+        "display": {
+          "type": "integer",
+          "minimum": 6,
+          "maximum": 255,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. For large numbers. Left out: 64."
+        }
+      },
+      "additionalProperties": false
+    },
+    "corners": {
+      "type": "object",
+      "properties": {
+        "controls": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Percent of a full pill."
+        },
+        "cards": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 233,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. Also of dialogs."
+        }
+      },
+      "additionalProperties": false
+    },
+    "line": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "description": "Pixels on a screen whose shorter side is 466, as in skins.json. Borders and icons."
+    },
+    "spacing": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 200,
+      "description": "Percent of the usual room. Below 100 is tighter."
+    },
+    "dark": {
+      "$ref": "#/$defs/form"
+    },
+    "light": {
+      "$ref": "#/$defs/form"
+    },
+    "details": {
+      "type": "object",
+      "description": "For who wants to be exact. Left out: as the shape has it.",
+      "properties": {
+        "track": {
+          "enum": [
+            "solid",
+            "thin",
+            "segments",
+            "hatched"
+          ],
+          "description": "How the tracks of sliders and progress are drawn."
+        },
+        "track_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Pixels on a screen whose shorter side is 466, as in skins.json. "
+        },
+        "thumb": {
+          "enum": [
+            "round",
+            "ring",
+            "bar",
+            "square"
+          ],
+          "description": "What is dragged on a track."
+        },
+        "focus": {
+          "enum": [
+            "ring",
+            "corners",
+            "glow"
+          ],
+          "description": "The mark on what the dial would press."
+        },
+        "held_fills": {
+          "type": "boolean",
+          "description": "What the dial holds is also filled softly."
+        },
+        "pressed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Percent toward the text's colour under a finger."
+        },
+        "disabled": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Percent of opacity when disabled. 0 draws a pattern over it instead."
+        },
+        "capitals": {
+          "type": "boolean",
+          "description": "Small labels in capitals."
+        },
+        "quiet_line": {
+          "type": "boolean",
+          "default": false,
+          "description": "The line only decorates, so it isn't refused for being faint. Where a line is all that shows a control, such as a checkbox, the kit makes it strong enough by itself; around an outlined button it stays as it is."
+        },
+        "motion": {
+          "type": "object",
+          "properties": {
+            "quick": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "description": "Milliseconds. Presses, switches."
+            },
+            "normal": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "description": "Milliseconds. Values, focus."
+            },
+            "slow": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000,
+              "description": "Milliseconds. What comes and goes over the screen."
+            },
+            "springy": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "v",
+    "id",
+    "name"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "dark"
+      ]
+    },
+    {
+      "required": [
+        "light"
+      ]
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "colour": {
+      "type": "string",
+      "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    },
+    "form": {
+      "type": "object",
+      "description": "Its colours. page and accent have to be there. What is left out follows from them, so that it can be read.",
+      "properties": {
+        "page": {
+          "$ref": "#/$defs/colour",
+          "description": "Behind everything."
+        },
+        "card": {
+          "$ref": "#/$defs/colour",
+          "description": "Cards and lists."
+        },
+        "raised": {
+          "$ref": "#/$defs/colour",
+          "description": "Controls, and what lies on a card."
+        },
+        "text": {
+          "$ref": "#/$defs/colour",
+          "description": "Text on all three. Left out: black or white, whichever reads better on the page."
+        },
+        "accent": {
+          "$ref": "#/$defs/colour",
+          "description": "What matters most, and what is on."
+        },
+        "danger": {
+          "$ref": "#/$defs/colour",
+          "description": "What can't be undone, and errors."
+        },
+        "good": {
+          "$ref": "#/$defs/colour",
+          "description": "What went well."
+        },
+        "warning": {
+          "$ref": "#/$defs/colour",
+          "description": "What to look at."
+        },
+        "muted": {
+          "$ref": "#/$defs/colour",
+          "description": "Text of less importance."
+        },
+        "line": {
+          "$ref": "#/$defs/colour",
+          "description": "Borders and dividers."
+        },
+        "focus": {
+          "$ref": "#/$defs/colour",
+          "description": "The mark on what the dial or a key would press. Left out: the accent, moved until it can be seen."
+        },
+        "on_accent": {
+          "$ref": "#/$defs/colour",
+          "description": "Text on the accent. Left out: black or white."
+        },
+        "on_danger": {
+          "$ref": "#/$defs/colour",
+          "description": "Text on danger. Left out: black or white."
+        },
+        "on_good": {
+          "$ref": "#/$defs/colour",
+          "description": "Text on good. Left out: black or white."
+        },
+        "on_warning": {
+          "$ref": "#/$defs/colour",
+          "description": "Text on warning. Left out: black or white."
+        }
+      },
+      "required": [
+        "page",
+        "accent"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

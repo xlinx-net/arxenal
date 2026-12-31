@@ -1,0 +1,861 @@
+{
+  "name": "surfaces",
+  "options": [
+    {
+      "component": "page",
+      "title": "Surfaces",
+      "children": [
+        {
+          "component": "mpe_keys",
+          "label": "Keybed",
+          "octave": 1,
+          "held": [
+            60,
+            67
+          ],
+          "highlight": [
+            0,
+            7
+          ],
+          "on_start": true,
+          "on_move": true,
+          "on_end": true,
+          "on_octave": true
+        },
+        {
+          "component": "mpe_keys",
+          "from": 60,
+          "to": 64,
+          "least_octave": 0,
+          "most_octave": 0,
+          "bend_range": 24,
+          "relative_slide": true,
+          "members": 7,
+          "upper": true,
+          "on_start": true,
+          "on_end": true
+        },
+        {
+          "component": "xy_field",
+          "label": "Timbre",
+          "targets": [
+            {
+              "label": "Cutoff",
+              "value": 440,
+              "min": 20,
+              "max": 20000,
+              "unit": "Hz",
+              "marks": [
+                {
+                  "value": 1000,
+                  "word": "1k"
+                }
+              ],
+              "scale": "log",
+              "default_value": 1000
+            },
+            {
+              "label": "Resonance",
+              "value": 30
+            },
+            {
+              "label": "Pan",
+              "min": -50,
+              "max": 50,
+              "marks": [
+                {
+                  "value": 0,
+                  "word": "Middle"
+                }
+              ]
+            }
+          ],
+          "y": "pan",
+          "on_change": true,
+          "on_choose": true,
+          "changed": true
+        },
+        {
+          "component": "xy_field",
+          "label": "Bend",
+          "targets": [
+            {
+              "id": "pitch",
+              "min": -100
+            },
+            {
+              "id": "wheel"
+            }
+          ],
+          "can_choose": false,
+          "sprung": true,
+          "on_change": true
+        },
+        {
+          "component": "xy_field"
+        },
+        {
+          "component": "xyz_surface",
+          "label": "Pads",
+          "modes": [
+            "pads",
+            "free"
+          ],
+          "pads": [
+            {
+              "label": "Kick",
+              "lit": true,
+              "note": 36
+            },
+            {
+              "lit": true,
+              "color": "#FFC93C",
+              "note": 38
+            },
+            {
+              "label": "Hat"
+            }
+          ],
+          "columns": 2,
+          "rows": 2,
+          "on_start": true,
+          "on_move": true,
+          "on_end": true,
+          "on_mode": true
+        },
+        {
+          "component": "xyz_surface",
+          "label": "Sends",
+          "mode": "faders",
+          "faders": [
+            {
+              "label": "Hall",
+              "value": 0.7
+            },
+            {
+              "value": 0.25,
+              "color": "#FFC93C"
+            }
+          ],
+          "on_fader": true
+        },
+        {
+          "component": "xyz_surface",
+          "label": "Drums",
+          "mode": "drums",
+          "pads": [
+            {
+              "id": "snare",
+              "label": "Rim",
+              "lit": true
+            }
+          ],
+          "on_start": true
+        },
+        {
+          "component": "xyz_surface",
+          "mode": "free",
+          "on_start": true,
+          "disabled": true,
+          "why_disabled": "Nobody listens"
+        },
+        {
+          "component": "cell",
+          "label": "Verse",
+          "held": true,
+          "width": 120,
+          "height": 56,
+          "momentary": true,
+          "on_hold": true,
+          "on_press": true
+        },
+        {
+          "component": "cell",
+          "label": "Send",
+          "amount": 0.5,
+          "amount_marks": [
+            {
+              "value": 0.5,
+              "word": "Half"
+            }
+          ],
+          "amount_reset_to": 0,
+          "amount_ending": "-depth",
+          "on_change": true,
+          "on_amount": true
+        },
+        {
+          "component": "chip",
+          "label": "Hold",
+          "on": true,
+          "width": 140,
+          "on_change": true,
+          "reset_to": false
+        },
+        {
+          "component": "segmented",
+          "label": "Wave",
+          "choices": [
+            {
+              "label": "Sine"
+            },
+            {
+              "label": "Saw"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true,
+          "reset_to": "sine"
+        },
+        {
+          "component": "slider",
+          "label": "Song",
+          "value": 80,
+          "max": 230,
+          "unit": "s",
+          "on_change": true,
+          "passing": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 42,
+    "title": "Surfaces",
+    "source": {
+      "kind": "app",
+      "id": "surfaces"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "keybed-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Keybed, octave",
+        "state": {
+          "value": 1,
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "default": 0,
+          "says": "C3 - C5"
+        }
+      },
+      {
+        "id": "timbre-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Timbre, Cutoff",
+        "state": {
+          "value": 440,
+          "min": 20,
+          "max": 20000,
+          "steps": 200,
+          "at": 89,
+          "default": 1000,
+          "default_at": 113,
+          "unit": "Hz",
+          "marks": [
+            {
+              "value": 1000,
+              "at": 113,
+              "word": "1k"
+            }
+          ]
+        }
+      },
+      {
+        "id": "timbre-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Timbre, Pan",
+        "state": {
+          "value": 0,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "marks": [
+            {
+              "value": 0,
+              "word": "Middle"
+            }
+          ]
+        }
+      },
+      {
+        "id": "timbre-x-target",
+        "kind": "action",
+        "context": "main",
+        "label": "Timbre, x: Cutoff",
+        "choose_from": "timbre-x-target-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "timbre-x-target-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Timbre, x",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "timbre-y-target",
+        "kind": "action",
+        "context": "main",
+        "label": "Timbre, y: Pan",
+        "choose_from": "timbre-y-target-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "timbre-y-target-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Timbre, y",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "bend-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Bend, pitch",
+        "passing": true,
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 0
+        }
+      },
+      {
+        "id": "bend-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Bend, wheel",
+        "passing": true,
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0
+        }
+      },
+      {
+        "id": "xy-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Field, x",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "xy-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Field, y",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "xy-x-target",
+        "kind": "action",
+        "context": "main",
+        "label": "x",
+        "choose_from": "xy-x-target-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "xy-x-target-options",
+        "kind": "list",
+        "context": "main",
+        "label": "x",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 0,
+          "more": false
+        }
+      },
+      {
+        "id": "xy-y-target",
+        "kind": "action",
+        "context": "main",
+        "label": "y",
+        "choose_from": "xy-y-target-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "xy-y-target-options",
+        "kind": "list",
+        "context": "main",
+        "label": "y",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 0,
+          "more": false
+        }
+      },
+      {
+        "id": "pads",
+        "kind": "list",
+        "context": "main",
+        "label": "Pads",
+        "state": {
+          "items": [
+            {
+              "id": "kick",
+              "label": "Kick"
+            },
+            {
+              "id": "pad-2",
+              "label": "D1"
+            },
+            {
+              "id": "hat",
+              "label": "Hat"
+            },
+            {
+              "id": "pad-4",
+              "label": "pad 4"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 4,
+          "more": false
+        }
+      },
+      {
+        "id": "pads-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Pads, mode",
+        "state": {
+          "options": [
+            {
+              "id": "pads",
+              "label": "Pads"
+            },
+            {
+              "id": "free",
+              "label": "Free"
+            }
+          ],
+          "selected": "pads"
+        }
+      },
+      {
+        "id": "sends-hall",
+        "kind": "range",
+        "context": "main",
+        "label": "Sends, Hall",
+        "state": {
+          "value": 0.7,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        }
+      },
+      {
+        "id": "sends-fader-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Sends, fader 2",
+        "state": {
+          "value": 0.25,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        }
+      },
+      {
+        "id": "sends-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Sends, mode",
+        "state": {
+          "options": [
+            {
+              "id": "faders",
+              "label": "Faders"
+            }
+          ],
+          "selected": "faders"
+        }
+      },
+      {
+        "id": "drums",
+        "kind": "list",
+        "context": "main",
+        "label": "Drums",
+        "state": {
+          "items": [
+            {
+              "id": "crash",
+              "label": "Crash"
+            },
+            {
+              "id": "tom_high",
+              "label": "High tom"
+            },
+            {
+              "id": "tom_low",
+              "label": "Low tom"
+            },
+            {
+              "id": "ride",
+              "label": "Ride"
+            },
+            {
+              "id": "hat",
+              "label": "Hi-hat"
+            },
+            {
+              "id": "snare",
+              "label": "Rim"
+            },
+            {
+              "id": "hat_open",
+              "label": "Open hat"
+            },
+            {
+              "id": "kick",
+              "label": "Kick"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 8,
+          "more": false
+        }
+      },
+      {
+        "id": "drums-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Drums, mode",
+        "state": {
+          "options": [
+            {
+              "id": "drums",
+              "label": "Drums"
+            }
+          ],
+          "selected": "drums"
+        }
+      },
+      {
+        "id": "surface-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Surface, mode",
+        "state": {
+          "options": [
+            {
+              "id": "free",
+              "label": "Free"
+            }
+          ],
+          "selected": "free",
+          "enabled": false
+        }
+      },
+      {
+        "id": "verse",
+        "kind": "action",
+        "context": "main",
+        "label": "Verse",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "send",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Send",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "send-depth",
+        "kind": "range",
+        "context": "main",
+        "label": "Send, amount",
+        "state": {
+          "value": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "default": 0,
+          "marks": [
+            {
+              "value": 0.5,
+              "word": "Half"
+            }
+          ]
+        }
+      },
+      {
+        "id": "hold",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Hold",
+        "state": {
+          "on": true,
+          "default": false
+        }
+      },
+      {
+        "id": "wave",
+        "kind": "choice",
+        "context": "main",
+        "label": "Wave",
+        "state": {
+          "options": [
+            {
+              "id": "sine",
+              "label": "Sine"
+            },
+            {
+              "id": "saw",
+              "label": "Saw"
+            }
+          ],
+          "selected": "saw",
+          "default": "sine"
+        }
+      },
+      {
+        "id": "song",
+        "kind": "range",
+        "context": "main",
+        "label": "Song",
+        "passing": true,
+        "state": {
+          "value": 80,
+          "min": 0,
+          "max": 230,
+          "step": 1,
+          "unit": "s"
+        }
+      }
+    ]
+  },
+  "more": {
+    "keybed-octave": {
+      "together": "keybed"
+    },
+    "timbre-x": {
+      "changed": true,
+      "together": "timbre",
+      "scale": "log"
+    },
+    "timbre-y": {
+      "changed": true,
+      "together": "timbre"
+    },
+    "timbre-x-target": {
+      "together": "timbre"
+    },
+    "timbre-x-target-options": {
+      "together": "timbre",
+      "chosen": [
+        "cutoff"
+      ]
+    },
+    "timbre-y-target": {
+      "together": "timbre"
+    },
+    "timbre-y-target-options": {
+      "together": "timbre",
+      "chosen": [
+        "pan"
+      ]
+    },
+    "bend-x": {
+      "together": "bend",
+      "sprung": true
+    },
+    "bend-y": {
+      "together": "bend",
+      "sprung": true
+    },
+    "xy-x": {
+      "together": "xy"
+    },
+    "xy-y": {
+      "together": "xy"
+    },
+    "xy-x-target": {
+      "together": "xy"
+    },
+    "xy-x-target-options": {
+      "together": "xy"
+    },
+    "xy-y-target": {
+      "together": "xy"
+    },
+    "xy-y-target-options": {
+      "together": "xy"
+    },
+    "pads": {
+      "together": "pads",
+      "chosen": [
+        "kick",
+        "pad-2"
+      ]
+    },
+    "pads-mode": {
+      "together": "pads"
+    },
+    "sends-hall": {
+      "together": "sends"
+    },
+    "sends-fader-2": {
+      "together": "sends"
+    },
+    "sends-mode": {
+      "together": "sends"
+    },
+    "drums": {
+      "together": "drums",
+      "chosen": [
+        "snare"
+      ]
+    },
+    "drums-mode": {
+      "together": "drums"
+    },
+    "surface-mode": {
+      "why": "Nobody listens",
+      "together": "surface"
+    },
+    "verse": {
+      "held": true
+    },
+    "send": {
+      "together": "send"
+    },
+    "send-depth": {
+      "together": "send"
+    }
+  },
+  "reads": {
+    "bend": "Bend: pitch 0, wheel 0",
+    "drums": "Drums: Drums, lit Rim",
+    "keybed": "Keybed: C3 - C5, held C3, G3",
+    "keys": "Keys: C3 - E3",
+    "pads": "Pads: Pads, 2 by 2, lit Kick, D1",
+    "send": "Send: off, 50% kept",
+    "sends": "Sends: Faders, Hall 70%, fader 2 25%",
+    "surface": "Surface: Free",
+    "timbre": "Timbre: Cutoff 440 Hz, Pan 0",
+    "verse": "Verse: held",
+    "xy": "Field: x not set, y not set"
+  },
+  "dial": {
+    "stops": [
+      "keybed/1",
+      "keybed/2",
+      "keybed/3",
+      "keybed/4",
+      "keybed/5",
+      "keybed/6",
+      "keybed/7",
+      "keybed/8",
+      "keybed/9",
+      "keybed/10",
+      "keybed/11",
+      "keybed/12",
+      "keybed/13",
+      "keybed/14",
+      "keybed/15",
+      "keybed/16",
+      "keybed/17",
+      "keybed/18",
+      "keybed/19",
+      "keybed/20",
+      "keybed/21",
+      "keybed/22",
+      "keybed/23",
+      "keybed/24",
+      "keybed/25",
+      "keybed/26",
+      "keys/1",
+      "keys/2",
+      "keys/3",
+      "keys/4",
+      "keys/5",
+      "timbre/1",
+      "timbre-x-target/1",
+      "timbre-y-target/1",
+      "bend/1",
+      "xy/1",
+      "xy-x-target/1",
+      "xy-y-target/1",
+      "pads/1",
+      "pads/2",
+      "pads/3",
+      "pads/4",
+      "sends/1",
+      "sends/2",
+      "drums/1",
+      "drums/2",
+      "drums/3",
+      "drums/4",
+      "drums/5",
+      "drums/6",
+      "drums/7",
+      "drums/8",
+      "verse/1",
+      "send/1",
+      "hold/1",
+      "wave/1",
+      "wave/2",
+      "song/1"
+    ]
+  }
+}

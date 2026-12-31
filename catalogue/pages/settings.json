@@ -1,0 +1,228 @@
+{
+  "name": "settings",
+  "options": [
+    {
+      "component": "page",
+      "title": "Settings",
+      "children": [
+        {
+          "component": "section",
+          "label": "Network"
+        },
+        {
+          "component": "row",
+          "label": "Wi-Fi",
+          "detail": "Connected",
+          "icon": "wifi",
+          "trailing": "chevron",
+          "on_press": true
+        },
+        {
+          "component": "row",
+          "label": "Address",
+          "value": "192.168.1.7"
+        },
+        {
+          "component": "section",
+          "label": "Screen",
+          "value": "2"
+        },
+        {
+          "component": "row",
+          "label": "Night light",
+          "trailing": "switch",
+          "on": true,
+          "on_change": true
+        },
+        {
+          "component": "row",
+          "label": "Ada Byron",
+          "avatar": "Ada Byron",
+          "trailing": "check",
+          "on_change": true
+        },
+        {
+          "component": "checkbox",
+          "label": "Turn off by itself",
+          "on_change": true
+        },
+        {
+          "component": "segmented",
+          "label": "Units",
+          "choices": [
+            {
+              "label": "Metric"
+            },
+            {
+              "label": "Imperial"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true
+        },
+        {
+          "component": "range_slider",
+          "label": "Comfort",
+          "low": 19,
+          "high": 23.5,
+          "min": 10,
+          "max": 30,
+          "step": 0.5,
+          "unit": "°",
+          "on_change": true
+        },
+        {
+          "component": "menu",
+          "label": "More",
+          "items": [
+            {
+              "label": "Restart",
+              "on_press": true
+            },
+            {
+              "label": "Reset all",
+              "tone": "danger",
+              "on_press": true,
+              "id": "reset"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 22,
+    "title": "Settings",
+    "source": {
+      "kind": "app",
+      "id": "settings"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "wi-fi",
+        "kind": "action",
+        "context": "main",
+        "label": "Wi-Fi",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "night-light",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Night light",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "ada-byron",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Ada Byron",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "turn-off-by-itself",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Turn off by itself",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "units",
+        "kind": "choice",
+        "context": "main",
+        "label": "Units",
+        "state": {
+          "options": [
+            {
+              "id": "metric",
+              "label": "Metric"
+            },
+            {
+              "id": "imperial",
+              "label": "Imperial"
+            }
+          ],
+          "selected": "imperial"
+        }
+      },
+      {
+        "id": "comfort-low",
+        "kind": "range",
+        "context": "main",
+        "label": "Comfort from",
+        "state": {
+          "value": 19,
+          "min": 10,
+          "max": 23.5,
+          "step": 0.5,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "comfort-high",
+        "kind": "range",
+        "context": "main",
+        "label": "Comfort to",
+        "state": {
+          "value": 23.5,
+          "min": 19,
+          "max": 30,
+          "step": 0.5,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "more",
+        "kind": "action",
+        "context": "main",
+        "label": "More",
+        "choose_from": "more-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "more-options",
+        "kind": "list",
+        "context": "main",
+        "label": "More",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "wi-fi/1",
+      "night-light/1",
+      "ada-byron/1",
+      "turn-off-by-itself/1",
+      "units/1",
+      "units/2",
+      "comfort/1",
+      "more/1"
+    ]
+  }
+}

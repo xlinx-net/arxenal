@@ -1,0 +1,98 @@
+{
+  "component": "network_row",
+  "says": [
+    {
+      "options": {
+        "name": "Attic",
+        "dbm": -52,
+        "on_press": true
+      },
+      "bars": 3,
+      "in_use": false,
+      "stops": 1,
+      "offers": {
+        "id": "attic",
+        "kind": "action",
+        "label": "Attic"
+      }
+    },
+    {
+      "options": {
+        "name": "Attic",
+        "dbm": -75,
+        "secured": true,
+        "in_use": true,
+        "on_press": true
+      },
+      "bars": 2,
+      "in_use": true,
+      "stops": 1,
+      "offers": {
+        "id": "attic",
+        "kind": "action",
+        "label": "Attic, in use"
+      }
+    },
+    {
+      "options": {
+        "name": "Attic",
+        "share": 0.5,
+        "in_use": true
+      },
+      "bars": 3,
+      "in_use": true,
+      "stops": 0,
+      "offers": null
+    },
+    {
+      "options": {
+        "name": "Attic",
+        "dbm": -90,
+        "share": 1,
+        "id": "x",
+        "on_press": true,
+        "disabled": true,
+        "why_disabled": "Out of reach"
+      },
+      "bars": 0,
+      "in_use": false,
+      "stops": 1,
+      "offers": {
+        "id": "x",
+        "kind": "action",
+        "label": "Attic",
+        "enabled": false,
+        "why": "Out of reach"
+      }
+    },
+    {
+      "options": {
+        "name": "Attic",
+        "share": 7,
+        "on_press": true
+      },
+      "bars": 4,
+      "in_use": false,
+      "stops": 1,
+      "offers": {
+        "id": "attic",
+        "kind": "action",
+        "label": "Attic"
+      }
+    },
+    {
+      "options": {
+        "name": "",
+        "on_press": true
+      },
+      "bars": 0,
+      "in_use": false,
+      "stops": 1,
+      "offers": {
+        "id": "control",
+        "kind": "action",
+        "label": "Button"
+      }
+    }
+  ]
+}

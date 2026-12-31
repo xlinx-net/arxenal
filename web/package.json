@@ -1,0 +1,99 @@
+{
+  "name": "@xlinx/arxenal",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Arxenal's components for the web: React, one stylesheet, six skins, a dial.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xlinx-net/arxenal.git",
+    "directory": "web"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./net": {
+      "types": "./dist/net.d.ts",
+      "default": "./dist/net.js"
+    },
+    "./colour": {
+      "types": "./dist/colour.d.ts",
+      "default": "./dist/colour.js"
+    },
+    "./letters": {
+      "types": "./dist/letters.d.ts",
+      "default": "./dist/letters.js"
+    },
+    "./dates": {
+      "types": "./dist/dates.d.ts",
+      "default": "./dist/dates.js"
+    },
+    "./sensors": {
+      "types": "./dist/sensors.d.ts",
+      "default": "./dist/sensors.js"
+    },
+    "./scales": {
+      "types": "./dist/scales.d.ts",
+      "default": "./dist/scales.js"
+    },
+    "./music": {
+      "types": "./dist/music.d.ts",
+      "default": "./dist/music.js"
+    },
+    "./decks": {
+      "types": "./dist/decks.d.ts",
+      "default": "./dist/decks.js"
+    },
+    "./qr": {
+      "types": "./dist/qr.d.ts",
+      "default": "./dist/qr.js"
+    },
+    "./a2ui": {
+      "types": "./dist/a2ui.d.ts",
+      "default": "./dist/a2ui.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./skins/*.css": "./dist/skins/*.css",
+    "./skins/*": {
+      "types": "./dist/generated/skins/*.d.ts",
+      "default": "./dist/skins/*.js"
+    },
+    "./base.css": "./dist/base.css"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.ts",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build --config vite.lib.config.ts && tsc -p tsconfig.build.json && node scripts/styles.ts",
+    "build:demo": "vite build",
+    "weigh": "node scripts/weigh.ts"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "ajv": "^8.21.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

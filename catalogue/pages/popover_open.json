@@ -1,0 +1,77 @@
+{
+  "name": "popover_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "popover",
+      "about": "under",
+      "children": [
+        {
+          "component": "slider",
+          "label": "Inside",
+          "value": 30,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 13,
+    "title": "Popover",
+    "source": {
+      "kind": "app",
+      "id": "popover_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "under-more",
+        "key": "under-more#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "inside",
+        "kind": "range",
+        "context": "under-more",
+        "label": "Inside",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "under-more",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "inside/1"
+    ]
+  }
+}

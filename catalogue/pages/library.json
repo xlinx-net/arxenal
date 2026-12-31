@@ -1,0 +1,403 @@
+{
+  "name": "library",
+  "options": [
+    {
+      "component": "page",
+      "title": "Library",
+      "children": [
+        {
+          "component": "tree",
+          "label": "Folders",
+          "nodes": [
+            {
+              "label": "Music",
+              "icon": "music",
+              "detail": "2"
+            },
+            {
+              "label": "Jazz",
+              "parent": "music"
+            },
+            {
+              "label": "Dub",
+              "parent": "music"
+            },
+            {
+              "label": "Films"
+            },
+            {
+              "label": "Old ones",
+              "parent": "films"
+            },
+            {
+              "label": "Notes"
+            },
+            {
+              "label": "Lost",
+              "parent": "nowhere"
+            }
+          ],
+          "open": [
+            "music"
+          ],
+          "chosen": "dub",
+          "on_change": true,
+          "on_open": true
+        },
+        {
+          "component": "transfer_list",
+          "label": "Playlist",
+          "items": [
+            {
+              "label": "Aurora"
+            },
+            {
+              "label": "Borealis"
+            },
+            {
+              "label": "Comet"
+            }
+          ],
+          "chosen": [
+            "comet"
+          ],
+          "most": 2,
+          "on_change": true,
+          "changed": true,
+          "now": "2 songs"
+        },
+        {
+          "component": "tag_field",
+          "label": "Genres",
+          "tags": [
+            "Jazz",
+            "Late night"
+          ],
+          "most": 5,
+          "on_change": true
+        },
+        {
+          "component": "tag_field",
+          "on_change": true,
+          "required": true
+        },
+        {
+          "component": "combo_box",
+          "label": "Country",
+          "choices": [
+            {
+              "label": "Austria"
+            },
+            {
+              "label": "Belgium"
+            },
+            {
+              "label": "Chile"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true
+        },
+        {
+          "component": "stepper",
+          "label": "Heat",
+          "value": 20,
+          "min": 5,
+          "max": 30,
+          "step": 0.5,
+          "units": [
+            {
+              "label": "°C",
+              "id": "c"
+            },
+            {
+              "label": "°F",
+              "id": "f",
+              "factor": 0.5555556,
+              "offset": -17.77778,
+              "step": 1
+            }
+          ],
+          "unit": "f",
+          "on_change": true
+        },
+        {
+          "component": "stepper",
+          "label": "Shelves",
+          "value": 4,
+          "min": 1,
+          "max": 9,
+          "units": [],
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 19,
+    "title": "Library",
+    "source": {
+      "kind": "app",
+      "id": "library"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "folders",
+        "kind": "list",
+        "context": "main",
+        "label": "Folders",
+        "state": {
+          "items": [
+            {
+              "id": "jazz",
+              "label": "Jazz"
+            },
+            {
+              "id": "dub",
+              "label": "Dub"
+            },
+            {
+              "id": "notes",
+              "label": "Notes"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": false
+        }
+      },
+      {
+        "id": "folders-open-music",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Music, open",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "folders-open-films",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Films, open",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "playlist-available",
+        "kind": "list",
+        "context": "main",
+        "label": "Playlist, Available",
+        "state": {
+          "items": [
+            {
+              "id": "aurora",
+              "label": "Aurora"
+            },
+            {
+              "id": "borealis",
+              "label": "Borealis"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": false
+        }
+      },
+      {
+        "id": "playlist-chosen",
+        "kind": "list",
+        "context": "main",
+        "label": "Playlist, Chosen",
+        "state": {
+          "items": [
+            {
+              "id": "comet",
+              "label": "Comet"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 1,
+          "more": false
+        }
+      },
+      {
+        "id": "genres",
+        "kind": "action",
+        "context": "main",
+        "label": "Genres: Jazz, Late night",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "genres-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Genres, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "genres-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Genres, remove",
+        "choose_from": "genres-tags",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "genres-tags",
+        "kind": "list",
+        "context": "main",
+        "label": "Genres, tags",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      },
+      {
+        "id": "tags",
+        "kind": "action",
+        "context": "main",
+        "label": "Tags: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "tags-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Tags, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "country",
+        "kind": "action",
+        "context": "main",
+        "label": "Country: Belgium",
+        "choose_from": "country-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "country-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Country",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "heat",
+        "kind": "range",
+        "context": "main",
+        "label": "Heat",
+        "state": {
+          "value": 68,
+          "min": 41,
+          "max": 86,
+          "step": 1,
+          "unit": "°F"
+        }
+      },
+      {
+        "id": "heat-unit",
+        "kind": "choice",
+        "context": "main",
+        "label": "Heat, unit",
+        "state": {
+          "options": [
+            {
+              "id": "c",
+              "label": "°C"
+            },
+            {
+              "id": "f",
+              "label": "°F"
+            }
+          ],
+          "selected": "f"
+        }
+      },
+      {
+        "id": "shelves",
+        "kind": "range",
+        "context": "main",
+        "label": "Shelves",
+        "state": {
+          "value": 4,
+          "min": 1,
+          "max": 9,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {
+    "folders": {
+      "chosen": [
+        "dub"
+      ]
+    },
+    "playlist-chosen": {
+      "changed": true,
+      "now": "2 songs"
+    },
+    "tags": {
+      "required": true,
+      "why_not": "required"
+    },
+    "country-options": {
+      "chosen": [
+        "belgium"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "folders/1",
+      "folders/2",
+      "folders/3",
+      "folders/4",
+      "folders/5",
+      "playlist/1",
+      "playlist/2",
+      "playlist/3",
+      "genres/1",
+      "genres/2",
+      "genres/3",
+      "tags/1",
+      "country/1",
+      "heat/1",
+      "shelves/1"
+    ]
+  }
+}

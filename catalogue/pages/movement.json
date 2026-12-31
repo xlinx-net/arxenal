@@ -1,0 +1,159 @@
+{
+  "name": "movement",
+  "options": [
+    {
+      "component": "page",
+      "title": "Movement",
+      "children": [
+        {
+          "component": "level",
+          "label": "Table",
+          "x": 2.26,
+          "y": -1.4,
+          "two_axes": true,
+          "size": 200,
+          "on_zero": true
+        },
+        {
+          "component": "level",
+          "label": "Shelf",
+          "x": -0.4,
+          "y": 40
+        },
+        {
+          "component": "level",
+          "x": 3,
+          "two_axes": true,
+          "size": 120
+        },
+        {
+          "component": "attitude",
+          "label": "Boat",
+          "pitch": 8,
+          "roll": -14.4,
+          "size": 160
+        },
+        {
+          "component": "attitude",
+          "pitch": 0.2,
+          "roll": 0,
+          "size": 120
+        },
+        {
+          "component": "compass",
+          "label": "Course",
+          "heading": 271,
+          "target": 300,
+          "size": 200,
+          "age": 4,
+          "on_calibrate": true
+        },
+        {
+          "component": "compass",
+          "label": "Needle",
+          "heading": 359.7,
+          "points": 16,
+          "fixed": true,
+          "size": 160
+        },
+        {
+          "component": "compass",
+          "target": 90,
+          "size": 120
+        },
+        {
+          "component": "axes",
+          "label": "Shaking",
+          "x": -3.2,
+          "y": 1.1,
+          "z": 9.4,
+          "on_zero": true
+        },
+        {
+          "component": "axes",
+          "kind": "rotation",
+          "x": 90,
+          "z": -12,
+          "unit": "rads"
+        },
+        {
+          "component": "axes",
+          "label": "Field",
+          "kind": "magnetism",
+          "disabled": true,
+          "why_disabled": "Asleep"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 32,
+    "title": "Movement",
+    "source": {
+      "kind": "app",
+      "id": "movement"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "table-zero",
+        "kind": "action",
+        "context": "main",
+        "label": "Set to zero",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "course-calibrate",
+        "kind": "action",
+        "context": "main",
+        "label": "Calibrate",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "shaking-zero",
+        "kind": "action",
+        "context": "main",
+        "label": "Set to zero",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "course-calibrate": {
+      "confirm": "hold"
+    }
+  },
+  "reads": {
+    "attitude": "level",
+    "axes": "x 1.57 rad/s, y not known, z -0.21 rad/s",
+    "boat": "Boat: nose up 8°, rolled left 14°",
+    "compass": "not known",
+    "course": "Course: heading 271 degrees, west, target 300 degrees, 29° to the right, 4 seconds ago",
+    "field": "Field: not known",
+    "level": "not known",
+    "needle": "Needle: heading 0 degrees, north",
+    "shaking": "Shaking: x -3.2 m/s², y 1.1 m/s², z 9.4 m/s², in all 10.0 m/s²",
+    "shelf": "Shelf: level",
+    "table": "Table: 2.3° higher at the right, 1.4° higher at the bottom"
+  },
+  "dial": {
+    "stops": [
+      "table-zero/1",
+      "course-calibrate/1",
+      "shaking-zero/1"
+    ]
+  }
+}

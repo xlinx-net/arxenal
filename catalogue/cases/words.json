@@ -1,0 +1,3481 @@
+{
+  "about": "words",
+  "generated_by": "lvgl/test/run.sh words",
+  "language": "en",
+  "for_many": 100,
+  "words": [
+    {
+      "id": "back",
+      "words": "Back",
+      "used": "The way out of what is open, to others"
+    },
+    {
+      "id": "done",
+      "words": "Done",
+      "used": "color_well's button that closes it, and the key of keypad and keyboard"
+    },
+    {
+      "id": "delete",
+      "words": "Delete",
+      "used": "A key of keypad and keyboard, to others"
+    },
+    {
+      "id": "more",
+      "words": "More",
+      "used": "menu without a label, to others"
+    },
+    {
+      "id": "choose",
+      "words": "Choose",
+      "used": "select while nothing is chosen, if the app gives no hint"
+    },
+    {
+      "id": "close_it",
+      "words": "Close {title}",
+      "values": [
+        "title"
+      ],
+      "used": "alert's cross, to others"
+    },
+    {
+      "id": "close",
+      "words": "Close",
+      "used": "The same if it has no title"
+    },
+    {
+      "id": "confirm_it",
+      "words": "Confirm: {label}",
+      "values": [
+        "label"
+      ],
+      "used": "hold_to_confirm and slide_to_confirm after a click: the button that does it"
+    },
+    {
+      "id": "card",
+      "words": "Card",
+      "used": "A card with on_press and without a title, to others"
+    },
+    {
+      "id": "label_and_value",
+      "words": "{label}: {value}",
+      "values": [
+        "label",
+        "value"
+      ],
+      "used": "What something is and what is in it, to others: fields, select, color_well, and what each of several lines of a chart shows"
+    },
+    {
+      "id": "label_and_part",
+      "words": "{label}, {part}",
+      "values": [
+        "label",
+        "part"
+      ],
+      "used": "One part of something, to others: fields, time_picker, color_picker, channels, network_row"
+    },
+    {
+      "id": "not_set",
+      "words": "not set",
+      "used": "A field with nothing in it, to others: the value of label_and_value"
+    },
+    {
+      "id": "entered",
+      "words": "Entered",
+      "used": "unseen_field while there is something that it doesn't know: in its box, and to others as the value of label_and_value"
+    },
+    {
+      "id": "set",
+      "words": "set",
+      "used": "secret_field with something in it, to others: the value of label_and_value"
+    },
+    {
+      "id": "button",
+      "words": "Button",
+      "used": "An action without a label, to others"
+    },
+    {
+      "id": "switch",
+      "words": "Switch",
+      "used": "A toggle without a label, to others"
+    },
+    {
+      "id": "value",
+      "words": "Value",
+      "used": "A range without a label, to others: slider, fader, dial, number, stepper, range_slider"
+    },
+    {
+      "id": "choices",
+      "words": "Choices",
+      "used": "A list without a label, to others: segmented, radio, tabs, bottom_bar, select, combo_box, list, wheel, radial, carousel, reorder_list"
+    },
+    {
+      "id": "progress",
+      "words": "Progress",
+      "used": "progress and progress_ring without a label, before how far it is",
+      "read_out": true
+    },
+    {
+      "id": "rating",
+      "words": "Rating",
+      "used": "rating without a label, to others"
+    },
+    {
+      "id": "points",
+      "words": "{n} points, from {low} to {high}, last {last}",
+      "one": "{n} point, {last}",
+      "values": [
+        "n",
+        "low",
+        "high",
+        "last"
+      ],
+      "used": "line_chart, bar_chart and sparkline: what they show, in words"
+    },
+    {
+      "id": "no_points",
+      "words": "Nothing yet",
+      "used": "The same without any, also on the screen, and log_view without lines"
+    },
+    {
+      "id": "points_unknown",
+      "words": "{n} not known",
+      "values": [
+        "n"
+      ],
+      "used": "After points, joined: how many of them nobody knew, which are holes. If the last of all is one then not_known stands for {last}, but for a single point"
+    },
+    {
+      "id": "line_n",
+      "words": "line {n}",
+      "values": [
+        "n"
+      ],
+      "used": "One of several lines of a chart that has no label, also on the screen"
+    },
+    {
+      "id": "lately",
+      "words": "lately from {low} to {high}",
+      "values": [
+        "low",
+        "high"
+      ],
+      "used": "reading, after its value: between which it was",
+      "read_out": true
+    },
+    {
+      "id": "point_n",
+      "words": "point {n}",
+      "values": [
+        "n"
+      ],
+      "used": "A point of a chart that has no label, to others"
+    },
+    {
+      "id": "qr_code",
+      "words": "QR code",
+      "used": "qr_code, after its label. Never what is in it",
+      "read_out": true
+    },
+    {
+      "id": "log",
+      "words": "Log",
+      "used": "log_view without a label, to others"
+    },
+    {
+      "id": "n_new",
+      "words": "{n} new",
+      "values": [
+        "n"
+      ],
+      "used": "log_view: lines that arrived below what is in view"
+    },
+    {
+      "id": "n_more",
+      "words": "+{n}",
+      "values": [
+        "n"
+      ],
+      "used": "badge_row: how many aren't shown"
+    },
+    {
+      "id": "step_of",
+      "words": "Step {n} of {all}",
+      "values": [
+        "n",
+        "all"
+      ],
+      "used": "step_progress"
+    },
+    {
+      "id": "all_done",
+      "words": "All done",
+      "used": "step_progress after its last step"
+    },
+    {
+      "id": "available",
+      "words": "Available",
+      "used": "transfer_list, over its first list, if the app gives nothing else"
+    },
+    {
+      "id": "chosen",
+      "words": "Chosen",
+      "used": "The same over its second"
+    },
+    {
+      "id": "none",
+      "words": "None",
+      "used": "transfer_list, in a list without items, reorder_list and pager. Every field that may be empty, across from its label: while there is none, and while the dial is on the place at its end that says so. To others that place is label_and_part with this"
+    },
+    {
+      "id": "cell",
+      "words": "Cell",
+      "used": "cell without a label, to others"
+    },
+    {
+      "id": "cell_on",
+      "words": "on, {amount}",
+      "values": [
+        "amount"
+      ],
+      "used": "cell and cell_grid: one that is on, and its amount",
+      "read_out": true
+    },
+    {
+      "id": "cell_kept",
+      "words": "off, {amount} kept",
+      "values": [
+        "amount"
+      ],
+      "used": "The same: one that is off and has an amount all the same",
+      "read_out": true
+    },
+    {
+      "id": "cell_off",
+      "words": "off",
+      "used": "The same without one. cell_grid has it across from its label, too"
+    },
+    {
+      "id": "held",
+      "words": "held",
+      "used": "The same: a hand has it, or somebody keeps it. After what it is",
+      "read_out": true
+    },
+    {
+      "id": "not_held",
+      "words": "not held",
+      "used": "cell that is momentary: no hand has it",
+      "read_out": true
+    },
+    {
+      "id": "part_amount",
+      "words": "amount",
+      "used": "cell and cell_grid: how much, to others"
+    },
+    {
+      "id": "all_off",
+      "words": "all off",
+      "used": "cell_grid while none is on or has an amount",
+      "read_out": true
+    },
+    {
+      "id": "add",
+      "words": "Add",
+      "used": "tag_field without tags, in the place for one"
+    },
+    {
+      "id": "remove",
+      "words": "Remove",
+      "used": "gradient_field's button that takes a colour away"
+    },
+    {
+      "id": "tries_left",
+      "words": "{n} tries left",
+      "one": "{n} try left",
+      "values": [
+        "n"
+      ],
+      "used": "pin_pad after a wrong code"
+    },
+    {
+      "id": "from",
+      "words": "{label} from",
+      "values": [
+        "label"
+      ],
+      "used": "range_slider's lower end, to others"
+    },
+    {
+      "id": "to",
+      "words": "{label} to",
+      "values": [
+        "label"
+      ],
+      "used": "range_slider's upper end, to others"
+    },
+    {
+      "id": "only_from",
+      "words": "from {value}",
+      "values": [
+        "value"
+      ],
+      "used": "range_slider, across from its label, while the app has no words for its upper end"
+    },
+    {
+      "id": "only_to",
+      "words": "to {value}",
+      "values": [
+        "value"
+      ],
+      "used": "The same while it has none for its lower end"
+    },
+    {
+      "id": "low_to_high",
+      "words": "{low} - {high}",
+      "values": [
+        "low",
+        "high"
+      ],
+      "used": "range_slider, across from its label, and range_bar below what is usual if its ends are near to each other"
+    },
+    {
+      "id": "address",
+      "words": "Address",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "prefix",
+      "words": "Prefix",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "mask",
+      "words": "Mask",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "network",
+      "words": "Network",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "port",
+      "words": "Port",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "mac_address",
+      "words": "MAC address",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "host",
+      "words": "Host",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "color",
+      "words": "Color",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "text",
+      "words": "Text",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "password",
+      "words": "Password",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "search",
+      "words": "Search",
+      "used": "What search_field is called to others without a label, and what it shows while it is empty if the app gives no placeholder"
+    },
+    {
+      "id": "code",
+      "words": "Code",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "bytes",
+      "words": "Bytes",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "date",
+      "words": "Date",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "dates",
+      "words": "Dates",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "duration",
+      "words": "Duration",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "time",
+      "words": "Time",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "tags",
+      "words": "Tags",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "gradient",
+      "words": "Gradient",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "tree",
+      "words": "Tree",
+      "used": "tree without a label, to others"
+    },
+    {
+      "id": "pin",
+      "words": "PIN",
+      "used": "pin_pad without a label, to others"
+    },
+    {
+      "id": "unit",
+      "words": "Unit",
+      "used": "The units of a stepper without a label, to others"
+    },
+    {
+      "id": "part",
+      "words": "part {n}",
+      "values": [
+        "n"
+      ],
+      "used": "What a part of a field is called"
+    },
+    {
+      "id": "part_prefix",
+      "words": "prefix",
+      "used": "What a part of a field is called"
+    },
+    {
+      "id": "part_mask",
+      "words": "mask",
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "part_group",
+      "words": "group {n}",
+      "values": [
+        "n"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "part_byte",
+      "words": "byte {n}",
+      "values": [
+        "n"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "part_box",
+      "words": "box {n}",
+      "values": [
+        "n"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "part_letter",
+      "words": "letter {n}",
+      "values": [
+        "n"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "part_free",
+      "words": "the free place",
+      "used": "The place after the last letter of a text",
+      "read_out": true
+    },
+    {
+      "id": "first_digit",
+      "words": "{color}, first digit",
+      "values": [
+        "color"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "second_digit",
+      "words": "{color}, second digit",
+      "values": [
+        "color"
+      ],
+      "used": "What a part of a field is called",
+      "read_out": true
+    },
+    {
+      "id": "ten_thousands",
+      "words": "ten thousands",
+      "used": "A digit of a port",
+      "read_out": true
+    },
+    {
+      "id": "thousands",
+      "words": "thousands",
+      "used": "A digit of a port",
+      "read_out": true
+    },
+    {
+      "id": "hundreds",
+      "words": "hundreds",
+      "used": "A digit of a port",
+      "read_out": true
+    },
+    {
+      "id": "tens",
+      "words": "tens",
+      "used": "A digit of a port",
+      "read_out": true
+    },
+    {
+      "id": "ones",
+      "words": "ones",
+      "used": "A digit of a port",
+      "read_out": true
+    },
+    {
+      "id": "part_open",
+      "words": "open",
+      "used": "What a branch of tree is called to others: whether it is open"
+    },
+    {
+      "id": "part_add",
+      "words": "add",
+      "used": "tag_field and gradient_field: what adds one, to others"
+    },
+    {
+      "id": "part_remove",
+      "words": "remove",
+      "used": "The same for what takes one away"
+    },
+    {
+      "id": "part_colors",
+      "words": "colors",
+      "used": "What gradient_field has, to others"
+    },
+    {
+      "id": "part_place",
+      "words": "place of {color}",
+      "values": [
+        "color"
+      ],
+      "used": "Where a colour of gradient_field is, to others"
+    },
+    {
+      "id": "part_tags",
+      "words": "tags",
+      "used": "What tag_field has, to others"
+    },
+    {
+      "id": "part_x",
+      "words": "x",
+      "used": "pad: its value to the right, to others"
+    },
+    {
+      "id": "part_y",
+      "words": "y",
+      "used": "pad: its value upwards, to others"
+    },
+    {
+      "id": "part_up",
+      "words": "move up",
+      "used": "reorder_list: what moves an item, to others"
+    },
+    {
+      "id": "part_down",
+      "words": "move down",
+      "used": "The same the other way"
+    },
+    {
+      "id": "page",
+      "words": "Page",
+      "used": "pager without a label, to others"
+    },
+    {
+      "id": "part_unit",
+      "words": "unit",
+      "used": "The units of a stepper, to others"
+    },
+    {
+      "id": "part_day",
+      "words": "day",
+      "used": "What a part of a field is called"
+    },
+    {
+      "id": "part_month",
+      "words": "month",
+      "used": "What a part of a field is called"
+    },
+    {
+      "id": "part_year",
+      "words": "year",
+      "used": "What a part of a field is called"
+    },
+    {
+      "id": "part_from",
+      "words": "from, {part}",
+      "values": [
+        "part"
+      ],
+      "used": "A part of the first date of date_range, to others"
+    },
+    {
+      "id": "part_until",
+      "words": "until, {part}",
+      "values": [
+        "part"
+      ],
+      "used": "A part of its last date, to others"
+    },
+    {
+      "id": "group_of",
+      "words": "Group {n} of {all}",
+      "values": [
+        "n",
+        "all"
+      ],
+      "used": "ipv6_field, while the dial is on it"
+    },
+    {
+      "id": "byte_of",
+      "words": "Byte {n} of {all}",
+      "values": [
+        "n",
+        "all"
+      ],
+      "used": "hex_field, while the dial is on it"
+    },
+    {
+      "id": "digits_of",
+      "words": "{n} of {all}",
+      "values": [
+        "n",
+        "all"
+      ],
+      "used": "hex_field, over the keyboard: how many digits there are. tag_field and transfer_list: how many of `most`. pager: which page"
+    },
+    {
+      "id": "hosts",
+      "words": "{n} hosts",
+      "one": "{n} host",
+      "values": [
+        "n"
+      ],
+      "used": "cidr_field with IPv4"
+    },
+    {
+      "id": "addresses",
+      "words": "{n} addresses",
+      "one": "{n} address",
+      "values": [
+        "n"
+      ],
+      "used": "cidr_field with IPv6. {n} is a power of two, such as 2^64"
+    },
+    {
+      "id": "found",
+      "words": "{n} found",
+      "values": [
+        "n"
+      ],
+      "used": "search_field with a list"
+    },
+    {
+      "id": "alpha_percent",
+      "words": "Alpha {n}%",
+      "values": [
+        "n"
+      ],
+      "used": "color_field with alpha"
+    },
+    {
+      "id": "local",
+      "words": "Local",
+      "used": "mac_field: a program made it up"
+    },
+    {
+      "id": "multicast",
+      "words": "Multicast",
+      "used": "mac_field: it is for several"
+    },
+    {
+      "id": "local_multicast",
+      "words": "Local, multicast",
+      "used": "mac_field: both"
+    },
+    {
+      "id": "host_name",
+      "words": "Name",
+      "used": "host_field: it is a name"
+    },
+    {
+      "id": "host_v4",
+      "words": "IPv4",
+      "used": "host_field: it is an IPv4 address"
+    },
+    {
+      "id": "host_v6",
+      "words": "IPv6",
+      "used": "host_field: it is an IPv6 address"
+    },
+    {
+      "id": "in_use",
+      "words": "in use",
+      "used": "network_row, after its name to others: label_and_part"
+    },
+    {
+      "id": "secured",
+      "words": "secured",
+      "used": "network_row with a lock",
+      "read_out": true
+    },
+    {
+      "id": "keyboard",
+      "words": "Keyboard",
+      "used": "keyboard without a label, to others"
+    },
+    {
+      "id": "keypad",
+      "words": "Keypad",
+      "used": "keypad without a label, to others"
+    },
+    {
+      "id": "space",
+      "words": "Space",
+      "used": "A key, to others"
+    },
+    {
+      "id": "shift",
+      "words": "Shift",
+      "used": "A key, to others"
+    },
+    {
+      "id": "shift_on",
+      "words": "Shift, on",
+      "used": "The same while the next letter is a capital"
+    },
+    {
+      "id": "capitals_on",
+      "words": "Capitals, on",
+      "used": "The same while all letters are"
+    },
+    {
+      "id": "page_letters",
+      "words": "Letters",
+      "used": "The key that goes there, to others"
+    },
+    {
+      "id": "page_numbers",
+      "words": "Numbers",
+      "used": "The key that goes there, to others"
+    },
+    {
+      "id": "page_signs",
+      "words": "Signs",
+      "used": "The key that goes there, to others"
+    },
+    {
+      "id": "key_letters",
+      "words": "abc",
+      "used": "The same on the key itself"
+    },
+    {
+      "id": "key_numbers",
+      "words": "123",
+      "used": "The same on the key itself"
+    },
+    {
+      "id": "key_signs",
+      "words": "#+=",
+      "used": "The same on the key itself"
+    },
+    {
+      "id": "key_done",
+      "words": "ok",
+      "used": "The key for done on a tiny screen, which has no room for its icon"
+    },
+    {
+      "id": "hours",
+      "words": "Hours",
+      "used": "time_picker without a label, to others"
+    },
+    {
+      "id": "minutes",
+      "words": "Minutes",
+      "used": "time_picker without a label, to others"
+    },
+    {
+      "id": "part_hours",
+      "words": "hours",
+      "used": "The same after a label: label_and_part"
+    },
+    {
+      "id": "part_minutes",
+      "words": "minutes",
+      "used": "The same after a label: label_and_part"
+    },
+    {
+      "id": "part_days",
+      "words": "days",
+      "used": "A part of duration_field, to others. Hours, minutes and seconds of time_field as well"
+    },
+    {
+      "id": "part_seconds",
+      "words": "seconds",
+      "used": "A part of duration_field, to others. Hours, minutes and seconds of time_field as well"
+    },
+    {
+      "id": "part_half",
+      "words": "AM or PM",
+      "used": "time_field with twelve: the part after all others, which says what half of the day it is. After its label, with label_and_part. What it is at is am or pm",
+      "read_out": true
+    },
+    {
+      "id": "days",
+      "words": "Days",
+      "used": "duration_field, across from its label, while the dial is on them. Hours and minutes are said there as well"
+    },
+    {
+      "id": "seconds",
+      "words": "Seconds",
+      "used": "The same"
+    },
+    {
+      "id": "n_days",
+      "words": "{n} days",
+      "one": "{n} day",
+      "values": [
+        "n"
+      ],
+      "used": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "read_out": true
+    },
+    {
+      "id": "n_hours",
+      "words": "{n} hours",
+      "one": "{n} hour",
+      "values": [
+        "n"
+      ],
+      "used": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "read_out": true
+    },
+    {
+      "id": "n_minutes",
+      "words": "{n} minutes",
+      "one": "{n} minute",
+      "values": [
+        "n"
+      ],
+      "used": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "read_out": true
+    },
+    {
+      "id": "n_seconds",
+      "words": "{n} seconds",
+      "one": "{n} second",
+      "values": [
+        "n"
+      ],
+      "used": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "read_out": true
+    },
+    {
+      "id": "time_left",
+      "words": "{time} left",
+      "values": [
+        "time"
+      ],
+      "used": "countdown. The time is a length of time in words",
+      "read_out": true
+    },
+    {
+      "id": "time_over",
+      "words": "time is up",
+      "used": "countdown when nothing is left",
+      "read_out": true
+    },
+    {
+      "id": "paused",
+      "words": "paused",
+      "used": "countdown and stopwatch while they stand still",
+      "read_out": true
+    },
+    {
+      "id": "am",
+      "words": "AM",
+      "used": "time_picker, time_field and clock with twelve"
+    },
+    {
+      "id": "pm",
+      "words": "PM",
+      "used": "time_picker, time_field and clock with twelve"
+    },
+    {
+      "id": "day",
+      "words": "Day",
+      "used": "calendar without a label, to others"
+    },
+    {
+      "id": "month_and_year",
+      "words": "{month} {year}",
+      "values": [
+        "month",
+        "year"
+      ],
+      "used": "calendar, over the days"
+    },
+    {
+      "id": "day_and_month",
+      "words": "{day} {month}",
+      "values": [
+        "day",
+        "month"
+      ],
+      "used": "A day of calendar, to others"
+    },
+    {
+      "id": "january",
+      "words": "January",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "february",
+      "words": "February",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "march",
+      "words": "March",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "april",
+      "words": "April",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "may",
+      "words": "May",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "june",
+      "words": "June",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "july",
+      "words": "July",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "august",
+      "words": "August",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "september",
+      "words": "September",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "october",
+      "words": "October",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "november",
+      "words": "November",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "december",
+      "words": "December",
+      "used": "calendar, if the app gives no months, and date_picker"
+    },
+    {
+      "id": "sunday_letter",
+      "words": "S",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "monday_letter",
+      "words": "M",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "tuesday_letter",
+      "words": "T",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "wednesday_letter",
+      "words": "W",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "thursday_letter",
+      "words": "T",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "friday_letter",
+      "words": "F",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "saturday_letter",
+      "words": "S",
+      "used": "calendar, over its columns, if the app gives no weekdays, and weekdays"
+    },
+    {
+      "id": "sunday",
+      "words": "Sunday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "monday",
+      "words": "Monday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "tuesday",
+      "words": "Tuesday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "wednesday",
+      "words": "Wednesday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "thursday",
+      "words": "Thursday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "friday",
+      "words": "Friday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "saturday",
+      "words": "Saturday",
+      "used": "date_field, across from its label, and weekdays to others"
+    },
+    {
+      "id": "weekday_and_week",
+      "words": "{weekday}, week {week}",
+      "values": [
+        "weekday",
+        "week"
+      ],
+      "used": "The same with `week`"
+    },
+    {
+      "id": "days_long",
+      "words": "{n} days",
+      "one": "{n} day",
+      "values": [
+        "n"
+      ],
+      "used": "date_range, across from its label: both ends count"
+    },
+    {
+      "id": "previous_month",
+      "words": "Previous month",
+      "used": "calendar's arrow",
+      "read_out": true
+    },
+    {
+      "id": "next_month",
+      "words": "Next month",
+      "used": "calendar's arrow",
+      "read_out": true
+    },
+    {
+      "id": "colors",
+      "words": "Colors",
+      "used": "swatches without a label, to others"
+    },
+    {
+      "id": "hue",
+      "words": "Hue",
+      "used": "A part of color_picker: on the screen while it is set, and to others if there is no label"
+    },
+    {
+      "id": "saturation",
+      "words": "Saturation",
+      "used": "A part of color_picker: on the screen while it is set, and to others if there is no label"
+    },
+    {
+      "id": "lightness",
+      "words": "Lightness",
+      "used": "A part of color_picker: on the screen while it is set, and to others if there is no label"
+    },
+    {
+      "id": "color_value",
+      "words": "Value",
+      "used": "A part of color_picker: on the screen while it is set, and to others if there is no label"
+    },
+    {
+      "id": "alpha",
+      "words": "Alpha",
+      "used": "The same, and alpha_slider without a label, to others"
+    },
+    {
+      "id": "part_hue",
+      "words": "hue",
+      "used": "A part of color_picker and channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_saturation",
+      "words": "saturation",
+      "used": "A part of color_picker and channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_lightness",
+      "words": "lightness",
+      "used": "A part of color_picker and channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_color_value",
+      "words": "value",
+      "used": "A part of color_picker and channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_alpha",
+      "words": "alpha",
+      "used": "A part of color_picker and channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_red",
+      "words": "red",
+      "used": "A part of channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_green",
+      "words": "green",
+      "used": "A part of channels, after the label: label_and_part"
+    },
+    {
+      "id": "part_blue",
+      "words": "blue",
+      "used": "A part of channels, after the label: label_and_part"
+    },
+    {
+      "id": "red",
+      "words": "Red",
+      "used": "color_field, across from its label: which colour the digit is of"
+    },
+    {
+      "id": "green",
+      "words": "Green",
+      "used": "color_field, across from its label: which colour the digit is of"
+    },
+    {
+      "id": "blue",
+      "words": "Blue",
+      "used": "color_field, across from its label: which colour the digit is of"
+    },
+    {
+      "id": "red_letter",
+      "words": "R",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "green_letter",
+      "words": "G",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "blue_letter",
+      "words": "B",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "alpha_letter",
+      "words": "A",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "hue_letter",
+      "words": "H",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "saturation_letter",
+      "words": "S",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "lightness_letter",
+      "words": "L",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "color_value_letter",
+      "words": "V",
+      "used": "Before a track of channels and of color_picker's sliders. One letter"
+    },
+    {
+      "id": "previous",
+      "words": "Previous",
+      "used": "transport and now_playing, to others"
+    },
+    {
+      "id": "play",
+      "words": "Play",
+      "used": "transport and now_playing, to others: always, as it is on while it plays"
+    },
+    {
+      "id": "pause",
+      "words": "Pause",
+      "used": "Its button for who doesn't see it, while it plays. Never to others",
+      "read_out": true
+    },
+    {
+      "id": "next",
+      "words": "Next",
+      "used": "transport and now_playing, to others"
+    },
+    {
+      "id": "position",
+      "words": "Position",
+      "used": "now_playing, to others"
+    },
+    {
+      "id": "stage_attack",
+      "words": "Attack",
+      "used": "A stage of envelope: below it, across from its label, and to others"
+    },
+    {
+      "id": "stage_hold",
+      "words": "Hold",
+      "used": "A stage of envelope: below it, across from its label, and to others"
+    },
+    {
+      "id": "stage_decay",
+      "words": "Decay",
+      "used": "A stage of envelope: below it, across from its label, and to others"
+    },
+    {
+      "id": "stage_sustain",
+      "words": "Sustain",
+      "used": "A stage of envelope: below it, across from its label, and to others"
+    },
+    {
+      "id": "stage_release",
+      "words": "Release",
+      "used": "A stage of envelope: below it, across from its label, and to others"
+    },
+    {
+      "id": "envelope",
+      "words": "Envelope",
+      "used": "envelope without a label, to others"
+    },
+    {
+      "id": "waveform",
+      "words": "Waveform",
+      "used": "waveform without a label, to others"
+    },
+    {
+      "id": "scope",
+      "words": "Scope",
+      "used": "scope without a label",
+      "read_out": true
+    },
+    {
+      "id": "spectrum",
+      "words": "Spectrum",
+      "used": "spectrum without a label",
+      "read_out": true
+    },
+    {
+      "id": "part_level",
+      "words": "level",
+      "used": "The level of a stage of envelope that has a time as well, and the fader of mixer_strip, to others"
+    },
+    {
+      "id": "part_curve",
+      "words": "curve",
+      "used": "How a stage of envelope bends"
+    },
+    {
+      "id": "mark_start",
+      "words": "start",
+      "used": "A mark of waveform: across from its label, and to others"
+    },
+    {
+      "id": "mark_loop_from",
+      "words": "loop from",
+      "used": "A mark of waveform: across from its label, and to others"
+    },
+    {
+      "id": "mark_loop_to",
+      "words": "loop to",
+      "used": "A mark of waveform: across from its label, and to others"
+    },
+    {
+      "id": "mark_end",
+      "words": "end",
+      "used": "A mark of waveform: across from its label, and to others"
+    },
+    {
+      "id": "wave_sine",
+      "words": "sine",
+      "used": "waveform with a shape",
+      "read_out": true
+    },
+    {
+      "id": "wave_triangle",
+      "words": "triangle",
+      "used": "waveform with a shape",
+      "read_out": true
+    },
+    {
+      "id": "wave_saw",
+      "words": "saw",
+      "used": "waveform with a shape",
+      "read_out": true
+    },
+    {
+      "id": "wave_saw_down",
+      "words": "saw, falling",
+      "used": "waveform with a shape",
+      "read_out": true
+    },
+    {
+      "id": "wave_square",
+      "words": "square",
+      "used": "waveform with a shape",
+      "read_out": true
+    },
+    {
+      "id": "swing",
+      "words": "from {low} to {high}",
+      "values": [
+        "low",
+        "high"
+      ],
+      "used": "scope: the lowest and the highest that it shows",
+      "read_out": true
+    },
+    {
+      "id": "highest_at",
+      "words": "highest {value} at {at}",
+      "values": [
+        "value",
+        "at"
+      ],
+      "used": "spectrum",
+      "read_out": true
+    },
+    {
+      "id": "keys",
+      "words": "Keys",
+      "used": "keys without a label, to others"
+    },
+    {
+      "id": "lanes",
+      "words": "Falling notes",
+      "used": "note_lanes without a label",
+      "read_out": true
+    },
+    {
+      "id": "lanes_now",
+      "words": "now {notes}",
+      "values": [
+        "notes"
+      ],
+      "used": "note_lanes: the notes that are due",
+      "read_out": true
+    },
+    {
+      "id": "lanes_then",
+      "words": "then {notes} in {n}",
+      "values": [
+        "notes",
+        "n"
+      ],
+      "used": "note_lanes: those that come next, and after how much time, in quarters or what the app counts in",
+      "read_out": true
+    },
+    {
+      "id": "lanes_over",
+      "words": "no more notes",
+      "used": "note_lanes after the last one",
+      "read_out": true
+    },
+    {
+      "id": "hand_left",
+      "words": "{note} left hand",
+      "values": [
+        "note"
+      ],
+      "used": "note_lanes: a note for the left hand",
+      "read_out": true
+    },
+    {
+      "id": "hand_right",
+      "words": "{note} right hand",
+      "values": [
+        "note"
+      ],
+      "used": "The same for the right one",
+      "read_out": true
+    },
+    {
+      "id": "hand_left_short",
+      "words": "L",
+      "used": "note_lanes, on a note for the left hand. One letter"
+    },
+    {
+      "id": "hand_right_short",
+      "words": "R",
+      "used": "The same for the right one"
+    },
+    {
+      "id": "xy_field",
+      "words": "Field",
+      "used": "xy_field without a label, to others"
+    },
+    {
+      "id": "surface",
+      "words": "Surface",
+      "used": "xyz_surface without a label, to others"
+    },
+    {
+      "id": "surface_pads",
+      "words": "Pads",
+      "used": "A mode of xyz_surface, to others"
+    },
+    {
+      "id": "surface_faders",
+      "words": "Faders",
+      "used": "The same"
+    },
+    {
+      "id": "surface_drums",
+      "words": "Drums",
+      "used": "The same"
+    },
+    {
+      "id": "surface_free",
+      "words": "Free",
+      "used": "The same: nothing but the surface"
+    },
+    {
+      "id": "columns_and_rows",
+      "words": "{columns} by {rows}",
+      "values": [
+        "columns",
+        "rows"
+      ],
+      "used": "xyz_surface: how many pads there are beside and below each other",
+      "read_out": true
+    },
+    {
+      "id": "pad_n",
+      "words": "pad {n}",
+      "values": [
+        "n"
+      ],
+      "used": "A pad of xyz_surface that has no label and no note, to others"
+    },
+    {
+      "id": "fader_n",
+      "words": "fader {n}",
+      "values": [
+        "n"
+      ],
+      "used": "The same for a fader"
+    },
+    {
+      "id": "lit",
+      "words": "lit",
+      "used": "xyz_surface: before the pads that are",
+      "read_out": true
+    },
+    {
+      "id": "drum_kick",
+      "words": "Kick",
+      "used": "A place of xyz_surface with drums"
+    },
+    {
+      "id": "drum_snare",
+      "words": "Snare",
+      "used": "The same"
+    },
+    {
+      "id": "drum_hat",
+      "words": "Hi-hat",
+      "used": "The same: a closed one"
+    },
+    {
+      "id": "drum_hat_open",
+      "words": "Open hat",
+      "used": "The same"
+    },
+    {
+      "id": "drum_tom_low",
+      "words": "Low tom",
+      "used": "The same"
+    },
+    {
+      "id": "drum_tom_high",
+      "words": "High tom",
+      "used": "The same"
+    },
+    {
+      "id": "drum_crash",
+      "words": "Crash",
+      "used": "The same: a cymbal"
+    },
+    {
+      "id": "drum_ride",
+      "words": "Ride",
+      "used": "The same: another one"
+    },
+    {
+      "id": "part_octave",
+      "words": "octave",
+      "used": "By how many octaves keys are moved, and the octave of note_field, to others"
+    },
+    {
+      "id": "note_c",
+      "words": "C",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_c_sharp",
+      "words": "C#",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_d",
+      "words": "D",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_d_sharp",
+      "words": "D#",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_e",
+      "words": "E",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_f",
+      "words": "F",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_f_sharp",
+      "words": "F#",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_g",
+      "words": "G",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_g_sharp",
+      "words": "G#",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_a",
+      "words": "A",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_a_sharp",
+      "words": "A#",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_b",
+      "words": "B",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_d_flat",
+      "words": "Db",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_e_flat",
+      "words": "Eb",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_g_flat",
+      "words": "Gb",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_a_flat",
+      "words": "Ab",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_b_flat",
+      "words": "Bb",
+      "used": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor"
+    },
+    {
+      "id": "note_name",
+      "words": "{note}{octave}",
+      "values": [
+        "note",
+        "octave"
+      ],
+      "used": "A note with its octave"
+    },
+    {
+      "id": "steps",
+      "words": "Steps",
+      "used": "step_sequencer without a label, to others"
+    },
+    {
+      "id": "step",
+      "words": "Step",
+      "used": "step_sequencer: a step of a row without a name"
+    },
+    {
+      "id": "part_length",
+      "words": "length",
+      "used": "step_sequencer: how many steps are played. piano_roll: how long a note is. To others"
+    },
+    {
+      "id": "roll",
+      "words": "Notes",
+      "used": "piano_roll without a label, to others"
+    },
+    {
+      "id": "roll_note",
+      "words": "{note}, beat {at}, {length} long",
+      "values": [
+        "note",
+        "at",
+        "length"
+      ],
+      "used": "piano_roll: a note, to others. Beats count from 1, and its length is in beats"
+    },
+    {
+      "id": "roll_at",
+      "words": "beat {n}",
+      "values": [
+        "n"
+      ],
+      "used": "piano_roll, across from its label while a note is moved"
+    },
+    {
+      "id": "roll_length",
+      "words": "{n} long",
+      "values": [
+        "n"
+      ],
+      "used": "The same while its length is changed"
+    },
+    {
+      "id": "roll_velocity",
+      "words": "velocity {n}",
+      "values": [
+        "n"
+      ],
+      "used": "The same while how hard it is played is changed"
+    },
+    {
+      "id": "roll_selected",
+      "words": "selected",
+      "used": "piano_roll: after a note that is",
+      "read_out": true
+    },
+    {
+      "id": "roll_n_selected",
+      "words": "{n} selected",
+      "values": [
+        "n"
+      ],
+      "used": "piano_roll, across from its label while several notes are"
+    },
+    {
+      "id": "times",
+      "words": "{n}x",
+      "values": [
+        "n"
+      ],
+      "used": "piano_roll: how many times closer it is than all of it"
+    },
+    {
+      "id": "part_velocity",
+      "words": "velocity",
+      "used": "piano_roll: how hard a note is played, to others"
+    },
+    {
+      "id": "roll_several",
+      "words": "select several",
+      "used": "piano_roll: the button after which a press or a tap selects a note or leaves it, across from its label while the dial is on it"
+    },
+    {
+      "id": "part_split",
+      "words": "split",
+      "used": "piano_roll: what cuts notes in two, to others, and across from its label while the dial is on that button"
+    },
+    {
+      "id": "part_change",
+      "words": "change",
+      "used": "piano_roll: what changes notes by their ids, to others"
+    },
+    {
+      "id": "part_zoom",
+      "words": "zoom",
+      "used": "piano_roll: how close it is in time, as part_split"
+    },
+    {
+      "id": "part_zoom_notes",
+      "words": "zoom of notes",
+      "used": "The same for how high notes are"
+    },
+    {
+      "id": "part_at",
+      "words": "beat",
+      "used": "piano_roll: where a note begins, to others"
+    },
+    {
+      "id": "part_pitch",
+      "words": "note",
+      "used": "piano_roll and note_field: how high a note is, to others"
+    },
+    {
+      "id": "clips",
+      "words": "Clips",
+      "used": "clip_grid without a label",
+      "read_out": true
+    },
+    {
+      "id": "clip_empty",
+      "words": "empty",
+      "used": "clip_grid: a state, across from its label and to others"
+    },
+    {
+      "id": "clip_stopped",
+      "words": "stopped",
+      "used": "clip_grid: a state, across from its label and to others"
+    },
+    {
+      "id": "clip_queued",
+      "words": "waiting to play",
+      "used": "clip_grid: a state, across from its label and to others"
+    },
+    {
+      "id": "clip_playing",
+      "words": "playing",
+      "used": "clip_grid: a state, across from its label and to others"
+    },
+    {
+      "id": "clip_recording",
+      "words": "recording",
+      "used": "clip_grid: a state, across from its label and to others"
+    },
+    {
+      "id": "scene_named",
+      "words": "Play {scene}",
+      "values": [
+        "scene"
+      ],
+      "used": "clip_grid: the button of a scene, to others"
+    },
+    {
+      "id": "stop_named",
+      "words": "Stop {track}",
+      "values": [
+        "track"
+      ],
+      "used": "clip_grid: the button of a track, to others"
+    },
+    {
+      "id": "nothing_plays",
+      "words": "nothing plays",
+      "used": "clip_grid",
+      "read_out": true
+    },
+    {
+      "id": "scale_chooser",
+      "words": "Scale",
+      "used": "scale_chooser without a label, to others"
+    },
+    {
+      "id": "part_root",
+      "words": "root",
+      "used": "scale_chooser: its first wheel, to others"
+    },
+    {
+      "id": "part_mode",
+      "words": "mode",
+      "used": "scale_chooser: its second wheel, to others"
+    },
+    {
+      "id": "mode_major",
+      "words": "Major",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_minor",
+      "words": "Minor",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_dorian",
+      "words": "Dorian",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_phrygian",
+      "words": "Phrygian",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_lydian",
+      "words": "Lydian",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_mixolydian",
+      "words": "Mixolydian",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_locrian",
+      "words": "Locrian",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_harmonic_minor",
+      "words": "Harmonic minor",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_melodic_minor",
+      "words": "Melodic minor",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_major_pentatonic",
+      "words": "Major pentatonic",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_minor_pentatonic",
+      "words": "Minor pentatonic",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_blues",
+      "words": "Blues",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_whole_tone",
+      "words": "Whole tone",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "mode_chromatic",
+      "words": "Chromatic",
+      "used": "A mode of scale_chooser"
+    },
+    {
+      "id": "meter",
+      "words": "Meter",
+      "used": "stereo_meter without a label, to others"
+    },
+    {
+      "id": "side_left",
+      "words": "left",
+      "used": "stereo_meter",
+      "read_out": true
+    },
+    {
+      "id": "side_right",
+      "words": "right",
+      "used": "stereo_meter",
+      "read_out": true
+    },
+    {
+      "id": "clipped",
+      "words": "too loud",
+      "used": "stereo_meter: a mark for that is lit",
+      "read_out": true
+    },
+    {
+      "id": "correlation",
+      "words": "correlation",
+      "used": "stereo_meter",
+      "read_out": true
+    },
+    {
+      "id": "part_clear",
+      "words": "clear",
+      "used": "stereo_meter: the button that puts out the marks for too loud, to others"
+    },
+    {
+      "id": "strip",
+      "words": "Channel",
+      "used": "mixer_strip without a label, to others"
+    },
+    {
+      "id": "part_pan",
+      "words": "pan",
+      "used": "A part of mixer_strip, to others"
+    },
+    {
+      "id": "part_mute",
+      "words": "mute",
+      "used": "A part of mixer_strip, to others"
+    },
+    {
+      "id": "part_solo",
+      "words": "solo",
+      "used": "A part of mixer_strip, to others"
+    },
+    {
+      "id": "part_arm",
+      "words": "record",
+      "used": "A part of mixer_strip, to others"
+    },
+    {
+      "id": "mute_letter",
+      "words": "M",
+      "used": "On a switch of mixer_strip. One letter"
+    },
+    {
+      "id": "solo_letter",
+      "words": "S",
+      "used": "On a switch of mixer_strip. One letter"
+    },
+    {
+      "id": "arm_letter",
+      "words": "R",
+      "used": "On a switch of mixer_strip. One letter"
+    },
+    {
+      "id": "pan_middle",
+      "words": "C",
+      "used": "mixer_strip: in the middle"
+    },
+    {
+      "id": "pan_left",
+      "words": "{n}L",
+      "values": [
+        "n"
+      ],
+      "used": "mixer_strip: so far to the left, of 50"
+    },
+    {
+      "id": "pan_right",
+      "words": "{n}R",
+      "values": [
+        "n"
+      ],
+      "used": "mixer_strip: so far to the right"
+    },
+    {
+      "id": "stop",
+      "words": "Stop",
+      "used": "transport, to others"
+    },
+    {
+      "id": "record",
+      "words": "Record",
+      "used": "transport, to others"
+    },
+    {
+      "id": "loop",
+      "words": "Loop",
+      "used": "transport, to others and when it is read out"
+    },
+    {
+      "id": "metronome",
+      "words": "Metronome",
+      "used": "transport, to others"
+    },
+    {
+      "id": "tempo",
+      "words": "Tempo",
+      "used": "transport, to others"
+    },
+    {
+      "id": "tap",
+      "words": "Tap",
+      "used": "transport: the button to tap the tempo. Not to others"
+    },
+    {
+      "id": "loop_from",
+      "words": "Loop from",
+      "used": "transport, to others"
+    },
+    {
+      "id": "loop_to",
+      "words": "Loop to",
+      "used": "transport, to others"
+    },
+    {
+      "id": "control_up",
+      "words": "its control is at {value}, move it up",
+      "values": [
+        "value"
+      ],
+      "used": "fader and dial with pickup, while the control in the hand is somewhere else",
+      "read_out": true
+    },
+    {
+      "id": "control_down",
+      "words": "its control is at {value}, move it down",
+      "values": [
+        "value"
+      ],
+      "used": "The same the other way",
+      "read_out": true
+    },
+    {
+      "id": "learning",
+      "words": "waiting to be assigned",
+      "used": "Everything with learning, after what it is",
+      "read_out": true
+    },
+    {
+      "id": "assigned_to",
+      "words": "assigned to {what}",
+      "values": [
+        "what"
+      ],
+      "used": "The same once it was given a control. That is named by the app",
+      "read_out": true
+    },
+    {
+      "id": "note",
+      "words": "Note",
+      "used": "What a field is called to others if it has no label"
+    },
+    {
+      "id": "note_number",
+      "words": "{n}",
+      "values": [
+        "n"
+      ],
+      "used": "note_field, across from its label: the number of the note"
+    },
+    {
+      "id": "midi_note_on",
+      "words": "Note on {number}, velocity {value}",
+      "values": [
+        "number",
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_note_off",
+      "words": "Note off {number}, velocity {value}",
+      "values": [
+        "number",
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_poly_pressure",
+      "words": "Pressure on {number}: {value}",
+      "values": [
+        "number",
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_control",
+      "words": "Control {number}: {value}",
+      "values": [
+        "number",
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_program",
+      "words": "Program {number}",
+      "values": [
+        "number"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_pressure",
+      "words": "Pressure {value}",
+      "values": [
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_bend",
+      "words": "Bend {value}",
+      "values": [
+        "value"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_clock",
+      "words": "Clock",
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_start",
+      "words": "Start",
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_continue",
+      "words": "Continue",
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_stop",
+      "words": "Stop",
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_other",
+      "words": "Other",
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_sysex",
+      "words": "System exclusive, {n} bytes",
+      "one": "System exclusive, {n} byte",
+      "values": [
+        "n"
+      ],
+      "used": "midi_monitor: a line"
+    },
+    {
+      "id": "midi_channel",
+      "words": "ch {channel}",
+      "values": [
+        "channel"
+      ],
+      "used": "midi_monitor: a line, after what it is"
+    },
+    {
+      "id": "joined",
+      "words": "{before}, {after}",
+      "values": [
+        "before",
+        "after"
+      ],
+      "used": "Parts of one thing that are read out after each other, from the first on: what stat has, a moment of timeline, a row with its detail and value",
+      "read_out": true
+    },
+    {
+      "id": "sentences",
+      "words": "{before}. {after}",
+      "values": [
+        "before",
+        "after"
+      ],
+      "used": "The same for what are sentences of their own: the title and the text of dialog, alert, card and empty",
+      "read_out": true
+    },
+    {
+      "id": "sentences_after_a_mark",
+      "words": "{before} {after}",
+      "values": [
+        "before",
+        "after"
+      ],
+      "used": "The same if the first ends with a . ! ? or : of its own",
+      "read_out": true
+    },
+    {
+      "id": "up_by",
+      "words": "up {change}",
+      "values": [
+        "change"
+      ],
+      "used": "stat with an arrow up",
+      "read_out": true
+    },
+    {
+      "id": "down_by",
+      "words": "down {change}",
+      "values": [
+        "change"
+      ],
+      "used": "stat with an arrow down",
+      "read_out": true
+    },
+    {
+      "id": "peak",
+      "words": "peak {peak}",
+      "values": [
+        "peak"
+      ],
+      "used": "level_meter, after its value",
+      "read_out": true
+    },
+    {
+      "id": "between",
+      "words": "{value}, between {low} and {high}",
+      "values": [
+        "value",
+        "low",
+        "high"
+      ],
+      "used": "range_bar while the value is within what is usual",
+      "read_out": true
+    },
+    {
+      "id": "below",
+      "words": "{value}, below {low}",
+      "values": [
+        "value",
+        "low"
+      ],
+      "used": "range_bar while it is less",
+      "read_out": true
+    },
+    {
+      "id": "above",
+      "words": "{value}, above {high}",
+      "values": [
+        "value",
+        "high"
+      ],
+      "used": "range_bar while it is more",
+      "read_out": true
+    },
+    {
+      "id": "is_open",
+      "words": "open",
+      "used": "accordion while it shows what is in it",
+      "read_out": true
+    },
+    {
+      "id": "is_closed",
+      "words": "closed",
+      "used": "accordion while it doesn't",
+      "read_out": true
+    },
+    {
+      "id": "changed",
+      "words": "Changed",
+      "used": "The dot of what wasn't sent yet",
+      "read_out": true
+    },
+    {
+      "id": "busy",
+      "words": "Busy",
+      "used": "A button that is loading",
+      "read_out": true
+    },
+    {
+      "id": "loading",
+      "words": "Loading",
+      "used": "spinner and skeleton",
+      "read_out": true
+    },
+    {
+      "id": "show",
+      "words": "Show",
+      "used": "secret_field's eye while the text is hidden",
+      "read_out": true
+    },
+    {
+      "id": "hide",
+      "words": "Hide",
+      "used": "secret_field's eye while the text shows",
+      "read_out": true
+    },
+    {
+      "id": "signal",
+      "words": "Signal",
+      "used": "signal",
+      "read_out": true
+    },
+    {
+      "id": "not_known",
+      "words": "not known",
+      "used": "Everything that shows or sets a value, while nobody knows it: what a sensor says, a point of a chart, a fader, a toggle. On the screen the value is two hyphens then. Words of sensors that stand alone on the screen begin with a capital there"
+    },
+    {
+      "id": "just_now",
+      "words": "just now",
+      "used": "How old a value is: less than a second"
+    },
+    {
+      "id": "ago",
+      "words": "{time} ago",
+      "values": [
+        "time"
+      ],
+      "used": "How old a value is. The time is a length of time in words, by its largest unit"
+    },
+    {
+      "id": "set_zero",
+      "words": "Set to zero",
+      "used": "A button of level and axes"
+    },
+    {
+      "id": "calibrate",
+      "words": "Calibrate",
+      "used": "A button of compass and air_quality, that has to be held"
+    },
+    {
+      "id": "is_level",
+      "words": "level",
+      "used": "level while it is as good as level, and attitude with neither pitch nor roll"
+    },
+    {
+      "id": "higher_right",
+      "words": "{angle} higher at the right",
+      "values": [
+        "angle"
+      ],
+      "used": "level"
+    },
+    {
+      "id": "higher_left",
+      "words": "{angle} higher at the left",
+      "values": [
+        "angle"
+      ],
+      "used": "level"
+    },
+    {
+      "id": "higher_top",
+      "words": "{angle} higher at the top",
+      "values": [
+        "angle"
+      ],
+      "used": "level with two axes: the side away from who looks at it"
+    },
+    {
+      "id": "higher_bottom",
+      "words": "{angle} higher at the bottom",
+      "values": [
+        "angle"
+      ],
+      "used": "The same for the near side"
+    },
+    {
+      "id": "nose_up",
+      "words": "nose up {angle}",
+      "values": [
+        "angle"
+      ],
+      "used": "attitude"
+    },
+    {
+      "id": "nose_down",
+      "words": "nose down {angle}",
+      "values": [
+        "angle"
+      ],
+      "used": "attitude"
+    },
+    {
+      "id": "rolled_right",
+      "words": "rolled right {angle}",
+      "values": [
+        "angle"
+      ],
+      "used": "attitude"
+    },
+    {
+      "id": "rolled_left",
+      "words": "rolled left {angle}",
+      "values": [
+        "angle"
+      ],
+      "used": "attitude"
+    },
+    {
+      "id": "heading",
+      "words": "heading {n} degrees, {point}",
+      "values": [
+        "n",
+        "point"
+      ],
+      "used": "compass",
+      "read_out": true
+    },
+    {
+      "id": "target_at",
+      "words": "target {n} degrees",
+      "values": [
+        "n"
+      ],
+      "used": "compass with a target",
+      "read_out": true
+    },
+    {
+      "id": "to_the_right",
+      "words": "{angle} to the right",
+      "values": [
+        "angle"
+      ],
+      "used": "compass: how far to turn to its target"
+    },
+    {
+      "id": "to_the_left",
+      "words": "{angle} to the left",
+      "values": [
+        "angle"
+      ],
+      "used": "The same the other way"
+    },
+    {
+      "id": "straight_on",
+      "words": "straight on",
+      "used": "compass when it points to its target"
+    },
+    {
+      "id": "north",
+      "words": "north",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "north_northeast",
+      "words": "north-northeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "northeast",
+      "words": "northeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "east_northeast",
+      "words": "east-northeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "east",
+      "words": "east",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "east_southeast",
+      "words": "east-southeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "southeast",
+      "words": "southeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "south_southeast",
+      "words": "south-southeast",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "south",
+      "words": "south",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "south_southwest",
+      "words": "south-southwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "southwest",
+      "words": "southwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "west_southwest",
+      "words": "west-southwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "west",
+      "words": "west",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "west_northwest",
+      "words": "west-northwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "northwest",
+      "words": "northwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "north_northwest",
+      "words": "north-northwest",
+      "used": "A point of the compass: compass, wind"
+    },
+    {
+      "id": "north_short",
+      "words": "N",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "north_northeast_short",
+      "words": "NNE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "northeast_short",
+      "words": "NE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "east_northeast_short",
+      "words": "ENE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "east_short",
+      "words": "E",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "east_southeast_short",
+      "words": "ESE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "southeast_short",
+      "words": "SE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "south_southeast_short",
+      "words": "SSE",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "south_short",
+      "words": "S",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "south_southwest_short",
+      "words": "SSW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "southwest_short",
+      "words": "SW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "west_southwest_short",
+      "words": "WSW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "west_short",
+      "words": "W",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "west_northwest_short",
+      "words": "WNW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "northwest_short",
+      "words": "NW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "north_northwest_short",
+      "words": "NNW",
+      "used": "The same as letters: compass, wind, position"
+    },
+    {
+      "id": "name_and_value",
+      "words": "{name} {value}",
+      "values": [
+        "name",
+        "value"
+      ],
+      "used": "One of several values that are read out: axes, power_meter, donut, usage_bar, and a point of a line_chart with several lines",
+      "read_out": true
+    },
+    {
+      "id": "in_all",
+      "words": "in all {value}",
+      "values": [
+        "value"
+      ],
+      "used": "axes: how much it is, whichever way",
+      "read_out": true
+    },
+    {
+      "id": "feels_like",
+      "words": "feels like {value}",
+      "values": [
+        "value"
+      ],
+      "used": "thermometer"
+    },
+    {
+      "id": "dew_point",
+      "words": "dew point {value}",
+      "values": [
+        "value"
+      ],
+      "used": "hygrometer with a temperature"
+    },
+    {
+      "id": "dry",
+      "words": "dry",
+      "used": "hygrometer. A word of humidity_zones()"
+    },
+    {
+      "id": "comfortable",
+      "words": "comfortable",
+      "used": "hygrometer. A word of humidity_zones()"
+    },
+    {
+      "id": "humid",
+      "words": "humid",
+      "used": "hygrometer. A word of humidity_zones()"
+    },
+    {
+      "id": "rising_very_rapidly",
+      "words": "rising very rapidly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "rising_quickly",
+      "words": "rising quickly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "rising",
+      "words": "rising",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "rising_slowly",
+      "words": "rising slowly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "steady",
+      "words": "steady",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "falling_slowly",
+      "words": "falling slowly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "falling",
+      "words": "falling",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "falling_quickly",
+      "words": "falling quickly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "falling_very_rapidly",
+      "words": "falling very rapidly",
+      "used": "barometer: how the pressure changes"
+    },
+    {
+      "id": "in_hours",
+      "words": "{change} in {n} hours",
+      "one": "{change} in {n} hour",
+      "values": [
+        "change",
+        "n"
+      ],
+      "used": "barometer, after how it changes"
+    },
+    {
+      "id": "reference",
+      "words": "At sea level",
+      "used": "altimeter, over the pressure that it is set to"
+    },
+    {
+      "id": "reference_is",
+      "words": "{value} at sea level",
+      "values": [
+        "value"
+      ],
+      "used": "altimeter without on_reference, and when it is read out"
+    },
+    {
+      "id": "co2",
+      "words": "CO2",
+      "used": "air_quality without a label"
+    },
+    {
+      "id": "voc_index",
+      "words": "VOC index",
+      "used": "air_quality without a label"
+    },
+    {
+      "id": "particles",
+      "words": "PM2.5",
+      "used": "air_quality without a label"
+    },
+    {
+      "id": "good",
+      "words": "good",
+      "used": "air_quality. A word of air_zones()"
+    },
+    {
+      "id": "fair",
+      "words": "fair",
+      "used": "air_quality. A word of air_zones()"
+    },
+    {
+      "id": "poor",
+      "words": "poor",
+      "used": "air_quality. A word of air_zones()"
+    },
+    {
+      "id": "as_usual",
+      "words": "as usual, or less",
+      "used": "air_quality with the VOC index: up to its average"
+    },
+    {
+      "id": "more_than_usual",
+      "words": "more than usual",
+      "used": "The same above that"
+    },
+    {
+      "id": "light",
+      "words": "Light",
+      "used": "light_level without a label"
+    },
+    {
+      "id": "uv_index",
+      "words": "UV index",
+      "used": "light_level without a label"
+    },
+    {
+      "id": "uv_low",
+      "words": "low",
+      "used": "light_level with the UV index"
+    },
+    {
+      "id": "uv_moderate",
+      "words": "moderate",
+      "used": "light_level with the UV index"
+    },
+    {
+      "id": "uv_high",
+      "words": "high",
+      "used": "light_level with the UV index"
+    },
+    {
+      "id": "uv_very_high",
+      "words": "very high",
+      "used": "light_level with the UV index"
+    },
+    {
+      "id": "uv_extreme",
+      "words": "extreme",
+      "used": "light_level with the UV index"
+    },
+    {
+      "id": "pitch_black",
+      "words": "pitch black",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "very_dark",
+      "words": "very dark",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "dark_indoors",
+      "words": "dark indoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "dim_indoors",
+      "words": "dim indoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "normal_indoors",
+      "words": "normal indoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "bright_indoors",
+      "words": "bright indoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "dim_outdoors",
+      "words": "dim outdoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "cloudy_outdoors",
+      "words": "cloudy outdoors",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "direct_sunlight",
+      "words": "direct sunlight",
+      "used": "light_level with lux"
+    },
+    {
+      "id": "calm",
+      "words": "calm",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "light_air",
+      "words": "light air",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "light_breeze",
+      "words": "light breeze",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "gentle_breeze",
+      "words": "gentle breeze",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "moderate_breeze",
+      "words": "moderate breeze",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "fresh_breeze",
+      "words": "fresh breeze",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "strong_breeze",
+      "words": "strong breeze",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "near_gale",
+      "words": "near gale",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "gale",
+      "words": "gale",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "strong_gale",
+      "words": "strong gale",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "storm",
+      "words": "storm",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "violent_storm",
+      "words": "violent storm",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "hurricane",
+      "words": "hurricane",
+      "used": "wind. A word of the Beaufort scale"
+    },
+    {
+      "id": "from_the",
+      "words": "from the {point}",
+      "values": [
+        "point"
+      ],
+      "used": "wind: where it comes from"
+    },
+    {
+      "id": "gusts",
+      "words": "gusts {value}",
+      "values": [
+        "value"
+      ],
+      "used": "wind"
+    },
+    {
+      "id": "battery_empty",
+      "words": "nearly empty",
+      "used": "battery up to 10 percent"
+    },
+    {
+      "id": "battery_low",
+      "words": "low",
+      "used": "battery up to 20 percent"
+    },
+    {
+      "id": "charging",
+      "words": "charging",
+      "used": "battery"
+    },
+    {
+      "id": "time_to_full",
+      "words": "{time} until full",
+      "values": [
+        "time"
+      ],
+      "used": "battery while it is charging. Otherwise it is time_left"
+    },
+    {
+      "id": "voltage",
+      "words": "voltage",
+      "used": "power_meter"
+    },
+    {
+      "id": "current",
+      "words": "current",
+      "used": "power_meter"
+    },
+    {
+      "id": "power",
+      "words": "power",
+      "used": "power_meter"
+    },
+    {
+      "id": "energy",
+      "words": "energy",
+      "used": "power_meter"
+    },
+    {
+      "id": "reset",
+      "words": "Reset",
+      "used": "power_meter's button for its energy, that has to be held"
+    },
+    {
+      "id": "no_fix",
+      "words": "no fix",
+      "used": "position while it is looking for satellites"
+    },
+    {
+      "id": "fix_2d",
+      "words": "2D fix",
+      "used": "position with enough satellites to say where it is, and not how high"
+    },
+    {
+      "id": "fix_3d",
+      "words": "3D fix",
+      "used": "position"
+    },
+    {
+      "id": "satellites",
+      "words": "{n} satellites",
+      "one": "{n} satellite",
+      "values": [
+        "n"
+      ],
+      "used": "position"
+    },
+    {
+      "id": "place",
+      "words": "{degrees} {point}",
+      "values": [
+        "degrees",
+        "point"
+      ],
+      "used": "position: a latitude or a longitude"
+    },
+    {
+      "id": "course",
+      "words": "{degrees} {point}",
+      "values": [
+        "degrees",
+        "point"
+      ],
+      "used": "position: where it goes"
+    },
+    {
+      "id": "high",
+      "words": "{value} high",
+      "values": [
+        "value"
+      ],
+      "used": "position: how high it is"
+    },
+    {
+      "id": "near",
+      "words": "near",
+      "used": "distance"
+    },
+    {
+      "id": "out_of_range",
+      "words": "out of range",
+      "used": "distance: farther away than the sensor can see, or nearer"
+    },
+    {
+      "id": "somebody",
+      "words": "somebody",
+      "used": "presence"
+    },
+    {
+      "id": "nobody",
+      "words": "nobody",
+      "used": "presence"
+    },
+    {
+      "id": "since",
+      "words": "since {time}",
+      "values": [
+        "time"
+      ],
+      "used": "presence. The time is written by the app"
+    },
+    {
+      "id": "amount_of",
+      "words": "{amount} of {all}",
+      "values": [
+        "amount",
+        "all"
+      ],
+      "used": "tank and usage_bar: how much of all there is"
+    },
+    {
+      "id": "tare",
+      "words": "Tare",
+      "used": "scale's button"
+    },
+    {
+      "id": "stable",
+      "words": "stable",
+      "used": "scale when the weight doesn't change any more"
+    },
+    {
+      "id": "settling",
+      "words": "settling",
+      "used": "scale before that"
+    },
+    {
+      "id": "too_heavy",
+      "words": "too heavy",
+      "used": "scale beyond what it can carry"
+    },
+    {
+      "id": "tare_of",
+      "words": "tare {value}",
+      "values": [
+        "value"
+      ],
+      "used": "scale: the tare that was taken away"
+    },
+    {
+      "id": "beats",
+      "words": "{n} beats per minute",
+      "one": "{n} beat per minute",
+      "values": [
+        "n"
+      ],
+      "used": "pulse",
+      "read_out": true
+    },
+    {
+      "id": "bpm",
+      "words": "bpm",
+      "used": "pulse: the same as a unit"
+    },
+    {
+      "id": "oxygen",
+      "words": "oxygen",
+      "used": "pulse, below the oxygen in the blood"
+    },
+    {
+      "id": "oxygen_is",
+      "words": "oxygen {value}",
+      "values": [
+        "value"
+      ],
+      "used": "The same when it is read out",
+      "read_out": true
+    },
+    {
+      "id": "not_worn",
+      "words": "not on a finger",
+      "used": "pulse while there is nothing to measure"
+    },
+    {
+      "id": "measuring",
+      "words": "measuring",
+      "used": "pulse while it is worn and there is no value yet"
+    },
+    {
+      "id": "bars_of",
+      "words": "{n} of {all} bars",
+      "values": [
+        "n",
+        "all"
+      ],
+      "used": "signal: its strength",
+      "read_out": true
+    },
+    {
+      "id": "card_name",
+      "words": "{rank} of {suit}",
+      "values": [
+        "rank",
+        "suit"
+      ],
+      "used": "What a playing card is called: playing_card, card_hand, card_pile"
+    },
+    {
+      "id": "rank_ace",
+      "words": "Ace",
+      "used": "The rank of a card, in card_name"
+    },
+    {
+      "id": "rank_2",
+      "words": "Two",
+      "used": "The same"
+    },
+    {
+      "id": "rank_3",
+      "words": "Three",
+      "used": "The same"
+    },
+    {
+      "id": "rank_4",
+      "words": "Four",
+      "used": "The same"
+    },
+    {
+      "id": "rank_5",
+      "words": "Five",
+      "used": "The same"
+    },
+    {
+      "id": "rank_6",
+      "words": "Six",
+      "used": "The same"
+    },
+    {
+      "id": "rank_7",
+      "words": "Seven",
+      "used": "The same"
+    },
+    {
+      "id": "rank_8",
+      "words": "Eight",
+      "used": "The same"
+    },
+    {
+      "id": "rank_9",
+      "words": "Nine",
+      "used": "The same"
+    },
+    {
+      "id": "rank_10",
+      "words": "Ten",
+      "used": "The same"
+    },
+    {
+      "id": "rank_jack",
+      "words": "Jack",
+      "used": "The same"
+    },
+    {
+      "id": "rank_queen",
+      "words": "Queen",
+      "used": "The same"
+    },
+    {
+      "id": "rank_king",
+      "words": "King",
+      "used": "The same"
+    },
+    {
+      "id": "rank_short_ace",
+      "words": "A",
+      "used": "At the corners of a card. One letter or two. From 2 to 10 it is the number"
+    },
+    {
+      "id": "rank_short_jack",
+      "words": "J",
+      "used": "At the corners of a card. One letter or two. From 2 to 10 it is the number"
+    },
+    {
+      "id": "rank_short_queen",
+      "words": "Q",
+      "used": "At the corners of a card. One letter or two. From 2 to 10 it is the number"
+    },
+    {
+      "id": "rank_short_king",
+      "words": "K",
+      "used": "At the corners of a card. One letter or two. From 2 to 10 it is the number"
+    },
+    {
+      "id": "suit_spades",
+      "words": "spades",
+      "used": "The suit of a card, in card_name"
+    },
+    {
+      "id": "suit_hearts",
+      "words": "hearts",
+      "used": "The same"
+    },
+    {
+      "id": "suit_diamonds",
+      "words": "diamonds",
+      "used": "The same"
+    },
+    {
+      "id": "suit_clubs",
+      "words": "clubs",
+      "used": "The same"
+    },
+    {
+      "id": "card_joker",
+      "words": "Joker",
+      "used": "A black joker"
+    },
+    {
+      "id": "card_joker_red",
+      "words": "Red joker",
+      "used": "A red one"
+    },
+    {
+      "id": "card_none",
+      "words": "no card",
+      "used": "A place for a card, to others"
+    },
+    {
+      "id": "card_up",
+      "words": "{card}, face up",
+      "values": [
+        "card"
+      ],
+      "used": "A card that can be seen, to others"
+    },
+    {
+      "id": "card_down",
+      "words": "a card, face down",
+      "used": "One that can't. Never which one it is"
+    },
+    {
+      "id": "cards",
+      "words": "{n} cards",
+      "one": "{n} card",
+      "values": [
+        "n"
+      ],
+      "used": "card_hand and card_pile: how many there are"
+    },
+    {
+      "id": "cards_down",
+      "words": "{n} cards face down",
+      "one": "{n} card face down",
+      "values": [
+        "n"
+      ],
+      "used": "card_hand: those that can't be seen",
+      "read_out": true
+    },
+    {
+      "id": "card_picked",
+      "words": "picked",
+      "used": "card_hand: after a card that is",
+      "read_out": true
+    },
+    {
+      "id": "card_on_top",
+      "words": "{card} on top",
+      "values": [
+        "card"
+      ],
+      "used": "card_pile: the one on top, if it is face up, to others"
+    },
+    {
+      "id": "pile_down",
+      "words": "face down",
+      "used": "card_pile: if it isn't, to others"
+    },
+    {
+      "id": "pile_empty",
+      "words": "empty",
+      "used": "card_pile without cards, to others"
+    },
+    {
+      "id": "hand",
+      "words": "Hand",
+      "used": "card_hand without a label, to others"
+    },
+    {
+      "id": "pile",
+      "words": "Pile",
+      "used": "card_pile without a label, to others"
+    },
+    {
+      "id": "part_put_back",
+      "words": "put back",
+      "used": "card_hand: what takes a picked card back into the hand, to others"
+    }
+  ],
+  "filled_in": [
+    {
+      "id": "back",
+      "with": {},
+      "gives": "Back"
+    },
+    {
+      "id": "hosts",
+      "with": {
+        "n": "254"
+      },
+      "gives": "254 hosts"
+    },
+    {
+      "id": "hosts",
+      "with": {
+        "n": "1"
+      },
+      "gives": "1 host"
+    },
+    {
+      "id": "hosts",
+      "with": {
+        "n": "0"
+      },
+      "gives": "0 hosts"
+    },
+    {
+      "id": "addresses",
+      "with": {
+        "n": "2^64"
+      },
+      "gives": "2^64 addresses"
+    },
+    {
+      "id": "addresses",
+      "with": {
+        "n": "1"
+      },
+      "gives": "1 address"
+    },
+    {
+      "id": "found",
+      "with": {
+        "n": "1"
+      },
+      "gives": "1 found"
+    },
+    {
+      "id": "group_of",
+      "with": {
+        "n": "6",
+        "all": "8"
+      },
+      "gives": "Group 6 of 8"
+    },
+    {
+      "id": "alpha_percent",
+      "with": {
+        "n": "80"
+      },
+      "gives": "Alpha 80%"
+    },
+    {
+      "id": "label_and_value",
+      "with": {
+        "label": "Theme",
+        "value": "Sand"
+      },
+      "gives": "Theme: Sand"
+    },
+    {
+      "id": "label_and_value",
+      "with": {
+        "label": "A {value}",
+        "value": "{label}"
+      },
+      "gives": "A {value}: {label}"
+    },
+    {
+      "id": "close_it",
+      "with": {
+        "title": "Rain at noon"
+      },
+      "gives": "Close Rain at noon"
+    },
+    {
+      "id": "close",
+      "with": {},
+      "gives": "Close"
+    },
+    {
+      "id": "joined",
+      "with": {
+        "before": "Outside",
+        "after": "7 °"
+      },
+      "gives": "Outside, 7 °"
+    },
+    {
+      "id": "sentences",
+      "with": {
+        "before": "Rain at noon",
+        "after": "Take a coat."
+      },
+      "gives": "Rain at noon. Take a coat."
+    },
+    {
+      "id": "sentences_after_a_mark",
+      "with": {
+        "before": "Delete it?",
+        "after": "It is gone."
+      },
+      "gives": "Delete it? It is gone."
+    }
+  ]
+}

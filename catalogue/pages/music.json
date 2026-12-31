@@ -1,0 +1,99 @@
+{
+  "name": "music",
+  "options": [
+    {
+      "component": "now_playing",
+      "title": "Night Drive",
+      "artist": "The Lanterns",
+      "seconds": 215,
+      "at": 215.4,
+      "on_seek": true,
+      "transport": {
+        "playing": true,
+        "on_previous": true,
+        "on_next": true,
+        "on_play": true
+      }
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 4,
+    "title": "Music",
+    "source": {
+      "kind": "app",
+      "id": "music"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "player-previous",
+        "kind": "action",
+        "context": "main",
+        "label": "Previous",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "player-next",
+        "kind": "action",
+        "context": "main",
+        "label": "Next",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-position",
+        "kind": "range",
+        "context": "main",
+        "label": "Position",
+        "passing": true,
+        "state": {
+          "value": 215,
+          "min": 0,
+          "max": 215,
+          "step": 5,
+          "unit": "s"
+        }
+      }
+    ]
+  },
+  "more": {
+    "player-previous": {
+      "together": "player"
+    },
+    "player-play": {
+      "together": "player"
+    },
+    "player-next": {
+      "together": "player"
+    }
+  },
+  "dial": {
+    "stops": [
+      "player-position/1",
+      "player/1",
+      "player/2",
+      "player/3"
+    ]
+  }
+}

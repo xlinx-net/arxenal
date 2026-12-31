@@ -1,0 +1,594 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "already_there": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already there"
+          }
+        }
+      }
+    },
+    "another_by_now": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is another one by now"
+          }
+        }
+      }
+    },
+    "between_steps": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Between two steps"
+          }
+        }
+      }
+    },
+    "broadcast": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broadcast"
+          }
+        }
+      }
+    },
+    "changed_elsewhere": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is {now} now"
+          }
+        }
+      }
+    },
+    "changed_elsewhere_unsaid": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is another one now"
+          }
+        }
+      }
+    },
+    "ends_before_it_begins": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends before it begins"
+          }
+        }
+      }
+    },
+    "hold_longer": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold until it is full"
+          }
+        }
+      }
+    },
+    "incomplete": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not complete"
+          }
+        }
+      }
+    },
+    "locked": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many tries"
+          }
+        }
+      }
+    },
+    "network_itself": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The network itself"
+          }
+        }
+      }
+    },
+    "no_alpha_here": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't be transparent"
+          }
+        }
+      }
+    },
+    "not_a_code": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not such a code"
+          }
+        }
+      }
+    },
+    "not_a_color": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a colour"
+          }
+        }
+      }
+    },
+    "not_a_date": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a date"
+          }
+        }
+      }
+    },
+    "not_a_duration": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a length of time"
+          }
+        }
+      }
+    },
+    "not_a_gradient": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a gradient"
+          }
+        }
+      }
+    },
+    "not_a_host": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a host"
+          }
+        }
+      }
+    },
+    "not_a_mac": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a MAC address"
+          }
+        }
+      }
+    },
+    "not_a_mask": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a subnet mask"
+          }
+        }
+      }
+    },
+    "not_a_network": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a network"
+          }
+        }
+      }
+    },
+    "not_a_note": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a note"
+          }
+        }
+      }
+    },
+    "not_a_percentage": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not 0 to 100"
+          }
+        }
+      }
+    },
+    "not_a_port": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a port"
+          }
+        }
+      }
+    },
+    "not_a_prefix": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a prefix length"
+          }
+        }
+      }
+    },
+    "not_a_range": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not from one date until another"
+          }
+        }
+      }
+    },
+    "not_a_time": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not a time"
+          }
+        }
+      }
+    },
+    "not_for_a_device": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not for a device"
+          }
+        }
+      }
+    },
+    "not_hex": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not hex digits"
+          }
+        }
+      }
+    },
+    "not_ipv4": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not an IPv4 address"
+          }
+        }
+      }
+    },
+    "not_ipv6": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not an IPv6 address"
+          }
+        }
+      }
+    },
+    "not_known": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not known"
+          }
+        }
+      }
+    },
+    "not_private": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not private"
+          }
+        }
+      }
+    },
+    "not_right": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not right"
+          }
+        }
+      }
+    },
+    "not_text": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has signs that don't fit"
+          }
+        }
+      }
+    },
+    "not_there": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not one of these"
+          }
+        }
+      }
+    },
+    "not_valid": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not valid"
+          }
+        }
+      }
+    },
+    "read_it_first": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read to the end first"
+          }
+        }
+      }
+    },
+    "required": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required"
+          }
+        }
+      }
+    },
+    "slide_further": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide it all the way"
+          }
+        }
+      }
+    },
+    "too_early": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too early"
+          }
+        }
+      }
+    },
+    "too_high": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too high"
+          }
+        }
+      }
+    },
+    "too_late": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too late"
+          }
+        }
+      }
+    },
+    "too_long": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too long"
+          }
+        }
+      }
+    },
+    "too_low": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too low"
+          }
+        }
+      }
+    },
+    "too_many": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No more fit"
+          }
+        }
+      }
+    },
+    "too_short": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too short"
+          }
+        }
+      }
+    },
+    "wrong_length": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not as many bytes"
+          }
+        }
+      }
+    },
+    "wrong_separators": {
+      "comment": "Why a value won't do",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separators don't fit"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

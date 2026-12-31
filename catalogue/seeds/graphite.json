@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "graphite",
+  "name": "Graphite",
+  "shape": "filled",
+  "corners": {
+    "controls": 100,
+    "cards": 28
+  },
+  "line": 2,
+  "spacing": 100,
+  "dark": {
+    "page": "#000000",
+    "card": "#17181E",
+    "raised": "#2A2D38",
+    "text": "#FFFFFF",
+    "accent": "#3D9BFF",
+    "danger": "#FF6F73",
+    "good": "#4CC38A",
+    "warning": "#F0B429",
+    "muted": "#9DA1AE",
+    "line": "#3B3F4C",
+    "focus": "#A9D3FF",
+    "on_accent": "#001428",
+    "on_danger": "#2A0405",
+    "on_good": "#04170D",
+    "on_warning": "#211700"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

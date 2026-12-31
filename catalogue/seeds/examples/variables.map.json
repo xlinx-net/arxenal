@@ -1,0 +1,8 @@
+{
+  "$seed": {
+    "id": "orchard",
+    "name": "Orchard",
+    "shape": "paper"
+  },
+  "color.border.strong": "line"
+}

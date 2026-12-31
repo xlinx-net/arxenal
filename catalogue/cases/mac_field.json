@@ -1,0 +1,355 @@
+{
+  "component": "mac_field",
+  "valid": [
+    "00:1a:2B:3c:4D:5e",
+    "00-1a-2b-3c-4d-5e",
+    "001a2b3c4d5e",
+    "ff:ff:ff:ff:ff:ff"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "00:1a:2b:3c:4d",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "00:1a:2b:3c:4d:5e:6f",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "00:1a:2b:3c:4d:5g",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "00:1a-2b:3c-4d:5e",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "001a:2b3c:4d5e",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "001a2b3c4d5",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "00.1a.2b.3c.4d.5e",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "00:1a:2b:3c:4d:5e ",
+      "why": "not_a_mac"
+    },
+    {
+      "value": "0:1a:2b:3c:4d:5ee",
+      "why": "not_a_mac"
+    }
+  ],
+  "shown": [
+    {
+      "value": "00-1A-2B-3C-4D-5E",
+      "shows": "00:1a:2b:3c:4d:5e"
+    },
+    {
+      "value": "001a2b3c4d5e",
+      "shows": "00:1a:2b:3c:4d:5e"
+    }
+  ],
+  "dial": [
+    {
+      "start": "00:1a:2b:3c:4d:5e",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        }
+      ],
+      "value": "02:1a:2b:3c:4d:5e"
+    },
+    {
+      "start": "00:1a:2b:3c:4d:ff",
+      "steps": [
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "00:1a:2b:3c:4d:00"
+    },
+    {
+      "start": "00:1a:2b:3c:4d:5e",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 16
+        }
+      ],
+      "value": "ff:1a:2b:4c:4d:5e"
+    },
+    {
+      "start": "00:1a:2b:3c:4d:5e",
+      "steps": [
+        {
+          "turn": 6
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "00:1a:2b:3c:4d:5e"
+    }
+  ],
+  "typing": [
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "type": "001A2b3c4d5e"
+        }
+      ],
+      "value": "00:1a:2b:3c:4d:5e",
+      "on": 5
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "type": "0:1a:2b"
+        }
+      ],
+      "value": "00:1a:2b:00:00:00",
+      "on": 3
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "type": "00-1a-2b-3c-4d-5e"
+        }
+      ],
+      "value": "00:1a:2b:3c:4d:5e",
+      "on": 5
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "type": "1g2"
+        }
+      ],
+      "value": "01:02:00:00:00:00",
+      "on": 1
+    },
+    {
+      "start": "01:02:03:04:05:06",
+      "at": 1,
+      "keys": [
+        {
+          "type": "ab"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "01:ab:00:04:05:06",
+      "on": 2
+    },
+    {
+      "start": "01:02:03:04:05:06",
+      "at": 1,
+      "keys": [
+        {
+          "type": "a"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "01:00:03:04:05:06",
+      "on": 1
+    },
+    {
+      "start": "01:02:03:04:05:06",
+      "at": 1,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "01:00:03:04:05:06",
+      "on": 0
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 3,
+      "keys": [
+        {
+          "paste": "001a2b3c4d5e"
+        }
+      ],
+      "value": "00:1a:2b:3c:4d:5e",
+      "on": 3
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "x"
+        }
+      ],
+      "value": "00:00:00:00:00:00",
+      "on": 0,
+      "why": "not_a_mac"
+    },
+    {
+      "start": "00:00:00:00:00:00",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "00:1a:2b"
+        }
+      ],
+      "value": "00:00:00:00:00:00",
+      "on": 0,
+      "why": "not_a_mac"
+    }
+  ],
+  "holds": [
+    {
+      "before": "00:1a:2b:3c:4d:5e",
+      "value": "02:00:00:00:00:01",
+      "has": "02:00:00:00:00:01"
+    },
+    {
+      "before": "00:1a:2b:3c:4d:5e",
+      "value": "02:00",
+      "has": "00:1a:2b:3c:4d:5e"
+    }
+  ],
+  "asides": [
+    {
+      "value": "00:1a:2b:3c:4d:5e",
+      "words": ""
+    },
+    {
+      "value": "02:00:00:00:00:01",
+      "words": "Local"
+    },
+    {
+      "value": "01:00:5e:00:00:01",
+      "words": "Multicast"
+    },
+    {
+      "value": "ff:ff:ff:ff:ff:ff",
+      "words": "Local, multicast"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "separator": "-"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [
+        {
+          "value": "00-1A-2B-3C-4D-5E",
+          "shows": "00-1a-2b-3c-4d-5e"
+        },
+        {
+          "value": "001a2b3c4d5e",
+          "shows": "00-1a-2b-3c-4d-5e"
+        }
+      ],
+      "dial": []
+    },
+    {
+      "options": {
+        "separator": ""
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [
+        {
+          "value": "00-1A-2B-3C-4D-5E",
+          "shows": "001a2b3c4d5e"
+        },
+        {
+          "value": "001a2b3c4d5e",
+          "shows": "001a2b3c4d5e"
+        }
+      ],
+      "dial": [
+        {
+          "start": "001a2b3c4d5e",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "001b2b3c4d5e"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "00:1a:2b:3c:4d:5e",
+      "is_local": false,
+      "is_multicast": false
+    },
+    {
+      "value": "02:00:00:00:00:01",
+      "is_local": true,
+      "is_multicast": false
+    },
+    {
+      "value": "01:00:5e:00:00:01",
+      "is_local": false,
+      "is_multicast": true
+    },
+    {
+      "value": "ff:ff:ff:ff:ff:ff",
+      "is_local": true,
+      "is_multicast": true
+    }
+  ]
+}

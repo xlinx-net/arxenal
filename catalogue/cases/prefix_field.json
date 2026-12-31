@@ -1,0 +1,495 @@
+{
+  "component": "prefix_field",
+  "valid": [
+    "/0",
+    "/24",
+    "24",
+    "32"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "/",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "/33",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "33",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "/-1",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "/024",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "00",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "//24",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "24/",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "/2 4",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": " 24",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "255.255.255.0",
+      "why": "not_a_prefix"
+    },
+    {
+      "value": "/999999999999",
+      "why": "not_a_prefix"
+    }
+  ],
+  "shown": [
+    {
+      "value": "24",
+      "shows": "/24"
+    },
+    {
+      "value": "/8",
+      "shows": "/8"
+    }
+  ],
+  "dial": [
+    {
+      "start": "24",
+      "steps": [
+        {
+          "turn": 1
+        }
+      ],
+      "value": "24"
+    },
+    {
+      "start": "24",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "25"
+    },
+    {
+      "start": "32",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "0"
+    },
+    {
+      "start": "0",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "32"
+    },
+    {
+      "start": "8",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 33
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "8"
+    },
+    {
+      "start": "8",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 40
+        }
+      ],
+      "value": "15"
+    },
+    {
+      "start": "24",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "25"
+    }
+  ],
+  "typing": [
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "16"
+        }
+      ],
+      "value": "16",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "/8"
+        }
+      ],
+      "value": "8",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "33"
+        }
+      ],
+      "value": "3",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "0"
+        }
+      ],
+      "value": "0",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "16"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "1",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "16"
+        },
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "0",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "0",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "/12"
+        }
+      ],
+      "value": "12",
+      "on": 0
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "x"
+        }
+      ],
+      "value": "24",
+      "on": 0,
+      "why": "not_a_prefix"
+    },
+    {
+      "start": "24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "33"
+        }
+      ],
+      "value": "24",
+      "on": 0,
+      "why": "not_a_prefix"
+    }
+  ],
+  "holds": [
+    {
+      "before": "24",
+      "value": "16",
+      "has": "16"
+    },
+    {
+      "before": "24",
+      "value": "33",
+      "has": "24"
+    }
+  ],
+  "asides": [
+    {
+      "value": "24",
+      "words": "255.255.255.0"
+    },
+    {
+      "value": "0",
+      "words": "0.0.0.0"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "family": "v6"
+      },
+      "valid": [
+        "/0",
+        "/64",
+        "128"
+      ],
+      "invalid": [
+        {
+          "value": "/129",
+          "why": "not_a_prefix"
+        },
+        {
+          "value": "/064",
+          "why": "not_a_prefix"
+        }
+      ],
+      "shown": [
+        {
+          "value": "64",
+          "shows": "/64"
+        }
+      ],
+      "dial": [
+        {
+          "start": "128",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "0"
+        },
+        {
+          "start": "0",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "128"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "0",
+      "mask": "0.0.0.0"
+    },
+    {
+      "value": "1",
+      "mask": "128.0.0.0"
+    },
+    {
+      "value": "2",
+      "mask": "192.0.0.0"
+    },
+    {
+      "value": "3",
+      "mask": "224.0.0.0"
+    },
+    {
+      "value": "4",
+      "mask": "240.0.0.0"
+    },
+    {
+      "value": "5",
+      "mask": "248.0.0.0"
+    },
+    {
+      "value": "6",
+      "mask": "252.0.0.0"
+    },
+    {
+      "value": "7",
+      "mask": "254.0.0.0"
+    },
+    {
+      "value": "8",
+      "mask": "255.0.0.0"
+    },
+    {
+      "value": "9",
+      "mask": "255.128.0.0"
+    },
+    {
+      "value": "10",
+      "mask": "255.192.0.0"
+    },
+    {
+      "value": "11",
+      "mask": "255.224.0.0"
+    },
+    {
+      "value": "12",
+      "mask": "255.240.0.0"
+    },
+    {
+      "value": "13",
+      "mask": "255.248.0.0"
+    },
+    {
+      "value": "14",
+      "mask": "255.252.0.0"
+    },
+    {
+      "value": "15",
+      "mask": "255.254.0.0"
+    },
+    {
+      "value": "16",
+      "mask": "255.255.0.0"
+    },
+    {
+      "value": "17",
+      "mask": "255.255.128.0"
+    },
+    {
+      "value": "18",
+      "mask": "255.255.192.0"
+    },
+    {
+      "value": "19",
+      "mask": "255.255.224.0"
+    },
+    {
+      "value": "20",
+      "mask": "255.255.240.0"
+    },
+    {
+      "value": "21",
+      "mask": "255.255.248.0"
+    },
+    {
+      "value": "22",
+      "mask": "255.255.252.0"
+    },
+    {
+      "value": "23",
+      "mask": "255.255.254.0"
+    },
+    {
+      "value": "24",
+      "mask": "255.255.255.0"
+    },
+    {
+      "value": "25",
+      "mask": "255.255.255.128"
+    },
+    {
+      "value": "26",
+      "mask": "255.255.255.192"
+    },
+    {
+      "value": "27",
+      "mask": "255.255.255.224"
+    },
+    {
+      "value": "28",
+      "mask": "255.255.255.240"
+    },
+    {
+      "value": "29",
+      "mask": "255.255.255.248"
+    },
+    {
+      "value": "30",
+      "mask": "255.255.255.252"
+    },
+    {
+      "value": "31",
+      "mask": "255.255.255.254"
+    },
+    {
+      "value": "32",
+      "mask": "255.255.255.255"
+    }
+  ]
+}

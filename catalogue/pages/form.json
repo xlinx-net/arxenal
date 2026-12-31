@@ -1,0 +1,279 @@
+{
+  "name": "form",
+  "options": [
+    {
+      "component": "page",
+      "title": "Not saved",
+      "children": [
+        {
+          "component": "ipv4_field",
+          "label": "Address",
+          "on_change": true,
+          "required": true
+        },
+        {
+          "component": "ipv4_field",
+          "label": "Router",
+          "value": "8.8.8.8",
+          "kind": "private",
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "port_field",
+          "label": "Port",
+          "on_change": true,
+          "changed": true,
+          "now": "8080"
+        },
+        {
+          "component": "text_field",
+          "label": "Name",
+          "on_change": true,
+          "required": true
+        },
+        {
+          "component": "secret_field",
+          "label": "Password",
+          "value": "hunter2",
+          "on_change": true,
+          "required": true,
+          "changed": true
+        },
+        {
+          "component": "button",
+          "label": "Save",
+          "primary": true,
+          "on_press": true,
+          "disabled": true,
+          "why_disabled": "Address: Required"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 23,
+    "title": "Network",
+    "source": {
+      "kind": "app",
+      "id": "form"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "save",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "address",
+        "kind": "action",
+        "context": "main",
+        "label": "Address: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "address-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 1",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 2",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 3",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 4",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "router",
+        "kind": "action",
+        "context": "main",
+        "label": "Router: 8.8.8.8",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "router-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Router, part 1",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "router-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Router, part 2",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "router-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Router, part 3",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "router-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Router, part 4",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "port",
+        "kind": "range",
+        "context": "main",
+        "label": "Port",
+        "state": {
+          "value": 80,
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        }
+      },
+      {
+        "id": "name",
+        "kind": "action",
+        "context": "main",
+        "label": "Name: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "password",
+        "kind": "action",
+        "context": "main",
+        "label": "Password: set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "save",
+        "kind": "action",
+        "context": "main",
+        "label": "Save",
+        "emphasis": "primary",
+        "state": {
+          "enabled": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "address": {
+      "required": true,
+      "why_not": "required"
+    },
+    "router": {
+      "changed": true,
+      "why_not": "not_private"
+    },
+    "port": {
+      "changed": true,
+      "now": "8080"
+    },
+    "name": {
+      "required": true,
+      "why_not": "required"
+    },
+    "password": {
+      "required": true,
+      "changed": true
+    },
+    "save": {
+      "why": "Address: Required"
+    }
+  },
+  "dial": {
+    "stops": [
+      "address/1",
+      "address/2",
+      "address/3",
+      "address/4",
+      "router/1",
+      "router/2",
+      "router/3",
+      "router/4",
+      "port/1",
+      "port/2",
+      "port/3",
+      "port/4",
+      "port/5",
+      "name/1",
+      "password/1",
+      "password/2",
+      "password/3",
+      "password/4",
+      "password/5",
+      "password/6",
+      "password/7",
+      "password/8",
+      "password/9"
+    ]
+  }
+}

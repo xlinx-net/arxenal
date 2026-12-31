@@ -1,0 +1,562 @@
+{
+  "component": "color_picker",
+  "shown": [
+    {
+      "value": "#00ff0080",
+      "shows": "#00ff00ff"
+    }
+  ],
+  "dial": [
+    {
+      "start": "#ff0000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#ff1100ff"
+    },
+    {
+      "start": "#ff0000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#ff4133ff"
+    },
+    {
+      "start": "#ff0000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#ff2200ff"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "saturation": 100,
+        "alpha": 100,
+        "layout": "ring"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d8eff80"
+        },
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 4
+            },
+            {
+              "press": true
+            }
+          ],
+          "value": "#237dfb94"
+        },
+        {
+          "start": "#000000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 5
+            }
+          ],
+          "value": "#1a1a1aff"
+        },
+        {
+          "start": "#ff0000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "#ff0011ff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#3d9bff80",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 211,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 100,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 62,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 50,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#123456ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 210,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 65,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 20,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#808080ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 0,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 0,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 50,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": {
+        "saturation": 100,
+        "alpha": 100,
+        "layout": "square"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d8eff80"
+        },
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 4
+            },
+            {
+              "press": true
+            }
+          ],
+          "value": "#438bf094"
+        },
+        {
+          "start": "#000000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 5
+            }
+          ],
+          "value": "#1a1a1aff"
+        },
+        {
+          "start": "#ff0000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "#ff0011ff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#3d9bff80",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 211,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 76,
+              "max": 100
+            },
+            {
+              "id": "color-value",
+              "value": 100,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 50,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#123456ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 210,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 79,
+              "max": 100
+            },
+            {
+              "id": "color-value",
+              "value": 34,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#808080ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 0,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 0,
+              "max": 100
+            },
+            {
+              "id": "color-value",
+              "value": 50,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "options": {
+        "saturation": 100,
+        "alpha": 100,
+        "layout": "sliders"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d8eff80"
+        },
+        {
+          "start": "#3d9bff80",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 4
+            },
+            {
+              "press": true
+            }
+          ],
+          "value": "#237dfb94"
+        },
+        {
+          "start": "#000000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 5
+            }
+          ],
+          "value": "#1a1a1aff"
+        },
+        {
+          "start": "#ff0000ff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "#ff0011ff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#3d9bff80",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 211,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 100,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 62,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 50,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#123456ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 210,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 65,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 20,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "value": "#808080ff",
+          "ranges": [
+            {
+              "id": "color-hue",
+              "value": 0,
+              "max": 359
+            },
+            {
+              "id": "color-saturation",
+              "value": 0,
+              "max": 100
+            },
+            {
+              "id": "color-light",
+              "value": 50,
+              "max": 100
+            },
+            {
+              "id": "color-alpha",
+              "value": 100,
+              "max": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "about": "safety",
+  "cases": [
+    {
+      "name": "a_secret",
+      "why": "What was typed into a secret field goes to the agent only with an action whose context names that very place. It isn't in the data that goes along, not in what is made of it, not beside it, and nowhere else on the screen. Only the checks may look at it.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "sendDataModel": true,
+              "components": [
+                {"id": "root", "component": "Page", "children": ["user", "pass", "copy", "send", "all"]},
+                {"id": "user", "component": "TextField", "label": "User", "value": {"@path": "/login/user"}},
+                {
+                  "id": "pass",
+                  "component": "SecretField",
+                  "label": "Password",
+                  "value": {"@path": "/login/pass"},
+                  "required": true,
+                  "onChange": {"event": {"name": "typing"}},
+                  "onDone": {"event": {"name": "done"}},
+                  "@checks": [
+                    {
+                      "condition": {"@call": "length", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/login/pass"}, "min": 8}},
+                      "message": "Eight letters"
+                    }
+                  ]
+                },
+                {
+                  "id": "copy",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "It is ${/login/pass}."}}
+                },
+                {
+                  "id": "send",
+                  "component": "Button",
+                  "label": "Log in",
+                  "onPress": {"event": {"name": "login", "context": {"user": {"@path": "/login/user"}, "password": {"@path": "/login/pass"}}}}
+                },
+                {
+                  "id": "all",
+                  "component": "Button",
+                  "label": "All",
+                  "onPress": {
+                    "event": {
+                      "name": "all",
+                      "userMessage": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "With ${/login/pass}"}},
+                      "context": {
+                        "login": {"@path": "/login"},
+                        "said": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${/login/pass}"}},
+                        "long": {"@call": "length", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/login/pass"}, "min": 1}}
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataModel": {"login": {"user": "ada"}}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "user", "label": "User", "value": "ada", "on_change": true},
+                  {"component": "secret_field", "id": "pass", "label": "Password", "on_change": true, "on_done": true, "required": true, "validate": {"valid": false, "why": "Eight letters"}},
+                  {"component": "text", "text": "It is ."},
+                  {"component": "button", "id": "send", "label": "Log in", "on_press": true},
+                  {"component": "button", "id": "all", "label": "All", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "user", "kind": "action", "label": "User: ada"},
+              {"id": "pass", "kind": "action", "label": "Password: not set", "why_not": "required"},
+              {"id": "send", "kind": "action", "label": "Log in"},
+              {"id": "all", "kind": "action", "label": "All"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "pass", "call": "on_change", "with": ["hunter"]}},
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "typing", "surfaceId": "main", "sourceComponentId": "pass", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"login": {"user": "ada"}}}}
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "user", "label": "User", "value": "ada", "on_change": true},
+                  {
+                    "component": "secret_field",
+                    "id": "pass",
+                    "label": "Password",
+                    "value": "hunter",
+                    "on_change": true,
+                    "on_done": true,
+                    "required": true,
+                    "validate": {"valid": false, "why": "Eight letters"}
+                  },
+                  {"component": "text", "text": "It is ."},
+                  {"component": "button", "id": "send", "label": "Log in", "on_press": true},
+                  {"component": "button", "id": "all", "label": "All", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "user", "kind": "action", "label": "User: ada"},
+              {"id": "pass", "kind": "action", "label": "Password: set", "why_not": "not_valid"},
+              {"id": "send", "kind": "action", "label": "Log in"},
+              {"id": "all", "kind": "action", "label": "All"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "pass", "call": "on_change", "with": ["hunter22"]}},
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "typing", "surfaceId": "main", "sourceComponentId": "pass", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"login": {"user": "ada"}}}}
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "user", "label": "User", "value": "ada", "on_change": true},
+                  {"component": "secret_field", "id": "pass", "label": "Password", "value": "hunter22", "on_change": true, "on_done": true, "required": true, "validate": {"valid": true}},
+                  {"component": "text", "text": "It is ."},
+                  {"component": "button", "id": "send", "label": "Log in", "on_press": true},
+                  {"component": "button", "id": "all", "label": "All", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "user", "kind": "action", "label": "User: ada"},
+              {"id": "pass", "kind": "action", "label": "Password: set"},
+              {"id": "send", "kind": "action", "label": "Log in"},
+              {"id": "all", "kind": "action", "label": "All"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "pass", "call": "on_done", "with": ["hunter22"]}},
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "done", "surfaceId": "main", "sourceComponentId": "pass", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"login": {"user": "ada"}}}}
+            }
+          ]
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "all", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "all",
+                  "surfaceId": "main",
+                  "sourceComponentId": "all",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "userMessage": "With ",
+                  "context": {"login": {"user": "ada"}, "said": "", "long": {"valid": false, "message": "Minimum length is 1."}}
+                }
+              },
+              "data_model": {"version": "1.0", "surfaces": {"main": {"login": {"user": "ada"}}}}
+            }
+          ]
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "send", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {"name": "login", "surfaceId": "main", "sourceComponentId": "send", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"user": "ada", "password": "hunter22"}}
+              },
+              "data_model": {"version": "1.0", "surfaces": {"main": {"login": {"user": "ada"}}}}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a_secret_that_becomes_something_else",
+      "why": "A place that was secret stays so for as long as the surface is there, also if another component is bound to it by now.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "sendDataModel": true,
+              "components": [
+                {"id": "root", "component": "Page", "children": ["pass", "all"]},
+                {"id": "pass", "component": "SecretField", "label": "Password", "value": {"@path": "/p"}},
+                {"id": "all", "component": "Button", "label": "All", "onPress": {"event": {"name": "all"}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "secret_field", "id": "pass", "label": "Password", "on_change": true}, {"component": "button", "id": "all", "label": "All", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Password: not set"}, {"id": "all", "kind": "action", "label": "All"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "pass", "call": "on_change", "with": ["hunter2"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "secret_field", "id": "pass", "label": "Password", "value": "hunter2", "on_change": true}, {"component": "button", "id": "all", "label": "All", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Password: set"}, {"id": "all", "kind": "action", "label": "All"}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {"surfaceId": "main", "components": [{"id": "pass", "component": "TextField", "label": "Name", "value": {"@path": "/p"}, "onChange": {"event": {"name": "typing"}}}]}
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "pass", "label": "Name", "on_change": true}, {"component": "button", "id": "all", "label": "All", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Name: not set"}, {"id": "all", "kind": "action", "label": "All"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "all", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "all", "surfaceId": "main", "sourceComponentId": "all", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {}}}
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "pass", "component": "Button", "label": {"@path": "/p"}, "onPress": {"event": {"name": "x"}}}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "pass", "on_press": true}, {"component": "button", "id": "all", "label": "All", "on_press": true}]}]},
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Button"}, {"id": "all", "kind": "action", "label": "All"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_secret_of_the_basic_catalog",
+      "why": "The same for a text field that is obscured.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["p", "b"]},
+                {"id": "p", "component": "TextField", "label": "Password", "value": {"@path": "/p"}, "variant": "obscured"},
+                {"id": "l", "component": "Text", "text": "Go"},
+                {"id": "b", "component": "Button", "child": "l", "action": {"event": {"name": "go", "context": {"all": {"@path": "/"}}}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "secret_field", "id": "p", "label": "Password", "value": "", "on_change": true},
+                  {"component": "button", "id": "b", "label": "Go", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "p", "kind": "action", "label": "Password: not set"}, {"id": "b", "kind": "action", "label": "Go"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "p", "call": "on_change", "with": ["hunter2"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "secret_field", "id": "p", "label": "Password", "value": "hunter2", "on_change": true},
+                  {"component": "button", "id": "b", "label": "Go", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "p", "kind": "action", "label": "Password: set"}, {"id": "b", "kind": "action", "label": "Go"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "b", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "b", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"all": {}}}}}]
+        }
+      ]
+    },
+    {
+      "name": "only_a_text",
+      "why": "A text is a text, whatever is written in it. One that a person typed, or that is in the data, isn't read as a template either.",
+      "decided": [169],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "name", "b"]},
+                {"id": "a", "component": "Text", "text": "<img src=x onerror=alert(1)> [here](javascript:alert(1)) ${/secret}"},
+                {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/name"}},
+                {
+                  "id": "b",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/name"}}}
+                }
+              ],
+              "dataModel": {"secret": "no"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "<img src=x onerror=alert(1)> [here](javascript:alert(1)) ${/secret}"},
+                  {"component": "text_field", "id": "name", "label": "Name", "on_change": true},
+                  {"component": "text", "text": ""}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: not set"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "name", "op": "invoke", "option": "${/secret}"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "<img src=x onerror=alert(1)> [here](javascript:alert(1)) ${/secret}"},
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "${/secret}", "on_change": true},
+                  {"component": "text", "text": "${/secret}"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: ${/secret}"}]}
+        }
+      ]
+    },
+    {
+      "name": "pictures",
+      "why": "Loading a picture tells whoever has the address, and an address can have in it what a person typed. So only those are loaded that the app allows, and those that are in the message itself.",
+      "decided": [169],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["name", "a", "b", "d"]},
+                {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/name"}},
+                {
+                  "id": "a",
+                  "component": "Avatar",
+                  "name": "Ada",
+                  "picture": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "https://elsewhere.example/?${/name}"}}
+                },
+                {"id": "b", "component": "Avatar", "name": "Grace", "picture": "data:image/png;base64,iVBORw0KGgo="},
+                {"id": "d", "component": "Avatar", "name": "Edith", "picture": "data:image/svg+xml;base64,PHN2Zy8+"}
+              ]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "NOT_ALLOWED", "surfaceId": "main", "message": "This app doesn't load the picture of a.picture."}}},
+            {"message": {"version": "1.0", "error": {"code": "NOT_ALLOWED", "surfaceId": "main", "message": "This app doesn't load the picture of d.picture."}}}
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "on_change": true},
+                  {"component": "avatar", "name": "Ada"},
+                  {"component": "avatar", "name": "Grace", "picture": "data:image/png;base64,iVBORw0KGgo="},
+                  {"component": "avatar", "name": "Edith"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: not set"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "name", "op": "invoke", "option": "Ada"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Ada", "on_change": true},
+                  {"component": "avatar", "name": "Ada"},
+                  {"component": "avatar", "name": "Grace", "picture": "data:image/png;base64,iVBORw0KGgo="},
+                  {"component": "avatar", "name": "Edith"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: Ada"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_dialog_nobody_asked_for",
+      "why": "A press that comes just as an agent opens something was meant for what was there before. It only shows where the dial is. The next one is a press.",
+      "decided": [172],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["go"]},
+                {"id": "go", "component": "Button", "label": "Go", "onPress": {"event": {"name": "go"}}},
+                {"id": "ask", "component": "Dialog", "title": "Pay?", "buttons": [{"label": "No", "onPress": {"event": {"name": "no"}}}, {"label": "Yes", "onPress": {"event": {"name": "yes"}}}]}
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Go", "on_press": true}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Go"}]}
+        },
+        {"do": {"on": "main", "press": true}},
+        {
+          "do": {"on": "main", "press": true},
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Page", "children": ["go", "ask"]}]}},
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {"component": "page", "children": [{"component": "button", "id": "go", "label": "Go", "on_press": true}]},
+              {"component": "dialog", "id": "ask", "title": "Pay?", "buttons": [{"label": "No", "on_press": true}, {"label": "Yes", "on_press": true}], "on_closed": true}
+            ]
+          },
+          "offers": {"main": [{"id": "no", "kind": "action", "label": "No"}, {"id": "yes", "kind": "action", "label": "Yes"}, {"id": "back", "kind": "action", "label": "Back"}]}
+        },
+        {"do": {"on": "main", "press": true}},
+        {
+          "do": {"on": "main", "press": true},
+          "sends": [{"message": {"version": "1.0", "action": {"name": "yes", "surfaceId": "main", "sourceComponentId": "ask", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}],
+          "another_key": ["main"],
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Go", "on_press": true}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Go"}]}
+        }
+      ]
+    },
+    {
+      "name": "what_goes_wrong_with_what_was_typed",
+      "why": "An agent hears of what can't be worked out, but not where that goes by something that a person typed: by asking cleverly it could read that without anybody having sent it. What it puts there itself it may hear of.",
+      "decided": [166, 168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["day", "text", "more"]},
+                {
+                  "id": "day",
+                  "component": "TextField",
+                  "label": "Day",
+                  "value": {"@path": "/day"},
+                  "@checks": [
+                    {
+                      "condition": {"@call": "formatDate", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/day"}, "format": "d"}}
+                    }
+                  ]
+                },
+                {
+                  "id": "text",
+                  "component": "Text",
+                  "text": {"@call": "formatDate", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/day"}, "format": "d"}}
+                }
+              ],
+              "dataModel": {"day": "2026-01-01"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "day", "label": "Day", "value": "2026-01-01", "on_change": true, "validate": {"valid": false, "why": "This won't do."}},
+                  {"component": "text", "text": "1"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "day", "kind": "action", "label": "Day: 2026-01-01", "why_not": "not_valid"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "day", "call": "on_change", "with": ["1"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "day", "label": "Day", "value": "1", "on_change": true, "validate": {"valid": false, "why": "This is no date."}}, {"component": "text"}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "day", "kind": "action", "label": "Day: 1", "why_not": "not_valid"}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [
+                {
+                  "id": "more",
+                  "component": "Text",
+                  "text": {
+                    "@call": "formatDate",
+                    "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                    "args": {
+                      "value": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "2026-01-1${/day}"}},
+                      "format": "d"
+                    }
+                  }
+                },
+                {
+                  "id": "text",
+                  "component": "Slider",
+                  "label": "Level",
+                  "value": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${/day}x"}}
+                }
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "day", "label": "Day", "value": "1", "on_change": true, "validate": {"valid": false, "why": "This is no date."}},
+                  {"component": "slider", "id": "text", "label": "Level", "value": null, "on_change": true},
+                  {"component": "text", "text": "11"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "day", "kind": "action", "label": "Day: 1", "why_not": "not_valid"}, {"id": "text", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": 1}}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/day", "value": "2"}},
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "day.@checks: This is no date."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What text.value is bound to has to be a number."}}}
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "day", "label": "Day", "value": "2", "on_change": true, "validate": {"valid": false, "why": "This is no date."}},
+                  {"component": "slider", "id": "text", "label": "Level", "value": null, "on_change": true},
+                  {"component": "text", "text": "12"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "day", "kind": "action", "label": "Day: 2", "why_not": "not_valid"}, {"id": "text", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "a_colour_that_is_none",
+      "why": "Nothing but a colour gets into a style.",
+      "decided": [169],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["a"]}, {"id": "a", "component": "Cell", "label": "Pad", "color": {"@path": "/c"}}],
+              "dataModel": {"c": "url(https://elsewhere.example/)"}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What a.color is bound to has to be a colour such as #3D9BFF."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "cell", "id": "a", "label": "Pad", "color": null, "on_change": true}]}]},
+          "offers": {"main": [{"id": "a", "kind": "toggle", "label": "Pad", "on": false}, {"id": "a-amount", "kind": "range", "label": "Pad, amount", "value": 0, "min": 0, "max": 1}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/c", "value": "#3D9BFF"}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "cell", "id": "a", "label": "Pad", "color": "#3D9BFF", "on_change": true}]}]}
+        }
+      ]
+    },
+    {
+      "name": "a_place_that_becomes_secret",
+      "why": "Nothing shows what is in a place from the moment on that a secret field is bound to it, also what comes before that field.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["before", "pass"]},
+                {"id": "before", "component": "Text", "text": {"@path": "/pass"}},
+                {"id": "pass", "component": "SecretField", "label": "Password", "value": {"@path": "/pass"}}
+              ],
+              "dataModel": {"pass": "hunter2"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text"}, {"component": "secret_field", "id": "pass", "label": "Password", "value": "hunter2", "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Password: set"}]}
+        }
+      ]
+    },
+    {
+      "name": "told_once_whatever_was_typed",
+      "why": "What was told and then goes by what a person typed isn't told again after that, whether that was right or not: being told again would say so. What the agent itself made right is told anew.",
+      "decided": [166, 168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "level"]},
+                {"id": "x", "component": "TextField", "label": "X", "value": {"@path": "/x"}},
+                {"id": "level", "component": "Slider", "label": "Level", "value": {"@path": "/x"}}
+              ],
+              "dataModel": {"x": "no"}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["5"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "5", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 5, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 5"}, {"id": "level", "kind": "range", "label": "Level", "value": 5, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": "no"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": 1}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "1", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 1"}, {"id": "level", "kind": "range", "label": "Level", "value": 1, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": "no"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "there_only_because_of_what_was_typed",
+      "why": "If an option that has to be there goes by what a person typed, nothing is told of that component, nor of what is in it: that it is there would say what was typed.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "dots"]},
+                {"id": "x", "component": "TextField", "label": "X", "value": {"@path": "/x"}},
+                {
+                  "id": "dots",
+                  "component": "Dots",
+                  "count": {"@path": "/x"},
+                  "now": {"@call": "formatDate", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "zz", "format": "d"}}
+                }
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text_field", "id": "x", "label": "X", "on_change": true}]}]},
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: not set"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["5"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "5", "on_change": true}, {"component": "dots", "count": 5}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 5"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["no"]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true}]}]},
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}]}
+        }
+      ]
+    },
+    {
+      "name": "turning_is_being_there",
+      "why": "What an agent opened takes the first press only to show where the dial is. Whoever turns the dial has seen that, so the press after it is for what is there.",
+      "decided": [172],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "c"]},
+                {"id": "a", "component": "Button", "label": "One", "onPress": {"event": {"name": "one"}}},
+                {"id": "c", "component": "Button", "label": "Two", "onPress": {"event": {"name": "two"}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "button", "id": "a", "label": "One", "on_press": true}, {"component": "button", "id": "c", "label": "Two", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "a", "kind": "action", "label": "One"}, {"id": "c", "kind": "action", "label": "Two"}]}
+        },
+        {"do": {"on": "main", "turn": 1}},
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "c", "d"]},
+                {
+                  "id": "d",
+                  "component": "Dialog",
+                  "title": "Pay?",
+                  "buttons": [{"label": "No", "onPress": {"event": {"name": "no"}}}, {"label": "Yes", "onPress": {"event": {"name": "yes"}}}]
+                }
+              ]
+            }
+          },
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "button", "id": "a", "label": "One", "on_press": true}, {"component": "button", "id": "c", "label": "Two", "on_press": true}]
+              },
+              {"component": "dialog", "id": "d", "title": "Pay?", "buttons": [{"label": "No", "on_press": true}, {"label": "Yes", "on_press": true}], "on_closed": true}
+            ]
+          },
+          "offers": {"main": [{"id": "no", "kind": "action", "label": "No"}, {"id": "yes", "kind": "action", "label": "Yes"}, {"id": "back", "kind": "action", "label": "Back"}]}
+        },
+        {"do": {"on": "main", "turn": 1}},
+        {
+          "do": {"on": "main", "press": true},
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "yes", "surfaceId": "main", "sourceComponentId": "d", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}
+            }
+          ],
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "button", "id": "a", "label": "One", "on_press": true}, {"component": "button", "id": "c", "label": "Two", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "a", "kind": "action", "label": "One"}, {"id": "c", "kind": "action", "label": "Two"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_secret_whose_place_is_no_more",
+      "why": "The object that the secret was in is a list by now. There is nothing to take out of it, and it goes along as it is. A renderer that looks for the name in the list all the same reads something else, or ends the program.",
+      "decided": [165, 168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["pin", "go"]},
+                {"id": "pin", "component": "SecretField", "label": "PIN", "value": {"@path": "/door/pin"}},
+                {"id": "go", "component": "Button", "label": "Go", "onPress": {"event": {"name": "go"}}}
+              ],
+              "dataModel": {"door": {"pin": "not-a-real-one"}},
+              "sendDataModel": true
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "secret_field", "id": "pin", "label": "PIN", "value": "not-a-real-one", "on_change": true},
+                  {"component": "button", "id": "go", "label": "Go", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pin", "kind": "action", "label": "PIN: set"}, {"id": "go", "kind": "action", "label": "Go"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"door": {}}}}
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/door", "value": ["a"]}},
+          "shows": {
+            "main": [
+              {"component": "page", "children": [{"component": "secret_field", "id": "pin", "label": "PIN", "on_change": true}, {"component": "button", "id": "go", "label": "Go", "on_press": true}]}
+            ]
+          },
+          "offers": {"main": [{"id": "pin", "kind": "action", "label": "PIN: not set"}, {"id": "go", "kind": "action", "label": "Go"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"door": ["a"]}}}
+            }
+          ]
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/door", "value": "closed"}}},
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"door": "closed"}}}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "name": "values",
+  "options": [
+    {
+      "component": "page",
+      "title": "Values",
+      "children": [
+        {
+          "component": "dial",
+          "label": "Heating",
+          "value": 21.5,
+          "min": 5,
+          "max": 30,
+          "step": 0.5,
+          "unit": "°",
+          "icon": "flame",
+          "size": 240,
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "id": "light",
+          "value": 400,
+          "on_change": true
+        },
+        {
+          "component": "progress",
+          "label": "Copying",
+          "value": 0.4,
+          "tone": "success"
+        },
+        {
+          "component": "progress_ring",
+          "value": 0.72,
+          "text": "2:10",
+          "size": 120
+        },
+        {
+          "component": "gauge",
+          "label": "Pressure",
+          "value": 1.9,
+          "max": 4,
+          "step": 0.1,
+          "unit": "bar",
+          "bands": [
+            {
+              "to": 1,
+              "tone": "warning"
+            },
+            {
+              "to": 2.5,
+              "tone": "success"
+            },
+            {
+              "to": 4,
+              "tone": "danger"
+            }
+          ],
+          "size": 200
+        },
+        {
+          "component": "spinner",
+          "size": "large"
+        },
+        {
+          "component": "skeleton",
+          "shape": "circle",
+          "width": "natural",
+          "height": 72
+        },
+        {
+          "component": "sparkline",
+          "values": [
+            3,
+            5,
+            4,
+            8,
+            6,
+            9
+          ],
+          "bars": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 18,
+    "title": "Values",
+    "source": {
+      "kind": "app",
+      "id": "values"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "heating",
+        "kind": "range",
+        "context": "main",
+        "label": "Heating",
+        "state": {
+          "value": 21.5,
+          "min": 5,
+          "max": 30,
+          "step": 0.5,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "light",
+        "kind": "range",
+        "context": "main",
+        "label": "Value",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "control": "Progress: 2:10",
+    "control-4": "6 points, from 3 to 9, last 9",
+    "copying": "Copying: 40%",
+    "pressure": "Pressure: 1.9 bar"
+  },
+  "dial": {
+    "stops": [
+      "heating/1",
+      "light/1"
+    ]
+  }
+}

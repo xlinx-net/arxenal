@@ -1,0 +1,95 @@
+name: Checks
+
+# The tests of the four kits, each against the catalogue. Nothing is published from here.
+on:
+  pull_request:
+  # release.yaml runs these same checks for each push to main
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request ends the checks of the one before. On main each push has its own
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+      - name: Install
+        run: |
+          npm install --global pnpm@10.33.3
+          pnpm --dir web install --frozen-lockfile --reporter=append-only
+      # Built before it is tested: one test weighs a page that uses the built library.
+      - name: Typecheck, build and test
+        run: |
+          pnpm --dir web typecheck
+          pnpm --dir web build
+          pnpm --dir web test
+
+  kotlin:
+    name: Kotlin
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      # It accepts the licences of the Android SDK. The versions are those in the modules' build.gradle.kts
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
+      # The arithmetic is tested, and the two libraries that need Android are only compiled. Their tests draw on a
+      # made-up Android (Robolectric), which needs much memory. They are run by hand before a commit: android/README.md
+      - name: Test the arithmetic, compile the rest
+        working-directory: android
+        run: ./gradlew :arxenal-math:test :arxenal:assembleRelease :arxenal-a2ui:assembleRelease --console=plain
+
+  swift:
+    name: Swift
+    # The image with Xcode 27. The path below is the version that the kit is tested with.
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # What is generated is checked in
+      - name: Compare what is generated with the catalogue
+        run: python3 swift/Scripts/generate.py --check
+      - name: Build
+        run: swift build
+      - name: Test
+        run: swift test
+
+  lvgl:
+    name: LVGL
+    # On a Mac, as nobody has built it on Linux yet
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      # LVGL itself is fetched by CMake, at the commit that lvgl/cmake/lvgl.cmake names
+      - name: Test
+        run: ARXENAL_BUILD="$RUNNER_TEMP/arxenal-lvgl-test" ./lvgl/test/run.sh

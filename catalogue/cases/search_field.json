@@ -1,0 +1,148 @@
+{
+  "component": "search_field",
+  "items": [
+    {
+      "label": "Living room",
+      "detail": "Ground floor"
+    },
+    {
+      "label": "Bathroom",
+      "detail": "Ground floor"
+    },
+    {
+      "label": "Kitchen",
+      "detail": "Ground floor"
+    },
+    {
+      "label": "Garden",
+      "detail": "Outside"
+    },
+    {
+      "label": "Café",
+      "detail": ""
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "max_length": 8
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [],
+      "typing": [
+        {
+          "start": "bath",
+          "at": 4,
+          "keys": [
+            {
+              "paste": "room"
+            }
+          ],
+          "value": "bathroom",
+          "on": 8
+        },
+        {
+          "start": "bath",
+          "at": 4,
+          "keys": [
+            {
+              "paste": " rooms"
+            }
+          ],
+          "value": "bath",
+          "on": 4,
+          "why": "too_long"
+        },
+        {
+          "start": "bath",
+          "at": 0,
+          "keys": [
+            {
+              "paste": "a\tb"
+            }
+          ],
+          "value": "bath",
+          "on": 0,
+          "why": "not_text"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "",
+      "shows": [
+        "Living room",
+        "Bathroom",
+        "Kitchen",
+        "Garden",
+        "Café"
+      ],
+      "aside": ""
+    },
+    {
+      "value": "room",
+      "shows": [
+        "Living room",
+        "Bathroom"
+      ],
+      "aside": "2 found"
+    },
+    {
+      "value": "ROOM",
+      "shows": [
+        "Living room",
+        "Bathroom"
+      ],
+      "aside": "2 found"
+    },
+    {
+      "value": "room ground",
+      "shows": [
+        "Living room",
+        "Bathroom"
+      ],
+      "aside": "2 found"
+    },
+    {
+      "value": "o r",
+      "shows": [
+        "Living room",
+        "Bathroom",
+        "Kitchen",
+        "Garden"
+      ],
+      "aside": "4 found"
+    },
+    {
+      "value": "floor",
+      "shows": [
+        "Living room",
+        "Bathroom",
+        "Kitchen"
+      ],
+      "aside": "3 found"
+    },
+    {
+      "value": "café",
+      "shows": [
+        "Café"
+      ],
+      "aside": "1 found"
+    },
+    {
+      "value": "attic",
+      "shows": [],
+      "aside": "0 found"
+    },
+    {
+      "value": "  bath  ",
+      "shows": [
+        "Bathroom"
+      ],
+      "aside": "1 found"
+    }
+  ]
+}

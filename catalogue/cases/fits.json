@@ -1,0 +1,3174 @@
+{
+  "about": "arx::fits",
+  "cases": [
+    {
+      "component": "segmented",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 39
+        },
+        {
+          "label": "Wooooooi",
+          "wide": 103
+        },
+        {
+          "label": "Year",
+          "wide": 45
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 39
+        },
+        {
+          "label": "Wooooooii",
+          "wide": 108
+        },
+        {
+          "label": "Year",
+          "wide": 45
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooo",
+          "wide": 329
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooi",
+          "wide": 334
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 29
+        },
+        {
+          "label": "Ooooo",
+          "wide": 68
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 29
+        },
+        {
+          "label": "Oooooi",
+          "wide": 73
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 30
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Nooooooooi",
+          "wide": 123,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 39,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Nooooooooii",
+          "wide": 128,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 39,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 20
+        },
+        {
+          "label": "Wooooooo",
+          "wide": 52
+        },
+        {
+          "label": "Year",
+          "wide": 23
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 20
+        },
+        {
+          "label": "Woooooooi",
+          "wide": 54
+        },
+        {
+          "label": "Year",
+          "wide": 23
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooooii",
+          "wide": 169
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooooiii",
+          "wide": 171
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 14
+        },
+        {
+          "label": "Oooooii",
+          "wide": 36
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 14
+        },
+        {
+          "label": "Oooooiii",
+          "wide": 38
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 14
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Noooooooooi",
+          "wide": 63,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 20,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Noooooooooii",
+          "wide": 65,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 20,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Woooooooo",
+          "wide": 105
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Wooooooooi",
+          "wide": 109
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooooooooii",
+          "wide": 342
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooooooooiii",
+          "wide": 346
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 24
+        },
+        {
+          "label": "Ooooooo",
+          "wide": 79
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 24
+        },
+        {
+          "label": "Oooooooi",
+          "wide": 83
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 25
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Noooooooooooi",
+          "wide": 137,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 33,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Noooooooooooii",
+          "wide": 141,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 33,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "They just fit with the letters that a phone begins with.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Weekooooo",
+          "wide": 103
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "segmented",
+      "says": "The same names don't with letters half as large again.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Weekooooo",
+          "wide": 155
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "segmented",
+      "says": "Shorter ones do.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 39
+        },
+        {
+          "label": "Wooooooo",
+          "wide": 111
+        },
+        {
+          "label": "Year",
+          "wide": 45
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 39
+        },
+        {
+          "label": "Woooooooi",
+          "wide": 116
+        },
+        {
+          "label": "Year",
+          "wide": 45
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooooi",
+          "wide": 347
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooooii",
+          "wide": 352
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 29
+        },
+        {
+          "label": "Oooooo",
+          "wide": 81
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 29
+        },
+        {
+          "label": "Ooooooi",
+          "wide": 86
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 30
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Noooooooooooo",
+          "wide": 170,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 39,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Nooooooooooooi",
+          "wide": 175,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 39,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 20
+        },
+        {
+          "label": "Woooooooii",
+          "wide": 56
+        },
+        {
+          "label": "Year",
+          "wide": 23
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 20
+        },
+        {
+          "label": "Woooooooiii",
+          "wide": 58
+        },
+        {
+          "label": "Year",
+          "wide": 23
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooooooooo",
+          "wide": 177
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooooooi",
+          "wide": 179
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 14
+        },
+        {
+          "label": "Ooooooii",
+          "wide": 42
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 14
+        },
+        {
+          "label": "Ooooooiii",
+          "wide": 44
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 14
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Noooooooooooooi",
+          "wide": 87,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 20,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Noooooooooooooii",
+          "wide": 89,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 20,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Wooooooooii",
+          "wide": 113
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Wooooooooiii",
+          "wide": 117
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooooooooi",
+          "wide": 349
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooooooooooii",
+          "wide": 353
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 24
+        },
+        {
+          "label": "Oooooooi",
+          "wide": 83
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 24
+        },
+        {
+          "label": "Oooooooii",
+          "wide": 87
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 25
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Nooooooooooooooi",
+          "wide": 170,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 33,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Nooooooooooooooii",
+          "wide": 174,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 33,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "They just fit with the letters that a phone begins with.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 33
+        },
+        {
+          "label": "Weekoooooo",
+          "wide": 114
+        },
+        {
+          "label": "Year",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "bottom_bar",
+      "says": "The same names don't with letters half as large again.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Weekoooooo",
+          "wide": 172
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "bottom_bar",
+      "says": "Shorter ones do.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Wooooooo",
+          "wide": 144
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Woooooooi",
+          "wide": 150
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooooi",
+          "wide": 317
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooooii",
+          "wide": 323
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Oooo",
+          "wide": 71
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Ooooi",
+          "wide": 77
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Nooooooooo",
+          "wide": 171,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 51,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Noooooooooi",
+          "wide": 177,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 51,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 25
+        },
+        {
+          "label": "Woooooooo",
+          "wide": 77
+        },
+        {
+          "label": "Year",
+          "wide": 30
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 25
+        },
+        {
+          "label": "Wooooooooi",
+          "wide": 80
+        },
+        {
+          "label": "Year",
+          "wide": 30
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooi",
+          "wide": 166
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooii",
+          "wide": 169
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Ooooii",
+          "wide": 40
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Ooooiii",
+          "wide": 43
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 18
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Nooooooooooi",
+          "wide": 92,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 25,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Nooooooooooii",
+          "wide": 95,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 25,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Woooooooooooi",
+          "wide": 180
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Woooooooooooii",
+          "wide": 185
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooooo",
+          "wide": 327
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooooooi",
+          "wide": 332
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Ooooooi",
+          "wide": 92
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Ooooooii",
+          "wide": 97
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 31
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "With an icon beside or above it a name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Noooooooooooooi",
+          "wide": 202,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 43,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Noooooooooooooii",
+          "wide": 207,
+          "icon": "bulb"
+        },
+        {
+          "label": "Day",
+          "wide": 43,
+          "icon": "bulb"
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "They just fit with the letters that a phone begins with.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Weekoooooooo",
+          "wide": 172
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "tabs",
+      "says": "The same names don't with letters half as large again.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 64
+        },
+        {
+          "label": "Weekoooooooo",
+          "wide": 257
+        },
+        {
+          "label": "Year",
+          "wide": 73
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "tabs",
+      "says": "Shorter ones do.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 64
+        },
+        {
+          "label": "Year",
+          "wide": 73
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Wooooooooooooooo",
+          "wide": 280
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 51
+        },
+        {
+          "label": "Woooooooooooooooi",
+          "wide": 286
+        },
+        {
+          "label": "Year",
+          "wide": 59
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Mooooooooooooooo",
+          "wide": 277
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Moooooooooooooooi",
+          "wide": 283
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Oooooo",
+          "wide": 105
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Ooooooi",
+          "wide": 111
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "Two rows have just the height that they need.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "height": 128,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Off",
+          "wide": 38
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "A pixel less.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "height": 127,
+      "options": [
+        {
+          "label": "On",
+          "wide": 37
+        },
+        {
+          "label": "Off",
+          "wide": 38
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 25
+        },
+        {
+          "label": "Wooooooooooooooooi",
+          "wide": 144
+        },
+        {
+          "label": "Year",
+          "wide": 30
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 25
+        },
+        {
+          "label": "Wooooooooooooooooii",
+          "wide": 147
+        },
+        {
+          "label": "Year",
+          "wide": 30
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Mooooooooooooooooii",
+          "wide": 145
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Mooooooooooooooooiii",
+          "wide": 148
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Ooooooi",
+          "wide": 53
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Ooooooii",
+          "wide": 56
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 18
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "Two rows have just the height that they need.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "height": 68,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Off",
+          "wide": 18
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "A pixel less.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "height": 67,
+      "options": [
+        {
+          "label": "On",
+          "wide": 18
+        },
+        {
+          "label": "Off",
+          "wide": 18
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Woooooooooooooooooooi",
+          "wide": 292
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Woooooooooooooooooooii",
+          "wide": 297
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooi",
+          "wide": 290
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooooii",
+          "wide": 295
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Oooooooo",
+          "wide": 115
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Ooooooooi",
+          "wide": 120
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 31
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "Two rows have just the height that they need.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "height": 96,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Off",
+          "wide": 31
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "A pixel less.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "height": 95,
+      "options": [
+        {
+          "label": "On",
+          "wide": 31
+        },
+        {
+          "label": "Off",
+          "wide": 31
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "They just fit with the letters that a phone begins with.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 43
+        },
+        {
+          "label": "Weekoooooooooooooooo",
+          "wide": 284
+        },
+        {
+          "label": "Year",
+          "wide": 50
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "The same names don't with letters half as large again.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 64
+        },
+        {
+          "label": "Weekoooooooooooooooo",
+          "wide": 425
+        },
+        {
+          "label": "Year",
+          "wide": 73
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "radio",
+      "says": "Shorter ones do.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 64
+        },
+        {
+          "label": "Year",
+          "wide": 73
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "radio",
+      "says": "An icon isn't drawn in a row of these, so it takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Miiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+          "wide": 289,
+          "icon": "bulb"
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 66
+        },
+        {
+          "label": "Wooooooooooooooi",
+          "wide": 349
+        },
+        {
+          "label": "Year",
+          "wide": 77
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 66
+        },
+        {
+          "label": "Wooooooooooooooii",
+          "wide": 357
+        },
+        {
+          "label": "Year",
+          "wide": 77
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Mooooooooooooooii",
+          "wide": 353
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "Mooooooooooooooiii",
+          "wide": 361
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 49
+        },
+        {
+          "label": "Oooooooii",
+          "wide": 175
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 49
+        },
+        {
+          "label": "Oooooooiii",
+          "wide": 183
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 466,
+        "height": 466,
+        "round": true
+      },
+      "skin": "graphite",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 49
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 35
+        },
+        {
+          "label": "Woooooooooooooii",
+          "wide": 182
+        },
+        {
+          "label": "Year",
+          "wide": 41
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 35
+        },
+        {
+          "label": "Woooooooooooooiii",
+          "wide": 186
+        },
+        {
+          "label": "Year",
+          "wide": 41
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Moooooooooooooii",
+          "wide": 179
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "Moooooooooooooiii",
+          "wide": 183
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 26
+        },
+        {
+          "label": "Oooooooi",
+          "wide": 90
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "width": 91,
+      "options": [
+        {
+          "label": "On",
+          "wide": 26
+        },
+        {
+          "label": "Oooooooii",
+          "wide": 94
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 240,
+        "height": 240,
+        "round": true
+      },
+      "skin": "bubble",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 26
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "The second name just fits.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 55
+        },
+        {
+          "label": "Woooooooooooooooooo",
+          "wide": 351
+        },
+        {
+          "label": "Year",
+          "wide": 62
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "It has a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Day",
+          "wide": 55
+        },
+        {
+          "label": "Wooooooooooooooooooi",
+          "wide": 358
+        },
+        {
+          "label": "Year",
+          "wide": 62
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "Alone a name may be long.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Moooooooooooooooooo",
+          "wide": 348
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "But not a letter longer than there is room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "Mooooooooooooooooooi",
+          "wide": 355
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "So does it in one that is half as wide.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 40
+        },
+        {
+          "label": "Oooooooooi",
+          "wide": 173
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "And not with a letter more.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "width": 177,
+      "options": [
+        {
+          "label": "On",
+          "wide": 40
+        },
+        {
+          "label": "Oooooooooii",
+          "wide": 180
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "A name that is empty takes no room.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "hairline",
+      "options": [
+        {
+          "label": "",
+          "wide": 0
+        },
+        {
+          "label": "Off",
+          "wide": 40
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "They just fit with the letters that a phone begins with.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 55
+        },
+        {
+          "label": "Weekooooooooooooooo",
+          "wide": 345
+        },
+        {
+          "label": "Year",
+          "wide": 62
+        }
+      ],
+      "fits": true
+    },
+    {
+      "component": "wheel",
+      "says": "The same names don't with letters half as large again.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 82
+        },
+        {
+          "label": "Weekooooooooooooooo",
+          "wide": 520
+        },
+        {
+          "label": "Year",
+          "wide": 95
+        }
+      ],
+      "fits": false
+    },
+    {
+      "component": "wheel",
+      "says": "Shorter ones do.",
+      "screen": {
+        "width": 390,
+        "height": 844,
+        "round": false
+      },
+      "skin": "graphite",
+      "letters": 1.5,
+      "options": [
+        {
+          "label": "Day",
+          "wide": 82
+        },
+        {
+          "label": "Year",
+          "wide": 95
+        }
+      ],
+      "fits": true
+    }
+  ]
+}

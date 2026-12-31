@@ -1,0 +1,275 @@
+{
+  "about": "surfaces",
+  "cases": [
+    {
+      "name": "made_changed_and_deleted",
+      "why": "A surface is there once it is made, also with nothing on it. What changes is only what the agent says. Deleting one that is gone is nothing, and one with the same id is another one.",
+      "decided": [154, 157],
+      "steps": [
+        {"send": {"version": "1.0", "createSurface": {"surfaceId": "main", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json"}}, "shows": {"main": []}, "offers": {"main": []}},
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["title", "go"]},
+                {"id": "title", "component": "Text", "text": "Ready?", "title": true},
+                {"id": "go", "component": "Button", "label": "Go", "primary": true, "onPress": {"event": {"name": "go"}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "text", "text": "Ready?", "title": true}, {"component": "button", "id": "go", "label": "Go", "primary": true, "on_press": true}]}]
+          },
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Go"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "go", "component": "Button", "label": "Start", "onPress": {"event": {"name": "start"}}}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Ready?", "title": true}, {"component": "button", "id": "go", "label": "Start", "on_press": true}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Start"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "start", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        },
+        {"do": {"on": "main", "remember_key": "before"}},
+        {"send": {"version": "1.0", "deleteSurface": {"surfaceId": "main"}}, "shows": {}, "offers": {}},
+        {"send": {"version": "1.0", "deleteSurface": {"surfaceId": "main"}}},
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["go"]}, {"id": "go", "component": "Button", "label": "Start", "onPress": {"event": {"name": "start"}}}]
+            }
+          },
+          "another_key": ["main"],
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Start", "on_press": true}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Start"}]}
+        },
+        {"do": {"on": "main", "operate": {"id": "go", "op": "invoke", "key": "before"}}, "gives": "stale_context"}
+      ]
+    },
+    {
+      "name": "all_in_one_message",
+      "why": "The data comes before the components that are bound to it, whichever stands first.",
+      "decided": [154],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["name"]}, {"id": "name", "component": "Text", "text": {"@path": "/name"}}],
+              "dataModel": {"name": "Attic"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Attic"}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "in_any_order",
+      "why": "Nothing is shown before there is a root. What is named and isn't there yet leaves no gap, and is no fault: it may still come. What is there and named by nobody isn't shown.",
+      "decided": [158],
+      "steps": [
+        {"send": {"version": "1.0", "createSurface": {"surfaceId": "main", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json"}}, "shows": {"main": []}, "offers": {"main": []}},
+        {"send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "low", "component": "Text", "text": "Low"}]}}},
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Page", "children": ["high", "low"]}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Low"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "high", "component": "Text", "text": "High"}, {"id": "nobody", "component": "Text", "text": "Nobody"}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "High"}, {"component": "text", "text": "Low"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Page", "children": ["low", "high"]}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Low"}, {"component": "text", "text": "High"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "a_second_surface",
+      "why": "Each has its own components, its own data and its own stage. The same id on both is two things.",
+      "decided": [155],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "a",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["go"]},
+                {"id": "go", "component": "Button", "label": {"@path": "/word"}, "onPress": {"event": {"name": "go", "context": {"word": {"@path": "/word"}}}}}
+              ],
+              "dataModel": {"word": "One"}
+            }
+          },
+          "shows": {"a": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "One", "on_press": true}]}]},
+          "offers": {"a": [{"id": "go", "kind": "action", "label": "One"}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "b",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["go"]},
+                {"id": "go", "component": "Button", "label": {"@path": "/word"}, "onPress": {"event": {"name": "go", "context": {"word": {"@path": "/word"}}}}}
+              ],
+              "dataModel": {"word": "Two"}
+            }
+          },
+          "shows": {
+            "a": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "One", "on_press": true}]}],
+            "b": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Two", "on_press": true}]}]
+          },
+          "offers": {"a": [{"id": "go", "kind": "action", "label": "One"}], "b": [{"id": "go", "kind": "action", "label": "Two"}]}
+        },
+        {
+          "do": {"on": "b", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "b", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"word": "Two"}}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "b", "path": "/word", "value": "Three"}},
+          "shows": {
+            "a": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "One", "on_press": true}]}],
+            "b": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Three", "on_press": true}]}]
+          },
+          "offers": {"a": [{"id": "go", "kind": "action", "label": "One"}], "b": [{"id": "go", "kind": "action", "label": "Three"}]}
+        },
+        {
+          "send": {"version": "1.0", "deleteSurface": {"surfaceId": "a"}},
+          "shows": {"b": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Three", "on_press": true}]}]},
+          "offers": {"b": [{"id": "go", "kind": "action", "label": "Three"}]}
+        },
+        {
+          "do": {"on": "b", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "b", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"word": "Three"}}}}]
+        }
+      ]
+    },
+    {
+      "name": "one_that_is_there_and_one_that_isnt",
+      "why": "Making one twice, and changing one that isn't there, are faults of the agent. Nothing changes.",
+      "decided": [157],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {"surfaceId": "main", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json", "components": [{"id": "root", "component": "Page", "children": []}]}
+          },
+          "shows": {"main": [{"component": "page", "children": []}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["x"]}, {"id": "x", "component": "Text", "text": "New"}]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INTEGRITY_ERROR", "surfaceId": "main", "message": "There is a surface main already."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "other", "components": [{"id": "root", "component": "Page", "children": []}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INTEGRITY_ERROR", "surfaceId": "other", "message": "There is no surface other."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "other", "path": "/a", "value": 1}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INTEGRITY_ERROR", "surfaceId": "other", "message": "There is no surface other."}}}]
+        },
+        {"send": {"version": "1.0", "deleteSurface": {"surfaceId": "main"}}, "shows": {}, "offers": {}},
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Page", "children": []}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INTEGRITY_ERROR", "surfaceId": "main", "message": "There is no surface main."}}}]
+        }
+      ]
+    },
+    {
+      "name": "a_root_that_is_no_page",
+      "why": "A page is put around what doesn't fill the screen itself. Several below each other are the page's own.",
+      "decided": [159],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Card", "title": "Heat", "children": ["now"]}, {"id": "now", "component": "Stat", "label": "Now", "value": "21"}]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "root", "title": "Heat", "children": [{"component": "stat", "label": "Now", "value": "21"}]}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "List", "title": "Songs", "items": [{"label": "Intro"}, {"label": "Harbour"}]}]}},
+          "shows": {"main": [{"component": "list", "id": "root", "title": "Songs", "items": [{"label": "Intro"}, {"label": "Harbour"}]}]},
+          "offers": {"main": [{"id": "root", "kind": "list", "label": "Songs", "items": ["intro", "harbour"], "focused": 0}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Dialog", "title": "Really?", "buttons": [{"label": "Yes", "onPress": {"event": {"name": "yes"}}}]}]}
+          },
+          "another_key": ["main"],
+          "shows": {"main": [{"component": "dialog", "id": "root", "title": "Really?", "buttons": [{"label": "Yes", "on_press": true}], "on_closed": true}]},
+          "offers": {"main": [{"id": "yes", "kind": "action", "label": "Yes"}, {"id": "back", "kind": "action", "label": "Back"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_root_that_becomes_another",
+      "why": "The surface stays the one that it is, on the same stage and with the same key, whatever its root becomes: a page, one component that fills the screen, or one with a page around it.",
+      "decided": [155, 157],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["a"]}, {"id": "a", "component": "Button", "label": "One"}]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "a", "label": "One"}]}]},
+          "offers": {"main": [{"id": "a", "kind": "action", "label": "One"}]}
+        },
+        {"do": {"on": "main", "remember_key": "before"}},
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Dial", "label": "Heat", "value": 20}]}},
+          "shows": {"main": [{"component": "dial", "id": "root", "label": "Heat", "value": 20, "on_change": true}]},
+          "offers": {"main": [{"id": "root", "kind": "range", "label": "Heat", "value": 20, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "root", "component": "Slider", "label": "Heat", "value": 20}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "slider", "id": "root", "label": "Heat", "value": 20, "on_change": true}]}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "root", "op": "set", "value": 30, "key": "before"}},
+          "gives": "done",
+          "shows": {"main": [{"component": "page", "children": [{"component": "slider", "id": "root", "label": "Heat", "value": 30, "on_change": true}]}]},
+          "offers": {"main": [{"id": "root", "kind": "range", "label": "Heat", "value": 30, "min": 0, "max": 100}]}
+        }
+      ]
+    }
+  ]
+}

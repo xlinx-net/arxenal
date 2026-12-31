@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "orchard",
+  "name": "Orchard",
+  "shape": "paper",
+  "font": {
+    "name": "Poppins"
+  },
+  "corners": {
+    "controls": 38,
+    "cards": 16
+  },
+  "light": {
+    "page": "#FAF7F2",
+    "card": "#FFFFFF",
+    "raised": "#EEE7DD",
+    "text": "#26201A",
+    "accent": "#852E6D",
+    "muted": "#695E4F",
+    "line": "#695E4F",
+    "focus": "#852E6D"
+  }
+}

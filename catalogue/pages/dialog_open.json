@@ -1,0 +1,92 @@
+{
+  "name": "dialog_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "dialog",
+      "title": "Delete it?",
+      "text": "It is gone from everywhere.",
+      "icon": "trash",
+      "tone": "danger",
+      "buttons": [
+        {
+          "label": "Keep"
+        },
+        {
+          "label": "Delete",
+          "tone": "danger",
+          "on_press": true
+        }
+      ],
+      "on_closed": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 19,
+    "title": "Dialog",
+    "source": {
+      "kind": "app",
+      "id": "dialog_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "dialog",
+        "key": "dialog#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "keep",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Keep",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "delete",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Delete",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "keep/1",
+    "held": false,
+    "stops": [
+      "keep/1",
+      "delete/1"
+    ]
+  }
+}

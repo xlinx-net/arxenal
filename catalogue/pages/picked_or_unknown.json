@@ -1,0 +1,451 @@
+{
+  "name": "picked_or_unknown",
+  "options": [
+    {
+      "component": "page",
+      "title": "Boat",
+      "children": [
+        {
+          "component": "color_well",
+          "label": "Hull",
+          "value": null,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "date_picker",
+          "label": "Built",
+          "value": null,
+          "first": "1990-01-01",
+          "last": "1999-12-31",
+          "on_change": true
+        },
+        {
+          "component": "calendar",
+          "label": "Checked",
+          "date": null,
+          "today": "2027-02-05",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 19,
+    "title": "Boat",
+    "source": {
+      "kind": "app",
+      "id": "picked_or_unknown"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "hull",
+        "kind": "action",
+        "context": "main",
+        "label": "Hull: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "built",
+        "kind": "action",
+        "context": "main",
+        "label": "Built: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "built-day",
+        "kind": "choice",
+        "context": "main",
+        "label": "Built, day",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            },
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "8",
+              "label": "8"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": "10",
+              "label": "10"
+            },
+            {
+              "id": "11",
+              "label": "11"
+            },
+            {
+              "id": "12",
+              "label": "12"
+            },
+            {
+              "id": "13",
+              "label": "13"
+            },
+            {
+              "id": "14",
+              "label": "14"
+            },
+            {
+              "id": "15",
+              "label": "15"
+            },
+            {
+              "id": "16",
+              "label": "16"
+            },
+            {
+              "id": "17",
+              "label": "17"
+            },
+            {
+              "id": "18",
+              "label": "18"
+            },
+            {
+              "id": "19",
+              "label": "19"
+            },
+            {
+              "id": "20",
+              "label": "20"
+            },
+            {
+              "id": "21",
+              "label": "21"
+            },
+            {
+              "id": "22",
+              "label": "22"
+            },
+            {
+              "id": "23",
+              "label": "23"
+            },
+            {
+              "id": "24",
+              "label": "24"
+            },
+            {
+              "id": "25",
+              "label": "25"
+            },
+            {
+              "id": "26",
+              "label": "26"
+            },
+            {
+              "id": "27",
+              "label": "27"
+            },
+            {
+              "id": "28",
+              "label": "28"
+            },
+            {
+              "id": "29",
+              "label": "29"
+            },
+            {
+              "id": "30",
+              "label": "30"
+            },
+            {
+              "id": "31",
+              "label": "31"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "built-month",
+        "kind": "choice",
+        "context": "main",
+        "label": "Built, month",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "January"
+            },
+            {
+              "id": "2",
+              "label": "February"
+            },
+            {
+              "id": "3",
+              "label": "March"
+            },
+            {
+              "id": "4",
+              "label": "April"
+            },
+            {
+              "id": "5",
+              "label": "May"
+            },
+            {
+              "id": "6",
+              "label": "June"
+            },
+            {
+              "id": "7",
+              "label": "July"
+            },
+            {
+              "id": "8",
+              "label": "August"
+            },
+            {
+              "id": "9",
+              "label": "September"
+            },
+            {
+              "id": "10",
+              "label": "October"
+            },
+            {
+              "id": "11",
+              "label": "November"
+            },
+            {
+              "id": "12",
+              "label": "December"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "built-year",
+        "kind": "choice",
+        "context": "main",
+        "label": "Built, year",
+        "state": {
+          "options": [
+            {
+              "id": "1990",
+              "label": "1990"
+            },
+            {
+              "id": "1991",
+              "label": "1991"
+            },
+            {
+              "id": "1992",
+              "label": "1992"
+            },
+            {
+              "id": "1993",
+              "label": "1993"
+            },
+            {
+              "id": "1994",
+              "label": "1994"
+            },
+            {
+              "id": "1995",
+              "label": "1995"
+            },
+            {
+              "id": "1996",
+              "label": "1996"
+            },
+            {
+              "id": "1997",
+              "label": "1997"
+            },
+            {
+              "id": "1998",
+              "label": "1998"
+            },
+            {
+              "id": "1999",
+              "label": "1999"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "checked",
+        "kind": "list",
+        "context": "main",
+        "label": "Checked: not known",
+        "state": {
+          "items": [
+            {
+              "id": "2027-02-01",
+              "label": "1 February"
+            },
+            {
+              "id": "2027-02-02",
+              "label": "2 February"
+            },
+            {
+              "id": "2027-02-03",
+              "label": "3 February"
+            },
+            {
+              "id": "2027-02-04",
+              "label": "4 February"
+            },
+            {
+              "id": "2027-02-05",
+              "label": "5 February"
+            },
+            {
+              "id": "2027-02-06",
+              "label": "6 February"
+            },
+            {
+              "id": "2027-02-07",
+              "label": "7 February"
+            },
+            {
+              "id": "2027-02-08",
+              "label": "8 February"
+            },
+            {
+              "id": "2027-02-09",
+              "label": "9 February"
+            },
+            {
+              "id": "2027-02-10",
+              "label": "10 February"
+            },
+            {
+              "id": "2027-02-11",
+              "label": "11 February"
+            },
+            {
+              "id": "2027-02-12",
+              "label": "12 February"
+            },
+            {
+              "id": "2027-02-13",
+              "label": "13 February"
+            },
+            {
+              "id": "2027-02-14",
+              "label": "14 February"
+            },
+            {
+              "id": "2027-02-15",
+              "label": "15 February"
+            },
+            {
+              "id": "2027-02-16",
+              "label": "16 February"
+            },
+            {
+              "id": "2027-02-17",
+              "label": "17 February"
+            },
+            {
+              "id": "2027-02-18",
+              "label": "18 February"
+            },
+            {
+              "id": "2027-02-19",
+              "label": "19 February"
+            },
+            {
+              "id": "2027-02-20",
+              "label": "20 February"
+            },
+            {
+              "id": "2027-02-21",
+              "label": "21 February"
+            },
+            {
+              "id": "2027-02-22",
+              "label": "22 February"
+            },
+            {
+              "id": "2027-02-23",
+              "label": "23 February"
+            },
+            {
+              "id": "2027-02-24",
+              "label": "24 February"
+            },
+            {
+              "id": "2027-02-25",
+              "label": "25 February"
+            },
+            {
+              "id": "2027-02-26",
+              "label": "26 February"
+            },
+            {
+              "id": "2027-02-27",
+              "label": "27 February"
+            },
+            {
+              "id": "2027-02-28",
+              "label": "28 February"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 28,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "hull/1",
+      "hull/2",
+      "built-day/1",
+      "built-month/1",
+      "built-year/1",
+      "checked/1"
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "component": "color_well",
+  "valid": [
+    "#fa0",
+    "123456"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "red",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#fa08",
+      "why": "no_alpha_here"
+    }
+  ],
+  "shown": [
+    {
+      "value": "#FA0",
+      "shows": "#ffaa00"
+    }
+  ],
+  "dial": [
+    {
+      "start": "#ff0000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#ff1100"
+    },
+    {
+      "start": "#ff0000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -10
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -5
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#e63a2e"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "alpha": true
+      },
+      "valid": [
+        "#fa0",
+        "#fa08"
+      ],
+      "invalid": [
+        {
+          "value": "#12345",
+          "why": "not_a_color"
+        }
+      ],
+      "shown": [
+        {
+          "value": "#fa0",
+          "shows": "#ffaa00ff"
+        }
+      ],
+      "dial": [
+        {
+          "start": "#ff0000",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -25
+            }
+          ],
+          "value": "#ff000080"
+        }
+      ]
+    }
+  ]
+}

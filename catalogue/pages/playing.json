@@ -1,0 +1,1027 @@
+{
+  "name": "playing",
+  "options": [
+    {
+      "component": "page",
+      "title": "Playing",
+      "children": [
+        {
+          "component": "keys",
+          "label": "Keys",
+          "to": 59,
+          "octave": 1,
+          "held": [
+            60,
+            64
+          ],
+          "highlight": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            11
+          ],
+          "names": "all",
+          "middle_c": "c4",
+          "on_note": true,
+          "on_octave": true
+        },
+        {
+          "component": "keys",
+          "from": 60,
+          "to": 64,
+          "least_octave": 0,
+          "most_octave": 0,
+          "velocity": 90,
+          "by_place": true,
+          "flats": true,
+          "on_note": true
+        },
+        {
+          "component": "step_sequencer",
+          "label": "Beat",
+          "rows": [
+            {
+              "label": "Kick"
+            },
+            {
+              "label": "Hat"
+            }
+          ],
+          "steps": 4,
+          "length": 3,
+          "on": [
+            {
+              "row": "kick"
+            },
+            {
+              "row": "hat",
+              "step": 2,
+              "on": false,
+              "amount": 0.4
+            },
+            {
+              "row": "hat",
+              "step": 3,
+              "amount": 0.6
+            }
+          ],
+          "amounts": true,
+          "playhead": 2,
+          "on_change": true,
+          "on_amount": true,
+          "on_length": true
+        },
+        {
+          "component": "step_sequencer",
+          "id": "clap",
+          "steps": 8,
+          "on": [
+            {
+              "step": 5
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "piano_roll",
+          "label": "Bass",
+          "notes": [
+            {
+              "note": 48,
+              "at": 0,
+              "length": 1
+            },
+            {
+              "note": 55,
+              "at": 1.5,
+              "length": 0.5,
+              "velocity": 60
+            }
+          ],
+          "length": 4,
+          "highlight": [
+            0,
+            7
+          ],
+          "playhead": 1.2,
+          "on_change": true
+        },
+        {
+          "component": "piano_roll",
+          "on_change": true
+        },
+        {
+          "component": "clip_grid",
+          "label": "Set",
+          "tracks": [
+            {
+              "label": "Drums"
+            },
+            {
+              "label": "Bass"
+            }
+          ],
+          "scenes": [
+            {
+              "label": "Intro"
+            },
+            {
+              "label": "Drop"
+            }
+          ],
+          "clips": [
+            {
+              "track": "drums",
+              "scene": "intro",
+              "name": "Break",
+              "state": "playing"
+            },
+            {
+              "track": "bass",
+              "scene": "intro",
+              "state": "queued",
+              "color": "#FFC93C"
+            },
+            {
+              "track": "drums",
+              "scene": "drop"
+            }
+          ],
+          "can_record": true,
+          "on_clip": true,
+          "on_scene": true,
+          "on_stop": true
+        },
+        {
+          "component": "clip_grid",
+          "id": "small",
+          "tracks": [
+            {
+              "label": "One"
+            }
+          ],
+          "scenes": [
+            {
+              "label": "A"
+            }
+          ]
+        },
+        {
+          "component": "scale_chooser",
+          "label": "Scale",
+          "root": 2,
+          "mode": "dorian",
+          "on_change": true,
+          "now": "D minor"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 25,
+    "title": "Playing",
+    "source": {
+      "kind": "app",
+      "id": "playing"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "keys-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Keys, octave",
+        "state": {
+          "value": 1,
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "default": 0,
+          "says": "C4 - B4"
+        }
+      },
+      {
+        "id": "beat-kick-1",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Kick 1",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "beat-kick-1-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Kick 1, amount",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-kick-2",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Kick 2",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-kick-2-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Kick 2, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-kick-3",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Kick 3",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-kick-3-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Kick 3, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-kick-4",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Kick 4",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-kick-4-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Kick 4, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-hat-1",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Hat 1",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-hat-1-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Hat 1, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-hat-2",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Hat 2",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-hat-2-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Hat 2, amount",
+        "state": {
+          "value": 0.4,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-hat-3",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Hat 3",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "beat-hat-3-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Hat 3, amount",
+        "state": {
+          "value": 0.6,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-hat-4",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Hat 4",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beat-hat-4-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Hat 4, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "beat-length",
+        "kind": "range",
+        "context": "main",
+        "label": "Beat, length",
+        "state": {
+          "value": 3,
+          "min": 1,
+          "max": 4,
+          "step": 1
+        }
+      },
+      {
+        "id": "clap-1",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 1",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-2",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 2",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-3",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 3",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-4",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 4",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-5",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 5",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "clap-6",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 6",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-7",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 7",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "clap-8",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Step 8",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "bass",
+        "kind": "list",
+        "context": "main",
+        "label": "Bass",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      },
+      {
+        "id": "bass-note-1-at",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, beat",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 3.75,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-note-1-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, note",
+        "state": {
+          "value": 48,
+          "min": 48,
+          "max": 72,
+          "step": 1,
+          "says": "C2"
+        }
+      },
+      {
+        "id": "bass-note-1-length",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, length",
+        "state": {
+          "value": 1,
+          "min": 0.25,
+          "max": 4,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-note-2-at",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, G2, beat 2.50, 0.50 long, beat",
+        "state": {
+          "value": 1.5,
+          "min": 0,
+          "max": 3.75,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-note-2-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, G2, beat 2.50, 0.50 long, note",
+        "state": {
+          "value": 55,
+          "min": 48,
+          "max": 72,
+          "step": 1,
+          "says": "G2"
+        }
+      },
+      {
+        "id": "bass-note-2-length",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, G2, beat 2.50, 0.50 long, length",
+        "state": {
+          "value": 0.5,
+          "min": 0.25,
+          "max": 2.5,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Bass, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "bass-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Bass, remove",
+        "choose_from": "bass",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "roll",
+        "kind": "list",
+        "context": "main",
+        "label": "Notes",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 0,
+          "more": false
+        }
+      },
+      {
+        "id": "roll-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Notes, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "roll-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Notes, remove",
+        "choose_from": "roll",
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "id": "set-drums-intro",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, Intro: Break, playing",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "set-bass-intro",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Bass, Intro: waiting to play",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "set-scene-intro",
+        "kind": "action",
+        "context": "main",
+        "label": "Play Intro",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "set-drums-drop",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, Drop: stopped",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "set-bass-drop",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Bass, Drop: empty",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "set-scene-drop",
+        "kind": "action",
+        "context": "main",
+        "label": "Play Drop",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "set-stop-drums",
+        "kind": "action",
+        "context": "main",
+        "label": "Stop Drums",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "set-stop-bass",
+        "kind": "action",
+        "context": "main",
+        "label": "Stop Bass",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "scale",
+        "kind": "action",
+        "context": "main",
+        "label": "Scale: D dorian",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "scale-root",
+        "kind": "choice",
+        "context": "main",
+        "label": "Scale, root",
+        "state": {
+          "options": [
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "c-sharp",
+              "label": "C#"
+            },
+            {
+              "id": "d",
+              "label": "D"
+            },
+            {
+              "id": "d-sharp",
+              "label": "D#"
+            },
+            {
+              "id": "e",
+              "label": "E"
+            },
+            {
+              "id": "f",
+              "label": "F"
+            },
+            {
+              "id": "f-sharp",
+              "label": "F#"
+            },
+            {
+              "id": "g",
+              "label": "G"
+            },
+            {
+              "id": "g-sharp",
+              "label": "G#"
+            },
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "a-sharp",
+              "label": "A#"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            }
+          ],
+          "selected": "d"
+        }
+      },
+      {
+        "id": "scale-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Scale, mode",
+        "state": {
+          "options": [
+            {
+              "id": "major",
+              "label": "Major"
+            },
+            {
+              "id": "minor",
+              "label": "Minor"
+            },
+            {
+              "id": "dorian",
+              "label": "Dorian"
+            },
+            {
+              "id": "phrygian",
+              "label": "Phrygian"
+            },
+            {
+              "id": "lydian",
+              "label": "Lydian"
+            },
+            {
+              "id": "mixolydian",
+              "label": "Mixolydian"
+            },
+            {
+              "id": "locrian",
+              "label": "Locrian"
+            },
+            {
+              "id": "harmonic-minor",
+              "label": "Harmonic minor"
+            },
+            {
+              "id": "melodic-minor",
+              "label": "Melodic minor"
+            },
+            {
+              "id": "major-pentatonic",
+              "label": "Major pentatonic"
+            },
+            {
+              "id": "minor-pentatonic",
+              "label": "Minor pentatonic"
+            },
+            {
+              "id": "blues",
+              "label": "Blues"
+            },
+            {
+              "id": "whole-tone",
+              "label": "Whole tone"
+            },
+            {
+              "id": "chromatic",
+              "label": "Chromatic"
+            }
+          ],
+          "selected": "dorian"
+        }
+      }
+    ]
+  },
+  "more": {
+    "keys-octave": {
+      "together": "keys"
+    },
+    "beat-kick-1": {
+      "together": "beat"
+    },
+    "beat-kick-1-amount": {
+      "together": "beat"
+    },
+    "beat-kick-2": {
+      "together": "beat"
+    },
+    "beat-kick-2-amount": {
+      "together": "beat"
+    },
+    "beat-kick-3": {
+      "together": "beat"
+    },
+    "beat-kick-3-amount": {
+      "together": "beat"
+    },
+    "beat-kick-4": {
+      "together": "beat"
+    },
+    "beat-kick-4-amount": {
+      "together": "beat"
+    },
+    "beat-hat-1": {
+      "together": "beat"
+    },
+    "beat-hat-1-amount": {
+      "together": "beat"
+    },
+    "beat-hat-2": {
+      "together": "beat"
+    },
+    "beat-hat-2-amount": {
+      "together": "beat"
+    },
+    "beat-hat-3": {
+      "together": "beat"
+    },
+    "beat-hat-3-amount": {
+      "together": "beat"
+    },
+    "beat-hat-4": {
+      "together": "beat"
+    },
+    "beat-hat-4-amount": {
+      "together": "beat"
+    },
+    "beat-length": {
+      "together": "beat"
+    },
+    "clap-1": {
+      "together": "clap"
+    },
+    "clap-2": {
+      "together": "clap"
+    },
+    "clap-3": {
+      "together": "clap"
+    },
+    "clap-4": {
+      "together": "clap"
+    },
+    "clap-5": {
+      "together": "clap"
+    },
+    "clap-6": {
+      "together": "clap"
+    },
+    "clap-7": {
+      "together": "clap"
+    },
+    "clap-8": {
+      "together": "clap"
+    },
+    "bass": {
+      "together": "bass"
+    },
+    "bass-note-1-at": {
+      "together": "bass"
+    },
+    "bass-note-1-pitch": {
+      "together": "bass"
+    },
+    "bass-note-1-length": {
+      "together": "bass"
+    },
+    "bass-note-2-at": {
+      "together": "bass"
+    },
+    "bass-note-2-pitch": {
+      "together": "bass"
+    },
+    "bass-note-2-length": {
+      "together": "bass"
+    },
+    "bass-add": {
+      "together": "bass"
+    },
+    "bass-remove": {
+      "together": "bass"
+    },
+    "roll": {
+      "together": "roll"
+    },
+    "roll-add": {
+      "together": "roll"
+    },
+    "roll-remove": {
+      "together": "roll"
+    },
+    "set-drums-intro": {
+      "together": "set"
+    },
+    "set-bass-intro": {
+      "together": "set"
+    },
+    "set-scene-intro": {
+      "together": "set"
+    },
+    "set-drums-drop": {
+      "together": "set"
+    },
+    "set-bass-drop": {
+      "together": "set"
+    },
+    "set-scene-drop": {
+      "together": "set"
+    },
+    "set-stop-drums": {
+      "together": "set"
+    },
+    "set-stop-bass": {
+      "together": "set"
+    },
+    "scale": {
+      "now": "D minor",
+      "together": "scale"
+    },
+    "scale-root": {
+      "together": "scale"
+    },
+    "scale-mode": {
+      "together": "scale"
+    }
+  },
+  "reads": {
+    "bass": "Bass: C2, beat 1.00, 1.00 long. G2, beat 2.50, 0.50 long",
+    "beat": "Beat: Kick 1, Hat 3",
+    "clap": "Steps: 5",
+    "keys": "Keys: C4 - B4, held C4, E4",
+    "keys-2": "Keys: C3 - E3",
+    "roll": "Notes: Nothing yet",
+    "scale": "Scale: D Dorian, D, E, F, G, A, B, C",
+    "set": "Set: Drums, Intro: Break, playing, Bass, Intro: waiting to play",
+    "small": "Clips: nothing plays"
+  },
+  "dial": {
+    "stops": [
+      "keys/1",
+      "keys/2",
+      "keys/3",
+      "keys/4",
+      "keys/5",
+      "keys/6",
+      "keys/7",
+      "keys/8",
+      "keys/9",
+      "keys/10",
+      "keys/11",
+      "keys/12",
+      "keys/13",
+      "keys-2/1",
+      "keys-2/2",
+      "keys-2/3",
+      "keys-2/4",
+      "keys-2/5",
+      "beat/1",
+      "beat/2",
+      "beat/3",
+      "beat/4",
+      "beat/5",
+      "beat/6",
+      "beat/7",
+      "beat/8",
+      "beat/9",
+      "clap/1",
+      "clap/2",
+      "clap/3",
+      "clap/4",
+      "clap/5",
+      "clap/6",
+      "clap/7",
+      "clap/8",
+      "bass/1",
+      "bass/2",
+      "bass/3",
+      "roll/1",
+      "set/1",
+      "set/2",
+      "set/3",
+      "set/4",
+      "set/5",
+      "set/6",
+      "set/7",
+      "set/8",
+      "small/1",
+      "scale-root/1",
+      "scale-mode/1"
+    ]
+  }
+}

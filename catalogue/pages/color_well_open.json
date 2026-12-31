@@ -1,0 +1,127 @@
+{
+  "name": "color_well_open",
+  "options": [
+    {
+      "component": "page",
+      "children": [
+        {
+          "component": "color_well",
+          "label": "Glow",
+          "value": "#ffc93ccc",
+          "alpha": true,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operate": {
+        "id": "glow",
+        "op": "invoke"
+      },
+      "gives": "done"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 16,
+    "title": "Colours",
+    "source": {
+      "kind": "app",
+      "id": "color_well_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "glow-sheet",
+        "key": "glow-sheet#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "glow-picker-hue",
+        "kind": "range",
+        "context": "glow-sheet",
+        "label": "Hue",
+        "state": {
+          "value": 43,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "glow-picker-saturation",
+        "kind": "range",
+        "context": "glow-sheet",
+        "label": "Saturation",
+        "state": {
+          "value": 76,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "glow-picker-value",
+        "kind": "range",
+        "context": "glow-sheet",
+        "label": "Value",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "glow-picker-alpha",
+        "kind": "range",
+        "context": "glow-sheet",
+        "label": "Alpha",
+        "state": {
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "glow-done",
+        "kind": "action",
+        "context": "glow-sheet",
+        "label": "Done",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "glow-sheet",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "glow-picker/1",
+    "held": true,
+    "stops": [
+      "glow-picker/1",
+      "glow-done/1"
+    ]
+  }
+}

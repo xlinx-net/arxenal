@@ -1,0 +1,129 @@
+{
+  "name": "gradient_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Sky",
+      "children": [
+        {
+          "component": "gradient_field",
+          "label": "Evening",
+          "value": "#17181e 0%, #ff6f73 62.5%, #ffc93c 100%",
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "gradient_field",
+          "value": "#3d9bffff, #3d9bff00",
+          "alpha": true,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operate": {
+        "id": "evening-color-2-is",
+        "op": "invoke"
+      },
+      "gives": "done"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 21,
+    "title": "Sky",
+    "source": {
+      "kind": "app",
+      "id": "gradient_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "evening-sheet",
+        "key": "evening-sheet#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "evening-picker-hue",
+        "kind": "range",
+        "context": "evening-sheet",
+        "label": "Hue",
+        "state": {
+          "value": 358,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "evening-picker-saturation",
+        "kind": "range",
+        "context": "evening-sheet",
+        "label": "Saturation",
+        "state": {
+          "value": 56,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "evening-picker-value",
+        "kind": "range",
+        "context": "evening-sheet",
+        "label": "Value",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "evening-take-away",
+        "kind": "action",
+        "context": "evening-sheet",
+        "label": "Remove",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-done",
+        "kind": "action",
+        "context": "evening-sheet",
+        "label": "Done",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "evening-sheet",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "evening-picker/1",
+      "evening-take-away/1",
+      "evening-done/1"
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "name": "gradients",
+  "options": [
+    {
+      "component": "page",
+      "title": "Sky",
+      "children": [
+        {
+          "component": "gradient_field",
+          "label": "Evening",
+          "value": "#17181e 0%, #ff6f73 62.5%, #ffc93c 100%",
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "gradient_field",
+          "value": "#3d9bffff, #3d9bff00",
+          "alpha": true,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 7,
+    "title": "Sky",
+    "source": {
+      "kind": "app",
+      "id": "gradients"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "evening",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening: #17181e 0%, #ff6f73 62.5%, #ffc93c 100%",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-color-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Evening, place of #17181e",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 62.5,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "evening-color-1-is",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening, #17181e",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-color-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Evening, place of #ff6f73",
+        "state": {
+          "value": 62.5,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "evening-color-2-is",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening, #ff6f73",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-color-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Evening, place of #ffc93c",
+        "state": {
+          "value": 100,
+          "min": 62.5,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "evening-color-3-is",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening, #ffc93c",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Evening, remove",
+        "choose_from": "evening-colors",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "evening-colors",
+        "kind": "list",
+        "context": "main",
+        "label": "Evening, colors",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "gradient",
+        "kind": "action",
+        "context": "main",
+        "label": "Gradient: #3d9bffff 0%, #3d9bff00 100%",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gradient-color-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Gradient, place of #3d9bffff",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "gradient-color-1-is",
+        "kind": "action",
+        "context": "main",
+        "label": "Gradient, #3d9bffff",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gradient-color-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Gradient, place of #3d9bff00",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "gradient-color-2-is",
+        "kind": "action",
+        "context": "main",
+        "label": "Gradient, #3d9bff00",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gradient-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Gradient, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gradient-colors",
+        "kind": "list",
+        "context": "main",
+        "label": "Gradient, colors",
+        "state": {
+          "items": [
+            {
+              "id": "color-1",
+              "label": "#3d9bffff 0%"
+            },
+            {
+              "id": "color-2",
+              "label": "#3d9bff00 100%"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "evening": {
+      "changed": true
+    }
+  },
+  "dial": {
+    "stops": [
+      "evening/1",
+      "evening/2",
+      "evening/3",
+      "evening/4",
+      "gradient/1",
+      "gradient/2",
+      "gradient/3"
+    ]
+  }
+}

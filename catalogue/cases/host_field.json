@@ -1,0 +1,423 @@
+{
+  "component": "host_field",
+  "valid": [
+    "localhost",
+    "nas.home.arpa",
+    "NAS",
+    "a",
+    "3com.com",
+    "a-b.c",
+    "1.2.3.4x",
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de",
+    "10.0.0.25",
+    "fe80::1",
+    "::"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": ".",
+      "why": "not_a_host"
+    },
+    {
+      "value": "nas.",
+      "why": "not_a_host"
+    },
+    {
+      "value": ".nas",
+      "why": "not_a_host"
+    },
+    {
+      "value": "a..b",
+      "why": "not_a_host"
+    },
+    {
+      "value": "-a",
+      "why": "not_a_host"
+    },
+    {
+      "value": "a-",
+      "why": "not_a_host"
+    },
+    {
+      "value": "a_b",
+      "why": "not_a_host"
+    },
+    {
+      "value": "a b",
+      "why": "not_a_host"
+    },
+    {
+      "value": "10.0.0.256",
+      "why": "not_a_host"
+    },
+    {
+      "value": "10.0.0",
+      "why": "not_a_host"
+    },
+    {
+      "value": "123",
+      "why": "not_a_host"
+    },
+    {
+      "value": "a.123",
+      "why": "not_a_host"
+    },
+    {
+      "value": "::g",
+      "why": "not_a_host"
+    },
+    {
+      "value": "büro",
+      "why": "not_a_host"
+    },
+    {
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "why": "not_a_host"
+    },
+    {
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "why": "not_a_host"
+    }
+  ],
+  "shown": [
+    {
+      "value": "NAS.Home",
+      "shows": "nas.home"
+    },
+    {
+      "value": "FE80::1",
+      "shows": "fe80::1"
+    }
+  ],
+  "dial": [
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "oas"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -13
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "a:s"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "nasa"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "nas:"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -19
+        }
+      ],
+      "value": "na"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 21
+        }
+      ],
+      "value": "na"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 26
+        }
+      ],
+      "value": "aas"
+    },
+    {
+      "start": "nas",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "nas"
+    }
+  ],
+  "typing": [
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "paste": " NAS.home\n"
+        }
+      ],
+      "value": "nas.home",
+      "on": 8
+    },
+    {
+      "start": "nas",
+      "at": 3,
+      "keys": [
+        {
+          "paste": ".home"
+        }
+      ],
+      "value": "nas.home",
+      "on": 8
+    },
+    {
+      "start": "nas",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "http://nas"
+        }
+      ],
+      "value": "nas",
+      "on": 0,
+      "why": "not_a_host"
+    },
+    {
+      "start": "nas",
+      "at": 3,
+      "keys": [
+        {
+          "paste": "."
+        }
+      ],
+      "value": "nas",
+      "on": 3,
+      "why": "not_a_host"
+    },
+    {
+      "start": "nas",
+      "at": 1,
+      "keys": [
+        {
+          "paste": " "
+        }
+      ],
+      "value": "nas",
+      "on": 1
+    }
+  ],
+  "holds": [
+    {
+      "before": "nas",
+      "value": "a..B",
+      "has": "a..b",
+      "why": "not_a_host"
+    },
+    {
+      "before": "nas",
+      "value": "10.0.0.256",
+      "has": "10.0.0.256",
+      "why": "not_a_host"
+    },
+    {
+      "before": "nas",
+      "value": "",
+      "has": "",
+      "why": "required"
+    },
+    {
+      "before": "nas",
+      "value": "a\nb",
+      "has": "",
+      "why": "required"
+    }
+  ],
+  "asides": [
+    {
+      "value": "nas",
+      "words": "Name"
+    },
+    {
+      "value": "10.0.0.7",
+      "words": "IPv4"
+    },
+    {
+      "value": "::1",
+      "words": "IPv6"
+    },
+    {
+      "value": "nas.",
+      "words": "Not a host"
+    },
+    {
+      "value": "",
+      "words": "Required"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "allow_empty": true
+      },
+      "valid": [
+        "",
+        "a"
+      ],
+      "invalid": [
+        {
+          "value": " ",
+          "why": "not_a_host"
+        }
+      ],
+      "shown": [
+        {
+          "value": "",
+          "shows": ""
+        }
+      ],
+      "dial": [
+        {
+          "start": "",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 8
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 9
+            }
+          ],
+          "value": "hi"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "localhost",
+      "kind": "name"
+    },
+    {
+      "value": "nas.home.arpa",
+      "kind": "name"
+    },
+    {
+      "value": "NAS",
+      "kind": "name"
+    },
+    {
+      "value": "a",
+      "kind": "name"
+    },
+    {
+      "value": "3com.com",
+      "kind": "name"
+    },
+    {
+      "value": "a-b.c",
+      "kind": "name"
+    },
+    {
+      "value": "1.2.3.4x",
+      "kind": "name"
+    },
+    {
+      "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.de",
+      "kind": "name"
+    },
+    {
+      "value": "10.0.0.25",
+      "kind": "v4"
+    },
+    {
+      "value": "fe80::1",
+      "kind": "v6"
+    },
+    {
+      "value": "::",
+      "kind": "v6"
+    }
+  ]
+}

@@ -1,0 +1,7360 @@
+{
+  "about": "arx::none",
+  "fields": [
+    {
+      "component": "text_field",
+      "options": {
+        "value": "Ada"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Text: a"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Text: b"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Text: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Text: b"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Text: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Text: Ada"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Text: Ada"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: Ada"
+        },
+        {
+          "required": true,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Text: Ada"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Text: a"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Text: Ada"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Text: not known"
+        }
+      ]
+    },
+    {
+      "component": "secret_field",
+      "options": {
+        "value": "Ada"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 6,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Password: set"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        },
+        {
+          "required": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Password: set"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Password: set"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "",
+          "why": "required",
+          "told": [],
+          "heard": "Password: not set"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Password: not known"
+        }
+      ]
+    },
+    {
+      "component": "search_field",
+      "options": {
+        "value": "Ada"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "Ada",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Search: a"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Search: b"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Search: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Search: b"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: Ada"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Search: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "Ada"
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Search: Ada"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Search: Ada"
+        },
+        {
+          "allow_empty": false,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: Ada"
+        },
+        {
+          "required": true,
+          "start": "Ada",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "Ada",
+          "told": [],
+          "heard": "Search: Ada"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Search: a"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "Ada"
+            }
+          },
+          "has": "Ada",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Search: Ada"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Search: not known"
+        }
+      ]
+    },
+    {
+      "component": "code_field",
+      "options": {
+        "value": "4711",
+        "digits": 4
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "4711",
+          "places": 5,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "4711",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "4711",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "4711",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "turn": 1
+          },
+          "has": "",
+          "why": "incomplete",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Code: 0---"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "type": "5"
+          },
+          "has": "",
+          "why": "incomplete",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Code: 5---"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "4711"
+            }
+          },
+          "has": "4711",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: 4711"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": "4711"
+          },
+          "has": "4711",
+          "told": [],
+          "heard": "Code: 4711"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "5"
+          },
+          "has": "",
+          "why": "incomplete",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Code: 5---"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "4711"
+            }
+          },
+          "has": "4711",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: 4711"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Code: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "4711"
+          },
+          "has": "4711",
+          "told": [],
+          "heard": "Code: 4711"
+        },
+        {
+          "allow_empty": false,
+          "start": "4711",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "4711",
+          "told": [],
+          "heard": "Code: 4711"
+        },
+        {
+          "allow_empty": false,
+          "start": "4711",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "4711"
+            }
+          },
+          "has": "4711",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: 4711"
+        },
+        {
+          "required": true,
+          "start": "4711",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "4711",
+          "told": [],
+          "heard": "Code: 4711"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "turn": 1
+          },
+          "has": "",
+          "why": "incomplete",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Code: 0---"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "4711"
+            }
+          },
+          "has": "4711",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Code: 4711"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Code: not known"
+        }
+      ]
+    },
+    {
+      "component": "hex_field",
+      "options": {
+        "value": "c0de",
+        "bytes": 2
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "c0de",
+          "places": 3,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "c0de",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "c0de",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "c0de",
+          "places": 3,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "1000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Bytes: 1000"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "type": "a"
+          },
+          "has": "0a00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Bytes: 0a00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "c0de"
+            }
+          },
+          "has": "c0de",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": "c0de"
+          },
+          "has": "c0de",
+          "told": [],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "a"
+          },
+          "has": "0a00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Bytes: 0a00"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "c0de"
+            }
+          },
+          "has": "c0de",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Bytes: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "c0de"
+          },
+          "has": "c0de",
+          "told": [],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "allow_empty": false,
+          "start": "c0de",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "c0de",
+          "told": [],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "allow_empty": false,
+          "start": "c0de",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "c0de"
+            }
+          },
+          "has": "c0de",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "required": true,
+          "start": "c0de",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "c0de",
+          "told": [],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "1000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Bytes: 1000"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "c0de"
+            }
+          },
+          "has": "c0de",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Bytes: c0de"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Bytes: not known"
+        }
+      ]
+    },
+    {
+      "component": "color_field",
+      "options": {
+        "value": "#3d9bff"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "#3d9bff",
+          "places": 7,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "#3d9bff",
+          "places": 7,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "#3d9bff",
+          "places": 7,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "#3d9bff",
+          "places": 7,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "#100000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Color: #100000"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "type": "a"
+          },
+          "has": "#a00000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Color: #a00000"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "#3d9bff"
+            }
+          },
+          "has": "#3d9bff",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": "#3d9bff"
+          },
+          "has": "#3d9bff",
+          "told": [],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "a"
+          },
+          "has": "#a00000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Color: #a00000"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "#3d9bff"
+            }
+          },
+          "has": "#3d9bff",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Color: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "#3d9bff"
+          },
+          "has": "#3d9bff",
+          "told": [],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "allow_empty": false,
+          "start": "#3d9bff",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "#3d9bff",
+          "told": [],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "allow_empty": false,
+          "start": "#3d9bff",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "#3d9bff"
+            }
+          },
+          "has": "#3d9bff",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "required": true,
+          "start": "#3d9bff",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "#3d9bff",
+          "told": [],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "#100000",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Color: #100000"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "#3d9bff"
+            }
+          },
+          "has": "#3d9bff",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Color: #3d9bff"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Color: not known"
+        }
+      ]
+    },
+    {
+      "component": "date_field",
+      "options": {
+        "value": "2026-12-28",
+        "today": "2027-01-05"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "2026-12-28",
+          "places": 4,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-28",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-28",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-28",
+          "places": 4,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "turn": 1
+          },
+          "has": "2027-01-06",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Date: 2027-01-06"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "type": "7"
+          },
+          "has": "2027-01-07",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Date: 2027-01-07"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-28"
+            }
+          },
+          "has": "2026-12-28",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": "2026-12-28"
+          },
+          "has": "2026-12-28",
+          "told": [],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "2027-01-07",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Date: 2027-01-07"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-28"
+            }
+          },
+          "has": "2026-12-28",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Date: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "2026-12-28"
+          },
+          "has": "2026-12-28",
+          "told": [],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "allow_empty": false,
+          "start": "2026-12-28",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "2026-12-28",
+          "told": [],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "allow_empty": false,
+          "start": "2026-12-28",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-28"
+            }
+          },
+          "has": "2026-12-28",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "required": true,
+          "start": "2026-12-28",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "2026-12-28",
+          "told": [],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "turn": 1
+          },
+          "has": "2027-01-06",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Date: 2027-01-06"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-28"
+            }
+          },
+          "has": "2026-12-28",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Date: 2026-12-28"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Date: not known"
+        }
+      ]
+    },
+    {
+      "component": "date_range",
+      "options": {
+        "value": "2026-12-24/2026-12-31",
+        "today": "2027-01-05"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "2026-12-24/2026-12-31",
+          "places": 7,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-24/2026-12-31",
+          "places": 7,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-24/2026-12-31",
+          "places": 7,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "2026-12-24/2026-12-31",
+          "places": 7,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "2027-01-06/2027-01-05",
+          "why": "ends_before_it_begins",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Dates: 2027-01-06/2027-01-05"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "type": "7"
+          },
+          "has": "2027-01-07/2027-01-05",
+          "why": "ends_before_it_begins",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Dates: 2027-01-07/2027-01-05"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-24/2026-12-31"
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": "2026-12-24/2026-12-31"
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "2027-01-07/2027-01-05",
+          "why": "ends_before_it_begins",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Dates: 2027-01-07/2027-01-05"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-24/2026-12-31"
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Dates: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "2026-12-24/2026-12-31"
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "allow_empty": false,
+          "start": "2026-12-24/2026-12-31",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "allow_empty": false,
+          "start": "2026-12-24/2026-12-31",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-24/2026-12-31"
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "required": true,
+          "start": "2026-12-24/2026-12-31",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "2027-01-06/2027-01-05",
+          "why": "ends_before_it_begins",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Dates: 2027-01-06/2027-01-05"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "2026-12-24/2026-12-31"
+            }
+          },
+          "has": "2026-12-24/2026-12-31",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Dates: 2026-12-24/2026-12-31"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Dates: not known"
+        }
+      ]
+    },
+    {
+      "component": "time_field",
+      "options": {
+        "value": "06:45",
+        "first": "05:30"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "06:45",
+          "places": 3,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "06:45",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "06:45",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "06:45",
+          "places": 3,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "06:30",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Time: 06:30"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "07:30",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Time: 07:30"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "06:45"
+            }
+          },
+          "has": "06:45",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: 06:45"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": "06:45"
+          },
+          "has": "06:45",
+          "told": [],
+          "heard": "Time: 06:45"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "07:30",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Time: 07:30"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "06:45"
+            }
+          },
+          "has": "06:45",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: 06:45"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Time: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "06:45"
+          },
+          "has": "06:45",
+          "told": [],
+          "heard": "Time: 06:45"
+        },
+        {
+          "allow_empty": false,
+          "start": "06:45",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "06:45",
+          "told": [],
+          "heard": "Time: 06:45"
+        },
+        {
+          "allow_empty": false,
+          "start": "06:45",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "06:45"
+            }
+          },
+          "has": "06:45",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: 06:45"
+        },
+        {
+          "required": true,
+          "start": "06:45",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "06:45",
+          "told": [],
+          "heard": "Time: 06:45"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "06:30",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Time: 06:30"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "06:45"
+            }
+          },
+          "has": "06:45",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Time: 06:45"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Time: not known"
+        }
+      ]
+    },
+    {
+      "component": "duration_field",
+      "options": {
+        "value": 5400
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "5400",
+          "places": 4,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "5400",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "5400",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "5400",
+          "places": 4,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "turn": 1
+          },
+          "has": "3600",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Duration: 1:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "type": "7"
+          },
+          "has": "25200",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Duration: 7:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "5400"
+            }
+          },
+          "has": "5400",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": "5400"
+          },
+          "has": "5400",
+          "told": [],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "25200",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Duration: 7:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "5400"
+            }
+          },
+          "has": "5400",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Duration: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "5400"
+          },
+          "has": "5400",
+          "told": [],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "allow_empty": false,
+          "start": "5400",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "5400",
+          "told": [],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "allow_empty": false,
+          "start": "5400",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "5400"
+            }
+          },
+          "has": "5400",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "required": true,
+          "start": "5400",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "5400",
+          "told": [],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "turn": 1
+          },
+          "has": "3600",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Duration: 1:00:00"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "5400"
+            }
+          },
+          "has": "5400",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Duration: 1:30:00"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Duration: not known"
+        }
+      ]
+    },
+    {
+      "component": "ipv4_field",
+      "options": {
+        "value": "192.168.1.10"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "192.168.1.10",
+          "places": 5,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "192.168.1.10",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "192.168.1.10",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "192.168.1.10",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "turn": 1
+          },
+          "has": "1.0.0.0",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 1.0.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "type": "7"
+          },
+          "has": "7.0.0.0",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 7.0.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "192.168.1.10"
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": "192.168.1.10"
+          },
+          "has": "192.168.1.10",
+          "told": [],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "7.0.0.0",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 7.0.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "192.168.1.10"
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "192.168.1.10"
+          },
+          "has": "192.168.1.10",
+          "told": [],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "allow_empty": false,
+          "start": "192.168.1.10",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "allow_empty": false,
+          "start": "192.168.1.10",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "192.168.1.10"
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "required": true,
+          "start": "192.168.1.10",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "turn": 1
+          },
+          "has": "1.0.0.0",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 1.0.0.0"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "192.168.1.10"
+            }
+          },
+          "has": "192.168.1.10",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: 192.168.1.10"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        }
+      ]
+    },
+    {
+      "component": "ipv6_field",
+      "options": {
+        "value": "fe80::1"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "fe80::1",
+          "places": 9,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "fe80::1",
+          "places": 9,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "fe80::1",
+          "places": 9,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "fe80::1",
+          "places": 9,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "turn": 1
+          },
+          "has": "1000::",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 1000::"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "type": "a"
+          },
+          "has": "a::",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: a::"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "fe80::1"
+            }
+          },
+          "has": "fe80::1",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "is": "fe80::1"
+          },
+          "has": "fe80::1",
+          "told": [],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "a"
+          },
+          "has": "a::",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: a::"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "fe80::1"
+            }
+          },
+          "has": "fe80::1",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "fe80::1"
+          },
+          "has": "fe80::1",
+          "told": [],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "allow_empty": false,
+          "start": "fe80::1",
+          "places": 8,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "fe80::1",
+          "told": [],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "allow_empty": false,
+          "start": "fe80::1",
+          "places": 8,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "fe80::1"
+            }
+          },
+          "has": "fe80::1",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "required": true,
+          "start": "fe80::1",
+          "places": 8,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "fe80::1",
+          "told": [],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "turn": 1
+          },
+          "has": "1000::",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Address: 1000::"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 8,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "fe80::1"
+            }
+          },
+          "has": "fe80::1",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Address: fe80::1"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Address: not known"
+        }
+      ]
+    },
+    {
+      "component": "prefix_field",
+      "options": {
+        "value": 16
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "16",
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "16",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "16",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "16",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "25",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "type": "7"
+          },
+          "has": "7",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "16"
+            }
+          },
+          "has": "16",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": "16"
+          },
+          "has": "16",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "7",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "16"
+            }
+          },
+          "has": "16",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Prefix",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "16"
+          },
+          "has": "16",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": false,
+          "start": "16",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "16",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": false,
+          "start": "16",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "16"
+            }
+          },
+          "has": "16",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "required": true,
+          "start": "16",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "16",
+          "told": [],
+          "heard": "Prefix"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "25",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "16"
+            }
+          },
+          "has": "16",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Prefix"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Prefix"
+        }
+      ]
+    },
+    {
+      "component": "mask_field",
+      "options": {
+        "value": "255.255.0.0"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "255.255.0.0",
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "255.255.0.0",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "255.255.0.0",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": true,
+          "start": "255.255.0.0",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "255.255.255.128",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Mask: 255.255.255.128"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "type": "2"
+          },
+          "has": "",
+          "told": [],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "255.255.0.0"
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": "255.255.0.0"
+          },
+          "has": "255.255.0.0",
+          "told": [],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "2"
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "255.255.0.0"
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Mask",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "255.255.0.0"
+          },
+          "has": "255.255.0.0",
+          "told": [],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "allow_empty": false,
+          "start": "255.255.0.0",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "allow_empty": false,
+          "start": "255.255.0.0",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "255.255.0.0"
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "required": true,
+          "start": "255.255.0.0",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "255.255.255.128",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Mask: 255.255.255.128"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "255.255.0.0"
+            }
+          },
+          "has": "255.255.0.0",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Mask: 255.255.0.0"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Mask"
+        }
+      ]
+    },
+    {
+      "component": "cidr_field",
+      "options": {
+        "value": "10.0.0.7/8"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "10.0.0.7/8",
+          "places": 6,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "10.0.0.7/8",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "10.0.0.7/8",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "10.0.0.7/8",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "turn": 1
+          },
+          "has": "193.168.1.0/24",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Network: 193.168.1.0/24"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "type": "7"
+          },
+          "has": "7.168.1.0/24",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Network: 7.168.1.0/24"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "10.0.0.7/8"
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": "10.0.0.7/8"
+          },
+          "has": "10.0.0.7/8",
+          "told": [],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "7.168.1.0/24",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Network: 7.168.1.0/24"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "10.0.0.7/8"
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Network: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "10.0.0.7/8"
+          },
+          "has": "10.0.0.7/8",
+          "told": [],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "allow_empty": false,
+          "start": "10.0.0.7/8",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "allow_empty": false,
+          "start": "10.0.0.7/8",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "10.0.0.7/8"
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "required": true,
+          "start": "10.0.0.7/8",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "turn": 1
+          },
+          "has": "193.168.1.0/24",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Network: 193.168.1.0/24"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "10.0.0.7/8"
+            }
+          },
+          "has": "10.0.0.7/8",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Network: 10.0.0.7/8"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Network: not known"
+        }
+      ]
+    },
+    {
+      "component": "port_field",
+      "options": {
+        "value": 8080
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "8080",
+          "places": 6,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "8080",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "8080",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "8080",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "turn": 1
+          },
+          "has": "10080",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "type": "7"
+          },
+          "has": "7",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "8080"
+            }
+          },
+          "has": "8080",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": "8080"
+          },
+          "has": "8080",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "7"
+          },
+          "has": "7",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "8080"
+            }
+          },
+          "has": "8080",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Port",
+          "says": "not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "8080"
+          },
+          "has": "8080",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": false,
+          "start": "8080",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "8080",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": false,
+          "start": "8080",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "8080"
+            }
+          },
+          "has": "8080",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port"
+        },
+        {
+          "required": true,
+          "start": "8080",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "8080",
+          "told": [],
+          "heard": "Port"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "turn": 1
+          },
+          "has": "10080",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Port"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "8080"
+            }
+          },
+          "has": "8080",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Port"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Port"
+        }
+      ]
+    },
+    {
+      "component": "mac_field",
+      "options": {
+        "value": "02:00:00:00:00:07"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "02:00:00:00:00:07",
+          "places": 7,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "02:00:00:00:00:07",
+          "places": 7,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "02:00:00:00:00:07",
+          "places": 7,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "02:00:00:00:00:07",
+          "places": 7,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "01:00:00:00:00:00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "MAC address: 01:00:00:00:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "type": "a"
+          },
+          "has": "0a:00:00:00:00:00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "MAC address: 0a:00:00:00:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "02:00:00:00:00:07"
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": "02:00:00:00:00:07"
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "a"
+          },
+          "has": "0a:00:00:00:00:00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "MAC address: 0a:00:00:00:00:00"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "02:00:00:00:00:07"
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "MAC address: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "02:00:00:00:00:07"
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "allow_empty": false,
+          "start": "02:00:00:00:00:07",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "allow_empty": false,
+          "start": "02:00:00:00:00:07",
+          "places": 6,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "02:00:00:00:00:07"
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "required": true,
+          "start": "02:00:00:00:00:07",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "turn": 1
+          },
+          "has": "01:00:00:00:00:00",
+          "told": [
+            "on_change"
+          ],
+          "heard": "MAC address: 01:00:00:00:00:00"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 6,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "02:00:00:00:00:07"
+            }
+          },
+          "has": "02:00:00:00:00:07",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "MAC address: 02:00:00:00:00:07"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "MAC address: not known"
+        }
+      ]
+    },
+    {
+      "component": "host_field",
+      "options": {
+        "value": "nas"
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "nas",
+          "places": 5,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "nas",
+          "places": 5,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "nas",
+          "places": 5,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "nas",
+          "places": 5,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Host: a"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Host: b"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "nas"
+            }
+          },
+          "has": "nas",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: nas"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": "nas"
+          },
+          "has": "nas",
+          "told": [],
+          "heard": "Host: nas"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "b"
+          },
+          "has": "b",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Host: b"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "nas"
+            }
+          },
+          "has": "nas",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: nas"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Host: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "nas"
+          },
+          "has": "nas",
+          "told": [],
+          "heard": "Host: nas"
+        },
+        {
+          "allow_empty": false,
+          "start": "nas",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "nas",
+          "told": [],
+          "heard": "Host: nas"
+        },
+        {
+          "allow_empty": false,
+          "start": "nas",
+          "places": 4,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "nas"
+            }
+          },
+          "has": "nas",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: nas"
+        },
+        {
+          "required": true,
+          "start": "nas",
+          "places": 4,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "nas",
+          "told": [],
+          "heard": "Host: nas"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": "a",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Host: a"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "nas"
+            }
+          },
+          "has": "nas",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Host: nas"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Host: not known"
+        }
+      ]
+    },
+    {
+      "component": "note_field",
+      "options": {
+        "value": 57
+      },
+      "cases": [
+        {
+          "allow_empty": true,
+          "start": "57",
+          "places": 3,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "57",
+          "places": 3,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "57",
+          "places": 3,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "57",
+          "places": 3,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "61",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Note: C#3"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "type": "c"
+          },
+          "has": "60",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Note: C3"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": "",
+          "told": [],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "57"
+            }
+          },
+          "has": "57",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: A2"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": "57"
+          },
+          "has": "57",
+          "told": [],
+          "heard": "Note: A2"
+        },
+        {
+          "allow_empty": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "press_on_the_last": true
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "type": "c"
+          },
+          "has": "60",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Note: C3"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "backspace": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "57"
+            }
+          },
+          "has": "57",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: A2"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": ""
+          },
+          "has": "",
+          "told": [],
+          "heard": "Note: not set"
+        },
+        {
+          "allow_empty": true,
+          "start": null,
+          "places": 2,
+          "do": {
+            "is": "57"
+          },
+          "has": "57",
+          "told": [],
+          "heard": "Note: A2"
+        },
+        {
+          "allow_empty": false,
+          "start": "57",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "57",
+          "told": [],
+          "heard": "Note: A2"
+        },
+        {
+          "allow_empty": false,
+          "start": "57",
+          "places": 2,
+          "do": {
+            "is": null
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "turn": 1
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        },
+        {
+          "allow_empty": false,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "57"
+            }
+          },
+          "has": "57",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: A2"
+        },
+        {
+          "required": true,
+          "start": "57",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": "57",
+          "told": [],
+          "heard": "Note: A2"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "turn": 1
+          },
+          "has": "61",
+          "told": [
+            "on_change"
+          ],
+          "heard": "Note: C#3"
+        },
+        {
+          "required": true,
+          "start": "",
+          "places": 2,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": "57"
+            }
+          },
+          "has": "57",
+          "told": [
+            "on_change",
+            "on_done"
+          ],
+          "heard": "Note: A2"
+        },
+        {
+          "required": true,
+          "start": null,
+          "places": 1,
+          "do": {
+            "operate": {
+              "op": "set",
+              "option": ""
+            }
+          },
+          "has": null,
+          "why": "not_known",
+          "told": [],
+          "heard": "Note: not known"
+        }
+      ]
+    }
+  ]
+}

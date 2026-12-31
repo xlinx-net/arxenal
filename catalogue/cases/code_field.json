@@ -1,0 +1,579 @@
+{
+  "component": "code_field",
+  "options": {
+    "digits": 3
+  },
+  "valid": [
+    "",
+    "123"
+  ],
+  "invalid": [
+    {
+      "value": "12",
+      "why": "incomplete"
+    },
+    {
+      "value": "1234",
+      "why": "not_a_code"
+    },
+    {
+      "value": "12a",
+      "why": "not_a_code"
+    },
+    {
+      "value": " 12",
+      "why": "not_a_code"
+    }
+  ],
+  "shown": [
+    {
+      "value": "",
+      "shows": "Code: not set"
+    },
+    {
+      "value": "123",
+      "shows": "Code: 123"
+    }
+  ],
+  "dial": [
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "000"
+    },
+    {
+      "start": "123",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -2
+        }
+      ],
+      "value": ""
+    },
+    {
+      "start": "999",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": ""
+    },
+    {
+      "start": "999",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        }
+      ],
+      "value": "990"
+    }
+  ],
+  "typing": [
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "type": "407"
+        }
+      ],
+      "value": "407",
+      "on": 2,
+      "done": [
+        "407"
+      ]
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "type": "4a0"
+        }
+      ],
+      "value": "40",
+      "on": 2,
+      "done": []
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "type": "40"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "4",
+      "on": 1,
+      "done": []
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "type": "40"
+        },
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "",
+      "on": 0,
+      "done": []
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "type": "40"
+        },
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "",
+      "on": 0,
+      "done": []
+    },
+    {
+      "start": "407",
+      "at": 0,
+      "keys": [
+        {
+          "type": "9"
+        }
+      ],
+      "value": "907",
+      "on": 1,
+      "done": []
+    },
+    {
+      "start": "407",
+      "at": 2,
+      "keys": [
+        {
+          "type": "9"
+        }
+      ],
+      "value": "409",
+      "on": 2,
+      "done": [
+        "409"
+      ]
+    },
+    {
+      "start": "407",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "40",
+      "on": 2,
+      "done": []
+    },
+    {
+      "start": "407",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "4",
+      "on": 1,
+      "done": []
+    },
+    {
+      "start": "407",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "",
+      "on": 0,
+      "done": []
+    },
+    {
+      "start": "4-7",
+      "at": 1,
+      "keys": [
+        {
+          "type": "0"
+        }
+      ],
+      "value": "407",
+      "on": 2,
+      "done": []
+    },
+    {
+      "start": "4-7",
+      "at": 2,
+      "keys": [
+        {
+          "type": "8"
+        }
+      ],
+      "value": "4-8",
+      "on": 2,
+      "done": []
+    },
+    {
+      "start": "",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "407"
+        }
+      ],
+      "value": "407",
+      "on": 1,
+      "done": [
+        "407"
+      ]
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "4-0 7"
+        }
+      ],
+      "value": "",
+      "on": 0,
+      "done": [],
+      "why": "not_a_code"
+    },
+    {
+      "start": "123",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "98"
+        }
+      ],
+      "value": "123",
+      "on": 0,
+      "done": [],
+      "why": "incomplete"
+    },
+    {
+      "start": "123",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "x"
+        }
+      ],
+      "value": "123",
+      "on": 0,
+      "done": [],
+      "why": "not_a_code"
+    },
+    {
+      "start": "123",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "9876"
+        }
+      ],
+      "value": "123",
+      "on": 0,
+      "done": [],
+      "why": "not_a_code"
+    }
+  ],
+  "holds": [
+    {
+      "before": "123",
+      "value": "",
+      "has": ""
+    },
+    {
+      "before": "123",
+      "value": "9",
+      "has": "9",
+      "why": "incomplete"
+    },
+    {
+      "before": "123",
+      "value": "98",
+      "has": "98",
+      "why": "incomplete"
+    },
+    {
+      "before": "123",
+      "value": "9-7",
+      "has": "9-7",
+      "why": "incomplete"
+    },
+    {
+      "before": "123",
+      "value": "-8",
+      "has": "-8",
+      "why": "incomplete"
+    },
+    {
+      "before": "123",
+      "value": "9876",
+      "has": "123"
+    },
+    {
+      "before": "123",
+      "value": "9x",
+      "has": "123"
+    },
+    {
+      "before": "123",
+      "value": "9 7",
+      "has": "123"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "digits": 4,
+        "letters": true
+      },
+      "valid": [
+        "a1b2",
+        "ZZZZ"
+      ],
+      "invalid": [
+        {
+          "value": "a1b",
+          "why": "incomplete"
+        },
+        {
+          "value": "a-b2",
+          "why": "not_a_code"
+        }
+      ],
+      "shown": [
+        {
+          "value": "a1b2",
+          "shows": "Code: A1B2"
+        }
+      ],
+      "dial": [
+        {
+          "start": "9999",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "A999"
+        },
+        {
+          "start": "ZZZZ",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            }
+          ],
+          "value": "0ZZZ"
+        }
+      ]
+    },
+    {
+      "options": {
+        "letters": true
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [],
+      "typing": [
+        {
+          "start": "",
+          "at": 0,
+          "keys": [
+            {
+              "type": "a1b"
+            }
+          ],
+          "value": "A1B",
+          "on": 2,
+          "done": [
+            "A1B"
+          ]
+        },
+        {
+          "start": "",
+          "at": 0,
+          "keys": [
+            {
+              "type": "a-b"
+            }
+          ],
+          "value": "AB",
+          "on": 2,
+          "done": []
+        }
+      ],
+      "holds": [
+        {
+          "before": "A1B",
+          "value": "x-2",
+          "has": "X-2",
+          "why": "incomplete"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "019",
+      "done": [
+        "019"
+      ]
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "019",
+      "done": []
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "",
+      "done": []
+    },
+    {
+      "start": "123",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "133",
+      "done": [
+        "133"
+      ]
+    }
+  ]
+}

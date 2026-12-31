@@ -1,0 +1,565 @@
+{
+  "component": "port_field",
+  "valid": [
+    "1",
+    "80",
+    "443",
+    "65535"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "0",
+      "why": "not_a_port"
+    },
+    {
+      "value": "65536",
+      "why": "not_a_port"
+    },
+    {
+      "value": "080",
+      "why": "not_a_port"
+    },
+    {
+      "value": "-1",
+      "why": "not_a_port"
+    },
+    {
+      "value": "+80",
+      "why": "not_a_port"
+    },
+    {
+      "value": "8 0",
+      "why": "not_a_port"
+    },
+    {
+      "value": "80.0",
+      "why": "not_a_port"
+    },
+    {
+      "value": "99999999",
+      "why": "not_a_port"
+    },
+    {
+      "value": "http",
+      "why": "not_a_port"
+    }
+  ],
+  "shown": [
+    {
+      "value": "80",
+      "shows": "80"
+    },
+    {
+      "value": "65535",
+      "shows": "65535"
+    }
+  ],
+  "dial": [
+    {
+      "start": "1883",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 7
+        }
+      ],
+      "value": "8883"
+    },
+    {
+      "start": "8883",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        }
+      ],
+      "value": "883"
+    },
+    {
+      "start": "883",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "60883"
+    },
+    {
+      "start": "65535",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "65530"
+    },
+    {
+      "start": "65535",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -6
+        }
+      ],
+      "value": "65535"
+    },
+    {
+      "start": "1",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "9"
+    },
+    {
+      "start": "9",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "1"
+    },
+    {
+      "start": "9999",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 6
+        }
+      ],
+      "value": "9999"
+    },
+    {
+      "start": "9999",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 5
+        }
+      ],
+      "value": "59999"
+    },
+    {
+      "start": "80",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 6
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "440"
+    },
+    {
+      "start": "80",
+      "steps": [
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "80"
+    }
+  ],
+  "typing": [
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "8443"
+        }
+      ],
+      "value": "8443",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 3,
+      "keys": [
+        {
+          "type": "22"
+        }
+      ],
+      "value": "22",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "99999"
+        }
+      ],
+      "value": "9999",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "0"
+        }
+      ],
+      "value": "80",
+      "on": 0
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "8a0"
+        }
+      ],
+      "value": "80",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "8443"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "844",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "type": "8443"
+        },
+        {
+          "backspace": 5
+        }
+      ],
+      "value": "1",
+      "on": 3
+    },
+    {
+      "start": "80",
+      "at": 4,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "1",
+      "on": 4
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "65535"
+        }
+      ],
+      "value": "65535",
+      "on": 0
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "http"
+        }
+      ],
+      "value": "80",
+      "on": 0,
+      "why": "not_a_port"
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "70000"
+        }
+      ],
+      "value": "80",
+      "on": 0,
+      "why": "not_a_port"
+    },
+    {
+      "start": "80",
+      "at": 0,
+      "keys": [
+        {
+          "paste": " 443 "
+        }
+      ],
+      "value": "443",
+      "on": 0
+    }
+  ],
+  "holds": [
+    {
+      "before": "80",
+      "value": "443",
+      "has": "443"
+    },
+    {
+      "before": "80",
+      "value": "70000",
+      "has": "80"
+    }
+  ],
+  "asides": [
+    {
+      "value": "443",
+      "options": {
+        "names": true
+      },
+      "words": "HTTPS"
+    },
+    {
+      "value": "444",
+      "options": {
+        "names": true
+      },
+      "words": ""
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "allow_zero": true
+      },
+      "valid": [
+        "0",
+        "1"
+      ],
+      "invalid": [
+        {
+          "value": "00",
+          "why": "not_a_port"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [
+        {
+          "value": "0",
+          "shows": "0"
+        }
+      ],
+      "dial": [
+        {
+          "start": "1",
+          "steps": [
+            {
+              "turn": 4
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "0"
+        },
+        {
+          "start": "0",
+          "steps": [
+            {
+              "turn": 4
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "9"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "21",
+      "name": "FTP"
+    },
+    {
+      "value": "22",
+      "name": "SSH"
+    },
+    {
+      "value": "23",
+      "name": "Telnet"
+    },
+    {
+      "value": "25",
+      "name": "SMTP"
+    },
+    {
+      "value": "53",
+      "name": "DNS"
+    },
+    {
+      "value": "67",
+      "name": "DHCP"
+    },
+    {
+      "value": "69",
+      "name": "TFTP"
+    },
+    {
+      "value": "80",
+      "name": "HTTP"
+    },
+    {
+      "value": "123",
+      "name": "NTP"
+    },
+    {
+      "value": "161",
+      "name": "SNMP"
+    },
+    {
+      "value": "443",
+      "name": "HTTPS"
+    },
+    {
+      "value": "445",
+      "name": "SMB"
+    },
+    {
+      "value": "514",
+      "name": "Syslog"
+    },
+    {
+      "value": "554",
+      "name": "RTSP"
+    },
+    {
+      "value": "631",
+      "name": "IPP"
+    },
+    {
+      "value": "853",
+      "name": "DNS over TLS"
+    },
+    {
+      "value": "1883",
+      "name": "MQTT"
+    },
+    {
+      "value": "1900",
+      "name": "SSDP"
+    },
+    {
+      "value": "3389",
+      "name": "RDP"
+    },
+    {
+      "value": "5353",
+      "name": "mDNS"
+    },
+    {
+      "value": "5683",
+      "name": "CoAP"
+    },
+    {
+      "value": "5900",
+      "name": "VNC"
+    },
+    {
+      "value": "8123",
+      "name": "Home Assistant"
+    },
+    {
+      "value": "8883",
+      "name": "MQTT over TLS"
+    },
+    {
+      "value": "9100",
+      "name": "Printer"
+    }
+  ]
+}

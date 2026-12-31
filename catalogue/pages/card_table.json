@@ -1,0 +1,249 @@
+{
+  "name": "card_table",
+  "options": [
+    {
+      "component": "page",
+      "title": "Hearts",
+      "children": [
+        {
+          "component": "card_pile",
+          "label": "Stock",
+          "count": 31,
+          "top": "2C",
+          "size": 90,
+          "on_press": true
+        },
+        {
+          "component": "card_pile",
+          "label": "Trick",
+          "count": 3,
+          "top": "QS",
+          "face_up": true,
+          "size": 90
+        },
+        {
+          "component": "card_pile",
+          "label": "Won",
+          "size": 90,
+          "on_press": true
+        },
+        {
+          "component": "playing_card",
+          "card": "JOKER-RED",
+          "label": "Trump",
+          "size": 90,
+          "on_press": true
+        },
+        {
+          "component": "playing_card",
+          "card": "10H",
+          "size": 90
+        },
+        {
+          "component": "playing_card",
+          "card": "KS",
+          "face_up": false,
+          "size": 90
+        },
+        {
+          "component": "card_hand",
+          "label": "Hand",
+          "cards": [
+            {
+              "card": "3S"
+            },
+            {
+              "card": "7H"
+            },
+            {
+              "card": "JD"
+            },
+            {
+              "card": "AC"
+            },
+            {
+              "card": "5C",
+              "face_up": false
+            }
+          ],
+          "on_play": true
+        },
+        {
+          "component": "card_hand",
+          "label": "Give away",
+          "cards": [
+            {
+              "id": "a",
+              "card": "2H"
+            },
+            {
+              "id": "b",
+              "card": "9D"
+            },
+            {
+              "id": "c",
+              "card": "KC"
+            }
+          ],
+          "fan": false,
+          "picks": true,
+          "picked": [
+            "b"
+          ],
+          "most": 3,
+          "on_pick": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 18,
+    "title": "Cards",
+    "source": {
+      "kind": "app",
+      "id": "card_table"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "stock",
+        "kind": "action",
+        "context": "main",
+        "label": "Stock: 31 cards, face down",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "won",
+        "kind": "action",
+        "context": "main",
+        "label": "Won: empty",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "trump",
+        "kind": "action",
+        "context": "main",
+        "label": "Trump: Red joker, face up",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "hand",
+        "kind": "list",
+        "context": "main",
+        "label": "Hand",
+        "state": {
+          "items": [
+            {
+              "id": "card-1",
+              "label": "Three of spades, face up"
+            },
+            {
+              "id": "card-2",
+              "label": "Seven of hearts, face up"
+            },
+            {
+              "id": "card-3",
+              "label": "Jack of diamonds, face up"
+            },
+            {
+              "id": "card-4",
+              "label": "Ace of clubs, face up"
+            },
+            {
+              "id": "card-5",
+              "label": "a card, face down"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 5,
+          "more": false
+        }
+      },
+      {
+        "id": "give-away",
+        "kind": "list",
+        "context": "main",
+        "label": "Give away",
+        "state": {
+          "items": [
+            {
+              "id": "a",
+              "label": "Two of hearts, face up"
+            },
+            {
+              "id": "b",
+              "label": "Nine of diamonds, face up"
+            },
+            {
+              "id": "c",
+              "label": "King of clubs, face up"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": false
+        }
+      },
+      {
+        "id": "give-away-put-back",
+        "kind": "action",
+        "context": "main",
+        "label": "Give away, put back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "give-away": {
+      "together": "give-away",
+      "chosen": [
+        "b"
+      ]
+    },
+    "give-away-put-back": {
+      "together": "give-away"
+    }
+  },
+  "reads": {
+    "card": "Ten of hearts, face up",
+    "card-2": "a card, face down",
+    "give-away": "Give away: Two of hearts. Nine of diamonds, picked. King of clubs",
+    "hand": "Hand: Three of spades. Seven of hearts. Jack of diamonds. Ace of clubs. 1 card face down",
+    "stock": "Stock: 31 cards, face down",
+    "trick": "Trick: 3 cards, Queen of spades on top",
+    "trump": "Trump: Red joker, face up",
+    "won": "Won: empty"
+  },
+  "dial": {
+    "stops": [
+      "stock/1",
+      "won/1",
+      "trump/1",
+      "hand/1",
+      "hand/2",
+      "hand/3",
+      "hand/4",
+      "hand/5",
+      "give-away/1",
+      "give-away/2",
+      "give-away/3"
+    ]
+  }
+}

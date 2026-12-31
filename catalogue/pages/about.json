@@ -1,0 +1,171 @@
+{
+  "name": "about",
+  "options": [
+    {
+      "component": "page",
+      "title": "About",
+      "children": [
+        {
+          "component": "step_progress",
+          "steps": [
+            "Account",
+            "Address",
+            "Pay"
+          ],
+          "step": 1,
+          "value": 0.4
+        },
+        {
+          "component": "qr_code",
+          "label": "Pair a phone",
+          "text": "https://arx.invalid/pair?code=1234",
+          "size": 200
+        },
+        {
+          "component": "badge_row",
+          "label": "Labels",
+          "badges": [
+            {
+              "text": "New",
+              "tone": "success"
+            },
+            {
+              "text": "Beta",
+              "variant": "soft"
+            },
+            {
+              "text": "Paused",
+              "tone": "warning",
+              "variant": "outline"
+            },
+            {
+              "text": "Old"
+            }
+          ],
+          "most": 2,
+          "align": "center"
+        },
+        {
+          "component": "key_values",
+          "title": "This boat",
+          "rows": [
+            {
+              "label": "Name",
+              "value": "Aurora"
+            },
+            {
+              "label": "Built",
+              "value": "1987"
+            },
+            {
+              "label": "Owner"
+            },
+            {
+              "label": "Name",
+              "value": "She was called something else before"
+            }
+          ]
+        },
+        {
+          "component": "log_view",
+          "label": "Engine",
+          "lines": [
+            "Starting",
+            "Oil 2.1 bar",
+            "Running"
+          ],
+          "rows": 4
+        },
+        {
+          "component": "code_block",
+          "text": "on start:\n  light(1)\n",
+          "rows": 2,
+          "numbers": true
+        },
+        {
+          "component": "code_block",
+          "label": "Key",
+          "text": "8f14 e45f"
+        },
+        {
+          "component": "empty",
+          "icon": "music",
+          "title": "No music",
+          "text": "Add some and it shows up here.",
+          "action": "Add some",
+          "on_action": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 18,
+    "title": "About",
+    "source": {
+      "kind": "app",
+      "id": "about"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "engine",
+        "kind": "list",
+        "context": "main",
+        "label": "Engine",
+        "state": {
+          "items": [
+            {
+              "id": "line-1",
+              "label": "Starting"
+            },
+            {
+              "id": "line-2",
+              "label": "Oil 2.1 bar"
+            },
+            {
+              "id": "line-3",
+              "label": "Running"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 2,
+          "total": 3,
+          "more": false
+        }
+      },
+      {
+        "id": "add-some",
+        "kind": "action",
+        "context": "main",
+        "label": "Add some",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "add-some": "No music. Add some and it shows up here.",
+    "code": "on start:\n  light(1)\n",
+    "key": "Key. 8f14 e45f",
+    "labels": "Labels: New, Beta, Paused, Old",
+    "pair-a-phone": "Pair a phone, QR code",
+    "step-progress": "Step 2 of 3, Address, 40%",
+    "this-boat": "This boat. Name: Aurora. Built: 1987. Owner: not set. Name: She was called something else before"
+  },
+  "dial": {
+    "stops": [
+      "engine/1",
+      "code/1",
+      "add-some/1"
+    ]
+  }
+}

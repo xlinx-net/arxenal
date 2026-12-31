@@ -1,0 +1,135 @@
+# After each push to main: the checks, then release-please. It keeps one pull request open with the
+# next version and what has changed. Merging that one makes the tag and the release, and then the
+# packages are built from the tagged commit. All of them have the same version.
+#
+# Swift needs no job: its package is this repository, and the tag is its release.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yaml
+
+  release:
+    needs: check
+    # Only this job: an upload can wait long for its approval, and later pushes shouldn't wait with it
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      version: ${{ steps.release.outputs.version }}
+      sha: ${{ steps.release.outputs.sha }}
+    steps:
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+
+  # The packages are in this file and not in one that waits for the tag: a tag made by a workflow starts no other.
+
+  # Apart from the upload, so that nothing that pnpm installs runs in the job that npm trusts
+  npm-package:
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install and build
+        run: |
+          npm install --global pnpm@10.33.3
+          pnpm --dir web install --frozen-lockfile --reporter=append-only
+          pnpm --dir web build
+      # In git the package stays "private" and 0.0.0, so that nobody publishes it from a desk by mistake.
+      # The licence is the repository's.
+      - name: Pack it with the version of the release
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          cp LICENSE web/LICENSE
+          cd web
+          npm pkg delete private
+          npm pkg set version="$VERSION"
+          mkdir ../package
+          npm pack --pack-destination ../package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: package/
+          if-no-files-found: error
+
+  # npm trusts this file in this repository, with this environment ("trusted publishing"), so there is no token
+  # anywhere. It needs npm 11.5.1 and Node 22.14 or later.
+  npm:
+    needs: npm-package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: npm-package
+          path: package/
+      - run: npm publish ./package/*.tgz --access public
+
+  # The upload waits in the Central Portal, https://central.sonatype.com/publishing/deployments, until somebody
+  # presses "Publish" there. What is on Maven Central can't be taken back.
+  maven-central:
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: maven-central
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: "platform-tools platforms;android-37.2 build-tools;36.0.0"
+      # Without the configuration cache, which would write the secrets to the disk
+      - name: Sign and upload
+        working-directory: android
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          ORG_GRADLE_PROJECT_signAllPublications: "true"
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.ORG_GRADLE_PROJECT_mavenCentralUsername }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.ORG_GRADLE_PROJECT_mavenCentralPassword }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.ORG_GRADLE_PROJECT_signingInMemoryKey }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.ORG_GRADLE_PROJECT_signingInMemoryKeyPassword }}
+        run: ./gradlew publishToMavenCentral -Parxenal.version="$VERSION" --no-configuration-cache --console=plain

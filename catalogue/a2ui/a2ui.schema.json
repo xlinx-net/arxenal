@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "renderer.json and cases/*.json",
+  "description": "What each means is in README.md.",
+  "oneOf": [{ "$ref": "#/$defs/renderer" }, { "$ref": "#/$defs/cases" }, { "$ref": "#/$defs/functions" }, { "$ref": "#/$defs/patterns" }],
+  "$defs": {
+    "words": { "type": "object", "additionalProperties": { "type": "string" } },
+    "names": { "type": "array", "items": { "type": "string" } },
+    "decided": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "The rules in docs/catalogue-round-2.md." },
+    "property": {
+      "type": "object",
+      "properties": { "key": { "type": "string" }, "type": { "enum": ["string", "number", "bool", "strings", "bools", "any", "plain_string", "plain_number", "plain_int", "plain_bool", "plain_records", "enum", "child", "children", "checks", "action", "basic_icon", "components", "object", "metadata", "anything", "accessibility", "args", "index_args", "condition", "values"] }, "required": { "const": true }, "values": { "$ref": "#/$defs/names" }, "least": { "type": "integer" }, "fields": { "type": "array", "items": { "$ref": "#/$defs/property" } } },
+      "required": ["key", "type"],
+      "additionalProperties": false
+    },
+    "properties": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/property" } } },
+    "write": {
+      "type": "object",
+      "properties": {
+        "on": { "type": "string", "description": "The callback." }, "puts": { "$ref": "#/$defs/words" }, "into": { "type": "string" }, "where": { "$ref": "#/$defs/words" }, "adds": { "type": "object" }, "field_named_by": { "type": "string" }, "option_named_by": { "type": "string" }, "value": { "type": "string" },
+        "in_or_out": { "type": "object", "properties": { "option": { "type": "string" }, "id": { "type": "string" }, "in": { "type": "string" } }, "required": ["option", "id", "in"], "additionalProperties": false },
+        "orders": { "type": "object", "properties": { "option": { "type": "string" }, "ids": { "type": "string" } }, "required": ["option", "ids"], "additionalProperties": false },
+        "only_if_said": { "const": true },
+        "without": { "type": "array", "minItems": 1, "items": { "type": "object" }, "description": "The records that the component has where the list says none. A change to one of them keeps all of them." }
+      },
+      "required": ["on"],
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "surfaces": { "description": "Of one renderer." }, "components": { "description": "That a surface keeps, also those that aren't shown." }, "drawn": { "description": "Components that a surface shows, with those made from lists." }, "depth": { "description": "Of components in each other, and of calls." }, "items": { "description": "In a list of texts or records." }, "text": { "description": "Letters of a text." }, "values": { "description": "In the data of a surface." },
+        "message_depth": {}, "message_values": {}, "index": { "description": "The highest place in a list of the data." }, "errors": { "description": "That go out for one message, and as many for what can't be shown." }, "pattern": { "description": "Letters of a pattern." }, "matched": { "description": "Letters of a text that a pattern is looked for in." },
+        "pattern_steps": { "description": "Of one pattern once its counts are written out, with what looks ahead in it. The end is one of them." }, "pattern_work": { "description": "How much is done for one pattern and one text: README.md, \"Patterns\"." }, "patterns_work": { "description": "For all patterns together in one drawing of a surface, and as much for what a person does before that." }
+      },
+      "additionalProperties": false
+    },
+    "renderer": {
+      "type": "object",
+      "properties": {
+        "v": { "const": 1 }, "protocol": { "const": "1.0" }, "catalogs": { "$ref": "#/$defs/words" }, "limits": { "$ref": "#/$defs/limits" }, "fills_the_screen": { "$ref": "#/$defs/names" }, "secret": { "$ref": "#/$defs/words" }, "keeps_to_itself": { "type": "object" }, "nobody_did": { "type": "object", "additionalProperties": { "$ref": "#/$defs/names" } }, "closes": { "$ref": "#/$defs/words" },
+        "pictures": { "type": "string", "description": "A pattern for those that are in a message." }, "links": { "type": "string", "description": "A pattern, in any capitals." }, "email": { "type": "string" }, "words": { "$ref": "#/$defs/words" }, "errors": { "$ref": "#/$defs/words" }, "what": { "$ref": "#/$defs/words" },
+        "writes": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/write" } } }, "icons": { "$ref": "#/$defs/words" }, "icons_without_a_picture": { "$ref": "#/$defs/names" }, "messages": { "$ref": "#/$defs/properties" }, "pieces": { "$ref": "#/$defs/properties" }, "basic": { "$ref": "#/$defs/properties" }, "functions": { "$ref": "#/$defs/properties" }
+      },
+      "required": ["v", "protocol", "catalogs", "limits", "words", "errors", "what", "writes", "icons", "icons_without_a_picture", "messages", "pieces", "basic", "functions"],
+      "additionalProperties": false
+    },
+    "entry": { "type": "object", "properties": { "component": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" }, "children": { "type": "array", "items": { "$ref": "#/$defs/entry" } }, "called": { "type": "string" } }, "required": ["component"] },
+    "step": {
+      "type": "object",
+      "properties": {
+        "send": { "description": "What came from the agent. Anything, as some of it is wrong." },
+        "do": {
+          "type": "object",
+          "properties": { "on": { "type": "string" }, "operate": { "type": "object", "required": ["id", "op"] }, "tell": { "type": "object", "properties": { "id": { "type": "string" }, "call": { "type": "string" }, "with": { "type": "array" } }, "required": ["id", "call", "with"], "additionalProperties": false }, "press": { "const": true }, "turn": { "type": "integer" }, "remember_key": { "type": "string" } },
+          "required": ["on"],
+          "minProperties": 2,
+          "maxProperties": 2,
+          "additionalProperties": false
+        },
+        "gives": { "type": "string" },
+        "sends": { "type": "array", "items": { "type": "object", "properties": { "message": { "type": "object" }, "data_model": { "type": "object" } }, "required": ["message"], "additionalProperties": false } },
+        "opened": { "$ref": "#/$defs/names" }, "another_key": { "$ref": "#/$defs/names" },
+        "shows": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/entry" } } },
+        "offers": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "label"] } } }
+      },
+      "oneOf": [{ "required": ["send"] }, { "required": ["do"] }],
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "object",
+      "properties": {
+        "about": { "type": "string" },
+        "cases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "name": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "why": { "type": "string", "minLength": 1 }, "decided": { "$ref": "#/$defs/decided" }, "app": { "type": "object", "properties": { "pictures": { "$ref": "#/$defs/names" }, "opens_links": { "type": "boolean" }, "limits": { "$ref": "#/$defs/limits" } }, "additionalProperties": false }, "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } } },
+            "required": ["name", "why", "decided", "steps"],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": ["about", "cases"],
+      "additionalProperties": false
+    },
+    "functions": {
+      "type": "object",
+      "properties": { "about": { "const": "functions" }, "why": { "type": "string" }, "decided": { "$ref": "#/$defs/decided" }, "data": { "type": "object" }, "calls": { "type": "array", "items": { "type": "object", "properties": { "call": { "type": "object" }, "gives": {}, "error": { "type": "string" } }, "required": ["call"], "oneOf": [{ "required": ["gives"] }, { "required": ["error"] }], "additionalProperties": false } } },
+      "required": ["about", "data", "calls"],
+      "additionalProperties": false
+    },
+    "counts": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+    "patterns": {
+      "type": "object",
+      "properties": { "about": { "const": "patterns" }, "why": { "type": "string" }, "decided": { "$ref": "#/$defs/decided" }, "patterns": { "type": "array", "items": { "type": "object", "properties": { "pattern": { "type": "string" }, "found": { "$ref": "#/$defs/names" }, "not_found": { "$ref": "#/$defs/names" }, "work": { "type": "object", "description": "How much is done for the pattern in each of these texts: README.md, \"Patterns\".", "properties": { "found": { "$ref": "#/$defs/counts" }, "not_found": { "$ref": "#/$defs/counts" } }, "required": ["found", "not_found"], "additionalProperties": false } }, "required": ["pattern", "found", "not_found", "work"], "additionalProperties": false } }, "none": { "$ref": "#/$defs/names" } },
+      "required": ["about", "patterns", "none"],
+      "additionalProperties": false
+    }
+  }
+}

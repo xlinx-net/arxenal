@@ -1,0 +1,224 @@
+{
+  "v": 1,
+  "catalog": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+  "stands_for": [
+    {
+      "basic": "Text",
+      "arx": "text",
+      "fit": "good",
+      "properties": {
+        "text": "text",
+        "variant": "muted",
+        "weight": null
+      },
+      "note": "caption is muted. Markdown in it is taken off, as the kit has one style for a text."
+    },
+    {
+      "basic": "Image",
+      "arx": "avatar",
+      "fit": "loose",
+      "properties": {
+        "url": "picture",
+        "description": "name",
+        "fit": null,
+        "variant": null,
+        "weight": null
+      },
+      "note": "The kit shows a picture only in an avatar and in now playing. A large one has no counterpart, and is shown as an avatar with its description."
+    },
+    {
+      "basic": "Icon",
+      "arx": "avatar",
+      "fit": "loose",
+      "properties": {
+        "name": "icon",
+        "weight": null
+      },
+      "note": "The kit has no icon by itself. Of the basic names, those that icons.json has under another one are to be translated, and others give the initials of the name."
+    },
+    {
+      "basic": "Video",
+      "arx": null,
+      "fit": "none",
+      "properties": {
+        "url": null,
+        "posterUrl": null,
+        "weight": null
+      },
+      "note": "Nothing in the kit plays a video. Say so in a text rather than leave it out."
+    },
+    {
+      "basic": "AudioPlayer",
+      "arx": "now_playing",
+      "fit": "loose",
+      "properties": {
+        "url": null,
+        "description": "title",
+        "weight": null
+      },
+      "note": "now_playing shows and steers what the app plays. The renderer has to play it, and gives seconds, at, on_seek and the transport."
+    },
+    {
+      "basic": "Row",
+      "arx": null,
+      "fit": "none",
+      "properties": {
+        "children": null,
+        "justify": null,
+        "align": null,
+        "weight": null
+      },
+      "note": "A layout, not a component: C++ has in_a_row(). A renderer puts the children beside each other and wraps them, as a round screen is narrow."
+    },
+    {
+      "basic": "Column",
+      "arx": "page",
+      "fit": "loose",
+      "properties": {
+        "children": "children",
+        "justify": null,
+        "align": null,
+        "weight": null
+      },
+      "note": "As the root it is a page. Inside something else it is a plain column, as in_a_column() in C++."
+    },
+    {
+      "basic": "List",
+      "arx": "page",
+      "fit": "loose",
+      "properties": {
+        "children": "children",
+        "direction": null,
+        "align": null,
+        "weight": null
+      },
+      "note": "The kit's list has rows of words, and this one has any components: they go below each other in a page or a card. Only if every child is a text or a card with an action is it the kit's list."
+    },
+    {
+      "basic": "Card",
+      "arx": "card",
+      "fit": "good",
+      "properties": {
+        "child": "children",
+        "weight": null
+      },
+      "note": "The one child becomes the only one of the children."
+    },
+    {
+      "basic": "Tabs",
+      "arx": "tabs",
+      "fit": "loose",
+      "properties": {
+        "tabs": "choices",
+        "weight": null
+      },
+      "note": "The kit's tabs only choose. The renderer shows the child of the chosen one below them. carousel is nearer if there is only one screen for it."
+    },
+    {
+      "basic": "Modal",
+      "arx": "sheet",
+      "fit": "loose",
+      "properties": {
+        "trigger": null,
+        "content": "children",
+        "weight": null
+      },
+      "note": "A sheet is opened by the app: the renderer opens it when the trigger is pressed."
+    },
+    {
+      "basic": "Divider",
+      "arx": "divider",
+      "fit": "good",
+      "properties": {
+        "axis": null,
+        "weight": null
+      },
+      "note": "Only horizontal."
+    },
+    {
+      "basic": "Button",
+      "arx": "button",
+      "fit": "good",
+      "properties": {
+        "child": "label",
+        "variant": "variant",
+        "action": "on_press",
+        "@checks": "disabled",
+        "weight": null
+      },
+      "note": "The child is a component there and words here: a Text gives the label, an Icon the icon. primary is primary with solid, borderless is ghost, default is soft with the neutral tone. A check that fails disables it, with its message as why_disabled."
+    },
+    {
+      "basic": "TextField",
+      "arx": "text_field",
+      "fit": "good",
+      "properties": {
+        "label": "label",
+        "value": "value",
+        "placeholder": "placeholder",
+        "variant": "kind",
+        "@checks": "validate",
+        "weight": null
+      },
+      "note": "obscured is secret_field, number has the kind number. longText has one line here. A check becomes validate, with its message as why."
+    },
+    {
+      "basic": "CheckBox",
+      "arx": "checkbox",
+      "fit": "good",
+      "properties": {
+        "label": "label",
+        "value": "on",
+        "@checks": null,
+        "weight": null
+      }
+    },
+    {
+      "basic": "ChoicePicker",
+      "arx": "select",
+      "fit": "loose",
+      "properties": {
+        "label": "label",
+        "variant": null,
+        "options": "choices",
+        "value": "chosen",
+        "displayStyle": null,
+        "filterable": null,
+        "@checks": null,
+        "weight": null
+      },
+      "note": "With up to three short options segmented, with a few radio, otherwise select, and combo_box if it is filterable. Several at once is a checkbox for each, or a chip with displayStyle chips. value is ids there and an index here."
+    },
+    {
+      "basic": "Slider",
+      "arx": "slider",
+      "fit": "good",
+      "properties": {
+        "label": "label",
+        "min": "min",
+        "max": "max",
+        "value": "value",
+        "steps": "step",
+        "@checks": null,
+        "weight": null
+      },
+      "note": "step is (max - min) / steps, and 1 without steps."
+    },
+    {
+      "basic": "DateTimeInput",
+      "arx": "date_field",
+      "fit": "loose",
+      "properties": {
+        "value": "value",
+        "enableDate": null,
+        "enableTime": null,
+        "min": "first",
+        "max": "last",
+        "label": "label",
+        "@checks": null,
+        "weight": null
+      },
+      "note": "With only enableTime time_field, and with both a date_field and a time_picker below each other. calendar instead, if it has the screen to itself."
+    }
+  ]
+}

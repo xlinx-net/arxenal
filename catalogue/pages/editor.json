@@ -1,0 +1,346 @@
+{
+  "name": "editor",
+  "options": [
+    {
+      "component": "page",
+      "title": "Editor",
+      "children": [
+        {
+          "component": "piano_roll",
+          "label": "Lead",
+          "notes": [
+            {
+              "id": "a",
+              "note": 60,
+              "at": 0,
+              "length": 1,
+              "velocity": 90
+            },
+            {
+              "id": "b",
+              "note": 63,
+              "at": 1,
+              "length": 0.5,
+              "velocity": 60
+            },
+            {
+              "id": "c",
+              "note": 67,
+              "at": 1.5,
+              "length": 1,
+              "velocity": 120
+            },
+            {
+              "id": "d",
+              "note": 65,
+              "at": 5,
+              "length": 0.5,
+              "velocity": 70
+            }
+          ],
+          "snap": 0.5,
+          "playhead": 1.8,
+          "loop_from": 1,
+          "loop_to": 3,
+          "zoom": 2,
+          "zoom_notes": 2,
+          "view_notes": 58,
+          "selected": [
+            "b",
+            "c"
+          ],
+          "velocities": true,
+          "tools": true,
+          "on_change": true,
+          "on_edit": true,
+          "on_select": true,
+          "on_view": true,
+          "changed": true
+        },
+        {
+          "component": "piano_roll",
+          "label": "Bass",
+          "notes": [
+            {
+              "note": 48,
+              "at": 0,
+              "length": 1,
+              "velocity": 30
+            }
+          ],
+          "length": 4,
+          "velocities": true,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 7,
+    "title": "Editor",
+    "source": {
+      "kind": "app",
+      "id": "editor"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "lead",
+        "kind": "list",
+        "context": "main",
+        "label": "Lead",
+        "state": {
+          "items": [
+            {
+              "id": "a",
+              "label": "C3, beat 1.0, 1.0 long"
+            },
+            {
+              "id": "b",
+              "label": "D#3, beat 2.0, 0.5 long"
+            },
+            {
+              "id": "c",
+              "label": "G3, beat 2.5, 1.0 long"
+            },
+            {
+              "id": "d",
+              "label": "F3, beat 6.0, 0.5 long"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 4,
+          "more": false
+        }
+      },
+      {
+        "id": "lead-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Lead, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "lead-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Lead, remove",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "lead-split",
+        "kind": "action",
+        "context": "main",
+        "label": "Lead, split",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "lead-change",
+        "kind": "action",
+        "context": "main",
+        "label": "Lead, change",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "lead-zoom",
+        "kind": "range",
+        "context": "main",
+        "label": "Lead, zoom",
+        "passing": true,
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 16,
+          "steps": 8,
+          "at": 2,
+          "default": 1,
+          "default_at": 0
+        }
+      },
+      {
+        "id": "lead-zoom-notes",
+        "kind": "range",
+        "context": "main",
+        "label": "Lead, zoom of notes",
+        "passing": true,
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 16,
+          "steps": 8,
+          "at": 2,
+          "default": 1,
+          "default_at": 0
+        }
+      },
+      {
+        "id": "bass",
+        "kind": "list",
+        "context": "main",
+        "label": "Bass",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 1,
+          "more": true
+        }
+      },
+      {
+        "id": "bass-note-1-at",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, beat",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 3.75,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-note-1-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, note",
+        "state": {
+          "value": 48,
+          "min": 48,
+          "max": 72,
+          "step": 1,
+          "says": "C2"
+        }
+      },
+      {
+        "id": "bass-note-1-length",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, length",
+        "state": {
+          "value": 1,
+          "min": 0.25,
+          "max": 4,
+          "step": 0.25
+        }
+      },
+      {
+        "id": "bass-note-1-velocity",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, C2, beat 1.00, 1.00 long, velocity",
+        "state": {
+          "value": 30,
+          "min": 1,
+          "max": 127,
+          "step": 1
+        }
+      },
+      {
+        "id": "bass-add",
+        "kind": "action",
+        "context": "main",
+        "label": "Bass, add",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "bass-remove",
+        "kind": "action",
+        "context": "main",
+        "label": "Bass, remove",
+        "choose_from": "bass",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "lead": {
+      "changed": true,
+      "together": "lead",
+      "chosen": [
+        "b",
+        "c"
+      ]
+    },
+    "lead-add": {
+      "together": "lead"
+    },
+    "lead-remove": {
+      "together": "lead"
+    },
+    "lead-split": {
+      "together": "lead"
+    },
+    "lead-change": {
+      "together": "lead"
+    },
+    "lead-zoom": {
+      "together": "lead",
+      "scale": "log"
+    },
+    "lead-zoom-notes": {
+      "together": "lead",
+      "scale": "log"
+    },
+    "bass": {
+      "together": "bass"
+    },
+    "bass-note-1-at": {
+      "together": "bass"
+    },
+    "bass-note-1-pitch": {
+      "together": "bass"
+    },
+    "bass-note-1-length": {
+      "together": "bass"
+    },
+    "bass-note-1-velocity": {
+      "together": "bass"
+    },
+    "bass-add": {
+      "together": "bass"
+    },
+    "bass-remove": {
+      "together": "bass"
+    }
+  },
+  "reads": {
+    "bass": "Bass: C2, beat 1.00, 1.00 long",
+    "lead": "Lead: C3, beat 1.0, 1.0 long. D#3, beat 2.0, 0.5 long, selected. G3, beat 2.5, 1.0 long, selected. F3, beat 6.0, 0.5 long"
+  },
+  "dial": {
+    "stops": [
+      "lead/1",
+      "lead/2",
+      "lead/3",
+      "lead/4",
+      "lead/5",
+      "lead/6",
+      "lead/7",
+      "lead/8",
+      "lead/9",
+      "lead/10",
+      "bass/1",
+      "bass/2"
+    ]
+  }
+}

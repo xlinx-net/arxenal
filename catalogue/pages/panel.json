@@ -1,0 +1,748 @@
+{
+  "name": "panel",
+  "options": [
+    {
+      "component": "page",
+      "title": "Panel",
+      "children": [
+        {
+          "component": "fader",
+          "label": "Volume",
+          "value": -12,
+          "min": -60,
+          "max": 6,
+          "unit": "dB",
+          "ruler": true,
+          "on_change": true,
+          "marks": [
+            {
+              "value": 0,
+              "word": "0 dB"
+            }
+          ],
+          "scale": [
+            {
+              "at": 0,
+              "value": -60
+            },
+            {
+              "at": 0.2,
+              "value": -30
+            },
+            {
+              "at": 0.55,
+              "value": -10
+            },
+            {
+              "at": 0.8,
+              "value": 0
+            },
+            {
+              "at": 1,
+              "value": 6
+            }
+          ]
+        },
+        {
+          "component": "fader",
+          "label": "Fine tune",
+          "min": -50,
+          "max": 50,
+          "length": 160,
+          "shows_value": false,
+          "tone": "success",
+          "fill": "none",
+          "on_change": true,
+          "marks": [
+            {
+              "value": 0
+            }
+          ],
+          "changed": true,
+          "now": "3"
+        },
+        {
+          "component": "slider",
+          "label": "Cutoff",
+          "value": 440,
+          "min": 20,
+          "max": 20000,
+          "unit": "Hz",
+          "on_change": true,
+          "marks": [
+            {
+              "value": 440,
+              "word": "A"
+            },
+            {
+              "value": 1000,
+              "word": "1k"
+            }
+          ],
+          "scale": "log"
+        },
+        {
+          "component": "slider",
+          "label": "Gain",
+          "value": -6,
+          "min": -60,
+          "max": 6,
+          "unit": "dB",
+          "fill": "start",
+          "fill_from": 0,
+          "on_change": true
+        },
+        {
+          "component": "dial",
+          "label": "Shape",
+          "value": 1,
+          "max": 4,
+          "size": 200,
+          "endless": true,
+          "fill": "none",
+          "on_change": true,
+          "marks": [
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            },
+            {
+              "value": 2
+            },
+            {
+              "value": 3
+            },
+            {
+              "value": 4
+            }
+          ],
+          "says": [
+            {
+              "value": 0,
+              "text": "Sine"
+            },
+            {
+              "value": 1,
+              "text": "Triangle"
+            },
+            {
+              "value": 2,
+              "text": "Saw"
+            },
+            {
+              "value": 3,
+              "text": "Square"
+            },
+            {
+              "value": 4,
+              "text": "Noise"
+            }
+          ]
+        },
+        {
+          "component": "dial",
+          "label": "Attack",
+          "value": 25,
+          "min": 1,
+          "max": 10000,
+          "unit": "ms",
+          "size": 200,
+          "on_change": true,
+          "scale": "log",
+          "steps": 40,
+          "default_value": 10
+        },
+        {
+          "component": "number",
+          "label": "Tune",
+          "min": -12,
+          "max": 12,
+          "on_change": true,
+          "marks": [
+            {
+              "value": 0,
+              "word": "In tune"
+            }
+          ],
+          "default_value": 0,
+          "says": [
+            {
+              "value": 0,
+              "text": "0"
+            },
+            {
+              "value": 12,
+              "text": "+12"
+            }
+          ]
+        },
+        {
+          "component": "cell",
+          "label": "Kick",
+          "on": true,
+          "amount": 0.75,
+          "on_change": true,
+          "on_amount": true
+        },
+        {
+          "component": "cell",
+          "label": "Snare",
+          "amount": -0.4,
+          "two_sided": true,
+          "color": "#FF6F73",
+          "held": true,
+          "on_change": true,
+          "on_amount": true,
+          "on_hold": true
+        },
+        {
+          "component": "cell",
+          "on_change": true,
+          "disabled": true,
+          "why_disabled": "Nothing is loaded"
+        },
+        {
+          "component": "cell_grid",
+          "label": "Matrix",
+          "rows": [
+            {
+              "label": "LFO"
+            },
+            {
+              "label": "Envelope"
+            }
+          ],
+          "columns": [
+            {
+              "label": "Pitch"
+            },
+            {
+              "label": "Cutoff"
+            },
+            {
+              "id": "pan",
+              "icon": "speaker"
+            }
+          ],
+          "cells": [
+            {
+              "row": "lfo",
+              "column": "pitch",
+              "on": true,
+              "amount": 0.15
+            },
+            {
+              "row": "envelope",
+              "column": "cutoff",
+              "on": true,
+              "amount": 0.75
+            },
+            {
+              "row": "envelope",
+              "column": "pan",
+              "amount": -0.5
+            },
+            {
+              "row": "lfo",
+              "column": "pan",
+              "on": true,
+              "color": "#FFC93C",
+              "held": true
+            }
+          ],
+          "two_sided": true,
+          "on_change": true,
+          "on_amount": true
+        },
+        {
+          "component": "cell_grid",
+          "rows": [],
+          "columns": []
+        },
+        {
+          "component": "level_meter",
+          "label": "Out",
+          "value": -18,
+          "min": -60,
+          "max": 0,
+          "unit": "dB"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 32,
+    "title": "Panel",
+    "source": {
+      "kind": "app",
+      "id": "panel"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "volume",
+        "kind": "range",
+        "context": "main",
+        "label": "Volume",
+        "state": {
+          "value": -12,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 103,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160,
+              "word": "0 dB"
+            }
+          ]
+        }
+      },
+      {
+        "id": "fine-tune",
+        "kind": "range",
+        "context": "main",
+        "label": "Fine tune",
+        "state": {
+          "value": 0,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "cutoff",
+        "kind": "range",
+        "context": "main",
+        "label": "Cutoff",
+        "state": {
+          "value": 440,
+          "min": 20,
+          "max": 20000,
+          "steps": 200,
+          "at": 89,
+          "unit": "Hz",
+          "marks": [
+            {
+              "value": 440,
+              "at": 89,
+              "word": "A"
+            },
+            {
+              "value": 1000,
+              "at": 113,
+              "word": "1k"
+            }
+          ]
+        }
+      },
+      {
+        "id": "gain",
+        "kind": "range",
+        "context": "main",
+        "label": "Gain",
+        "state": {
+          "value": -6,
+          "min": -60,
+          "max": 6,
+          "step": 1,
+          "unit": "dB"
+        }
+      },
+      {
+        "id": "shape",
+        "kind": "range",
+        "context": "main",
+        "label": "Shape",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 4,
+          "step": 1,
+          "says": "Triangle",
+          "marks": [
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            },
+            {
+              "value": 2
+            },
+            {
+              "value": 3
+            },
+            {
+              "value": 4
+            }
+          ]
+        }
+      },
+      {
+        "id": "attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Attack",
+        "state": {
+          "value": 25,
+          "min": 1,
+          "max": 10000,
+          "steps": 40,
+          "at": 14,
+          "default": 10,
+          "default_at": 10,
+          "unit": "ms"
+        }
+      },
+      {
+        "id": "tune",
+        "kind": "range",
+        "context": "main",
+        "label": "Tune",
+        "state": {
+          "value": 0,
+          "min": -12,
+          "max": 12,
+          "step": 1,
+          "default": 0,
+          "says": "0",
+          "marks": [
+            {
+              "value": 0,
+              "word": "In tune"
+            }
+          ]
+        }
+      },
+      {
+        "id": "kick",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Kick",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "kick-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Kick, amount",
+        "state": {
+          "value": 0.75,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "snare",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Snare",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "snare-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Snare, amount",
+        "state": {
+          "value": -0.4,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "cell",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Cell",
+        "state": {
+          "on": false,
+          "enabled": false
+        }
+      },
+      {
+        "id": "cell-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Cell, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "enabled": false
+        }
+      },
+      {
+        "id": "matrix-lfo-pitch",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, Pitch",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "matrix-lfo-pitch-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, Pitch, amount",
+        "state": {
+          "value": 0.15,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-lfo-cutoff",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, Cutoff",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-lfo-cutoff-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, Cutoff, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-lfo-pan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, pan",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "matrix-lfo-pan-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, pan, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-envelope-pitch",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Envelope, Pitch",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-envelope-pitch-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Pitch, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-envelope-cutoff",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Envelope, Cutoff",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "matrix-envelope-cutoff-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Cutoff, amount",
+        "state": {
+          "value": 0.75,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-envelope-pan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Envelope, pan",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-envelope-pan-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, pan, amount",
+        "state": {
+          "value": -0.5,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      }
+    ]
+  },
+  "more": {
+    "volume": {
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "fine-tune": {
+      "changed": true,
+      "now": "3"
+    },
+    "cutoff": {
+      "scale": "log"
+    },
+    "attack": {
+      "scale": "log"
+    },
+    "kick": {
+      "together": "kick"
+    },
+    "kick-amount": {
+      "together": "kick"
+    },
+    "snare": {
+      "held": true,
+      "together": "snare"
+    },
+    "snare-amount": {
+      "together": "snare"
+    },
+    "cell": {
+      "why": "Nothing is loaded",
+      "together": "cell"
+    },
+    "cell-amount": {
+      "why": "Nothing is loaded",
+      "together": "cell"
+    },
+    "matrix-lfo-pitch": {
+      "together": "matrix"
+    },
+    "matrix-lfo-pitch-amount": {
+      "together": "matrix"
+    },
+    "matrix-lfo-cutoff": {
+      "together": "matrix"
+    },
+    "matrix-lfo-cutoff-amount": {
+      "together": "matrix"
+    },
+    "matrix-lfo-pan": {
+      "held": true,
+      "together": "matrix"
+    },
+    "matrix-lfo-pan-amount": {
+      "together": "matrix"
+    },
+    "matrix-envelope-pitch": {
+      "together": "matrix"
+    },
+    "matrix-envelope-pitch-amount": {
+      "together": "matrix"
+    },
+    "matrix-envelope-cutoff": {
+      "together": "matrix"
+    },
+    "matrix-envelope-cutoff-amount": {
+      "together": "matrix"
+    },
+    "matrix-envelope-pan": {
+      "together": "matrix"
+    },
+    "matrix-envelope-pan-amount": {
+      "together": "matrix"
+    }
+  },
+  "reads": {
+    "cell": "Cell: off",
+    "grid": "all off",
+    "kick": "Kick: on, 75%",
+    "matrix": "Matrix: LFO, Pitch: on, 15%, LFO, pan: on, 0%, held, Envelope, Cutoff: on, 75%, Envelope, pan: off, -50% kept",
+    "out": "Out: -18 dB",
+    "snare": "Snare: off, -40% kept, held"
+  },
+  "dial": {
+    "stops": [
+      "volume/1",
+      "fine-tune/1",
+      "cutoff/1",
+      "gain/1",
+      "shape/1",
+      "attack/1",
+      "tune/1",
+      "kick/1",
+      "snare/1",
+      "matrix/1",
+      "matrix/2",
+      "matrix/3",
+      "matrix/4",
+      "matrix/5",
+      "matrix/6"
+    ]
+  }
+}

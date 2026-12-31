@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "console",
+  "name": "Console",
+  "shape": "console",
+  "corners": {
+    "controls": 10,
+    "cards": 4
+  },
+  "line": 2,
+  "spacing": 94,
+  "dark": {
+    "page": "#080500",
+    "card": "#140E02",
+    "raised": "#2B1F06",
+    "text": "#FFC860",
+    "accent": "#FFB000",
+    "danger": "#FF7A55",
+    "good": "#A6E05A",
+    "warning": "#FFE08A",
+    "muted": "#C9933A",
+    "line": "#6B4E12",
+    "focus": "#FFF0C4",
+    "on_accent": "#1A1000",
+    "on_danger": "#2B0A00",
+    "on_good": "#101C02",
+    "on_warning": "#1F1600"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

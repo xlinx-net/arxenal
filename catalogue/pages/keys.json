@@ -1,0 +1,124 @@
+{
+  "name": "keys",
+  "options": [
+    {
+      "component": "page",
+      "children": [
+        {
+          "component": "keyboard",
+          "label": "Number",
+          "layout": "number",
+          "on_key": true,
+          "on_done": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 4,
+    "title": "Keys",
+    "source": {
+      "kind": "app",
+      "id": "keys"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "number",
+        "kind": "list",
+        "context": "main",
+        "label": "Number",
+        "state": {
+          "items": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            },
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "8",
+              "label": "8"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": ".",
+              "label": "."
+            },
+            {
+              "id": "0",
+              "label": "0"
+            },
+            {
+              "id": "-",
+              "label": "-"
+            },
+            {
+              "id": "delete",
+              "label": "Delete"
+            },
+            {
+              "id": "done",
+              "label": "Done"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 14,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "number/1",
+      "number/2",
+      "number/3",
+      "number/4",
+      "number/5",
+      "number/6",
+      "number/7",
+      "number/8",
+      "number/9",
+      "number/10",
+      "number/11",
+      "number/12",
+      "number/13",
+      "number/14"
+    ]
+  }
+}

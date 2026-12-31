@@ -1,0 +1,391 @@
+{
+  "component": "hex_field",
+  "valid": [
+    "deadbeef",
+    "DEADBEEF",
+    "de:ad:be:ef",
+    "de-ad-be-ef",
+    "de ad be ef",
+    "dead beef",
+    "deadbe-ef"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "dead",
+      "why": "wrong_length"
+    },
+    {
+      "value": "deadbeef00",
+      "why": "wrong_length"
+    },
+    {
+      "value": "deadbee",
+      "why": "wrong_length"
+    },
+    {
+      "value": "deadbeeg",
+      "why": "not_hex"
+    },
+    {
+      "value": "de:ad-be:ef",
+      "why": "wrong_separators"
+    },
+    {
+      "value": ":deadbeef",
+      "why": "wrong_separators"
+    },
+    {
+      "value": "deadbeef:",
+      "why": "wrong_separators"
+    },
+    {
+      "value": "de::ad:be:ef",
+      "why": "wrong_separators"
+    },
+    {
+      "value": "de:adbe:ef",
+      "why": "wrong_separators"
+    },
+    {
+      "value": "de.ad.be.ef",
+      "why": "not_hex"
+    },
+    {
+      "value": "0xdeadbeef",
+      "why": "not_hex"
+    }
+  ],
+  "shown": [
+    {
+      "value": "DE:AD:BE:EF",
+      "shows": "deadbeef"
+    }
+  ],
+  "dial": [
+    {
+      "start": "00000000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "10000000"
+    },
+    {
+      "start": "00000000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "0f000000"
+    },
+    {
+      "start": "00000000",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 5
+        }
+      ],
+      "value": "000000f2"
+    },
+    {
+      "start": "ffffffff",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "00ffffff"
+    },
+    {
+      "start": "00000000",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "00000000"
+    }
+  ],
+  "typing": [
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "DeadBeef"
+        }
+      ],
+      "value": "deadbeef",
+      "on": 3
+    },
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "de:ad"
+        }
+      ],
+      "value": "dead0000",
+      "on": 2
+    },
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "d:a:b:e"
+        }
+      ],
+      "value": "0d0a0b0e",
+      "on": 3
+    },
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "1x2"
+        }
+      ],
+      "value": "01020000",
+      "on": 1
+    },
+    {
+      "start": "01020304",
+      "at": 1,
+      "keys": [
+        {
+          "type": "ab"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "01ab0004",
+      "on": 2
+    },
+    {
+      "start": "01020304",
+      "at": 1,
+      "keys": [
+        {
+          "type": "a"
+        },
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "01000304",
+      "on": 0
+    },
+    {
+      "start": "00000000",
+      "at": 2,
+      "keys": [
+        {
+          "paste": "de ad be ef"
+        }
+      ],
+      "value": "deadbeef",
+      "on": 2
+    },
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "dead"
+        }
+      ],
+      "value": "00000000",
+      "on": 0,
+      "why": "wrong_length"
+    },
+    {
+      "start": "00000000",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "deadbeeg"
+        }
+      ],
+      "value": "00000000",
+      "on": 0,
+      "why": "not_hex"
+    }
+  ],
+  "holds": [
+    {
+      "before": "01020304",
+      "value": "DEADBEEF",
+      "has": "deadbeef"
+    },
+    {
+      "before": "01020304",
+      "value": "dead",
+      "has": "01020304"
+    }
+  ],
+  "asides": [
+    {
+      "value": "01020304",
+      "words": ""
+    },
+    {
+      "value": "01020304",
+      "on": 2,
+      "words": "Byte 3 of 4"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "separator": ":"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [
+        {
+          "value": "DE:AD:BE:EF",
+          "shows": "de:ad:be:ef"
+        }
+      ],
+      "dial": []
+    },
+    {
+      "options": {
+        "separator": " ",
+        "group": 2
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [
+        {
+          "value": "DE:AD:BE:EF",
+          "shows": "dead beef"
+        }
+      ],
+      "dial": []
+    },
+    {
+      "options": {
+        "by_digit": false
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "000000ff",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "00000000"
+        },
+        {
+          "start": "000000ff",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "00000000"
+        }
+      ]
+    },
+    {
+      "options": {
+        "bytes": 1
+      },
+      "valid": [
+        "0f",
+        "FF"
+      ],
+      "invalid": [
+        {
+          "value": "0",
+          "why": "wrong_length"
+        },
+        {
+          "value": "0f0f",
+          "why": "wrong_length"
+        },
+        {
+          "value": "0f:",
+          "why": "wrong_separators"
+        }
+      ],
+      "shown": [],
+      "dial": []
+    }
+  ]
+}

@@ -1,0 +1,882 @@
+{
+  "component": "ipv4_field",
+  "valid": [
+    "0.0.0.0",
+    "192.168.1.10",
+    "255.255.255.255",
+    "8.8.8.8"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": ".",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.4.5",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.",
+      "why": "not_ipv4"
+    },
+    {
+      "value": ".1.2.3",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1..2.3",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "256.1.1.1",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.1.1.256",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "01.2.3.4",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.00",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.4 ",
+      "why": "not_ipv4"
+    },
+    {
+      "value": " 1.2.3.4",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.a",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "-1.2.3.4",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "+1.2.3.4",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "0x1.2.3.4",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "1.2.3.4/24",
+      "why": "not_ipv4"
+    },
+    {
+      "value": "::1",
+      "why": "not_ipv4"
+    }
+  ],
+  "shown": [
+    {
+      "value": "192.168.1.10",
+      "shows": "192.168.1.10"
+    }
+  ],
+  "dial": [
+    {
+      "start": "192.168.1.10",
+      "steps": [
+        {
+          "turn": 5
+        }
+      ],
+      "value": "192.168.1.10"
+    },
+    {
+      "start": "192.168.1.10",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "193.168.1.10"
+    },
+    {
+      "start": "192.168.1.10",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "192.168.1.15"
+    },
+    {
+      "start": "192.168.1.255",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "192.168.1.0"
+    },
+    {
+      "start": "0.0.0.0",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 3
+        }
+      ],
+      "value": "255.3.0.0"
+    },
+    {
+      "start": "10.0.0.1",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 300
+        }
+      ],
+      "value": "10.0.44.1"
+    },
+    {
+      "start": "10.0.0.1",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 9
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 9
+        }
+      ],
+      "value": "11.0.0.1"
+    },
+    {
+      "start": "10.0.0.1",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "turn": -2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -10
+        }
+      ],
+      "value": "10.246.0.1"
+    }
+  ],
+  "typing": [
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "192.168.1.77"
+        }
+      ],
+      "value": "192.168.1.77",
+      "on": 3
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "0.0.0.0"
+        }
+      ],
+      "value": "0.0.0.0",
+      "on": 3
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "1921681177"
+        }
+      ],
+      "value": "192.168.117.7",
+      "on": 3
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "256"
+        }
+      ],
+      "value": "25.6.3.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "9,8 7x6"
+        }
+      ],
+      "value": "9.8.7.6",
+      "on": 3
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 1,
+      "keys": [
+        {
+          "type": "99"
+        }
+      ],
+      "value": "1.99.3.4",
+      "on": 2
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "..5"
+        }
+      ],
+      "value": "5.2.3.4",
+      "on": 0
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 3,
+      "keys": [
+        {
+          "type": "2555"
+        }
+      ],
+      "value": "1.2.3.255",
+      "on": 3
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "type": "25"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "1.2.2.4",
+      "on": 2
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "type": "25"
+        },
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "1.2.0.4",
+      "on": 2
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "type": "25"
+        },
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "1.2.0.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "type": "25"
+        },
+        {
+          "backspace": 4
+        }
+      ],
+      "value": "1.0.0.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "1.2.0.4",
+      "on": 2
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "1.2.0.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 2
+        },
+        {
+          "type": "9"
+        }
+      ],
+      "value": "1.9.0.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "backspace": 5
+        }
+      ],
+      "value": "0.2.3.4",
+      "on": 0
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "type": "192"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "192.0.3.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "paste": " 10.1.2.3\n"
+        }
+      ],
+      "value": "10.1.2.3",
+      "on": 2
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "nothing"
+        }
+      ],
+      "value": "1.2.3.4",
+      "on": 0,
+      "why": "not_ipv4"
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "10.1"
+        }
+      ],
+      "value": "1.2.3.4",
+      "on": 0,
+      "why": "not_ipv4"
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "paste": ""
+        }
+      ],
+      "value": "1.2.3.4",
+      "on": 0
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "1.2.3.4/24"
+        }
+      ],
+      "value": "1.2.3.4",
+      "on": 0,
+      "why": "not_ipv4"
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 2,
+      "keys": [
+        {
+          "paste": "fe80::1"
+        }
+      ],
+      "value": "1.2.3.4",
+      "on": 2,
+      "why": "not_ipv4"
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "x"
+        },
+        {
+          "type": "9"
+        }
+      ],
+      "value": "1.9.3.4",
+      "on": 1
+    },
+    {
+      "start": "1.2.3.4",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "x"
+        },
+        {
+          "paste": "5.6.7.8"
+        }
+      ],
+      "value": "5.6.7.8",
+      "on": 1
+    }
+  ],
+  "holds": [
+    {
+      "before": "1.2.3.4",
+      "value": "8.8.8.8",
+      "has": "8.8.8.8"
+    },
+    {
+      "before": "1.2.3.4",
+      "value": "8.8.8",
+      "has": "1.2.3.4"
+    },
+    {
+      "before": "1.2.3.4",
+      "value": "",
+      "has": "0.0.0.0"
+    },
+    {
+      "before": "1.2.3.4",
+      "value": "010.0.0.1",
+      "has": "1.2.3.4"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "allow_empty": true
+      },
+      "valid": [
+        "",
+        "1.1.1.1"
+      ],
+      "invalid": [
+        {
+          "value": " ",
+          "why": "not_ipv4"
+        },
+        {
+          "value": "1.1.1",
+          "why": "not_ipv4"
+        }
+      ],
+      "shown": [
+        {
+          "value": "",
+          "shows": ""
+        }
+      ],
+      "dial": [
+        {
+          "start": "",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 9
+            }
+          ],
+          "value": "0.9.0.0"
+        },
+        {
+          "start": "",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "255.0.0.0"
+        }
+      ],
+      "typing": [
+        {
+          "start": "",
+          "at": 0,
+          "keys": [
+            {
+              "type": "7"
+            }
+          ],
+          "value": "7.0.0.0",
+          "on": 0
+        },
+        {
+          "start": "",
+          "at": 1,
+          "keys": [
+            {
+              "type": "7"
+            }
+          ],
+          "value": "0.7.0.0",
+          "on": 1
+        },
+        {
+          "start": "1.2.3.4",
+          "at": 0,
+          "keys": [
+            {
+              "backspace": 1
+            }
+          ],
+          "value": "0.2.3.4",
+          "on": 0
+        }
+      ],
+      "holds": [
+        {
+          "before": "1.2.3.4",
+          "value": "",
+          "has": ""
+        },
+        {
+          "before": "1.2.3.4",
+          "value": "x",
+          "has": "1.2.3.4"
+        }
+      ]
+    },
+    {
+      "options": {
+        "required": true
+      },
+      "valid": [
+        "1.1.1.1"
+      ],
+      "invalid": [
+        {
+          "value": "",
+          "why": "required"
+        },
+        {
+          "value": "1.1.1",
+          "why": "not_ipv4"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "1.1.1.1",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "0.1.1.1"
+        }
+      ]
+    },
+    {
+      "options": {
+        "kind": "private"
+      },
+      "valid": [
+        "10.0.0.0",
+        "10.255.255.255",
+        "172.16.0.0",
+        "172.31.255.255",
+        "192.168.0.0",
+        "192.168.255.255"
+      ],
+      "invalid": [
+        {
+          "value": "9.255.255.255",
+          "why": "not_private"
+        },
+        {
+          "value": "11.0.0.0",
+          "why": "not_private"
+        },
+        {
+          "value": "172.15.255.255",
+          "why": "not_private"
+        },
+        {
+          "value": "172.32.0.0",
+          "why": "not_private"
+        },
+        {
+          "value": "192.167.255.255",
+          "why": "not_private"
+        },
+        {
+          "value": "192.169.0.0",
+          "why": "not_private"
+        },
+        {
+          "value": "8.8.8.8",
+          "why": "not_private"
+        },
+        {
+          "value": "127.0.0.1",
+          "why": "not_private"
+        },
+        {
+          "value": "169.254.1.1",
+          "why": "not_private"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "10.0.0.1",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "11.0.0.1"
+        }
+      ],
+      "holds": [
+        {
+          "before": "10.0.0.1",
+          "value": "8.8.8.8",
+          "has": "8.8.8.8",
+          "why": "not_private"
+        },
+        {
+          "before": "10.0.0.1",
+          "value": "10.1.1.1",
+          "has": "10.1.1.1"
+        }
+      ]
+    },
+    {
+      "options": {
+        "kind": "host"
+      },
+      "valid": [
+        "192.168.1.0",
+        "192.168.1.255",
+        "1.0.0.0",
+        "223.255.255.255"
+      ],
+      "invalid": [
+        {
+          "value": "0.0.0.0",
+          "why": "not_for_a_device"
+        },
+        {
+          "value": "0.1.2.3",
+          "why": "not_for_a_device"
+        },
+        {
+          "value": "224.0.0.1",
+          "why": "not_for_a_device"
+        },
+        {
+          "value": "240.0.0.1",
+          "why": "not_for_a_device"
+        },
+        {
+          "value": "255.255.255.255",
+          "why": "not_for_a_device"
+        }
+      ],
+      "shown": [],
+      "dial": []
+    },
+    {
+      "options": {
+        "kind": "host",
+        "prefix": 24
+      },
+      "valid": [
+        "192.168.1.1",
+        "192.168.1.254"
+      ],
+      "invalid": [
+        {
+          "value": "192.168.1.0",
+          "why": "network_itself"
+        },
+        {
+          "value": "192.168.1.255",
+          "why": "broadcast"
+        },
+        {
+          "value": "10.0.0.0",
+          "why": "network_itself"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "192.168.1.254",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "192.168.1.255"
+        },
+        {
+          "start": "192.168.1.254",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 3
+            }
+          ],
+          "value": "192.168.1.1"
+        }
+      ]
+    },
+    {
+      "options": {
+        "kind": "host",
+        "prefix": 31
+      },
+      "valid": [
+        "192.168.1.0",
+        "192.168.1.1",
+        "192.168.1.255"
+      ],
+      "invalid": [],
+      "shown": [],
+      "dial": []
+    }
+  ]
+}

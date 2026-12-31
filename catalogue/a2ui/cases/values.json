@@ -1,0 +1,2123 @@
+{
+  "about": "values",
+  "cases": [
+    {
+      "name": "bound_both_ways",
+      "why": "What a person sets is in the data at once, and everything else that is bound to it follows. The agent hears nothing of it before something asks for it.",
+      "decided": [160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["light", "says"]},
+                {"id": "light", "component": "Slider", "label": "Light", "value": {"@path": "/lamp/light"}, "unit": "%"},
+                {
+                  "id": "says",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "Light: ${/lamp/light} %"}}
+                }
+              ],
+              "dataModel": {"lamp": {"light": 40}}
+            }
+          },
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "slider", "id": "light", "label": "Light", "value": 40, "unit": "%", "on_change": true}, {"component": "text", "text": "Light: 40 %"}]}]
+          },
+          "offers": {"main": [{"id": "light", "kind": "range", "label": "Light", "value": 40, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "light", "op": "set", "value": 55}},
+          "gives": "done",
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "slider", "id": "light", "label": "Light", "value": 55, "unit": "%", "on_change": true}, {"component": "text", "text": "Light: 55 %"}]}]
+          },
+          "offers": {"main": [{"id": "light", "kind": "range", "label": "Light", "value": 55, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "light", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "slider", "id": "light", "label": "Light", "value": 56, "unit": "%", "on_change": true}, {"component": "text", "text": "Light: 56 %"}]}]
+          },
+          "offers": {"main": [{"id": "light", "kind": "range", "label": "Light", "value": 56, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/lamp/light", "value": 10}},
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "slider", "id": "light", "label": "Light", "value": 10, "unit": "%", "on_change": true}, {"component": "text", "text": "Light: 10 %"}]}]
+          },
+          "offers": {"main": [{"id": "light", "kind": "range", "label": "Light", "value": 10, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "a_place_that_isnt_there_yet",
+      "why": "A person who sets something bound to nothing makes the place for it.",
+      "decided": [160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["pump", "name", "go"]},
+                {"id": "pump", "component": "Checkbox", "label": "Pump", "on": {"@path": "/garden/pump"}},
+                {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/people/0/name"}},
+                {"id": "go", "component": "Button", "label": "Send", "onPress": {"event": {"name": "send", "context": {"all": {"@path": "/"}}}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "checkbox", "id": "pump", "label": "Pump", "on_change": true},
+                  {"component": "text_field", "id": "name", "label": "Name", "on_change": true},
+                  {"component": "button", "id": "go", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": false}, {"id": "name", "kind": "action", "label": "Name: not set"}, {"id": "go", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "pump", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "checkbox", "id": "pump", "label": "Pump", "on": true, "on_change": true},
+                  {"component": "text_field", "id": "name", "label": "Name", "on_change": true},
+                  {"component": "button", "id": "go", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": true}, {"id": "name", "kind": "action", "label": "Name: not set"}, {"id": "go", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "name", "op": "invoke", "option": "Ada"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "checkbox", "id": "pump", "label": "Pump", "on": true, "on_change": true},
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Ada", "on_change": true},
+                  {"component": "button", "id": "go", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": true}, {"id": "name", "kind": "action", "label": "Name: Ada"}, {"id": "go", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "send",
+                  "surfaceId": "main",
+                  "sourceComponentId": "go",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "context": {"all": {"garden": {"pump": true}, "people": [{"name": "Ada"}]}}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "what_isnt_bound",
+      "why": "A value that is only written in the component is where it starts. What a person makes of it stays, until the agent says that component anew.",
+      "decided": [160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["pump", "level"]},
+                {"id": "pump", "component": "Toggle", "label": "Pump", "on": false},
+                {"id": "level", "component": "Slider", "label": "Level", "value": 20, "onChange": {"event": {"name": "level"}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "toggle", "id": "pump", "label": "Pump", "on": false, "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 20, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": false}, {"id": "level", "kind": "range", "label": "Level", "value": 20, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "pump", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "toggle", "id": "pump", "label": "Pump", "on": true, "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 20, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": true}, {"id": "level", "kind": "range", "label": "Level", "value": 20, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "level", "op": "set", "value": 30}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "level", "surfaceId": "main", "sourceComponentId": "level", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"value": 30}}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "toggle", "id": "pump", "label": "Pump", "on": true, "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 30, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": true}, {"id": "level", "kind": "range", "label": "Level", "value": 30, "min": 0, "max": 100}]}
+        },
+        {"send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "other", "component": "Text", "text": "Nothing to do with it"}]}}},
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "level", "component": "Slider", "label": "Level", "value": 20}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "toggle", "id": "pump", "label": "Pump", "on": true, "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 20, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pump", "kind": "toggle", "label": "Pump", "on": true}, {"id": "level", "kind": "range", "label": "Level", "value": 20, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "a_value_that_nobody_knows",
+      "why": "What is bound to nothing, or to null, isn't known, where the component can say that. It isn't 0 and not off. Taken out of the data it is unknown again.",
+      "decided": [161],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["heat", "pump", "room"]},
+                {"id": "heat", "component": "Slider", "label": "Heat", "value": {"@path": "/heat"}},
+                {"id": "pump", "component": "Toggle", "label": "Pump", "on": {"@path": "/pump"}},
+                {"id": "room", "component": "Reading", "label": "Room", "value": {"@path": "/room"}, "unit": "°C"}
+              ],
+              "dataModel": {"heat": null, "room": 21.5}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "heat", "label": "Heat", "value": null, "on_change": true},
+                  {"component": "toggle", "id": "pump", "label": "Pump", "on": null, "on_change": true},
+                  {"component": "reading", "id": "room", "label": "Room", "value": 21.5, "unit": "°C"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "heat", "kind": "range", "label": "Heat", "value": null, "min": 0, "max": 100},
+              {"id": "pump", "kind": "toggle", "label": "Pump", "on": null},
+              {"id": "room", "kind": "reading", "label": "Room", "value": 22, "unit": "°C"}
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "heat", "op": "nudge", "delta": 1}}, "gives": "no_effect"},
+        {
+          "do": {"on": "main", "operate": {"id": "heat", "op": "set", "value": 0}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "heat", "label": "Heat", "value": 0, "on_change": true},
+                  {"component": "toggle", "id": "pump", "label": "Pump", "on": null, "on_change": true},
+                  {"component": "reading", "id": "room", "label": "Room", "value": 21.5, "unit": "°C"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "heat", "kind": "range", "label": "Heat", "value": 0, "min": 0, "max": 100},
+              {"id": "pump", "kind": "toggle", "label": "Pump", "on": null},
+              {"id": "room", "kind": "reading", "label": "Room", "value": 22, "unit": "°C"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "pump", "op": "flip", "on": false}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "heat", "label": "Heat", "value": 0, "on_change": true},
+                  {"component": "toggle", "id": "pump", "label": "Pump", "on": false, "on_change": true},
+                  {"component": "reading", "id": "room", "label": "Room", "value": 21.5, "unit": "°C"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "heat", "kind": "range", "label": "Heat", "value": 0, "min": 0, "max": 100},
+              {"id": "pump", "kind": "toggle", "label": "Pump", "on": false},
+              {"id": "room", "kind": "reading", "label": "Room", "value": 22, "unit": "°C"}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/room", "value": null}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "heat", "label": "Heat", "value": 0, "on_change": true},
+                  {"component": "toggle", "id": "pump", "label": "Pump", "on": false, "on_change": true},
+                  {"component": "reading", "id": "room", "label": "Room", "value": null, "unit": "°C"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "heat", "kind": "range", "label": "Heat", "value": 0, "min": 0, "max": 100},
+              {"id": "pump", "kind": "toggle", "label": "Pump", "on": false},
+              {"id": "room", "kind": "reading", "label": "Room", "value": null, "unit": "°C"}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/heat", "value": null}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "heat", "label": "Heat", "value": null, "on_change": true},
+                  {"component": "toggle", "id": "pump", "label": "Pump", "on": false, "on_change": true},
+                  {"component": "reading", "id": "room", "label": "Room", "value": null, "unit": "°C"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "heat", "kind": "range", "label": "Heat", "value": null, "min": 0, "max": 100},
+              {"id": "pump", "kind": "toggle", "label": "Pump", "on": false},
+              {"id": "room", "kind": "reading", "label": "Room", "value": null, "unit": "°C"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "holes",
+      "why": "In a list of numbers null is a hole, as written so in the data. Taking one out of a list leaves a hole, and the others stay where they are.",
+      "decided": [161],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["wind", "days"]},
+                {"id": "wind", "component": "Sparkline", "label": "Wind", "values": {"@path": "/wind"}},
+                {"id": "days", "component": "LineChart", "label": "Heat", "points": {"@path": "/days"}}
+              ],
+              "dataModel": {"wind": [3, null, 5], "days": [{"label": "Mo", "value": 1}, {"label": "Tu", "value": null}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "sparkline", "label": "Wind", "values": [3, null, 5]},
+                  {"component": "line_chart", "id": "days", "label": "Heat", "points": [{"label": "Mo", "value": 1}, {"label": "Tu", "value": null}], "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "days", "kind": "list", "label": "Heat: 1 point, 1, 1 not known", "items": ["mo", "tu"], "focused": 1}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/wind/0", "value": null}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "sparkline", "label": "Wind", "values": [null, null, 5]},
+                  {"component": "line_chart", "id": "days", "label": "Heat", "points": [{"label": "Mo", "value": 1}, {"label": "Tu", "value": null}], "on_change": true}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/wind/4", "value": 7}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "sparkline", "label": "Wind", "values": [null, null, 5, null, 7]},
+                  {"component": "line_chart", "id": "days", "label": "Heat", "points": [{"label": "Mo", "value": 1}, {"label": "Tu", "value": null}], "on_change": true}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "other_types",
+      "why": "A number, a yes or an object becomes a text as the specification says it, and the other way round. What can't be is as if it weren't there.",
+      "decided": [161],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b", "c", "d", "e", "f"]},
+                {"id": "a", "component": "Text", "text": {"@path": "/number"}},
+                {"id": "b", "component": "Text", "text": {"@path": "/yes"}},
+                {"id": "c", "component": "Text", "text": {"@path": "/object"}},
+                {"id": "d", "component": "Checkbox", "label": "From a text", "on": {"@path": "/true"}},
+                {"id": "e", "component": "Slider", "label": "From a text", "value": {"@path": "/written"}},
+                {"id": "f", "component": "Checkbox", "label": "From a number", "on": {"@path": "/number"}}
+              ],
+              "dataModel": {"number": 21.5, "yes": true, "object": {"a": [1, null]}, "true": "TRUE", "written": "12.5"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "21.5"},
+                  {"component": "text", "text": "true"},
+                  {"component": "text", "text": "{\"a\":[1,null]}"},
+                  {"component": "checkbox", "id": "d", "label": "From a text", "on": true, "on_change": true},
+                  {"component": "slider", "id": "e", "label": "From a text", "value": 12.5, "on_change": true},
+                  {"component": "checkbox", "id": "f", "label": "From a number", "on": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "d", "kind": "toggle", "label": "From a text", "on": true},
+              {"id": "e", "kind": "range", "label": "From a text", "value": 12.5, "min": 0, "max": 100},
+              {"id": "f", "kind": "toggle", "label": "From a number", "on": true}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_wrong_type",
+      "why": "What is bound to something of another type isn't known, and the agent hears of it once, for as long as it is so.",
+      "decided": [161, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["level", "tone"]},
+                {"id": "level", "component": "Slider", "label": "Level", "value": {"@path": "/level"}},
+                {"id": "tone", "component": "Avatar", "name": "Ada", "icon": {"@path": "/icon"}}
+              ],
+              "dataModel": {"level": "high", "icon": "rocket"}
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What tone.icon is bound to has to be the name of an icon."}}}
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}, {"component": "avatar", "name": "Ada"}]}]},
+          "offers": {"main": [{"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": "other"}}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/level", "value": 5}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "slider", "id": "level", "label": "Level", "value": 5, "on_change": true}, {"component": "avatar", "name": "Ada"}]}]},
+          "offers": {"main": [{"id": "level", "kind": "range", "label": "Level", "value": 5, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/level", "value": [1]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}, {"component": "avatar", "name": "Ada"}]}]},
+          "offers": {"main": [{"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "places_in_the_data",
+      "why": "Slashes too many don't count, ~1 is a slash in a name, and null takes away. In a list a place is a number. Nothing can be put into a text.",
+      "decided": [160, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b"]},
+                {"id": "a", "component": "Text", "text": {"@path": "//user/name/"}},
+                {"id": "b", "component": "Text", "text": {"@path": "/a~1b"}}
+              ],
+              "dataModel": {"user": {"name": "Ada"}, "a/b": "Slash"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Ada"}, {"component": "text", "text": "Slash"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/user//name/", "value": "Grace"}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Grace"}, {"component": "text", "text": "Slash"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/user/name", "value": null}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text"}, {"component": "text", "text": "Slash"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/user/name/first", "value": "x"}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "{\"first\":\"x\"}"}, {"component": "text", "text": "Slash"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/user/name/first/more", "value": "y"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/user/name/first/more is no place in the data."}}}]
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/list", "value": [1]}}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/list/next", "value": 2}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/list/next is no place in the data."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/list/10001", "value": 2}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/list/10001 is no place in the data."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/__proto__/x", "value": 1}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/__proto__/x is no place in the data."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "value": {"a/b": "All new"}}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text"}, {"component": "text", "text": "All new"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "rows_from_the_data",
+      "why": "A list of records can be bound as a whole. Names in it are those of the catalog, what it has besides doesn't matter, and what isn't a record is left out.",
+      "decided": [162],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["place", "more"]},
+                {"id": "place", "component": "Select", "label": "Where", "choices": {"@path": "/places"}, "chosen": {"@path": "/at"}},
+                {"id": "more", "component": "Menu", "label": "More", "items": {"@path": "/menu"}}
+              ],
+              "dataModel": {
+                "places": [{"id": "home", "label": "Home", "size": 3}, {"label": "Work", "icon": "clock"}, "nowhere"],
+                "at": 1,
+                "menu": [{"label": "Share", "onPress": {"event": {"name": "share", "context": {"what": {"@path": "/at"}}}}}, {"label": "No action", "onPress": {"run": "x"}}]
+              }
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What place.choices.2 is bound to has to be an object."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "select", "id": "place", "label": "Where", "choices": [{"id": "home", "label": "Home"}, {"label": "Work", "icon": "clock"}], "chosen": 1, "on_change": true},
+                  {"component": "menu", "id": "more", "label": "More", "items": [{"label": "Share", "on_press": true}, {"label": "No action"}]}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "place", "kind": "action", "label": "Where: Work"},
+              {"id": "place-options", "kind": "list", "label": "Where", "chosen": ["work"], "items": ["home", "work"], "focused": null},
+              {"id": "more", "kind": "action", "label": "More"},
+              {"id": "more-options", "kind": "list", "label": "More", "items": ["share", "no-action"], "focused": null}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "place", "op": "invoke", "option": "home"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "select", "id": "place", "label": "Where", "choices": [{"id": "home", "label": "Home"}, {"label": "Work", "icon": "clock"}], "chosen": 0, "on_change": true},
+                  {"component": "menu", "id": "more", "label": "More", "items": [{"label": "Share", "on_press": true}, {"label": "No action"}]}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "place", "kind": "action", "label": "Where: Home"},
+              {"id": "place-options", "kind": "list", "label": "Where", "chosen": ["home"], "items": ["home", "work"], "focused": null},
+              {"id": "more", "kind": "action", "label": "More"},
+              {"id": "more-options", "kind": "list", "label": "More", "items": ["share", "no-action"], "focused": null}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "more", "call": "items/0/on_press", "with": []}},
+          "sends": [{"message": {"version": "1.0", "action": {"name": "share", "surfaceId": "main", "sourceComponentId": "more", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"what": 0}}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/places/2", "value": {"label": "School"}}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "select",
+                    "id": "place",
+                    "label": "Where",
+                    "choices": [{"id": "home", "label": "Home"}, {"label": "Work", "icon": "clock"}, {"label": "School"}],
+                    "chosen": 0,
+                    "on_change": true
+                  },
+                  {"component": "menu", "id": "more", "label": "More", "items": [{"label": "Share", "on_press": true}, {"label": "No action"}]}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "place", "kind": "action", "label": "Where: Home"},
+              {"id": "place-options", "kind": "list", "label": "Where", "chosen": ["home"], "items": ["home", "work", "school"], "focused": null},
+              {"id": "more", "kind": "action", "label": "More"},
+              {"id": "more-options", "kind": "list", "label": "More", "items": ["share", "no-action"], "focused": null}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_part_of_a_list",
+      "why": "A component that tells which part of a list changed changes that part, in the data or in what it was given.",
+      "decided": [160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["free", "bound"]},
+                {
+                  "id": "free",
+                  "component": "CellGrid",
+                  "label": "Free",
+                  "rows": [{"label": "Kick"}],
+                  "columns": [{"label": "One"}, {"label": "Two"}],
+                  "cells": [{"row": "kick", "column": "one", "on": {"@path": "/first"}}]
+                },
+                {"id": "bound", "component": "Envelope", "label": "Env", "stages": {"@path": "/stages"}}
+              ],
+              "dataModel": {"first": false, "stages": [{"id": "attack", "time": 10}, "what", {"id": "release", "time": 300}]}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What bound.stages.1 is bound to has to be an object."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "cell_grid",
+                    "id": "free",
+                    "label": "Free",
+                    "rows": [{"label": "Kick"}],
+                    "columns": [{"label": "One"}, {"label": "Two"}],
+                    "cells": [{"row": "kick", "column": "one", "on": false}],
+                    "on_change": true,
+                    "on_amount": true
+                  },
+                  {"component": "envelope", "id": "bound", "label": "Env", "stages": [{"id": "attack", "time": 10}, {"id": "release", "time": 300}], "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "free-kick-one", "kind": "toggle", "label": "Kick, One", "on": false},
+              {"id": "free-kick-one-amount", "kind": "range", "label": "Kick, One, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "free-kick-two", "kind": "toggle", "label": "Kick, Two", "on": false},
+              {"id": "free-kick-two-amount", "kind": "range", "label": "Kick, Two, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "bound-attack", "kind": "range", "label": "Env, Attack", "value": 10, "min": 1, "max": 10000, "steps": 200, "at": 50, "says": "10 ms"},
+              {"id": "bound-release", "kind": "range", "label": "Env, Release", "value": 300, "min": 1, "max": 10000, "steps": 200, "at": 124, "says": "300 ms"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "free", "call": "on_change", "with": ["kick", "one", true]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "cell_grid",
+                    "id": "free",
+                    "label": "Free",
+                    "rows": [{"label": "Kick"}],
+                    "columns": [{"label": "One"}, {"label": "Two"}],
+                    "cells": [{"row": "kick", "column": "one", "on": true}],
+                    "on_change": true,
+                    "on_amount": true
+                  },
+                  {"component": "envelope", "id": "bound", "label": "Env", "stages": [{"id": "attack", "time": 10}, {"id": "release", "time": 300}], "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "free-kick-one", "kind": "toggle", "label": "Kick, One", "on": true},
+              {"id": "free-kick-one-amount", "kind": "range", "label": "Kick, One, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "free-kick-two", "kind": "toggle", "label": "Kick, Two", "on": false},
+              {"id": "free-kick-two-amount", "kind": "range", "label": "Kick, Two, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "bound-attack", "kind": "range", "label": "Env, Attack", "value": 10, "min": 1, "max": 10000, "steps": 200, "at": 50, "says": "10 ms"},
+              {"id": "bound-release", "kind": "range", "label": "Env, Release", "value": 300, "min": 1, "max": 10000, "steps": 200, "at": 124, "says": "300 ms"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "free", "call": "on_change", "with": ["kick", "two", true]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "cell_grid",
+                    "id": "free",
+                    "label": "Free",
+                    "rows": [{"label": "Kick"}],
+                    "columns": [{"label": "One"}, {"label": "Two"}],
+                    "cells": [{"row": "kick", "column": "one", "on": true}, {"row": "kick", "column": "two", "on": true}],
+                    "on_change": true,
+                    "on_amount": true
+                  },
+                  {"component": "envelope", "id": "bound", "label": "Env", "stages": [{"id": "attack", "time": 10}, {"id": "release", "time": 300}], "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "free-kick-one", "kind": "toggle", "label": "Kick, One", "on": true},
+              {"id": "free-kick-one-amount", "kind": "range", "label": "Kick, One, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "free-kick-two", "kind": "toggle", "label": "Kick, Two", "on": true},
+              {"id": "free-kick-two-amount", "kind": "range", "label": "Kick, Two, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "bound-attack", "kind": "range", "label": "Env, Attack", "value": 10, "min": 1, "max": 10000, "steps": 200, "at": 50, "says": "10 ms"},
+              {"id": "bound-release", "kind": "range", "label": "Env, Release", "value": 300, "min": 1, "max": 10000, "steps": 200, "at": 124, "says": "300 ms"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "bound", "call": "on_change", "with": ["release", "time", 500]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "cell_grid",
+                    "id": "free",
+                    "label": "Free",
+                    "rows": [{"label": "Kick"}],
+                    "columns": [{"label": "One"}, {"label": "Two"}],
+                    "cells": [{"row": "kick", "column": "one", "on": true}, {"row": "kick", "column": "two", "on": true}],
+                    "on_change": true,
+                    "on_amount": true
+                  },
+                  {"component": "envelope", "id": "bound", "label": "Env", "stages": [{"id": "attack", "time": 10}, {"id": "release", "time": 500}], "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "free-kick-one", "kind": "toggle", "label": "Kick, One", "on": true},
+              {"id": "free-kick-one-amount", "kind": "range", "label": "Kick, One, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "free-kick-two", "kind": "toggle", "label": "Kick, Two", "on": true},
+              {"id": "free-kick-two-amount", "kind": "range", "label": "Kick, Two, amount", "value": 0, "min": 0, "max": 1},
+              {"id": "bound-attack", "kind": "range", "label": "Env, Attack", "value": 10, "min": 1, "max": 10000, "steps": 200, "at": 50, "says": "10 ms"},
+              {"id": "bound-release", "kind": "range", "label": "Env, Release", "value": 500, "min": 1, "max": 10000, "steps": 200, "at": 135, "says": "500 ms"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "all_of_the_data_is_a_number",
+      "why": "Without a path the value is all of the data, whatever it is. Nothing is in a number, so a place in it isn't there, and putting something there is DATA_ERROR.",
+      "decided": [161],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b"]},
+                {"id": "a", "component": "Text", "text": {"@path": "/"}},
+                {"id": "b", "component": "Text", "text": {"@path": "/name"}}
+              ],
+              "dataModel": {"name": "Ada"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "{\"name\":\"Ada\"}"}, {"component": "text", "text": "Ada"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "value": 5}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "5"}, {"component": "text"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/name", "value": "x"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/name is no place in the data."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "value": {"name": "Grace"}}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "{\"name\":\"Grace\"}"}, {"component": "text", "text": "Grace"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "what_isnt_a_number_in_a_list",
+      "why": "A list of numbers with one wrong entry isn't one, and all of it is as if nothing were there: a line without that point would be another line. Null is a hole where there may be holes. In a list of whole numbers a fraction is given as it is, and the component takes the nearest.",
+      "decided": [140, 161, 162],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b"]},
+                {"id": "a", "component": "Sparkline", "label": "Wind", "values": {"@path": "/wind"}},
+                {"id": "b", "component": "Keys", "label": "Keys", "held": {"@path": "/held"}}
+              ],
+              "dataModel": {"wind": [1, null, 3], "held": [48, 50]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "sparkline", "label": "Wind", "values": [1, null, 3]}, {"component": "keys", "id": "b", "label": "Keys", "held": [48, 50]}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "b-octave", "kind": "range", "label": "Keys, octave", "value": 0, "min": -3, "max": 3, "default": 0, "says": "C2 - C4"}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/wind", "value": [1, "x", 3]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What a.values is bound to has to be a list."}}}],
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "sparkline", "label": "Wind"}, {"component": "keys", "id": "b", "label": "Keys", "held": [48, 50]}]}]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/held", "value": [48.4, null]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What b.held is bound to has to be a list."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "sparkline", "label": "Wind"}, {"component": "keys", "id": "b", "label": "Keys"}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/wind", "value": [1, 2]}},
+          "shows": {
+            "main": [{"component": "page", "children": [{"component": "sparkline", "label": "Wind", "values": [1, 2]}, {"component": "keys", "id": "b", "label": "Keys"}]}]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/held", "value": [48.4, 50]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "sparkline", "label": "Wind", "values": [1, 2]}, {"component": "keys", "id": "b", "label": "Keys", "held": [48.4, 50]}]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_date_that_is_none",
+      "why": "A date out of the data is given as the text that it is, and nobody is told: a field shows a date that it can't be as it shows none.",
+      "decided": [161, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["a"]}, {"id": "a", "component": "DateField", "label": "Day", "value": {"@path": "/day"}}],
+              "dataModel": {"day": "soon"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "date_field", "id": "a", "label": "Day", "value": "soon", "on_change": true}]}]},
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "action", "label": "Day: 2000-01-01"},
+              {"id": "a-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "a-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "a-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/day", "value": "2026-12-29"}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "date_field", "id": "a", "label": "Day", "value": "2026-12-29", "on_change": true}]}]},
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "action", "label": "Day: 2026-12-29"},
+              {"id": "a-day", "kind": "range", "label": "Day, day", "value": 29, "min": 1, "max": 31},
+              {"id": "a-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "a-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "odd_paths",
+      "why": "A dot alone is the thing itself, as an empty path is, and outside of a list all of the data. Slashes too many don't count. A ~ that stands for nothing makes it no path: EXPRESSION_ERROR where it is read, and DATA_ERROR where something is to be put there.",
+      "decided": [162],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b", "c", "d"]},
+                {"id": "a", "component": "Text", "text": {"@path": "//name//first/"}},
+                {"id": "b", "component": "Card", "children": {"componentId": "e", "path": "/list"}},
+                {"id": "e", "component": "Text", "text": {"@path": "."}},
+                {"id": "c", "component": "Text", "text": {"@path": "/a~2"}},
+                {"id": "d", "component": "Text", "text": {"@path": "/a~1b"}}
+              ],
+              "dataModel": {"name": {"first": "Ada"}, "list": ["x", "y"], "a/b": "slash"}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "c.text: /a~2 is no place in the data."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "Ada"},
+                  {"component": "card", "id": "b", "children": [{"component": "text", "text": "x"}, {"component": "text", "text": "y"}]},
+                  {"component": "text"},
+                  {"component": "text", "text": "slash"}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a~2", "value": 1}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "DATA_ERROR", "surfaceId": "main", "message": "/a~2 is no place in the data."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "//name/first", "value": "Grace"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "Grace"},
+                  {"component": "card", "id": "b", "children": [{"component": "text", "text": "x"}, {"component": "text", "text": "y"}]},
+                  {"component": "text"},
+                  {"component": "text", "text": "slash"}
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "none_and_nothing_there",
+      "why": "The empty text in the data is none, also of a number, where the field may be empty. A place where nothing is, is one that nobody has filled in yet: the field is as without a value, and never one that nobody knows. A component that is sent again is all of it: without allowEmpty it can't be empty any more. That something isn't required says nothing of whether it can be taken away.",
+      "decided": [161, 293, 309],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["port", "other", "day", "says"]},
+                {"id": "port", "component": "PortField", "label": "Port", "value": {"@path": "/port"}, "allowEmpty": true, "onDone": {"event": {"name": "port"}}},
+                {"id": "other", "component": "PortField", "label": "Other", "value": {"@path": "/other"}},
+                {"id": "day", "component": "DateField", "label": "Day", "value": {"@path": "/day"}, "allowEmpty": true},
+                {
+                  "id": "says",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "Port: ${/port}"}}
+                }
+              ],
+              "dataModel": {"port": 8080}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 8080, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 8080"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 8080, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "port", "op": "set", "option": ""}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "port", "surfaceId": "main", "sourceComponentId": "port", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"port": ""}}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": "", "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: "}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": null, "min": 1, "max": 65535, "says": "not set"},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "other", "op": "set", "option": ""}}, "gives": "bad_args"},
+        {
+          "do": {"on": "main", "operate": {"id": "port", "op": "set", "value": 443}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "port", "surfaceId": "main", "sourceComponentId": "port", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"port": 443}}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 443, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 443"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 443, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/port", "value": ""}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": "", "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: "}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": null, "min": 1, "max": 65535, "says": "not set"},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/port", "value": null}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: "}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 80, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/port", "value": 22}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 22, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 22"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 22, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/other", "value": ""}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 22, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "value": "", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 22"}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/day", "value": "2026-12-28"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 22, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "value": "", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-28", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 22"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 22, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-28"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 28, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "day", "op": "set", "option": ""}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 22, "allow_empty": true, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "value": "", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 22"}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "port", "kind": "range", "label": "Port", "value": 22, "min": 1, "max": 65535},
+              {"id": "other", "kind": "range", "label": "Other", "value": 80, "min": 1, "max": 65535},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 1, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 1, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2000, "min": 1, "max": 9999}
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "day", "op": "set"}}, "gives": "bad_args"},
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {"surfaceId": "main", "components": [{"id": "port", "component": "PortField", "label": "Port", "value": {"@path": "/port"}, "onDone": {"event": {"name": "port"}}}]}
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "port_field", "id": "port", "label": "Port", "value": 22, "on_done": true, "on_change": true},
+                  {"component": "port_field", "id": "other", "label": "Other", "value": "", "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "text", "text": "Port: 22"}
+                ]
+              }
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "port", "op": "set", "option": ""}}, "gives": "bad_args"}
+      ]
+    },
+    {
+      "name": "pickers_without_a_value",
+      "why": "A colour well, a date on wheels and a calendar can have none, by the empty text, where the agent says that they may be empty. A place that nobody has filled in yet is as without a value. Without allowEmpty the empty text is nothing that a well can show, so it is as without a value there.",
+      "decided": [161, 293, 309, 319],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["lamp", "wall", "day", "trip"]},
+                {"id": "lamp", "component": "ColorWell", "label": "Lamp", "value": {"@path": "/lamp"}, "allowEmpty": true},
+                {"id": "wall", "component": "ColorWell", "label": "Wall", "value": {"@path": "/wall"}},
+                {
+                  "id": "day",
+                  "component": "DatePicker",
+                  "label": "Day",
+                  "value": {"@path": "/day"},
+                  "allowEmpty": true,
+                  "first": "2027-01-01",
+                  "last": "2028-12-31",
+                  "today": "2027-01-05"
+                },
+                {"id": "trip", "component": "Calendar", "label": "Trip", "date": {"@path": "/trip"}, "allowEmpty": true, "first": "2027-02-03", "last": "2027-02-05"}
+              ],
+              "dataModel": {"lamp": "#ff0000", "wall": "#00ff00", "trip": "2027-02-04"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "#ff0000", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "#00ff00", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-02-04",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: #ff0000"},
+              {"id": "wall", "kind": "action", "label": "Wall: #00ff00"},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": null
+              },
+              {"id": "day-month", "kind": "choice", "label": "Day, month", "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "focused": null},
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "items": ["2027", "2028"], "focused": null},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-04"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 1}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "lamp", "op": "set", "option": ""}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "#00ff00", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-02-04",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #00ff00"},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": null
+              },
+              {"id": "day-month", "kind": "choice", "label": "Day, month", "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "focused": null},
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "items": ["2027", "2028"], "focused": null},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-04"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 1}
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "wall", "op": "set", "option": ""}}, "gives": "bad_args"},
+        {
+          "do": {"on": "main", "operate": {"id": "trip", "op": "set", "option": ""}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "#00ff00", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #00ff00"},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": null
+              },
+              {"id": "day-month", "kind": "choice", "label": "Day, month", "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "focused": null},
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "items": ["2027", "2028"], "focused": null},
+              {"id": "trip", "kind": "list", "label": "Trip: not set", "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": null}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "day-day", "op": "choose", "option": "5"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "#00ff00", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "value": "2027-01-05",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #00ff00"},
+              {"id": "day", "kind": "action", "label": "Day: 2027-01-05"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "selected": "5",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": 4
+              },
+              {
+                "id": "day-month",
+                "kind": "choice",
+                "label": "Day, month",
+                "selected": "1",
+                "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+                "focused": 0
+              },
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "selected": "2027", "items": ["2027", "2028"], "focused": 0},
+              {"id": "trip", "kind": "list", "label": "Trip: not set", "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": null}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "trip", "op": "move", "delta": 1}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "#00ff00", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "value": "2027-01-05",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-02-04",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #00ff00"},
+              {"id": "day", "kind": "action", "label": "Day: 2027-01-05"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "selected": "5",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": 4
+              },
+              {
+                "id": "day-month",
+                "kind": "choice",
+                "label": "Day, month",
+                "selected": "1",
+                "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+                "focused": 0
+              },
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "selected": "2027", "items": ["2027", "2028"], "focused": 0},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-04"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 1}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/wall", "value": ""}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "value": "2027-01-05",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-02-04",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #000000"},
+              {"id": "day", "kind": "action", "label": "Day: 2027-01-05"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "selected": "5",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": 4
+              },
+              {
+                "id": "day-month",
+                "kind": "choice",
+                "label": "Day, month",
+                "selected": "1",
+                "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+                "focused": 0
+              },
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "selected": "2027", "items": ["2027", "2028"], "focused": 0},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-04"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 1}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/day", "value": ""}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "value": "",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-02-04",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #000000"},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": null
+              },
+              {"id": "day-month", "kind": "choice", "label": "Day, month", "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "focused": null},
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "items": ["2027", "2028"], "focused": null},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-04"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 1}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/trip", "value": "2027-03-01"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "color_well", "id": "lamp", "label": "Lamp", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "color_well", "id": "wall", "label": "Wall", "value": "", "on_change": true},
+                  {
+                    "component": "date_picker",
+                    "id": "day",
+                    "label": "Day",
+                    "value": "",
+                    "allow_empty": true,
+                    "first": "2027-01-01",
+                    "last": "2028-12-31",
+                    "today": "2027-01-05",
+                    "on_change": true
+                  },
+                  {
+                    "component": "calendar",
+                    "id": "trip",
+                    "label": "Trip",
+                    "date": "2027-03-01",
+                    "allow_empty": true,
+                    "first": "2027-02-03",
+                    "last": "2027-02-05",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp", "kind": "action", "label": "Lamp: not set"},
+              {"id": "wall", "kind": "action", "label": "Wall: #000000"},
+              {"id": "day", "kind": "action", "label": "Day: not set"},
+              {
+                "id": "day-day",
+                "kind": "choice",
+                "label": "Day, day",
+                "items": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "8",
+                  "9",
+                  "10",
+                  "11",
+                  "12",
+                  "13",
+                  "14",
+                  "15",
+                  "16",
+                  "17",
+                  "18",
+                  "19",
+                  "20",
+                  "21",
+                  "22",
+                  "23",
+                  "24",
+                  "25",
+                  "26",
+                  "27",
+                  "28",
+                  "29",
+                  "30",
+                  "31"
+                ],
+                "focused": null
+              },
+              {"id": "day-month", "kind": "choice", "label": "Day, month", "items": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "focused": null},
+              {"id": "day-year", "kind": "choice", "label": "Day, year", "items": ["2027", "2028"], "focused": null},
+              {"id": "trip", "kind": "list", "label": "Trip", "chosen": ["2027-02-05"], "items": ["2027-02-03", "2027-02-04", "2027-02-05"], "focused": 2}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_color_that_isnt_among_these",
+      "why": "The data says a colour that no swatch has, or none at all. None is chosen then, as in one that is made with it, and not the one from before.",
+      "decided": [285, 305, 315],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["pick"]},
+                {
+                  "id": "pick",
+                  "component": "Swatches",
+                  "label": "Pick",
+                  "colors": [{"color": "#ffc93c", "name": "Yellow"}, {"color": "#3d9bff"}],
+                  "value": {"@path": "/color"}
+                }
+              ],
+              "dataModel": {"color": "#ffc93c"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "swatches",
+                    "id": "pick",
+                    "label": "Pick",
+                    "colors": [{"color": "#ffc93c", "name": "Yellow"}, {"color": "#3d9bff"}],
+                    "value": "#ffc93c",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pick", "kind": "list", "label": "Pick", "chosen": ["ffc93c"], "items": ["ffc93c", "3d9bff"], "focused": 0}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/color", "value": "#336699"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "swatches",
+                    "id": "pick",
+                    "label": "Pick",
+                    "colors": [{"color": "#ffc93c", "name": "Yellow"}, {"color": "#3d9bff"}],
+                    "value": "#336699",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pick", "kind": "list", "label": "Pick", "items": ["ffc93c", "3d9bff"], "focused": null}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/color", "value": "#3d9bff"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "swatches",
+                    "id": "pick",
+                    "label": "Pick",
+                    "colors": [{"color": "#ffc93c", "name": "Yellow"}, {"color": "#3d9bff"}],
+                    "value": "#3d9bff",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pick", "kind": "list", "label": "Pick", "chosen": ["3d9bff"], "items": ["ffc93c", "3d9bff"], "focused": 1}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/color", "value": "blue"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "swatches",
+                    "id": "pick",
+                    "label": "Pick",
+                    "colors": [{"color": "#ffc93c", "name": "Yellow"}, {"color": "#3d9bff"}],
+                    "value": "blue",
+                    "on_change": true
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "pick", "kind": "list", "label": "Pick", "items": ["ffc93c", "3d9bff"], "focused": null}]}
+        }
+      ]
+    }
+  ]
+}

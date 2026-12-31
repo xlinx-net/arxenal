@@ -1,0 +1,1019 @@
+{
+  "about": "arx::decks",
+  "cards": [
+    {
+      "code": "AS",
+      "suit": "spades",
+      "rank": "ace",
+      "red": false,
+      "says": "Ace of spades"
+    },
+    {
+      "code": "2S",
+      "suit": "spades",
+      "rank": "2",
+      "red": false,
+      "says": "Two of spades"
+    },
+    {
+      "code": "3S",
+      "suit": "spades",
+      "rank": "3",
+      "red": false,
+      "says": "Three of spades"
+    },
+    {
+      "code": "4S",
+      "suit": "spades",
+      "rank": "4",
+      "red": false,
+      "says": "Four of spades"
+    },
+    {
+      "code": "5S",
+      "suit": "spades",
+      "rank": "5",
+      "red": false,
+      "says": "Five of spades"
+    },
+    {
+      "code": "6S",
+      "suit": "spades",
+      "rank": "6",
+      "red": false,
+      "says": "Six of spades"
+    },
+    {
+      "code": "7S",
+      "suit": "spades",
+      "rank": "7",
+      "red": false,
+      "says": "Seven of spades"
+    },
+    {
+      "code": "8S",
+      "suit": "spades",
+      "rank": "8",
+      "red": false,
+      "says": "Eight of spades"
+    },
+    {
+      "code": "9S",
+      "suit": "spades",
+      "rank": "9",
+      "red": false,
+      "says": "Nine of spades"
+    },
+    {
+      "code": "10S",
+      "suit": "spades",
+      "rank": "10",
+      "red": false,
+      "says": "Ten of spades"
+    },
+    {
+      "code": "JS",
+      "suit": "spades",
+      "rank": "jack",
+      "red": false,
+      "says": "Jack of spades"
+    },
+    {
+      "code": "QS",
+      "suit": "spades",
+      "rank": "queen",
+      "red": false,
+      "says": "Queen of spades"
+    },
+    {
+      "code": "KS",
+      "suit": "spades",
+      "rank": "king",
+      "red": false,
+      "says": "King of spades"
+    },
+    {
+      "code": "AH",
+      "suit": "hearts",
+      "rank": "ace",
+      "red": true,
+      "says": "Ace of hearts"
+    },
+    {
+      "code": "2H",
+      "suit": "hearts",
+      "rank": "2",
+      "red": true,
+      "says": "Two of hearts"
+    },
+    {
+      "code": "3H",
+      "suit": "hearts",
+      "rank": "3",
+      "red": true,
+      "says": "Three of hearts"
+    },
+    {
+      "code": "4H",
+      "suit": "hearts",
+      "rank": "4",
+      "red": true,
+      "says": "Four of hearts"
+    },
+    {
+      "code": "5H",
+      "suit": "hearts",
+      "rank": "5",
+      "red": true,
+      "says": "Five of hearts"
+    },
+    {
+      "code": "6H",
+      "suit": "hearts",
+      "rank": "6",
+      "red": true,
+      "says": "Six of hearts"
+    },
+    {
+      "code": "7H",
+      "suit": "hearts",
+      "rank": "7",
+      "red": true,
+      "says": "Seven of hearts"
+    },
+    {
+      "code": "8H",
+      "suit": "hearts",
+      "rank": "8",
+      "red": true,
+      "says": "Eight of hearts"
+    },
+    {
+      "code": "9H",
+      "suit": "hearts",
+      "rank": "9",
+      "red": true,
+      "says": "Nine of hearts"
+    },
+    {
+      "code": "10H",
+      "suit": "hearts",
+      "rank": "10",
+      "red": true,
+      "says": "Ten of hearts"
+    },
+    {
+      "code": "JH",
+      "suit": "hearts",
+      "rank": "jack",
+      "red": true,
+      "says": "Jack of hearts"
+    },
+    {
+      "code": "QH",
+      "suit": "hearts",
+      "rank": "queen",
+      "red": true,
+      "says": "Queen of hearts"
+    },
+    {
+      "code": "KH",
+      "suit": "hearts",
+      "rank": "king",
+      "red": true,
+      "says": "King of hearts"
+    },
+    {
+      "code": "AD",
+      "suit": "diamonds",
+      "rank": "ace",
+      "red": true,
+      "says": "Ace of diamonds"
+    },
+    {
+      "code": "2D",
+      "suit": "diamonds",
+      "rank": "2",
+      "red": true,
+      "says": "Two of diamonds"
+    },
+    {
+      "code": "3D",
+      "suit": "diamonds",
+      "rank": "3",
+      "red": true,
+      "says": "Three of diamonds"
+    },
+    {
+      "code": "4D",
+      "suit": "diamonds",
+      "rank": "4",
+      "red": true,
+      "says": "Four of diamonds"
+    },
+    {
+      "code": "5D",
+      "suit": "diamonds",
+      "rank": "5",
+      "red": true,
+      "says": "Five of diamonds"
+    },
+    {
+      "code": "6D",
+      "suit": "diamonds",
+      "rank": "6",
+      "red": true,
+      "says": "Six of diamonds"
+    },
+    {
+      "code": "7D",
+      "suit": "diamonds",
+      "rank": "7",
+      "red": true,
+      "says": "Seven of diamonds"
+    },
+    {
+      "code": "8D",
+      "suit": "diamonds",
+      "rank": "8",
+      "red": true,
+      "says": "Eight of diamonds"
+    },
+    {
+      "code": "9D",
+      "suit": "diamonds",
+      "rank": "9",
+      "red": true,
+      "says": "Nine of diamonds"
+    },
+    {
+      "code": "10D",
+      "suit": "diamonds",
+      "rank": "10",
+      "red": true,
+      "says": "Ten of diamonds"
+    },
+    {
+      "code": "JD",
+      "suit": "diamonds",
+      "rank": "jack",
+      "red": true,
+      "says": "Jack of diamonds"
+    },
+    {
+      "code": "QD",
+      "suit": "diamonds",
+      "rank": "queen",
+      "red": true,
+      "says": "Queen of diamonds"
+    },
+    {
+      "code": "KD",
+      "suit": "diamonds",
+      "rank": "king",
+      "red": true,
+      "says": "King of diamonds"
+    },
+    {
+      "code": "AC",
+      "suit": "clubs",
+      "rank": "ace",
+      "red": false,
+      "says": "Ace of clubs"
+    },
+    {
+      "code": "2C",
+      "suit": "clubs",
+      "rank": "2",
+      "red": false,
+      "says": "Two of clubs"
+    },
+    {
+      "code": "3C",
+      "suit": "clubs",
+      "rank": "3",
+      "red": false,
+      "says": "Three of clubs"
+    },
+    {
+      "code": "4C",
+      "suit": "clubs",
+      "rank": "4",
+      "red": false,
+      "says": "Four of clubs"
+    },
+    {
+      "code": "5C",
+      "suit": "clubs",
+      "rank": "5",
+      "red": false,
+      "says": "Five of clubs"
+    },
+    {
+      "code": "6C",
+      "suit": "clubs",
+      "rank": "6",
+      "red": false,
+      "says": "Six of clubs"
+    },
+    {
+      "code": "7C",
+      "suit": "clubs",
+      "rank": "7",
+      "red": false,
+      "says": "Seven of clubs"
+    },
+    {
+      "code": "8C",
+      "suit": "clubs",
+      "rank": "8",
+      "red": false,
+      "says": "Eight of clubs"
+    },
+    {
+      "code": "9C",
+      "suit": "clubs",
+      "rank": "9",
+      "red": false,
+      "says": "Nine of clubs"
+    },
+    {
+      "code": "10C",
+      "suit": "clubs",
+      "rank": "10",
+      "red": false,
+      "says": "Ten of clubs"
+    },
+    {
+      "code": "JC",
+      "suit": "clubs",
+      "rank": "jack",
+      "red": false,
+      "says": "Jack of clubs"
+    },
+    {
+      "code": "QC",
+      "suit": "clubs",
+      "rank": "queen",
+      "red": false,
+      "says": "Queen of clubs"
+    },
+    {
+      "code": "KC",
+      "suit": "clubs",
+      "rank": "king",
+      "red": false,
+      "says": "King of clubs"
+    },
+    {
+      "code": "JOKER",
+      "red": false,
+      "says": "Joker"
+    },
+    {
+      "code": "JOKER-RED",
+      "red": true,
+      "says": "Red joker"
+    }
+  ],
+  "not_a_card": [
+    "",
+    "Q",
+    "QX",
+    "1H",
+    "11H",
+    "QHH",
+    " QH",
+    "H10"
+  ],
+  "dice": {
+    "seed": 2463534242,
+    "gives": [
+      723471715,
+      2497366906,
+      2064144800,
+      2008045182
+    ],
+    "in_place_of_0": 2463534242,
+    "below": {
+      "seed": 1,
+      "each": [
+        {
+          "count": 52,
+          "gives": 20
+        },
+        {
+          "count": 51,
+          "gives": 18
+        },
+        {
+          "count": 50,
+          "gives": 10
+        },
+        {
+          "count": 6,
+          "gives": 4
+        },
+        {
+          "count": 6,
+          "gives": 4
+        },
+        {
+          "count": 6,
+          "gives": 3
+        },
+        {
+          "count": 1,
+          "gives": 0
+        },
+        {
+          "count": 2,
+          "gives": 1
+        }
+      ]
+    }
+  },
+  "shuffled": [
+    {
+      "seed": 1,
+      "count": 52,
+      "from": [
+        39,
+        36,
+        26,
+        46,
+        17,
+        2,
+        45,
+        29,
+        47,
+        41,
+        30,
+        4,
+        37,
+        11,
+        8,
+        51,
+        24,
+        43,
+        48,
+        12,
+        42,
+        28,
+        0,
+        31,
+        15,
+        33,
+        35,
+        5,
+        23,
+        6,
+        32,
+        50,
+        27,
+        49,
+        13,
+        3,
+        25,
+        34,
+        22,
+        1,
+        7,
+        44,
+        9,
+        40,
+        14,
+        19,
+        21,
+        16,
+        38,
+        10,
+        18,
+        20
+      ]
+    },
+    {
+      "seed": 2,
+      "count": 52,
+      "from": [
+        22,
+        36,
+        32,
+        39,
+        44,
+        46,
+        50,
+        23,
+        19,
+        13,
+        4,
+        31,
+        40,
+        45,
+        14,
+        29,
+        5,
+        26,
+        42,
+        21,
+        43,
+        12,
+        6,
+        34,
+        51,
+        28,
+        30,
+        18,
+        49,
+        1,
+        20,
+        48,
+        37,
+        16,
+        15,
+        10,
+        2,
+        17,
+        11,
+        8,
+        35,
+        27,
+        25,
+        33,
+        24,
+        0,
+        38,
+        9,
+        7,
+        3,
+        47,
+        41
+      ]
+    },
+    {
+      "seed": 0,
+      "count": 52,
+      "from": [
+        22,
+        1,
+        31,
+        18,
+        46,
+        37,
+        43,
+        39,
+        23,
+        35,
+        50,
+        47,
+        24,
+        51,
+        14,
+        33,
+        21,
+        6,
+        28,
+        8,
+        7,
+        9,
+        42,
+        10,
+        38,
+        12,
+        32,
+        36,
+        29,
+        20,
+        19,
+        13,
+        0,
+        40,
+        3,
+        4,
+        41,
+        48,
+        26,
+        45,
+        11,
+        34,
+        17,
+        2,
+        25,
+        5,
+        15,
+        16,
+        44,
+        49,
+        27,
+        30
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "count": 54,
+      "from": [
+        50,
+        24,
+        39,
+        15,
+        37,
+        36,
+        5,
+        43,
+        38,
+        30,
+        10,
+        4,
+        40,
+        41,
+        2,
+        11,
+        44,
+        34,
+        49,
+        53,
+        48,
+        6,
+        45,
+        25,
+        28,
+        8,
+        3,
+        22,
+        51,
+        23,
+        27,
+        0,
+        13,
+        19,
+        21,
+        46,
+        7,
+        32,
+        16,
+        9,
+        35,
+        29,
+        31,
+        26,
+        12,
+        17,
+        42,
+        47,
+        1,
+        14,
+        33,
+        52,
+        18,
+        20
+      ]
+    },
+    {
+      "seed": 7,
+      "count": 5,
+      "from": [
+        1,
+        3,
+        0,
+        4,
+        2
+      ]
+    }
+  ],
+  "signs": {
+    "left": 0.34,
+    "right": 0.66,
+    "top": 0.17,
+    "low": 0.83,
+    "index_x": 0.13,
+    "index_y": 0.12,
+    "index_suit": 0.24,
+    "each": [
+      {
+        "rank": "ace",
+        "signs": [
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "turned": false
+          }
+        ]
+      },
+      {
+        "rank": "2",
+        "signs": [
+          {
+            "x": 0.5,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "3",
+        "signs": [
+          {
+            "x": 0.5,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "4",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "5",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "6",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "7",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.25,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "8",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.25,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.75,
+            "turned": true
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "9",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.6667,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667,
+            "turned": true
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      },
+      {
+        "rank": "10",
+        "signs": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.0,
+            "turned": false
+          },
+          {
+            "x": 0.5,
+            "y": 0.1667,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.3333,
+            "turned": false
+          },
+          {
+            "x": 1.0,
+            "y": 0.3333,
+            "turned": false
+          },
+          {
+            "x": 0.0,
+            "y": 0.6667,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 0.6667,
+            "turned": true
+          },
+          {
+            "x": 0.5,
+            "y": 0.8333,
+            "turned": true
+          },
+          {
+            "x": 0.0,
+            "y": 1.0,
+            "turned": true
+          },
+          {
+            "x": 1.0,
+            "y": 1.0,
+            "turned": true
+          }
+        ]
+      }
+    ]
+  }
+}

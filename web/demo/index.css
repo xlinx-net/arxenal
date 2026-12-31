@@ -1,0 +1,110 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.4 Poppins, system-ui, sans-serif;
+}
+body {
+  margin: 0;
+  background: #4f535e;
+  color: #fff;
+}
+.demo {
+  --arx-font: Poppins, system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 100vh;
+}
+.demo nav {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  overflow: auto;
+  padding: 16px;
+  background: #353841;
+}
+.demo nav h2 {
+  margin: 16px 0 4px;
+  color: #b9bdca;
+  font-size: 12px;
+  font-weight: 500;
+}
+.demo nav button {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.demo nav button[aria-current] {
+  background: #fff;
+  color: #222;
+}
+.demo main {
+  min-width: 0;
+  padding: 20px;
+}
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.demo-bar button {
+  padding: 6px 14px;
+  border: 1px solid #8b90a0;
+  border-radius: 8px;
+  background: #353841;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.demo-bar button[aria-pressed="true"] {
+  background: #fff;
+  color: #222;
+}
+.demo-bar hr {
+  width: 1px;
+  margin: 0 8px;
+  border: 0;
+  background: #8b90a0;
+}
+.demo-frames {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 24px;
+}
+.demo pre {
+  max-height: 320px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: #23252c;
+  font-size: 12px;
+}
+.demo-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 6px;
+}
+.demo-messages {
+  display: block;
+  margin: 12px 0;
+}
+.demo-messages textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #6a6f7d;
+  border-radius: 8px;
+  background: #23252c;
+  color: inherit;
+  font: 12px/1.5 ui-monospace, monospace;
+}

@@ -1,0 +1,746 @@
+{
+  "name": "may_be_empty",
+  "options": [
+    {
+      "component": "page",
+      "title": "Boat",
+      "children": [
+        {
+          "component": "text_field",
+          "label": "Name",
+          "value": "Ada",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "secret_field",
+          "label": "Password",
+          "value": "horse",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "search_field",
+          "label": "Find",
+          "value": "sail",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "code_field",
+          "label": "Code",
+          "value": "4711",
+          "allow_empty": true,
+          "digits": 4,
+          "on_change": true
+        },
+        {
+          "component": "hex_field",
+          "label": "Serial",
+          "bytes": 2,
+          "value": "c0de",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "color_field",
+          "label": "Hull",
+          "value": "#3d9bff",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "date_field",
+          "label": "Booked",
+          "value": "2026-12-28",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "date_range",
+          "label": "Away",
+          "value": "2026-12-24/2027-01-02",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "time_field",
+          "label": "Leaves",
+          "value": "06:45",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Takes",
+          "value": 5400,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "ipv4_field",
+          "label": "Gateway",
+          "value": "192.168.1.1",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "ipv6_field",
+          "label": "Name server",
+          "value": "fe80::1",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "prefix_field",
+          "label": "Prefix",
+          "value": 24,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "mask_field",
+          "label": "Mask",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "cidr_field",
+          "label": "Network",
+          "value": "10.0.0.0/8",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "port_field",
+          "label": "Port",
+          "value": 8080,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "mac_field",
+          "label": "Radio",
+          "value": "02:00:00:00:00:07",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "host_field",
+          "label": "Host",
+          "value": "nas",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "note_field",
+          "label": "Horn",
+          "value": 57,
+          "allow_empty": true,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 40,
+    "title": "Boat",
+    "source": {
+      "kind": "app",
+      "id": "may_be_empty"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "name",
+        "kind": "action",
+        "context": "main",
+        "label": "Name: Ada",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "password",
+        "kind": "action",
+        "context": "main",
+        "label": "Password: set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "find",
+        "kind": "action",
+        "context": "main",
+        "label": "Find: sail",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "code",
+        "kind": "action",
+        "context": "main",
+        "label": "Code: 4711",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "serial",
+        "kind": "action",
+        "context": "main",
+        "label": "Serial: c0de",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "hull",
+        "kind": "action",
+        "context": "main",
+        "label": "Hull: #3d9bff",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "booked",
+        "kind": "action",
+        "context": "main",
+        "label": "Booked: 2026-12-28",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "booked-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, day",
+        "state": {
+          "value": 28,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, month",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, year",
+        "state": {
+          "value": 2026,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "away",
+        "kind": "action",
+        "context": "main",
+        "label": "Away: 2026-12-24/2027-01-02",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "away-from-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, day",
+        "state": {
+          "value": 24,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, month",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, year",
+        "state": {
+          "value": 2026,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, day",
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, month",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, year",
+        "state": {
+          "value": 2027,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "leaves",
+        "kind": "action",
+        "context": "main",
+        "label": "Leaves: 06:45",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "leaves-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Leaves, hours",
+        "state": {
+          "value": 6,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "leaves-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Leaves, minutes",
+        "state": {
+          "value": 45,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes",
+        "kind": "action",
+        "context": "main",
+        "label": "Takes: 1:30:00",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "takes-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, hours",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, minutes",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes-seconds",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, seconds",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway",
+        "kind": "action",
+        "context": "main",
+        "label": "Gateway: 192.168.1.1",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gateway-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 1",
+        "state": {
+          "value": 192,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 2",
+        "state": {
+          "value": 168,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 3",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 4",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "name-server",
+        "kind": "action",
+        "context": "main",
+        "label": "Name server: fe80::1",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Prefix",
+        "state": {
+          "value": 24,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "mask",
+        "kind": "range",
+        "context": "main",
+        "label": "Mask: 255.255.255.0",
+        "state": {
+          "value": 24,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "network",
+        "kind": "action",
+        "context": "main",
+        "label": "Network: 10.0.0.0/8",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "network-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 1",
+        "state": {
+          "value": 10,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 2",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 3",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 4",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, prefix",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "port",
+        "kind": "range",
+        "context": "main",
+        "label": "Port",
+        "state": {
+          "value": 8080,
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        }
+      },
+      {
+        "id": "radio",
+        "kind": "action",
+        "context": "main",
+        "label": "Radio: 02:00:00:00:00:07",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "host",
+        "kind": "action",
+        "context": "main",
+        "label": "Host: nas",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "horn",
+        "kind": "action",
+        "context": "main",
+        "label": "Horn: A2",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "horn-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Horn, note",
+        "state": {
+          "value": 9,
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "says": "A"
+        }
+      },
+      {
+        "id": "horn-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Horn, octave",
+        "state": {
+          "value": 2,
+          "min": -2,
+          "max": 7,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "name/1",
+      "name/2",
+      "name/3",
+      "name/4",
+      "name/5",
+      "password/1",
+      "password/2",
+      "password/3",
+      "password/4",
+      "password/5",
+      "password/6",
+      "password/7",
+      "password/8",
+      "find/1",
+      "find/2",
+      "find/3",
+      "find/4",
+      "find/5",
+      "find/6",
+      "code/1",
+      "code/2",
+      "code/3",
+      "code/4",
+      "code/5",
+      "serial/1",
+      "serial/2",
+      "serial/3",
+      "hull/1",
+      "hull/2",
+      "hull/3",
+      "hull/4",
+      "hull/5",
+      "hull/6",
+      "hull/7",
+      "booked/1",
+      "booked/2",
+      "booked/3",
+      "booked/4",
+      "away/1",
+      "away/2",
+      "away/3",
+      "away/4",
+      "away/5",
+      "away/6",
+      "away/7",
+      "leaves/1",
+      "leaves/2",
+      "leaves/3",
+      "takes/1",
+      "takes/2",
+      "takes/3",
+      "takes/4",
+      "gateway/1",
+      "gateway/2",
+      "gateway/3",
+      "gateway/4",
+      "gateway/5",
+      "name-server/1",
+      "name-server/2",
+      "name-server/3",
+      "name-server/4",
+      "name-server/5",
+      "name-server/6",
+      "name-server/7",
+      "name-server/8",
+      "name-server/9",
+      "prefix/1",
+      "prefix/2",
+      "mask/1",
+      "mask/2",
+      "network/1",
+      "network/2",
+      "network/3",
+      "network/4",
+      "network/5",
+      "network/6",
+      "port/1",
+      "port/2",
+      "port/3",
+      "port/4",
+      "port/5",
+      "port/6",
+      "radio/1",
+      "radio/2",
+      "radio/3",
+      "radio/4",
+      "radio/5",
+      "radio/6",
+      "radio/7",
+      "host/1",
+      "host/2",
+      "host/3",
+      "host/4",
+      "host/5",
+      "horn/1",
+      "horn/2",
+      "horn/3"
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "name": "songs",
+  "options": [
+    {
+      "component": "list",
+      "title": "Songs",
+      "items": [
+        {
+          "label": "Intro",
+          "detail": "The Lanterns"
+        },
+        {
+          "label": "Night Drive",
+          "detail": "The Lanterns",
+          "icon": "music",
+          "chosen": true
+        },
+        {
+          "label": "Intro",
+          "detail": "Ada Byron"
+        },
+        {
+          "id": "x7",
+          "label": "Harbour",
+          "detail": "Ada Byron",
+          "tone": "danger"
+        }
+      ],
+      "focused": 1,
+      "on_pick": true,
+      "on_focus": true
+    },
+    {
+      "component": "search_field",
+      "label": "Find",
+      "list": "songs",
+      "width": 270,
+      "on_change": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 5,
+    "title": "Songs",
+    "source": {
+      "kind": "app",
+      "id": "songs"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "songs",
+        "kind": "list",
+        "context": "main",
+        "label": "Songs",
+        "state": {
+          "items": [
+            {
+              "id": "intro",
+              "label": "Intro"
+            },
+            {
+              "id": "night-drive",
+              "label": "Night Drive"
+            },
+            {
+              "id": "intro-2",
+              "label": "Intro"
+            },
+            {
+              "id": "x7",
+              "label": "Harbour"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 4,
+          "more": false
+        }
+      },
+      {
+        "id": "find",
+        "kind": "action",
+        "context": "main",
+        "label": "Find: not set",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "songs": {
+      "chosen": [
+        "night-drive"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "songs/1",
+      "find/1"
+    ]
+  }
+}

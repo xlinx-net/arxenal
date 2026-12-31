@@ -1,0 +1,85 @@
+{
+  "component": "signal",
+  "says": [
+    {
+      "dbm": -20,
+      "bars": 4
+    },
+    {
+      "dbm": -30,
+      "bars": 4
+    },
+    {
+      "dbm": -44,
+      "bars": 4
+    },
+    {
+      "dbm": -45,
+      "bars": 4
+    },
+    {
+      "dbm": -46,
+      "bars": 3
+    },
+    {
+      "dbm": -59,
+      "bars": 3
+    },
+    {
+      "dbm": -60,
+      "bars": 3
+    },
+    {
+      "dbm": -61,
+      "bars": 2
+    },
+    {
+      "dbm": -75,
+      "bars": 2
+    },
+    {
+      "dbm": -76,
+      "bars": 1
+    },
+    {
+      "dbm": -89,
+      "bars": 1
+    },
+    {
+      "dbm": -90,
+      "bars": 0
+    },
+    {
+      "dbm": -100,
+      "bars": 0
+    },
+    {
+      "share": 0,
+      "bars": 0
+    },
+    {
+      "share": 0.01,
+      "bars": 1
+    },
+    {
+      "share": 0.24,
+      "bars": 1
+    },
+    {
+      "share": 0.25,
+      "bars": 2
+    },
+    {
+      "share": 0.5,
+      "bars": 3
+    },
+    {
+      "share": 0.75,
+      "bars": 4
+    },
+    {
+      "share": 1,
+      "bars": 4
+    }
+  ]
+}

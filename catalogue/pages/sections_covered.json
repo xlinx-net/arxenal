@@ -1,0 +1,218 @@
+{
+  "name": "sections_covered",
+  "options": [
+    {
+      "component": "page",
+      "title": "Patch",
+      "children": [
+        {
+          "component": "button",
+          "label": "Save",
+          "primary": true,
+          "on_press": true
+        },
+        {
+          "component": "dial",
+          "label": "Filter, Cutoff",
+          "id": "cutoff",
+          "value": 1000,
+          "min": 20,
+          "max": 20000,
+          "unit": "Hz",
+          "size": 200,
+          "on_change": true,
+          "marks": [
+            {
+              "value": 1000,
+              "word": "1k"
+            }
+          ],
+          "scale": "log"
+        },
+        {
+          "component": "slider",
+          "label": "Drive",
+          "value": 30,
+          "on_change": true
+        },
+        {
+          "component": "envelope",
+          "label": "Filter envelope",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 10,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 200
+            },
+            {
+              "id": "sustain",
+              "level": 0.6
+            },
+            {
+              "id": "release",
+              "time": 400,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Echo, Time",
+          "id": "echo-time",
+          "value": 300,
+          "max": 1000,
+          "unit": "ms",
+          "on_change": true,
+          "hidden": true
+        },
+        {
+          "component": "fader",
+          "label": "Amp, Level",
+          "id": "amp-level",
+          "value": null,
+          "min": -60,
+          "max": 6,
+          "unit": "dB",
+          "on_change": true,
+          "default_value": 0
+        },
+        {
+          "component": "segmented",
+          "label": "Amp, Wave",
+          "id": "wave",
+          "choices": [
+            {
+              "label": "Sine"
+            },
+            {
+              "label": "Saw"
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Amp, Glide",
+          "id": "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets-a-hash-at-its-end",
+          "on_change": true
+        }
+      ]
+    },
+    {
+      "component": "dialog",
+      "title": "Save it?",
+      "buttons": [
+        {
+          "label": "No"
+        },
+        {
+          "label": "Yes",
+          "on_press": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "filter",
+      "label": "Filter",
+      "has": {
+        "cutoff": "Cutoff",
+        "drive": "Drive",
+        "filter-envelope-attack": "Attack",
+        "filter-envelope-decay": "Decay",
+        "filter-envelope-sustain": "Sustain",
+        "filter-envelope-release": "Release"
+      }
+    },
+    {
+      "id": "echo",
+      "label": "Echo",
+      "has": {
+        "echo-time": "Time",
+        "nobody": "Nobody"
+      }
+    },
+    {
+      "id": "amp",
+      "label": "Amp",
+      "has": {
+        "amp-level": "Level",
+        "wave": "Wave",
+        "drive": "Drive",
+        "how-long-an-id-can-be-before-it-has-to-be-cut-and-gets-a-hash-at-its-end": "Glide"
+      }
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 31,
+    "title": "Patch",
+    "source": {
+      "kind": "app",
+      "id": "sections_covered"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "dialog",
+        "key": "dialog#1",
+        "primary": "yes",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "no",
+        "kind": "action",
+        "context": "dialog",
+        "label": "No",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "yes",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Yes",
+        "emphasis": "primary",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "amp-level": "Amp, Level: not known",
+    "filter-envelope": "Filter envelope: Attack 10 ms, Decay 200 ms, Sustain 60%, Release 400 ms"
+  },
+  "dial": {
+    "starts_at": "yes/1",
+    "held": false,
+    "stops": [
+      "no/1",
+      "yes/1"
+    ]
+  }
+}

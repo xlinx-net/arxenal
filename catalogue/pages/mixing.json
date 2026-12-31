@@ -1,0 +1,501 @@
+{
+  "name": "mixing",
+  "options": [
+    {
+      "component": "page",
+      "title": "Mixing",
+      "children": [
+        {
+          "component": "mixer_strip",
+          "label": "Drums",
+          "level": -6,
+          "pan": -20,
+          "mute": true,
+          "arm": true,
+          "left": -9,
+          "right": -12,
+          "peak_left": -4,
+          "clip_left": true,
+          "on_level": true,
+          "on_pan": true,
+          "on_mute": true,
+          "on_solo": true,
+          "on_arm": true
+        },
+        {
+          "component": "mixer_strip",
+          "level": 3,
+          "on_level": true
+        },
+        {
+          "component": "stereo_meter",
+          "label": "Out",
+          "left": -14,
+          "right": -5,
+          "peak_left": -8,
+          "peak_right": 1,
+          "clip_right": true,
+          "correlation": 0.7,
+          "on_clear": true
+        },
+        {
+          "component": "stereo_meter",
+          "label": "Compressor",
+          "left": -7,
+          "min": -24,
+          "max": 0,
+          "hangs": true,
+          "upright": true,
+          "length": 120
+        },
+        {
+          "component": "stereo_meter"
+        },
+        {
+          "component": "transport",
+          "playing": true,
+          "on_previous": true,
+          "on_next": true,
+          "on_play": true,
+          "on_stop": true,
+          "record": true,
+          "loop": true,
+          "on_record": true,
+          "on_loop": true,
+          "on_metronome": true,
+          "tempo": 124,
+          "on_tempo": true,
+          "at": 0,
+          "position": 2130,
+          "beats": 6,
+          "beat_unit": 8,
+          "loop_from": 0,
+          "loop_to": 2880,
+          "on_loop_ends": true
+        },
+        {
+          "component": "fader",
+          "label": "Volume",
+          "value": 70,
+          "pickup": 25,
+          "on_change": true
+        },
+        {
+          "component": "fader",
+          "label": "Bend",
+          "min": -100,
+          "shows_label": false,
+          "fill": "zero",
+          "sprung": true,
+          "on_change": true
+        },
+        {
+          "component": "dial",
+          "label": "Cutoff",
+          "value": 30,
+          "size": 150,
+          "shows_label": false,
+          "pickup": 80,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 34,
+    "title": "Mixing",
+    "source": {
+      "kind": "app",
+      "id": "mixing"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "drums-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, pan",
+        "state": {
+          "value": -20,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "says": "20L",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "drums-mute",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, mute",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "drums-solo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, solo",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "drums-arm",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, record",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "drums-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, level",
+        "state": {
+          "value": -6,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 130,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ]
+        }
+      },
+      {
+        "id": "strip-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Channel, level",
+        "state": {
+          "value": 3,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 180,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ]
+        }
+      },
+      {
+        "id": "out-clear",
+        "kind": "action",
+        "context": "main",
+        "label": "Out, clear",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-previous",
+        "kind": "action",
+        "context": "main",
+        "label": "Previous",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "player-next",
+        "kind": "action",
+        "context": "main",
+        "label": "Next",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-stop",
+        "kind": "action",
+        "context": "main",
+        "label": "Stop",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-record",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Record",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "player-loop",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Loop",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "player-metronome",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Metronome",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "player-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Tempo",
+        "state": {
+          "value": 124,
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "unit": "bpm"
+        }
+      },
+      {
+        "id": "player-loop-from",
+        "kind": "range",
+        "context": "main",
+        "label": "Loop from",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 368640,
+          "step": 240,
+          "says": "1.1"
+        }
+      },
+      {
+        "id": "player-loop-to",
+        "kind": "range",
+        "context": "main",
+        "label": "Loop to",
+        "state": {
+          "value": 2880,
+          "min": 0,
+          "max": 368640,
+          "step": 240,
+          "says": "3.1"
+        }
+      },
+      {
+        "id": "volume",
+        "kind": "range",
+        "context": "main",
+        "label": "Volume",
+        "state": {
+          "value": 70,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "bend",
+        "kind": "range",
+        "context": "main",
+        "label": "Bend",
+        "passing": true,
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "default": 0
+        }
+      },
+      {
+        "id": "cutoff",
+        "kind": "range",
+        "context": "main",
+        "label": "Cutoff",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {
+    "drums-pan": {
+      "together": "drums"
+    },
+    "drums-mute": {
+      "together": "drums"
+    },
+    "drums-solo": {
+      "together": "drums"
+    },
+    "drums-arm": {
+      "together": "drums"
+    },
+    "drums-level": {
+      "together": "drums",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "strip-level": {
+      "together": "strip",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "player-previous": {
+      "together": "player"
+    },
+    "player-play": {
+      "together": "player"
+    },
+    "player-next": {
+      "together": "player"
+    },
+    "player-stop": {
+      "together": "player"
+    },
+    "player-record": {
+      "together": "player"
+    },
+    "player-loop": {
+      "together": "player"
+    },
+    "player-metronome": {
+      "together": "player"
+    },
+    "player-tempo": {
+      "together": "player"
+    },
+    "player-loop-from": {
+      "together": "player"
+    },
+    "player-loop-to": {
+      "together": "player"
+    },
+    "volume": {
+      "control": 25
+    },
+    "bend": {
+      "sprung": true
+    },
+    "cutoff": {
+      "control": 80
+    }
+  },
+  "reads": {
+    "compressor": "Compressor: -7 dB",
+    "cutoff": "Cutoff: 30, its control is at 80, move it down",
+    "drums": "Drums: -6 dB, pan 20L, mute, record",
+    "meter": "Meter: left not known, right not known",
+    "out": "Out: left -14 dB, peak -8 dB, right -5 dB, peak 1 dB, too loud, correlation 0.7",
+    "player": "Position 2.3.210, 0:02, 124 bpm, Loop 1.1 - 3.1",
+    "strip": "Channel: 3 dB",
+    "volume": "Volume: 70, its control is at 25, move it up"
+  },
+  "dial": {
+    "stops": [
+      "drums-pan/1",
+      "drums-mute/1",
+      "drums-solo/1",
+      "drums-arm/1",
+      "drums-level/1",
+      "strip-level/1",
+      "out/1",
+      "player/1",
+      "player/2",
+      "player/3",
+      "player/4",
+      "player/5",
+      "player/6",
+      "player/7",
+      "player/8",
+      "player/9",
+      "player/10",
+      "player/11",
+      "volume/1",
+      "bend/1",
+      "cutoff/1"
+    ]
+  }
+}

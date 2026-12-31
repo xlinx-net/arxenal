@@ -1,0 +1,462 @@
+{
+  "component": "channels",
+  "valid": [
+    "#fa0",
+    "123456"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "#fa08",
+      "why": "no_alpha_here"
+    },
+    {
+      "value": "red",
+      "why": "not_a_color"
+    }
+  ],
+  "shown": [],
+  "dial": [
+    {
+      "start": "#3d9bff",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#429bff"
+    },
+    {
+      "start": "#3d9bff",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -100
+        }
+      ],
+      "value": "#009bff"
+    },
+    {
+      "start": "#3d9bff",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -5
+        }
+      ],
+      "value": "#3da5e6"
+    },
+    {
+      "start": "#3d9bff",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#3d9bff"
+    }
+  ],
+  "says": [
+    {
+      "value": "#000000",
+      "channels": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "value": "#ffffff",
+      "channels": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "value": "#3d9bff",
+      "channels": [
+        61,
+        155,
+        255
+      ]
+    },
+    {
+      "value": "#123456",
+      "channels": [
+        18,
+        52,
+        86
+      ]
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "space": "hsv"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d8eff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -100
+            }
+          ],
+          "value": "#3dffe2"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -5
+            }
+          ],
+          "value": "#2e87e6"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d9bff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#000000",
+          "channels": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "value": "#ffffff",
+          "channels": [
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "value": "#3d9bff",
+          "channels": [
+            211,
+            76,
+            100
+          ]
+        },
+        {
+          "value": "#123456",
+          "channels": [
+            210,
+            79,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "options": {
+        "space": "hsl"
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d8eff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -100
+            }
+          ],
+          "value": "#3dffe2"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -5
+            }
+          ],
+          "value": "#0a81ff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#47a0ff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#000000",
+          "channels": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "value": "#ffffff",
+          "channels": [
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "value": "#3d9bff",
+          "channels": [
+            211,
+            100,
+            62
+          ]
+        },
+        {
+          "value": "#123456",
+          "channels": [
+            210,
+            65,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "options": {
+        "space": "hsv",
+        "alpha": true,
+        "step": 1
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d98ffff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -100
+            }
+          ],
+          "value": "#5aff3dff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -5
+            }
+          ],
+          "value": "#3591f2ff"
+        },
+        {
+          "start": "#3d9bff",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#3d9bffff"
+        }
+      ],
+      "says": [
+        {
+          "value": "#000000",
+          "channels": [
+            0,
+            0,
+            0,
+            100
+          ]
+        },
+        {
+          "value": "#ffffff",
+          "channels": [
+            0,
+            0,
+            100,
+            100
+          ]
+        },
+        {
+          "value": "#3d9bff",
+          "channels": [
+            211,
+            76,
+            100,
+            100
+          ]
+        },
+        {
+          "value": "#123456",
+          "channels": [
+            210,
+            79,
+            34,
+            100
+          ]
+        }
+      ]
+    }
+  ]
+}

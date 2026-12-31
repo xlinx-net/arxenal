@@ -1,0 +1,426 @@
+{
+  "component": "note_field",
+  "valid": [
+    "C#3",
+    "Db3",
+    "61",
+    "g8",
+    "C-2",
+    "B#2"
+  ],
+  "invalid": [
+    {
+      "value": "H3",
+      "why": "not_a_note"
+    },
+    {
+      "value": "C",
+      "why": "not_a_note"
+    },
+    {
+      "value": "C##3",
+      "why": "not_a_note"
+    },
+    {
+      "value": "128",
+      "why": "not_a_note"
+    },
+    {
+      "value": "G#8",
+      "why": "not_a_note"
+    },
+    {
+      "value": "C#3 60",
+      "why": "not_a_note"
+    },
+    {
+      "value": "",
+      "why": "required"
+    }
+  ],
+  "shown": [
+    {
+      "value": "61",
+      "shows": "C#3"
+    },
+    {
+      "value": "Db3",
+      "shows": "C#3"
+    },
+    {
+      "value": "0",
+      "shows": "C-2"
+    },
+    {
+      "value": "127",
+      "shows": "G8"
+    }
+  ],
+  "dial": [
+    {
+      "start": "60",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "61"
+    },
+    {
+      "start": "60",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "71"
+    },
+    {
+      "start": "60",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "72"
+    },
+    {
+      "start": "127",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "120"
+    },
+    {
+      "start": "127",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "7"
+    },
+    {
+      "start": "0",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "120"
+    }
+  ],
+  "typing": [
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "type": "f#5"
+        }
+      ],
+      "value": "90",
+      "on": 1
+    },
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "type": "a2"
+        }
+      ],
+      "value": "57",
+      "on": 1
+    },
+    {
+      "start": "60",
+      "at": 1,
+      "keys": [
+        {
+          "type": "-1"
+        }
+      ],
+      "value": "12",
+      "on": 1
+    },
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "type": "h"
+        }
+      ],
+      "value": "60",
+      "on": 0
+    },
+    {
+      "start": "66",
+      "at": 1,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "30",
+      "on": 0
+    },
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "paste": " Eb4 "
+        }
+      ],
+      "value": "75",
+      "on": 0
+    },
+    {
+      "start": "60",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "72"
+        }
+      ],
+      "value": "72",
+      "on": 1
+    },
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "C#3 60"
+        }
+      ],
+      "value": "60",
+      "on": 0,
+      "why": "not_a_note"
+    },
+    {
+      "start": "60",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "200"
+        }
+      ],
+      "value": "60",
+      "on": 0,
+      "why": "not_a_note"
+    }
+  ],
+  "holds": [
+    {
+      "before": "60",
+      "value": "61",
+      "has": "61"
+    },
+    {
+      "before": "60",
+      "value": "127",
+      "has": "127"
+    },
+    {
+      "before": "60",
+      "value": "C3",
+      "has": "60"
+    },
+    {
+      "before": "60",
+      "value": "nothing",
+      "has": "60"
+    }
+  ],
+  "asides": [
+    {
+      "value": "61",
+      "words": "61"
+    },
+    {
+      "value": "61",
+      "on": 1,
+      "words": "61"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "middle_c": "c4",
+        "flats": true,
+        "min": 48,
+        "max": 72
+      },
+      "valid": [
+        "C4",
+        "Db4",
+        "61",
+        "C3",
+        "C5"
+      ],
+      "invalid": [
+        {
+          "value": "C#5",
+          "why": "too_high"
+        },
+        {
+          "value": "B2",
+          "why": "too_low"
+        },
+        {
+          "value": "73",
+          "why": "too_high"
+        },
+        {
+          "value": "Do4",
+          "why": "not_a_note"
+        }
+      ],
+      "shown": [
+        {
+          "value": "61",
+          "shows": "Db4"
+        },
+        {
+          "value": "C#4",
+          "shows": "Db4"
+        }
+      ],
+      "dial": [
+        {
+          "start": "60",
+          "steps": [
+            {
+              "turn": -1
+            }
+          ],
+          "value": "60"
+        },
+        {
+          "start": "72",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "72"
+        },
+        {
+          "start": "70",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 4
+            }
+          ],
+          "value": "62"
+        },
+        {
+          "start": "49",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "50"
+        }
+      ],
+      "typing": [
+        {
+          "start": "60",
+          "at": 0,
+          "keys": [
+            {
+              "paste": "C#5"
+            }
+          ],
+          "value": "60",
+          "on": 0,
+          "why": "too_high"
+        }
+      ],
+      "holds": [
+        {
+          "before": "60",
+          "value": "61",
+          "has": "61"
+        },
+        {
+          "before": "60",
+          "value": "100",
+          "has": "100",
+          "why": "too_high"
+        },
+        {
+          "before": "60",
+          "value": "C5",
+          "has": "72"
+        },
+        {
+          "before": "60",
+          "value": "nothing",
+          "has": "60"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "61",
+      "text": "C#3",
+      "aside_words": "61"
+    }
+  ]
+}

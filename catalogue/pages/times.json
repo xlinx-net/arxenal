@@ -1,0 +1,287 @@
+{
+  "name": "times",
+  "options": [
+    {
+      "component": "page",
+      "title": "Evening",
+      "children": [
+        {
+          "component": "time_field",
+          "label": "Wake",
+          "value": "06:45",
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "time_field",
+          "label": "Bell",
+          "value": "21:30:15",
+          "step": 1,
+          "first": "20:00",
+          "last": "22:00",
+          "twelve": true,
+          "on_change": true
+        },
+        {
+          "component": "time_field",
+          "label": "Late",
+          "value": "23:10",
+          "last": "22:00",
+          "on_change": true,
+          "changed": true,
+          "now": "21:00"
+        },
+        {
+          "component": "time_field",
+          "allow_empty": true,
+          "first": "18:00",
+          "on_change": true
+        },
+        {
+          "component": "unseen_field",
+          "label": "Search",
+          "entered": true,
+          "mark": "7",
+          "allow_empty": true,
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "unseen_field",
+          "label": "Greeting",
+          "placeholder": "For the door",
+          "on_change": true,
+          "on_done": true,
+          "required": true
+        },
+        {
+          "component": "unseen_field",
+          "entered": null,
+          "on_change": true,
+          "on_done": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 19,
+    "title": "Evening",
+    "source": {
+      "kind": "app",
+      "id": "times"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "wake",
+        "kind": "action",
+        "context": "main",
+        "label": "Wake: 06:45",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "wake-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Wake, hours",
+        "state": {
+          "value": 6,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "wake-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Wake, minutes",
+        "state": {
+          "value": 45,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "bell",
+        "kind": "action",
+        "context": "main",
+        "label": "Bell: 21:30:15",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "bell-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Bell, hours",
+        "state": {
+          "value": 21,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "bell-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Bell, minutes",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "bell-second",
+        "kind": "range",
+        "context": "main",
+        "label": "Bell, seconds",
+        "state": {
+          "value": 15,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "late",
+        "kind": "action",
+        "context": "main",
+        "label": "Late: 23:10",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "late-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Late, hours",
+        "state": {
+          "value": 23,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "late-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Late, minutes",
+        "state": {
+          "value": 10,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "time",
+        "kind": "action",
+        "context": "main",
+        "label": "Time: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "time-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Time, hours",
+        "state": {
+          "value": 18,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "time-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Time, minutes",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "search",
+        "kind": "action",
+        "context": "main",
+        "label": "Search: Entered",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "greeting",
+        "kind": "action",
+        "context": "main",
+        "label": "Greeting: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "text",
+        "kind": "action",
+        "context": "main",
+        "label": "Text: not known",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "late": {
+      "changed": true,
+      "why_not": "too_late",
+      "now": "21:00"
+    },
+    "greeting": {
+      "required": true,
+      "why_not": "required"
+    },
+    "text": {
+      "why_not": "not_known"
+    }
+  },
+  "dial": {
+    "stops": [
+      "wake/1",
+      "wake/2",
+      "bell/1",
+      "bell/2",
+      "bell/3",
+      "bell/4",
+      "late/1",
+      "late/2",
+      "time/1",
+      "time/2",
+      "search/1",
+      "search/2",
+      "greeting/1",
+      "text/1"
+    ]
+  }
+}

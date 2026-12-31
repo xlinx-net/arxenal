@@ -1,0 +1,115 @@
+{
+  "name": "near",
+  "options": [
+    {
+      "component": "page",
+      "title": "Near",
+      "children": [
+        {
+          "component": "distance",
+          "label": "Wall",
+          "value": 2.363,
+          "near_at": 0.8
+        },
+        {
+          "component": "distance",
+          "label": "Bumper",
+          "value": 0.42,
+          "near_at": 0.8,
+          "unit": "cm"
+        },
+        {
+          "component": "distance",
+          "label": "Water",
+          "value": 6
+        },
+        {
+          "component": "presence",
+          "label": "Office",
+          "there": true,
+          "since": "14:05"
+        },
+        {
+          "component": "presence",
+          "label": "Hall",
+          "there": false
+        },
+        {
+          "component": "presence"
+        },
+        {
+          "component": "scale",
+          "label": "Flour",
+          "weight": 482,
+          "tare": 215,
+          "on_tare": true
+        },
+        {
+          "component": "scale",
+          "label": "Bag",
+          "weight": 24600,
+          "stable": false,
+          "capacity": 20000,
+          "unit": "kg"
+        },
+        {
+          "component": "pulse",
+          "label": "Pulse",
+          "rate": 64,
+          "oxygen": 98
+        },
+        {
+          "component": "pulse",
+          "label": "Wrist",
+          "worn": false,
+          "with_oxygen": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 24,
+    "title": "Near",
+    "source": {
+      "kind": "app",
+      "id": "near"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "flour-tare",
+        "kind": "action",
+        "context": "main",
+        "label": "Tare",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "bag": "Bag: too heavy",
+    "bumper": "Bumper: 42 cm, near",
+    "flour": "Flour: 482 g, stable, tare 215 g",
+    "hall": "Hall: nobody",
+    "office": "Office: somebody, since 14:05",
+    "presence": "not known",
+    "pulse": "Pulse: 64 beats per minute, oxygen 98%",
+    "wall": "Wall: 2.36 m",
+    "water": "Water: out of range",
+    "wrist": "Wrist: not on a finger"
+  },
+  "dial": {
+    "stops": [
+      "flour-tare/1"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+# arxenal-skin, wherever there is a target called arxenal. It needs no window and no SDL
+add_library(arxenal_skin STATIC "${CMAKE_CURRENT_LIST_DIR}/make.cpp" "${CMAKE_CURRENT_LIST_DIR}/tokens.cpp")
+target_link_libraries(arxenal_skin PUBLIC arxenal)
+target_compile_features(arxenal_skin PUBLIC cxx_std_17)
+if(EMSCRIPTEN)
+    add_executable(arxenal-skin "${CMAKE_CURRENT_LIST_DIR}/wasm.cpp")
+    set_target_properties(arxenal-skin PROPERTIES SUFFIX .mjs)
+    target_link_options(arxenal-skin PRIVATE --no-entry -sMODULARIZE -sEXPORT_ES6 -sALLOW_MEMORY_GROWTH -sEXPORTED_RUNTIME_METHODS=ccall)
+else()
+    add_executable(arxenal-skin "${CMAKE_CURRENT_LIST_DIR}/main.cpp")
+endif()
+target_link_libraries(arxenal-skin PRIVATE arxenal_skin)

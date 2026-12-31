@@ -1,0 +1,278 @@
+{
+  "name": "keyboard_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Texts",
+      "children": [
+        {
+          "component": "text_field",
+          "label": "Name",
+          "value": "Zoë",
+          "placeholder": "How you are called",
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "text_field",
+          "label": "Mail",
+          "max_length": 40,
+          "kind": "email",
+          "on_done": true
+        },
+        {
+          "component": "secret_field",
+          "label": "Password",
+          "value": "hunter2",
+          "on_done": true
+        },
+        {
+          "component": "code_field",
+          "label": "Pairing code",
+          "value": "B12C",
+          "digits": 4,
+          "letters": true,
+          "on_done": true
+        },
+        {
+          "component": "hex_field",
+          "label": "Key",
+          "bytes": 6,
+          "value": "00c0ffee0102",
+          "separator": " ",
+          "group": 2,
+          "on_change": true
+        },
+        {
+          "component": "search_field",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "call": {
+        "id": "name",
+        "method": "type"
+      }
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 25,
+    "title": "Texts",
+    "source": {
+      "kind": "app",
+      "id": "keyboard_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "name-keys",
+        "key": "name-keys#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "name-text",
+        "kind": "action",
+        "context": "name-keys",
+        "label": "Name: Zoë",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "name-keyboard",
+        "kind": "list",
+        "context": "name-keys",
+        "label": "Keyboard",
+        "state": {
+          "items": [
+            {
+              "id": "a",
+              "label": "a"
+            },
+            {
+              "id": "b",
+              "label": "b"
+            },
+            {
+              "id": "c",
+              "label": "c"
+            },
+            {
+              "id": "d",
+              "label": "d"
+            },
+            {
+              "id": "e",
+              "label": "e"
+            },
+            {
+              "id": "f",
+              "label": "f"
+            },
+            {
+              "id": "g",
+              "label": "g"
+            },
+            {
+              "id": "h",
+              "label": "h"
+            },
+            {
+              "id": "i",
+              "label": "i"
+            },
+            {
+              "id": "j",
+              "label": "j"
+            },
+            {
+              "id": "k",
+              "label": "k"
+            },
+            {
+              "id": "l",
+              "label": "l"
+            },
+            {
+              "id": "m",
+              "label": "m"
+            },
+            {
+              "id": "n",
+              "label": "n"
+            },
+            {
+              "id": "o",
+              "label": "o"
+            },
+            {
+              "id": "p",
+              "label": "p"
+            },
+            {
+              "id": "q",
+              "label": "q"
+            },
+            {
+              "id": "r",
+              "label": "r"
+            },
+            {
+              "id": "s",
+              "label": "s"
+            },
+            {
+              "id": "t",
+              "label": "t"
+            },
+            {
+              "id": "u",
+              "label": "u"
+            },
+            {
+              "id": "shift",
+              "label": "Shift"
+            },
+            {
+              "id": "v",
+              "label": "v"
+            },
+            {
+              "id": "w",
+              "label": "w"
+            },
+            {
+              "id": "x",
+              "label": "x"
+            },
+            {
+              "id": "y",
+              "label": "y"
+            },
+            {
+              "id": "z",
+              "label": "z"
+            },
+            {
+              "id": "delete",
+              "label": "Delete"
+            },
+            {
+              "id": "page",
+              "label": "Numbers"
+            },
+            {
+              "id": "space",
+              "label": "Space"
+            },
+            {
+              "id": "done",
+              "label": "Done"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 31,
+          "more": false
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "name-keys",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "name-keyboard/1",
+    "held": false,
+    "stops": [
+      "name-text/1",
+      "name-keyboard/1",
+      "name-keyboard/2",
+      "name-keyboard/3",
+      "name-keyboard/4",
+      "name-keyboard/5",
+      "name-keyboard/6",
+      "name-keyboard/7",
+      "name-keyboard/8",
+      "name-keyboard/9",
+      "name-keyboard/10",
+      "name-keyboard/11",
+      "name-keyboard/12",
+      "name-keyboard/13",
+      "name-keyboard/14",
+      "name-keyboard/15",
+      "name-keyboard/16",
+      "name-keyboard/17",
+      "name-keyboard/18",
+      "name-keyboard/19",
+      "name-keyboard/20",
+      "name-keyboard/21",
+      "name-keyboard/22",
+      "name-keyboard/23",
+      "name-keyboard/24",
+      "name-keyboard/25",
+      "name-keyboard/26",
+      "name-keyboard/27",
+      "name-keyboard/28",
+      "name-keyboard/29",
+      "name-keyboard/30",
+      "name-keyboard/31"
+    ]
+  }
+}

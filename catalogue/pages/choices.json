@@ -1,0 +1,270 @@
+{
+  "name": "choices",
+  "options": [
+    {
+      "component": "page",
+      "title": "Choices",
+      "children": [
+        {
+          "component": "tabs",
+          "label": "Period",
+          "choices": [
+            {
+              "label": "Day"
+            },
+            {
+              "label": "Week"
+            },
+            {
+              "label": "Month"
+            }
+          ],
+          "chosen": 2,
+          "on_change": true
+        },
+        {
+          "component": "segmented",
+          "label": "Mode",
+          "choices": [
+            {
+              "id": "heat",
+              "icon": "flame"
+            },
+            {
+              "id": "cool",
+              "icon": "snow"
+            }
+          ],
+          "size": "small",
+          "on_change": true
+        },
+        {
+          "component": "wheel",
+          "label": "Brew",
+          "items": [
+            "Filter",
+            "Espresso",
+            "Lungo"
+          ],
+          "chosen": 1,
+          "on_change": true
+        },
+        {
+          "component": "select",
+          "label": "Output",
+          "choices": [
+            {
+              "label": "Speaker"
+            },
+            {
+              "label": "Speaker"
+            }
+          ],
+          "chosen": -1,
+          "hint": "Pick one",
+          "on_change": true
+        },
+        {
+          "component": "menu",
+          "icon": "more",
+          "items": [
+            {
+              "label": "Share",
+              "icon": "share",
+              "on_press": true
+            }
+          ]
+        },
+        {
+          "component": "radial",
+          "label": "Fan",
+          "items": [
+            {
+              "label": "Off",
+              "icon": "power"
+            },
+            {
+              "label": "On",
+              "icon": "refresh",
+              "chosen": true
+            }
+          ],
+          "size": 240,
+          "on_pick": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 14,
+    "title": "Choices",
+    "source": {
+      "kind": "app",
+      "id": "choices"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "period",
+        "kind": "choice",
+        "context": "main",
+        "label": "Period",
+        "state": {
+          "options": [
+            {
+              "id": "day",
+              "label": "Day"
+            },
+            {
+              "id": "week",
+              "label": "Week"
+            },
+            {
+              "id": "month",
+              "label": "Month"
+            }
+          ],
+          "selected": "month"
+        }
+      },
+      {
+        "id": "mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Mode",
+        "state": {
+          "options": [
+            {
+              "id": "heat",
+              "label": "heat"
+            },
+            {
+              "id": "cool",
+              "label": "cool"
+            }
+          ],
+          "selected": "heat"
+        }
+      },
+      {
+        "id": "brew",
+        "kind": "choice",
+        "context": "main",
+        "label": "Brew",
+        "state": {
+          "options": [
+            {
+              "id": "filter",
+              "label": "Filter"
+            },
+            {
+              "id": "espresso",
+              "label": "Espresso"
+            },
+            {
+              "id": "lungo",
+              "label": "Lungo"
+            }
+          ],
+          "selected": "espresso"
+        }
+      },
+      {
+        "id": "output",
+        "kind": "action",
+        "context": "main",
+        "label": "Output",
+        "choose_from": "output-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "output-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Output",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      },
+      {
+        "id": "more",
+        "kind": "action",
+        "context": "main",
+        "label": "More",
+        "choose_from": "more-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "more-options",
+        "kind": "list",
+        "context": "main",
+        "label": "More",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 1,
+          "more": true
+        }
+      },
+      {
+        "id": "fan",
+        "kind": "list",
+        "context": "main",
+        "label": "Fan",
+        "state": {
+          "items": [
+            {
+              "id": "off",
+              "label": "Off"
+            },
+            {
+              "id": "on",
+              "label": "On"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 0,
+          "total": 2,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "fan": {
+      "chosen": [
+        "on"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "period/1",
+      "period/2",
+      "period/3",
+      "mode/1",
+      "mode/2",
+      "brew/1",
+      "output/1",
+      "more/1",
+      "fan/1",
+      "fan/2"
+    ]
+  }
+}

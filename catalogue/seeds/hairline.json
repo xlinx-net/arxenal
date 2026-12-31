@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "hairline",
+  "name": "Hairline",
+  "shape": "hairline",
+  "corners": {
+    "controls": 14,
+    "cards": 6
+  },
+  "line": 2,
+  "spacing": 90,
+  "dark": {
+    "page": "#101010",
+    "card": "#101010",
+    "raised": "#282828",
+    "text": "#F7F7F7",
+    "accent": "#F7F7F7",
+    "danger": "#F87171",
+    "good": "#5BD18B",
+    "warning": "#E9B949",
+    "muted": "#A5A5A5",
+    "line": "#4A4A4A",
+    "focus": "#FFFFFF",
+    "on_accent": "#101010",
+    "on_danger": "#2A0405",
+    "on_good": "#04170D",
+    "on_warning": "#211700"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

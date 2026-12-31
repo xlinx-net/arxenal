@@ -1,0 +1,58 @@
+cmake_minimum_required(VERSION 3.24)
+project(arxenal_test C CXX)
+include(../cmake/lvgl.cmake)
+
+if(WIN32)
+    set(sanitizers OFF)         # MinGW has none
+else()
+    set(sanitizers ON)
+endif()
+option(ARXENAL_SANITIZE "Look for wrong use of memory while the tests run" ${sanitizers})
+
+# A compiler may join a multiplication and an addition into one, which rounds once and not twice. What the kit says mustn't go by that: run.sh builds it both ways
+set(ARXENAL_CONTRACT on CACHE STRING "-ffp-contract: off or on")
+
+arxenal_add_lvgl(${CMAKE_CURRENT_SOURCE_DIR})
+add_subdirectory(.. arxenal)
+if(MSVC)
+    target_compile_options(arxenal PUBLIC /utf-8)
+else()
+    target_compile_options(lvgl PRIVATE -w -O1)
+    target_compile_options(arxenal PUBLIC -Wall -Wextra -Werror -fno-exceptions -fno-rtti -g -ffp-contract=${ARXENAL_CONTRACT})
+    if(ARXENAL_CONTRACT STREQUAL "off")          # And once with LLVM's library bringing only what a header has to, so that a source without one that it needs is found. includes.py looks for the same without a compiler
+        target_compile_definitions(arxenal PRIVATE _LIBCPP_REMOVE_TRANSITIVE_INCLUDES)
+    endif()
+endif()
+if(ARXENAL_SANITIZE)
+    target_compile_options(lvgl PRIVATE -fsanitize=address)
+    target_compile_options(arxenal PUBLIC -fsanitize=address,undefined)
+    if(CMAKE_CXX_COMPILER_ID MATCHES Clang)
+        target_compile_options(arxenal PUBLIC -fsanitize=float-cast-overflow -fno-sanitize-recover=float-cast-overflow)    # What isn't a number, or is too large, as a whole one
+    endif()
+    target_link_options(arxenal PUBLIC -fsanitize=address,undefined)
+endif()
+
+foreach(program sheets test_arx test_a2ui fuzz test_secrets test_typed export_catalogue network_cases colour_cases entry_cases date_cases more_cases sense_cases panel_cases music_cases card_cases stage_cases)
+    add_executable(${program} ${program}.cpp)
+    target_compile_features(${program} PRIVATE cxx_std_20)
+    target_link_libraries(${program} PRIVATE arxenal)
+endforeach()
+if(NOT WIN32)                   # Threads whose stack one can look at
+    find_package(Threads REQUIRED)
+    add_executable(stack_use EXCLUDE_FROM_ALL stack_use.cpp)
+    target_compile_features(stack_use PRIVATE cxx_std_20)
+    target_link_libraries(stack_use PRIVATE arxenal Threads::Threads)
+    add_subdirectory(stack)
+endif()
+include(../desktop/skin/skin.cmake)
+add_executable(test_skin test_skin.cpp ../desktop/skin/wasm.cpp)       # As a library of this computer, so that at least its code is tested
+target_link_libraries(test_skin PRIVATE arxenal_skin)
+add_subdirectory(net)
+add_subdirectory(colour)
+add_subdirectory(letters)
+add_subdirectory(dates)
+add_subdirectory(qr)
+add_subdirectory(sensing)
+add_subdirectory(ranges)
+add_subdirectory(music)
+add_subdirectory(decks)

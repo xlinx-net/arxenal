@@ -1,0 +1,96 @@
+{
+  "name": "menu_open",
+  "options": [
+    {
+      "component": "page",
+      "children": [
+        {
+          "component": "menu",
+          "label": "More",
+          "items": [
+            {
+              "label": "Share",
+              "on_press": true
+            },
+            {
+              "label": "Delete",
+              "on_press": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operate": {
+        "id": "more",
+        "op": "invoke"
+      },
+      "gives": "done"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 11,
+    "title": "Menu",
+    "source": {
+      "kind": "app",
+      "id": "menu_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      },
+      {
+        "id": "more-options",
+        "key": "more-options#1",
+        "owner": "more"
+      }
+    ],
+    "affordances": [
+      {
+        "id": "more",
+        "kind": "action",
+        "context": "main",
+        "label": "More",
+        "choose_from": "more-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "more-options",
+        "kind": "list",
+        "context": "main",
+        "label": "More",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "main",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "more-options-list/1",
+    "held": true,
+    "stops": [
+      "more-options-list/1"
+    ]
+  }
+}

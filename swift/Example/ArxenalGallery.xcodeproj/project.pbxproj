@@ -1,0 +1,720 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		002976F7761AED8DD4CC4F6C /* PageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB42BBDB169E71E25A917D5 /* PageTests.swift */; };
+		3BF2A163EB5B3E1CF8FBE9B4 /* ArxenalA2UI in Frameworks */ = {isa = PBXBuildFile; productRef = ED353480E6F4C9A747E6112E /* ArxenalA2UI */; };
+		3DCC72BB3A3ABE5241BF8547 /* Launching.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADE9DAEDB179FE62BDB5BDD /* Launching.swift */; };
+		3DF1D6B207D966AC02009B13 /* AgentPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7E5CE0B9B1DB855CD2870D /* AgentPage.swift */; };
+		41D00A3E6AF742DAD5E61790 /* Arxenal in Frameworks */ = {isa = PBXBuildFile; productRef = B14B1A25CD8D700CBCC1B38B /* Arxenal */; };
+		46B91BD839157E1E39DA5316 /* ArxenalA2UI in Frameworks */ = {isa = PBXBuildFile; productRef = AF851EC5BF1CA985C5B72655 /* ArxenalA2UI */; };
+		48519B1FA50ACF2A9F007BB9 /* Arxenal in Frameworks */ = {isa = PBXBuildFile; productRef = 9F7F433048F72DCD298546C9 /* Arxenal */; };
+		49D71516FF292F3F8DA96E8F /* Arxenal in Frameworks */ = {isa = PBXBuildFile; productRef = C52A96093DC84B9656271308 /* Arxenal */; };
+		5115BBDAF73999DF7BA73BA5 /* SoundTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 514B99E584CE35ADE09060AD /* SoundTests.swift */; };
+		6F191763ABB946550862E217 /* LaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3790527636C8614A501AF04C /* LaunchTests.swift */; };
+		73E583A14D32D5DBAD1A5A71 /* GalleryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6C745723EB287E33AD99B2 /* GalleryApp.swift */; };
+		7DA398469028B74B76023754 /* AgentPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7E5CE0B9B1DB855CD2870D /* AgentPage.swift */; };
+		818ADEB40A5B0C2B4B8E386B /* PartPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8FF07E7E8ADC65F0E86E4C /* PartPage.swift */; };
+		819468898A1B1332C9870AFC /* Launching.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ADE9DAEDB179FE62BDB5BDD /* Launching.swift */; };
+		8D4853F6C49ACAE92DC62632 /* HandTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D4ABF9AADCCBBA2C6404CB2 /* HandTests.swift */; };
+		947C0CA0067A6BBA4DE728B6 /* PartPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C8FF07E7E8ADC65F0E86E4C /* PartPage.swift */; };
+		AD4550419D23B05A0C092A6F /* Arxenal in Frameworks */ = {isa = PBXBuildFile; productRef = 8B4326C2706F524E3469B4B4 /* Arxenal */; };
+		B48192D07A5CFA779C9872C4 /* TypingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638A4EFAC0F7A3E355A9DACB /* TypingTests.swift */; };
+		B9E6B73120EF18E5F692EFB1 /* CrownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575ADAED98F27494EF932212 /* CrownTests.swift */; };
+		BD16208FD3C479EAA99247DF /* SettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA608F6564BD731AEE451789 /* SettingsTests.swift */; };
+		C688BDE52CFD71E38E383DE2 /* SurfaceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0858718B16DBB6294FD931DE /* SurfaceTests.swift */; };
+		EC7A883C9A8E496A4A3617F3 /* PageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB42BBDB169E71E25A917D5 /* PageTests.swift */; };
+		FB9BAEAF206B437727FF1185 /* GalleryApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6C745723EB287E33AD99B2 /* GalleryApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4E19005C155C7C4BDCD94E57 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF101E4BC83E3198A00FC224 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E6346CC0FD1AD5C925169D23;
+			remoteInfo = WatchGallery;
+		};
+		5EABDD81CA7497F3C17D6710 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = CF101E4BC83E3198A00FC224 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 502ACB9AA9DE6C5160B0755D;
+			remoteInfo = Gallery;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06EFE557B9E2819842451643 /* Gallery.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gallery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0858718B16DBB6294FD931DE /* SurfaceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SurfaceTests.swift; sourceTree = "<group>"; };
+		0D4ABF9AADCCBBA2C6404CB2 /* HandTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandTests.swift; sourceTree = "<group>"; };
+		2F7E5CE0B9B1DB855CD2870D /* AgentPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentPage.swift; sourceTree = "<group>"; };
+		3790527636C8614A501AF04C /* LaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchTests.swift; sourceTree = "<group>"; };
+		514B99E584CE35ADE09060AD /* SoundTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundTests.swift; sourceTree = "<group>"; };
+		575ADAED98F27494EF932212 /* CrownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CrownTests.swift; sourceTree = "<group>"; };
+		5789DE23E3589BC4EDEE4DE9 /* WatchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		638A4EFAC0F7A3E355A9DACB /* TypingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingTests.swift; sourceTree = "<group>"; };
+		8ADE9DAEDB179FE62BDB5BDD /* Launching.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Launching.swift; sourceTree = "<group>"; };
+		916832DE262607A04FD56B14 /* WatchGallery.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WatchGallery.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9C8FF07E7E8ADC65F0E86E4C /* PartPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartPage.swift; sourceTree = "<group>"; };
+		9EB2038867D1619A181CB1D3 /* PhoneTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhoneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBB42BBDB169E71E25A917D5 /* PageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageTests.swift; sourceTree = "<group>"; };
+		DE6C745723EB287E33AD99B2 /* GalleryApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryApp.swift; sourceTree = "<group>"; };
+		DEF9463B7AEF2A90017FD35E /* arxenal */ = {isa = PBXFileReference; lastKnownFileType = folder; name = arxenal; path = ../..; sourceTree = SOURCE_ROOT; };
+		EA608F6564BD731AEE451789 /* SettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A00016D219A965E0152DFDB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				41D00A3E6AF742DAD5E61790 /* Arxenal in Frameworks */,
+				46B91BD839157E1E39DA5316 /* ArxenalA2UI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D0C5D460B96B9FB76B40B36 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD4550419D23B05A0C092A6F /* Arxenal in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D5ED6F6E1CD5701E87E80C8E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				48519B1FA50ACF2A9F007BB9 /* Arxenal in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC8A293243E3E2FF4CEC769A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				49D71516FF292F3F8DA96E8F /* Arxenal in Frameworks */,
+				3BF2A163EB5B3E1CF8FBE9B4 /* ArxenalA2UI in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		628F01C8500ED4B8C6DEE580 /* PhoneTests */ = {
+			isa = PBXGroup;
+			children = (
+				0D4ABF9AADCCBBA2C6404CB2 /* HandTests.swift */,
+				3790527636C8614A501AF04C /* LaunchTests.swift */,
+				EA608F6564BD731AEE451789 /* SettingsTests.swift */,
+				514B99E584CE35ADE09060AD /* SoundTests.swift */,
+				0858718B16DBB6294FD931DE /* SurfaceTests.swift */,
+				638A4EFAC0F7A3E355A9DACB /* TypingTests.swift */,
+			);
+			path = PhoneTests;
+			sourceTree = "<group>";
+		};
+		73481A316AA1A2A2D8B9E9E8 /* WatchTests */ = {
+			isa = PBXGroup;
+			children = (
+				575ADAED98F27494EF932212 /* CrownTests.swift */,
+			);
+			path = WatchTests;
+			sourceTree = "<group>";
+		};
+		92622CE51808F1E3C556FD44 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2F7E5CE0B9B1DB855CD2870D /* AgentPage.swift */,
+				DE6C745723EB287E33AD99B2 /* GalleryApp.swift */,
+				9C8FF07E7E8ADC65F0E86E4C /* PartPage.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		9FABD78EF36F3498107F3126 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				DEF9463B7AEF2A90017FD35E /* arxenal */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		A1D299BF025D563DE10AAD8B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				06EFE557B9E2819842451643 /* Gallery.app */,
+				9EB2038867D1619A181CB1D3 /* PhoneTests.xctest */,
+				916832DE262607A04FD56B14 /* WatchGallery.app */,
+				5789DE23E3589BC4EDEE4DE9 /* WatchTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AFCADD2C9D6EC3FB4310B213 = {
+			isa = PBXGroup;
+			children = (
+				92622CE51808F1E3C556FD44 /* App */,
+				9FABD78EF36F3498107F3126 /* Packages */,
+				628F01C8500ED4B8C6DEE580 /* PhoneTests */,
+				F4C713A38FA59C479D5DE427 /* Shared */,
+				73481A316AA1A2A2D8B9E9E8 /* WatchTests */,
+				A1D299BF025D563DE10AAD8B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F4C713A38FA59C479D5DE427 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				8ADE9DAEDB179FE62BDB5BDD /* Launching.swift */,
+				BBB42BBDB169E71E25A917D5 /* PageTests.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		460E1947CD03EC5BC3C202C6 /* PhoneTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BC4FB78232F81B1524E909BC /* Build configuration list for PBXNativeTarget "PhoneTests" */;
+			buildPhases = (
+				FA1EC5E0A785A9AB3D384A23 /* Sources */,
+				4D0C5D460B96B9FB76B40B36 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				69631736AD0BD0738CF9138E /* PBXTargetDependency */,
+			);
+			name = PhoneTests;
+			packageProductDependencies = (
+				8B4326C2706F524E3469B4B4 /* Arxenal */,
+			);
+			productName = PhoneTests;
+			productReference = 9EB2038867D1619A181CB1D3 /* PhoneTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		502ACB9AA9DE6C5160B0755D /* Gallery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E4CBE7B3F9084E181E96CCEE /* Build configuration list for PBXNativeTarget "Gallery" */;
+			buildPhases = (
+				2CCE90624957DE2A174E9A67 /* Sources */,
+				FC8A293243E3E2FF4CEC769A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gallery;
+			packageProductDependencies = (
+				C52A96093DC84B9656271308 /* Arxenal */,
+				ED353480E6F4C9A747E6112E /* ArxenalA2UI */,
+			);
+			productName = Gallery;
+			productReference = 06EFE557B9E2819842451643 /* Gallery.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CF33AC673F762D68948AC592 /* WatchTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4DEB07800D18541A0FA6F049 /* Build configuration list for PBXNativeTarget "WatchTests" */;
+			buildPhases = (
+				39C2604D72327A3E9B27D3B6 /* Sources */,
+				D5ED6F6E1CD5701E87E80C8E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1F5A2ACFF560D5A42B8C0138 /* PBXTargetDependency */,
+			);
+			name = WatchTests;
+			packageProductDependencies = (
+				9F7F433048F72DCD298546C9 /* Arxenal */,
+			);
+			productName = WatchTests;
+			productReference = 5789DE23E3589BC4EDEE4DE9 /* WatchTests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E6346CC0FD1AD5C925169D23 /* WatchGallery */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C37F5E84EA2C3DC0D2364145 /* Build configuration list for PBXNativeTarget "WatchGallery" */;
+			buildPhases = (
+				1A0E26BD7CFF6AA56BBC20F9 /* Sources */,
+				1A00016D219A965E0152DFDB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WatchGallery;
+			packageProductDependencies = (
+				B14B1A25CD8D700CBCC1B38B /* Arxenal */,
+				AF851EC5BF1CA985C5B72655 /* ArxenalA2UI */,
+			);
+			productName = WatchGallery;
+			productReference = 916832DE262607A04FD56B14 /* WatchGallery.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CF101E4BC83E3198A00FC224 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					460E1947CD03EC5BC3C202C6 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 502ACB9AA9DE6C5160B0755D;
+					};
+					502ACB9AA9DE6C5160B0755D = {
+						ProvisioningStyle = Automatic;
+					};
+					CF33AC673F762D68948AC592 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = E6346CC0FD1AD5C925169D23;
+					};
+					E6346CC0FD1AD5C925169D23 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = D4FCD77B3586FF31F1D1DD8D /* Build configuration list for PBXProject "ArxenalGallery" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AFCADD2C9D6EC3FB4310B213;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				710102F40B4E24A7CAED6ECB /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A1D299BF025D563DE10AAD8B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				502ACB9AA9DE6C5160B0755D /* Gallery */,
+				E6346CC0FD1AD5C925169D23 /* WatchGallery */,
+				460E1947CD03EC5BC3C202C6 /* PhoneTests */,
+				CF33AC673F762D68948AC592 /* WatchTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1A0E26BD7CFF6AA56BBC20F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7DA398469028B74B76023754 /* AgentPage.swift in Sources */,
+				FB9BAEAF206B437727FF1185 /* GalleryApp.swift in Sources */,
+				818ADEB40A5B0C2B4B8E386B /* PartPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2CCE90624957DE2A174E9A67 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DF1D6B207D966AC02009B13 /* AgentPage.swift in Sources */,
+				73E583A14D32D5DBAD1A5A71 /* GalleryApp.swift in Sources */,
+				947C0CA0067A6BBA4DE728B6 /* PartPage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39C2604D72327A3E9B27D3B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9E6B73120EF18E5F692EFB1 /* CrownTests.swift in Sources */,
+				819468898A1B1332C9870AFC /* Launching.swift in Sources */,
+				002976F7761AED8DD4CC4F6C /* PageTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA1EC5E0A785A9AB3D384A23 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D4853F6C49ACAE92DC62632 /* HandTests.swift in Sources */,
+				6F191763ABB946550862E217 /* LaunchTests.swift in Sources */,
+				3DCC72BB3A3ABE5241BF8547 /* Launching.swift in Sources */,
+				EC7A883C9A8E496A4A3617F3 /* PageTests.swift in Sources */,
+				BD16208FD3C479EAA99247DF /* SettingsTests.swift in Sources */,
+				5115BBDAF73999DF7BA73BA5 /* SoundTests.swift in Sources */,
+				C688BDE52CFD71E38E383DE2 /* SurfaceTests.swift in Sources */,
+				B48192D07A5CFA779C9872C4 /* TypingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1F5A2ACFF560D5A42B8C0138 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E6346CC0FD1AD5C925169D23 /* WatchGallery */;
+			targetProxy = 4E19005C155C7C4BDCD94E57 /* PBXContainerItemProxy */;
+		};
+		69631736AD0BD0738CF9138E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 502ACB9AA9DE6C5160B0755D /* Gallery */;
+			targetProxy = 5EABDD81CA7497F3C17D6710 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		010BFFF8FFC5A686B6312612 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = Arxenal;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		18D4785BD728397EB4122CC8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.PhoneTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Gallery;
+			};
+			name = Debug;
+		};
+		2E866A1C6DB209C2F993C7B8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = Arxenal;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		69584926E7D0596C1DD279F8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		71C47703F559FD9BD145AC8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.WatchTests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = WatchGallery;
+			};
+			name = Release;
+		};
+		84D21ACA527147405F8428A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.PhoneTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Gallery;
+			};
+			name = Release;
+		};
+		93BEEBB6F7E2D81963EB69EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		C6AD6DF41EA42A22A33B48A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_CFBundleDisplayName = Arxenal;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		EBC97EA93CC363F7CABD71A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.WatchTests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = WatchGallery;
+			};
+			name = Debug;
+		};
+		FC5E8B8AB90051F3B77D1EAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				INFOPLIST_KEY_CFBundleDisplayName = Arxenal;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = net.arxenal.gallery.watch;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4DEB07800D18541A0FA6F049 /* Build configuration list for PBXNativeTarget "WatchTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EBC97EA93CC363F7CABD71A8 /* Debug */,
+				71C47703F559FD9BD145AC8F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BC4FB78232F81B1524E909BC /* Build configuration list for PBXNativeTarget "PhoneTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18D4785BD728397EB4122CC8 /* Debug */,
+				84D21ACA527147405F8428A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C37F5E84EA2C3DC0D2364145 /* Build configuration list for PBXNativeTarget "WatchGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC5E8B8AB90051F3B77D1EAA /* Debug */,
+				010BFFF8FFC5A686B6312612 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D4FCD77B3586FF31F1D1DD8D /* Build configuration list for PBXProject "ArxenalGallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				69584926E7D0596C1DD279F8 /* Debug */,
+				93BEEBB6F7E2D81963EB69EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E4CBE7B3F9084E181E96CCEE /* Build configuration list for PBXNativeTarget "Gallery" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E866A1C6DB209C2F993C7B8 /* Debug */,
+				C6AD6DF41EA42A22A33B48A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		710102F40B4E24A7CAED6ECB /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8B4326C2706F524E3469B4B4 /* Arxenal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Arxenal;
+		};
+		9F7F433048F72DCD298546C9 /* Arxenal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Arxenal;
+		};
+		AF851EC5BF1CA985C5B72655 /* ArxenalA2UI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ArxenalA2UI;
+		};
+		B14B1A25CD8D700CBCC1B38B /* Arxenal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Arxenal;
+		};
+		C52A96093DC84B9656271308 /* Arxenal */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Arxenal;
+		};
+		ED353480E6F4C9A747E6112E /* ArxenalA2UI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ArxenalA2UI;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = CF101E4BC83E3198A00FC224 /* Project object */;
+}

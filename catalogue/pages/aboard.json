@@ -1,0 +1,167 @@
+{
+  "name": "aboard",
+  "options": [
+    {
+      "component": "page",
+      "title": "Aboard",
+      "children": [
+        {
+          "component": "battery",
+          "label": "Boat",
+          "level": 76.4,
+          "left": 15300
+        },
+        {
+          "component": "battery",
+          "label": "Phone",
+          "level": 8,
+          "charging": true,
+          "left": 3660
+        },
+        {
+          "component": "battery",
+          "charging": true
+        },
+        {
+          "component": "power_meter",
+          "label": "Sun",
+          "voltage": 13.42,
+          "current": 4.1,
+          "power": 55
+        },
+        {
+          "component": "power_meter",
+          "label": "Workshop",
+          "shows": [
+            "power",
+            "energy"
+          ],
+          "power": 1260,
+          "energy": 8420,
+          "block": true,
+          "on_reset": true
+        },
+        {
+          "component": "position",
+          "label": "Aurora",
+          "fix": "three",
+          "satellites": 9,
+          "latitude": 54.31872,
+          "longitude": -10.14033,
+          "form": "minutes",
+          "altitude": 12,
+          "speed": 3.1,
+          "speed_unit": "kn",
+          "course": 285
+        },
+        {
+          "component": "position",
+          "fix": "none",
+          "satellites": 1
+        },
+        {
+          "component": "position",
+          "label": "Dinghy",
+          "age": 0
+        },
+        {
+          "component": "signal",
+          "dbm": -112,
+          "label": "Shore",
+          "shows_dbm": true,
+          "none_at": -120,
+          "best_at": -40
+        },
+        {
+          "component": "signal",
+          "known": false
+        },
+        {
+          "component": "tank",
+          "label": "Water",
+          "level": 63,
+          "capacity": 120,
+          "marks": [
+            {
+              "at": 25,
+              "label": "low"
+            },
+            {
+              "at": 90,
+              "label": "full"
+            }
+          ]
+        },
+        {
+          "component": "tank",
+          "label": "Waste",
+          "level": 91,
+          "zones": [
+            {
+              "from": 0,
+              "to": 80,
+              "tone": "primary"
+            },
+            {
+              "from": 80,
+              "to": 101,
+              "word": "Empty it soon",
+              "tone": "danger"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 28,
+    "title": "Aboard",
+    "source": {
+      "kind": "app",
+      "id": "aboard"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "workshop-reset",
+        "kind": "action",
+        "context": "main",
+        "label": "Reset",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "workshop-reset": {
+      "confirm": "hold"
+    }
+  },
+  "reads": {
+    "aurora": "Aurora: 3D fix, 9 satellites, 54° 19.123' N, 10° 08.420' W, 6 kn, 285° W, 12 m high",
+    "battery": "not known, charging",
+    "boat": "Boat: 76%, 4 hours, 15 minutes left",
+    "dinghy": "Dinghy: not known, just now",
+    "phone": "Phone: 8%, nearly empty, charging, 1 hour, 1 minute until full",
+    "position": "no fix, 1 satellite",
+    "signal": "Shore: 1 of 4 bars, -112 dBm",
+    "signal-2": "Signal: not known",
+    "sun": "Sun: voltage 13.42 V, current 4.10 A, power 55.0 W",
+    "waste": "Waste: 91%, Empty it soon",
+    "water": "Water: 63%, 76 of 120 l",
+    "workshop": "Workshop: power 1260.0 W, energy 8.42 kWh"
+  },
+  "dial": {
+    "stops": [
+      "workshop-reset/1"
+    ]
+  }
+}

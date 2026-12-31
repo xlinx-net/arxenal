@@ -1,0 +1,103 @@
+{
+  "name": "chooser_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "chooser",
+      "id": "place",
+      "list": {
+        "title": "Where to",
+        "id": "place",
+        "items": [
+          {
+            "label": "Home"
+          },
+          {
+            "label": "Work"
+          },
+          {
+            "label": "Home"
+          }
+        ],
+        "focused": 1,
+        "on_pick": true
+      },
+      "on_closed": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 11,
+    "title": "Chooser",
+    "source": {
+      "kind": "app",
+      "id": "chooser_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "place",
+        "key": "place#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "place-list",
+        "kind": "list",
+        "context": "place",
+        "label": "Where to",
+        "state": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "home-2",
+              "label": "Home"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 3,
+          "more": false
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "place",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "place-list/1",
+    "held": true,
+    "stops": [
+      "place-list/1"
+    ]
+  }
+}

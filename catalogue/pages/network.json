@@ -1,0 +1,474 @@
+{
+  "name": "network",
+  "options": [
+    {
+      "component": "page",
+      "title": "Network",
+      "children": [
+        {
+          "component": "card",
+          "gap": 0,
+          "flush": true,
+          "children": [
+            {
+              "component": "network_row",
+              "name": "Attic",
+              "dbm": -48,
+              "secured": true,
+              "in_use": true,
+              "on_press": true
+            },
+            {
+              "component": "network_row",
+              "name": "Café",
+              "share": 0.3,
+              "on_press": true
+            },
+            {
+              "component": "network_row",
+              "name": "Seen only",
+              "dbm": -84
+            }
+          ]
+        },
+        {
+          "component": "signal",
+          "dbm": -65
+        },
+        {
+          "component": "ipv4_field",
+          "label": "Address",
+          "value": "192.168.1.10",
+          "kind": "host",
+          "prefix": 24,
+          "on_change": true
+        },
+        {
+          "component": "prefix_field",
+          "label": "Prefix",
+          "on_change": true
+        },
+        {
+          "component": "mask_field",
+          "label": "Mask",
+          "value": "255.255.252.0",
+          "on_change": true
+        },
+        {
+          "component": "ipv4_field",
+          "label": "DNS",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "ipv6_field",
+          "label": "Address",
+          "value": "2001:DB8::1",
+          "on_change": true
+        },
+        {
+          "component": "cidr_field",
+          "label": "Route",
+          "value": "10.0.0.0/8",
+          "on_change": true
+        },
+        {
+          "component": "cidr_field",
+          "label": "Route",
+          "value": "2001:db8::/32",
+          "on_change": true
+        },
+        {
+          "component": "port_field",
+          "label": "Port",
+          "value": 1883,
+          "names": true,
+          "on_change": true
+        },
+        {
+          "component": "mac_field",
+          "label": "Device",
+          "value": "da:a1:19:00:3f:07",
+          "separator": "-",
+          "on_change": true
+        },
+        {
+          "component": "host_field",
+          "label": "Broker",
+          "value": "nas.home.arpa",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 32,
+    "title": "Network",
+    "source": {
+      "kind": "app",
+      "id": "network"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "attic",
+        "kind": "action",
+        "context": "main",
+        "label": "Attic, in use",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "caf",
+        "kind": "action",
+        "context": "main",
+        "label": "Café",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "address",
+        "kind": "action",
+        "context": "main",
+        "label": "Address: 192.168.1.10",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "address-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 1",
+        "state": {
+          "value": 192,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 2",
+        "state": {
+          "value": 168,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 3",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Address, part 4",
+        "state": {
+          "value": 10,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Prefix",
+        "state": {
+          "value": 24,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "mask",
+        "kind": "range",
+        "context": "main",
+        "label": "Mask: 255.255.252.0",
+        "state": {
+          "value": 22,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "dns",
+        "kind": "action",
+        "context": "main",
+        "label": "DNS: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "dns-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "DNS, part 1",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "dns-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "DNS, part 2",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "dns-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "DNS, part 3",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "dns-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "DNS, part 4",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "address-2",
+        "kind": "action",
+        "context": "main",
+        "label": "Address: 2001:db8::1",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "route",
+        "kind": "action",
+        "context": "main",
+        "label": "Route: 10.0.0.0/8",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "route-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, part 1",
+        "state": {
+          "value": 10,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "route-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, part 2",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "route-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, part 3",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "route-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, part 4",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "route-prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, prefix",
+        "state": {
+          "value": 8,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "route-2",
+        "kind": "action",
+        "context": "main",
+        "label": "Route: 2001:db8::/32",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "route-2-prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Route, prefix",
+        "state": {
+          "value": 32,
+          "min": 0,
+          "max": 128,
+          "step": 1
+        }
+      },
+      {
+        "id": "port",
+        "kind": "range",
+        "context": "main",
+        "label": "Port",
+        "state": {
+          "value": 1883,
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        }
+      },
+      {
+        "id": "device",
+        "kind": "action",
+        "context": "main",
+        "label": "Device: da-a1-19-00-3f-07",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "broker",
+        "kind": "action",
+        "context": "main",
+        "label": "Broker: nas.home.arpa",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "signal": "Signal: 2 of 4 bars"
+  },
+  "dial": {
+    "stops": [
+      "attic/1",
+      "caf/1",
+      "address/1",
+      "address/2",
+      "address/3",
+      "address/4",
+      "prefix/1",
+      "mask/1",
+      "dns/1",
+      "dns/2",
+      "dns/3",
+      "dns/4",
+      "address-2/1",
+      "address-2/2",
+      "address-2/3",
+      "address-2/4",
+      "address-2/5",
+      "address-2/6",
+      "address-2/7",
+      "address-2/8",
+      "route/1",
+      "route/2",
+      "route/3",
+      "route/4",
+      "route/5",
+      "route-2/1",
+      "route-2/2",
+      "route-2/3",
+      "route-2/4",
+      "route-2/5",
+      "route-2/6",
+      "route-2/7",
+      "route-2/8",
+      "route-2/9",
+      "port/1",
+      "port/2",
+      "port/3",
+      "port/4",
+      "port/5",
+      "device/1",
+      "device/2",
+      "device/3",
+      "device/4",
+      "device/5",
+      "device/6",
+      "broker/1",
+      "broker/2",
+      "broker/3",
+      "broker/4",
+      "broker/5",
+      "broker/6",
+      "broker/7",
+      "broker/8",
+      "broker/9",
+      "broker/10",
+      "broker/11",
+      "broker/12",
+      "broker/13",
+      "broker/14"
+    ]
+  }
+}

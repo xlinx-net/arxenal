@@ -1,0 +1,6 @@
+# Swift, whose manifest is at the root
+/.build/
+/.swiftpm/
+
+# Python, from the programs in lvgl/test and catalogue
+__pycache__/

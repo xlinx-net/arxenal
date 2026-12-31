@@ -1,0 +1,629 @@
+{
+  "about": "arx::waves",
+  "least": 0.15,
+  "held": 1,
+  "envelopes": [
+    {
+      "why": "Four stages: up, down to where it stays, and down to nothing",
+      "stages": [
+        {
+          "id": "attack",
+          "time": 10,
+          "level": 1,
+          "fixed": true
+        },
+        {
+          "id": "decay",
+          "time": 100
+        },
+        {
+          "id": "sustain",
+          "level": 0.5
+        },
+        {
+          "id": "release",
+          "time": 1000,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.09063,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.09063,
+          "from_y": 1,
+          "to_x": 0.23438,
+          "to_y": 0.5
+        },
+        {
+          "from_x": 0.23438,
+          "from_y": 0.5,
+          "to_x": 0.48438,
+          "to_y": 0.5
+        },
+        {
+          "from_x": 0.48438,
+          "from_y": 0.5,
+          "to_x": 0.68125,
+          "to_y": 0
+        }
+      ]
+    },
+    {
+      "why": "A hold stays at the top",
+      "stages": [
+        {
+          "id": "attack",
+          "time": 1,
+          "level": 1,
+          "fixed": true
+        },
+        {
+          "id": "hold",
+          "time": 50,
+          "level": 1,
+          "fixed": true
+        },
+        {
+          "id": "decay",
+          "time": 200
+        },
+        {
+          "id": "sustain",
+          "level": 0.7
+        },
+        {
+          "id": "release",
+          "time": 300,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.03,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.03,
+          "from_y": 1,
+          "to_x": 0.13221,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.13221,
+          "from_y": 1,
+          "to_x": 0.26,
+          "to_y": 0.7
+        },
+        {
+          "from_x": 0.26,
+          "from_y": 0.7,
+          "to_x": 0.46,
+          "to_y": 0.7
+        },
+        {
+          "from_x": 0.46,
+          "from_y": 0.7,
+          "to_x": 0.59528,
+          "to_y": 0
+        }
+      ]
+    },
+    {
+      "why": "Two stages take all of the picture",
+      "stages": [
+        {
+          "id": "attack",
+          "time": 5,
+          "level": 1,
+          "fixed": true
+        },
+        {
+          "id": "decay",
+          "time": 10000,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.14927,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.14927,
+          "from_y": 1,
+          "to_x": 0.64927,
+          "to_y": 0
+        }
+      ]
+    },
+    {
+      "why": "Levels of their own",
+      "stages": [
+        {
+          "id": "rise",
+          "time": 100,
+          "level": 0.8
+        },
+        {
+          "id": "dip",
+          "time": 100,
+          "level": 0.2
+        },
+        {
+          "id": "end",
+          "time": 100,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.19167,
+          "to_y": 0.8
+        },
+        {
+          "from_x": 0.19167,
+          "from_y": 0.8,
+          "to_x": 0.38333,
+          "to_y": 0.2
+        },
+        {
+          "from_x": 0.38333,
+          "from_y": 0.2,
+          "to_x": 0.575,
+          "to_y": 0
+        }
+      ]
+    },
+    {
+      "why": "Places take the place of how far a time is on its way, and both can be in one",
+      "stages": [
+        {
+          "id": "attack",
+          "level": 1,
+          "place": 0,
+          "fixed": true
+        },
+        {
+          "id": "decay",
+          "place": 0.445
+        },
+        {
+          "id": "sustain",
+          "level": 0.6
+        },
+        {
+          "id": "release",
+          "time": 100,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.0375,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.0375,
+          "from_y": 1,
+          "to_x": 0.16956,
+          "to_y": 0.6
+        },
+        {
+          "from_x": 0.16956,
+          "from_y": 0.6,
+          "to_x": 0.41956,
+          "to_y": 0.6
+        },
+        {
+          "from_x": 0.41956,
+          "from_y": 0.6,
+          "to_x": 0.56331,
+          "to_y": 0
+        }
+      ]
+    },
+    {
+      "why": "With both the place counts",
+      "stages": [
+        {
+          "id": "attack",
+          "time": 10000,
+          "level": 1,
+          "place": 0.5,
+          "fixed": true
+        },
+        {
+          "id": "release",
+          "level": 0,
+          "place": 1,
+          "fixed": true
+        }
+      ],
+      "spans": [
+        {
+          "from_x": 0,
+          "from_y": 0,
+          "to_x": 0.2875,
+          "to_y": 1
+        },
+        {
+          "from_x": 0.2875,
+          "from_y": 1,
+          "to_x": 0.7875,
+          "to_y": 0
+        }
+      ]
+    }
+  ],
+  "bends": [
+    {
+      "curve": -1,
+      "at_quarters": [
+        0,
+        0.00865,
+        0.04743,
+        0.2212,
+        1
+      ]
+    },
+    {
+      "curve": -0.5,
+      "at_quarters": [
+        0,
+        0.05853,
+        0.18243,
+        0.44472,
+        1
+      ]
+    },
+    {
+      "curve": 0,
+      "at_quarters": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ]
+    },
+    {
+      "curve": 0.25,
+      "at_quarters": [
+        0,
+        0.40253,
+        0.67918,
+        0.86932,
+        1
+      ]
+    },
+    {
+      "curve": 0.8,
+      "at_quarters": [
+        0,
+        0.7046,
+        0.91683,
+        0.98075,
+        1
+      ]
+    },
+    {
+      "curve": 1,
+      "at_quarters": [
+        0,
+        0.7788,
+        0.95257,
+        0.99135,
+        1
+      ]
+    }
+  ],
+  "times": [
+    {
+      "ms": 1,
+      "shows": "1.0 ms"
+    },
+    {
+      "ms": 8.55,
+      "shows": "8.6 ms"
+    },
+    {
+      "ms": 9.94,
+      "shows": "9.9 ms"
+    },
+    {
+      "ms": 9.95,
+      "shows": "10 ms"
+    },
+    {
+      "ms": 250.4,
+      "shows": "250 ms"
+    },
+    {
+      "ms": 999.4,
+      "shows": "999 ms"
+    },
+    {
+      "ms": 999.5,
+      "shows": "1.00 s"
+    },
+    {
+      "ms": 1250,
+      "shows": "1.25 s"
+    },
+    {
+      "ms": 9994,
+      "shows": "9.99 s"
+    },
+    {
+      "ms": 9995,
+      "shows": "10.0 s"
+    },
+    {
+      "ms": 60000,
+      "shows": "60.0 s"
+    }
+  ],
+  "waves": [
+    {
+      "shape": "sine",
+      "at_eighths": [
+        0,
+        0.70711,
+        1,
+        0.70711,
+        0,
+        -0.70711,
+        -1,
+        -0.70711
+      ]
+    },
+    {
+      "shape": "triangle",
+      "at_eighths": [
+        0,
+        0.5,
+        1,
+        0.5,
+        0,
+        -0.5,
+        -1,
+        -0.5
+      ]
+    },
+    {
+      "shape": "saw",
+      "at_eighths": [
+        -1,
+        -0.75,
+        -0.5,
+        -0.25,
+        0,
+        0.25,
+        0.5,
+        0.75
+      ]
+    },
+    {
+      "shape": "saw_down",
+      "at_eighths": [
+        1,
+        0.75,
+        0.5,
+        0.25,
+        0,
+        -0.25,
+        -0.5,
+        -0.75
+      ]
+    },
+    {
+      "shape": "square",
+      "at_eighths": [
+        1,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ],
+  "columns": [
+    {
+      "why": "No peak is lost",
+      "samples": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "from": 0,
+      "to": 1,
+      "gives": [
+        {
+          "low": 0,
+          "high": 1
+        },
+        {
+          "low": -1,
+          "high": 0
+        }
+      ]
+    },
+    {
+      "why": "Between two samples it is straight",
+      "samples": [
+        0,
+        1
+      ],
+      "from": 0,
+      "to": 1,
+      "gives": [
+        {
+          "low": 0,
+          "high": 0.25
+        },
+        {
+          "low": 0.25,
+          "high": 0.5
+        },
+        {
+          "low": 0.5,
+          "high": 0.75
+        },
+        {
+          "low": 0.75,
+          "high": 1
+        }
+      ]
+    },
+    {
+      "why": "A part of it",
+      "samples": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "from": 0.5,
+      "to": 1,
+      "gives": [
+        {
+          "low": 2,
+          "high": 3
+        },
+        {
+          "low": 3,
+          "high": 4
+        }
+      ]
+    },
+    {
+      "why": "One sample",
+      "samples": [
+        0.5
+      ],
+      "from": 0,
+      "to": 1,
+      "gives": [
+        {
+          "low": 0.5,
+          "high": 0.5
+        },
+        {
+          "low": 0.5,
+          "high": 0.5
+        }
+      ]
+    },
+    {
+      "why": "None",
+      "samples": [],
+      "from": 0,
+      "to": 1,
+      "gives": []
+    }
+  ],
+  "spectra": [
+    {
+      "levels": [
+        -60,
+        -40,
+        0,
+        -40,
+        -60
+      ],
+      "even": false,
+      "low": 100,
+      "high": 10000,
+      "hz": [
+        100,
+        316.227753,
+        1000,
+        3162.277588,
+        10000
+      ],
+      "gives": [
+        {
+          "low": -60,
+          "high": -40
+        },
+        {
+          "low": -40,
+          "high": 0
+        },
+        {
+          "low": -40,
+          "high": 0
+        },
+        {
+          "low": -60,
+          "high": -40
+        }
+      ]
+    },
+    {
+      "levels": [
+        -60,
+        -40,
+        0,
+        -40,
+        -60
+      ],
+      "even": true,
+      "low": 100,
+      "high": 10000,
+      "hz": [
+        100,
+        2575,
+        5050,
+        7525,
+        10000
+      ],
+      "gives": [
+        {
+          "low": -60,
+          "high": -58.2527
+        },
+        {
+          "low": -58.2527,
+          "high": -52.72727
+        },
+        {
+          "low": -52.72727,
+          "high": -30.50864
+        },
+        {
+          "low": -60,
+          "high": 0
+        }
+      ]
+    }
+  ]
+}

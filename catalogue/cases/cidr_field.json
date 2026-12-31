@@ -1,0 +1,683 @@
+{
+  "component": "cidr_field",
+  "valid": [
+    "192.168.1.0/24",
+    "192.168.1.77/24",
+    "0.0.0.0/0",
+    "10.0.0.1/32",
+    "::/0",
+    "2001:db8::/32",
+    "FE80::1/64",
+    "::1/128",
+    "::ffff:1.2.3.4/96"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "/",
+      "why": "not_a_network"
+    },
+    {
+      "value": "/24",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0/",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0/33",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0/024",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1/24",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0/24/24",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0/255.255.255.0",
+      "why": "not_a_network"
+    },
+    {
+      "value": "192.168.1.0//24",
+      "why": "not_a_network"
+    },
+    {
+      "value": "::/129",
+      "why": "not_a_network"
+    },
+    {
+      "value": "::1",
+      "why": "not_a_network"
+    },
+    {
+      "value": " 10.0.0.0/8",
+      "why": "not_a_network"
+    }
+  ],
+  "shown": [
+    {
+      "value": "192.168.1.77/24",
+      "shows": "192.168.1.77/24"
+    },
+    {
+      "value": "2001:DB8:0::/32",
+      "shows": "2001:db8::/32"
+    }
+  ],
+  "dial": [
+    {
+      "start": "192.168.1.0/24",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "192.168.1.0/25"
+    },
+    {
+      "start": "192.168.1.0/32",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "192.168.1.0/0"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 255
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "192.168.0.0/24"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "steps": [
+        {
+          "turn": 4
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -8
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 7
+        }
+      ],
+      "value": "192.168.1.7/16"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "steps": [
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "192.168.1.0/24"
+    },
+    {
+      "start": "2001:db8::/32",
+      "steps": [
+        {
+          "turn": 8
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 16
+        }
+      ],
+      "value": "2001:db8::/48"
+    },
+    {
+      "start": "2001:db8::/128",
+      "steps": [
+        {
+          "turn": 8
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "2001:db8::/0"
+    },
+    {
+      "start": "2001:db8::/32",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 8
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "3002:db8::/33"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "193.169.1.0/24"
+    }
+  ],
+  "typing": [
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "10.0.0.0/8"
+        }
+      ],
+      "value": "10.0.0.0/8",
+      "on": 4
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "/16"
+        }
+      ],
+      "value": "192.168.1.0/16",
+      "on": 4
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "10.1.2.3/24"
+        }
+      ],
+      "value": "10.1.2.3/24",
+      "on": 4
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "type": "fe80::1/64"
+        }
+      ],
+      "value": "fe80::1/64",
+      "on": 8
+    },
+    {
+      "start": "2001:db8::/32",
+      "at": 0,
+      "keys": [
+        {
+          "type": "10.0.0.0/8"
+        }
+      ],
+      "value": "10.0.0.0/8",
+      "on": 4
+    },
+    {
+      "start": "2001:db8::/32",
+      "at": 0,
+      "keys": [
+        {
+          "type": "fd00:1/48"
+        }
+      ],
+      "value": "fd00:1::/48",
+      "on": 8
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 4,
+      "keys": [
+        {
+          "type": "16"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "192.168.1.0/1",
+      "on": 4
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 4,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "192.168.1.0/0",
+      "on": 3
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "2001:db8::/32"
+        }
+      ],
+      "value": "2001:db8::/32",
+      "on": 0
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 2,
+      "keys": [
+        {
+          "paste": "10.1.2.3/30"
+        }
+      ],
+      "value": "10.1.2.3/30",
+      "on": 2
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "nothing"
+        }
+      ],
+      "value": "192.168.1.0/24",
+      "on": 0,
+      "why": "not_a_network"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "10.0.0.0/33"
+        }
+      ],
+      "value": "192.168.1.0/24",
+      "on": 0,
+      "why": "not_a_network"
+    },
+    {
+      "start": "192.168.1.0/24",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "10.1.2.3"
+        }
+      ],
+      "value": "192.168.1.0/24",
+      "on": 0,
+      "why": "not_a_network"
+    }
+  ],
+  "holds": [
+    {
+      "before": "10.0.0.0/8",
+      "value": "::/0",
+      "has": "::/0"
+    },
+    {
+      "before": "10.0.0.0/8",
+      "value": "10.0.0.0",
+      "has": "10.0.0.0/8"
+    }
+  ],
+  "asides": [
+    {
+      "value": "10.0.0.0/24",
+      "words": "254 hosts"
+    },
+    {
+      "value": "10.0.0.0/8",
+      "words": "16777214 hosts"
+    },
+    {
+      "value": "10.0.0.0/30",
+      "words": "2 hosts"
+    },
+    {
+      "value": "10.0.0.0/31",
+      "words": "2 hosts"
+    },
+    {
+      "value": "10.0.0.0/32",
+      "words": "1 host"
+    },
+    {
+      "value": "0.0.0.0/0",
+      "words": "4294967294 hosts"
+    },
+    {
+      "value": "::/64",
+      "words": "2^64 addresses"
+    },
+    {
+      "value": "::/0",
+      "words": "2^128 addresses"
+    },
+    {
+      "value": "::/127",
+      "words": "2^1 addresses"
+    },
+    {
+      "value": "::1/128",
+      "words": "1 address"
+    },
+    {
+      "value": "10.0.0.0/24",
+      "on": 1,
+      "words": "254 hosts"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "by_digit": false
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "2001:db8::/32",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2001:db9::/32"
+        },
+        {
+          "start": "2001:db8::/32",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2002:db9::/32"
+        },
+        {
+          "start": "192.168.1.0/24",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "193.169.1.0/24"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "value": "192.168.1.77/24",
+      "network": "192.168.1.0",
+      "first_host": "192.168.1.1",
+      "last_host": "192.168.1.254",
+      "broadcast": "192.168.1.255",
+      "hosts": "254",
+      "prefix": 24
+    },
+    {
+      "value": "10.1.2.3/8",
+      "network": "10.0.0.0",
+      "first_host": "10.0.0.1",
+      "last_host": "10.255.255.254",
+      "broadcast": "10.255.255.255",
+      "hosts": "16777214",
+      "prefix": 8
+    },
+    {
+      "value": "172.16.5.4/12",
+      "network": "172.16.0.0",
+      "first_host": "172.16.0.1",
+      "last_host": "172.31.255.254",
+      "broadcast": "172.31.255.255",
+      "hosts": "1048574",
+      "prefix": 12
+    },
+    {
+      "value": "9.9.9.9/0",
+      "network": "0.0.0.0",
+      "first_host": "0.0.0.1",
+      "last_host": "255.255.255.254",
+      "broadcast": "255.255.255.255",
+      "hosts": "4294967294",
+      "prefix": 0
+    },
+    {
+      "value": "10.0.0.6/30",
+      "network": "10.0.0.4",
+      "first_host": "10.0.0.5",
+      "last_host": "10.0.0.6",
+      "broadcast": "10.0.0.7",
+      "hosts": "2",
+      "prefix": 30
+    },
+    {
+      "value": "10.0.0.7/31",
+      "network": "10.0.0.6",
+      "first_host": "10.0.0.6",
+      "last_host": "10.0.0.7",
+      "broadcast": "",
+      "hosts": "2",
+      "prefix": 31
+    },
+    {
+      "value": "10.0.0.7/32",
+      "network": "10.0.0.7",
+      "first_host": "10.0.0.7",
+      "last_host": "10.0.0.7",
+      "broadcast": "",
+      "hosts": "1",
+      "prefix": 32
+    },
+    {
+      "value": "10.0.0.200/25",
+      "network": "10.0.0.128",
+      "first_host": "10.0.0.129",
+      "last_host": "10.0.0.254",
+      "broadcast": "10.0.0.255",
+      "hosts": "126",
+      "prefix": 25
+    },
+    {
+      "value": "2001:db8:1:2:3:4:5:6/64",
+      "network": "2001:db8:1:2::",
+      "first_host": "2001:db8:1:2::1",
+      "last_host": "2001:db8:1:2:ffff:ffff:ffff:ffff",
+      "broadcast": "",
+      "hosts": "2^64",
+      "prefix": 64
+    },
+    {
+      "value": "2001:db8:ffff::/37",
+      "network": "2001:db8:f800::",
+      "first_host": "2001:db8:f800::1",
+      "last_host": "2001:db8:ffff:ffff:ffff:ffff:ffff:ffff",
+      "broadcast": "",
+      "hosts": "2^91",
+      "prefix": 37
+    },
+    {
+      "value": "::/0",
+      "network": "::",
+      "first_host": "::1",
+      "last_host": "ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff",
+      "broadcast": "",
+      "hosts": "2^128",
+      "prefix": 0
+    },
+    {
+      "value": "fd00::3/126",
+      "network": "fd00::",
+      "first_host": "fd00::1",
+      "last_host": "fd00::3",
+      "broadcast": "",
+      "hosts": "2^2",
+      "prefix": 126
+    },
+    {
+      "value": "fd00::3/127",
+      "network": "fd00::2",
+      "first_host": "fd00::2",
+      "last_host": "fd00::3",
+      "broadcast": "",
+      "hosts": "2^1",
+      "prefix": 127
+    },
+    {
+      "value": "fd00::3/128",
+      "network": "fd00::3",
+      "first_host": "fd00::3",
+      "last_host": "fd00::3",
+      "broadcast": "",
+      "hosts": "2^0",
+      "prefix": 128
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "about": "wrong",
+  "cases": [
+    {
+      "name": "a_component_the_catalog_doesnt_have",
+      "why": "It is as if it hadn't been sent, the agent hears where and why, and the others are taken.",
+      "decided": [166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["fine", "x", "y"]},
+                {"id": "fine", "component": "Text", "text": "Still here"},
+                {"id": "x", "component": "Hologram", "size": 3},
+                {"id": "y", "@catalogId": "https://example.com/other.json", "component": "Text", "text": "?"}
+              ]
+            }
+          },
+          "sends": [
+            {
+              "message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/component", "message": "The catalog has no component Hologram."}}
+            },
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "main", "path": "/components/3/@catalogId", "message": "There is no catalog https://example.com/other.json here."}
+              }
+            }
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Still here"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "x", "component": "Surface", "child": "root"}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/component", "message": "The catalog has no component Surface."}}}]
+        }
+      ]
+    },
+    {
+      "name": "an_option_the_catalog_doesnt_have",
+      "why": "A component with anything wrong in it isn't taken at all: a control is as the agent said it, or it isn't there. What was there under that id before stays.",
+      "decided": [166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["fine", "a", "b"]},
+                {"id": "fine", "component": "Text", "text": "Still here"},
+                {"id": "a", "component": "Slider", "label": "Level", "value": 3, "colour": "red"},
+                {"id": "b", "component": "Slider", "label": "Good", "value": 3}
+              ]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/colour", "message": "There is no colour here."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Still here"}, {"component": "slider", "id": "b", "label": "Good", "value": 3, "on_change": true}]}]},
+          "offers": {"main": [{"id": "b", "kind": "range", "label": "Good", "value": 3, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [{"id": "b", "component": "Slider", "label": "Bad", "value": "3", "min": true, "width": 0, "fill": "sideways", "marks": [{"word": 5}], "onChange": {"event": {}}, "disabled": "yes"}]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/value", "message": "This has to be a number."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/min", "message": "This has to be a number."}}},
+            {
+              "message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/width", "message": "This has to be a number of pixels, natural or fill."}}
+            },
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/fill", "message": "This has to be one of zero, start, none."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/marks/0/word", "message": "This has to be a text."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/onChange/event/name", "message": "name is missing."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/disabled", "message": "This has to be true or false."}}}
+          ]
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [
+                {"id": "s", "component": "Section"},
+                {"id": "i", "component": "IconButton", "icon": "rocket", "label": "Go", "onPress": {"event": {"name": "go"}}},
+                {"id": "k", "component": "Cell", "color": "red"}
+              ]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/label", "message": "label is missing."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/1/icon", "message": "This has to be the name of an icon."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/color", "message": "This has to be a colour such as #3D9BFF."}}}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ids_and_names_with_at",
+      "why": "An id is an identifier, and only a few names begin with @.",
+      "decided": [166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["fine"]},
+                {"id": "fine", "component": "Text", "text": "Still here"},
+                {"id": "1st", "component": "Text", "text": "?"},
+                {"id": "a-b", "component": "Text", "text": "?"},
+                {"component": "Text", "text": "?"},
+                "words",
+                {"id": "x"},
+                {"id": "n", "component": "Text", "text": "?", "@live": "polite"},
+                {"id": "o", "component": "Text", "text": {"@path": 3}},
+                {"id": "p", "component": "Text", "text": {"@path": "/a", "or": 1}}
+              ]
+            }
+          },
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/id", "message": "This has to be an id: letters, digits and _, and no digit first."}
+              }
+            },
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/3/id", "message": "This has to be an id: letters, digits and _, and no digit first."}
+              }
+            },
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/4/id", "message": "This has to be an id: letters, digits and _, and no digit first."}
+              }
+            },
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/5", "message": "This has to be an object."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/6/component", "message": "This has to be a text."}}},
+            {
+              "message": {"version": "1.0", "error": {"code": "INVALID_RESERVED_KEY", "surfaceId": "main", "path": "/components/7/@live", "message": "@live is reserved, and means nothing here."}}
+            },
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/8/text/@path", "message": "This has to be a text."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/9/text/or", "message": "There is no or here."}}}
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Still here"}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "calls_that_cant_be",
+      "why": "A call is looked at when it comes. In A2UI's catalog of this kit there are no functions, so a call has to say that it is from the basic one.",
+      "decided": [166, 170],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["fine"]},
+                {"id": "fine", "component": "Text", "text": "Still here"},
+                {"id": "a", "component": "Text", "text": {"@call": "formatString", "args": {"value": "x"}}},
+                {"id": "b", "component": "Text", "text": {"@call": "shout", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "x"}}},
+                {"id": "d", "component": "Text", "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {}}},
+                {
+                  "id": "e",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "x", "loud": true}}
+                },
+                {"id": "g", "component": "Text", "text": {"@call": "formatString", "catalogId": "https://example.com/", "args": {"value": "x"}}}
+              ]
+            }
+          },
+          "sends": [
+            {
+              "message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/text/@call", "message": "The catalog has no function formatString."}}
+            },
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/3/text/@call", "message": "The catalog has no function shout."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/4/text/args/value", "message": "value is missing."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/5/text/args/loud", "message": "There is no loud here."}}},
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "main", "path": "/components/6/text/catalogId", "message": "There is no catalog https://example.com/ here."}
+              }
+            }
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Still here"}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "messages_that_arent_any",
+      "why": "Nothing changes by a message that isn't right as a whole. An id is told if there was one, and else it is empty.",
+      "decided": [166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["fine"]}, {"id": "fine", "component": "Text", "text": "Still here"}]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "Still here"}]}]},
+          "offers": {"main": []}
+        },
+        {"send": 5, "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/", "message": "A message has to be an object."}}}]},
+        {"send": null, "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/", "message": "A message has to be an object."}}}]},
+        {"send": "createSurface", "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/", "message": "A message has to be an object."}}}]},
+        {"send": {}, "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/version", "message": "The version has to be 1.0."}}}]},
+        {
+          "send": {"version": "0.9", "deleteSurface": {"surfaceId": "main"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/version", "message": "The version has to be 1.0."}}}]
+        },
+        {
+          "send": {"deleteSurface": {"surfaceId": "main"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/version", "message": "The version has to be 1.0."}}}]
+        },
+        {
+          "send": {"version": "1.0"},
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {
+                  "code": "VALIDATION_FAILED",
+                  "surfaceId": "",
+                  "path": "/",
+                  "message": "A message has exactly one of createSurface, updateComponents, updateDataModel, deleteSurface, callRendererFunction and agentFunctionResponse."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "deleteSurface": {"surfaceId": "main"}, "updateComponents": {}},
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {
+                  "code": "VALIDATION_FAILED",
+                  "surfaceId": "main",
+                  "path": "/",
+                  "message": "A message has exactly one of createSurface, updateComponents, updateDataModel, deleteSurface, callRendererFunction and agentFunctionResponse."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "beginRendering": {"surfaceId": "main"}},
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {
+                  "code": "VALIDATION_FAILED",
+                  "surfaceId": "main",
+                  "path": "/",
+                  "message": "A message has exactly one of createSurface, updateComponents, updateDataModel, deleteSurface, callRendererFunction and agentFunctionResponse."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/surfaceId", "message": "surfaceId is missing."}}}]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": 3}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/surfaceId", "message": "This has to be a text."}}}]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": "new", "theme": {"primaryColor": "#fff"}}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "new", "path": "/theme", "message": "There is no theme here."}}}]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": "new", "catalogId": "https://example.com/x.json"}},
+          "sends": [
+            {
+              "message": {"version": "1.0", "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "new", "path": "/catalogId", "message": "There is no catalog https://example.com/x.json here."}}
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": "new", "components": []}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "new", "path": "/components", "message": "This has to be a list of at least 1."}}}]
+        },
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": "new", "dataModel": [1]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "new", "path": "/dataModel", "message": "This has to be an object."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/value", "message": "value is missing."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components", "message": "components is missing."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": {"a": 1}}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components", "message": "This has to be a list of at least 1."}}}]
+        }
+      ]
+    },
+    {
+      "name": "in_a_circle",
+      "why": "The component that would close the circle isn't taken, in the order in which they come.",
+      "decided": [158, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a"]},
+                {"id": "a", "component": "Card", "title": "A", "children": ["b"]},
+                {"id": "b", "component": "Card", "title": "B", "children": ["a"]},
+                {"id": "me", "component": "Card", "children": ["me"]}
+              ]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/2/children/0", "message": "b would be in itself."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/3/children/0", "message": "me would be in itself."}}}
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "a", "title": "A", "children": []}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {"surfaceId": "main", "components": [{"id": "b", "component": "Card", "title": "B", "children": ["c"]}, {"id": "c", "component": "Card", "title": "C", "children": ["root"]}]}
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/1/children/0", "message": "c would be in itself."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "a", "title": "A", "children": [{"component": "card", "id": "b", "title": "B", "children": []}]}]}]}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "c", "component": "Card", "title": "C", "children": {"componentId": "b", "path": "/list"}}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/children/componentId", "message": "c would be in itself."}}}]
+        }
+      ]
+    },
+    {
+      "name": "a_page_in_something",
+      "why": "A page can only be the root, whichever of the two comes first.",
+      "decided": [158, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["card"]}, {"id": "card", "component": "Card", "title": "Card", "children": ["p"]}, {"id": "p", "component": "Page", "children": []}]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "UNALLOWED_PARENT", "surfaceId": "main", "path": "/components/2/component", "message": "A Page can only be the root."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "card", "title": "Card", "children": []}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {"surfaceId": "main", "components": [{"id": "q", "component": "Page", "children": []}, {"id": "card", "component": "Card", "title": "New", "children": ["q"]}]}
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "UNALLOWED_PARENT", "surfaceId": "main", "path": "/components/1/children/0", "message": "A Page can only be the root."}}}]
+        }
+      ]
+    },
+    {
+      "name": "in_two_places",
+      "why": "It is shown in the first of them.",
+      "decided": [158],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["a", "x", "x"]}, {"id": "a", "component": "Card", "title": "A", "children": ["x"]}, {"id": "x", "component": "Text", "text": "Once"}]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INTEGRITY_ERROR", "surfaceId": "main", "message": "x is in two places. Only the first is shown."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "a", "title": "A", "children": [{"component": "text", "text": "Once"}]}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "without_a_catalog",
+      "why": "Then each component has to say its own.",
+      "decided": [156, 166],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["fine"]},
+                {"id": "fine", "component": "Text", "text": "Still here"},
+                {"id": "root", "@catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json", "component": "Page", "children": ["t"]},
+                {
+                  "id": "t",
+                  "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "args": {"value": "From ${/where}"}}
+                }
+              ],
+              "dataModel": {"where": "both"}
+            }
+          },
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "main", "path": "/components/0/component", "message": "Neither this nor its surface says which catalog it is from."}
+              }
+            },
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "main", "path": "/components/1/component", "message": "Neither this nor its surface says which catalog it is from."}
+              }
+            },
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "CATALOG_NOT_FOUND", "surfaceId": "main", "path": "/components/3/text/@call", "message": "Neither this nor its surface says which catalog it is from."}
+              }
+            }
+          ],
+          "shows": {"main": [{"component": "page", "children": []}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateComponents": {
+              "surfaceId": "main",
+              "components": [
+                {
+                  "id": "t",
+                  "@catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "From ${/where}"}}
+                }
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "From both"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "calls_of_an_agent",
+      "why": "No function of the two catalogs can be called by an agent, and none of an agent is called from here. A call is always answered.",
+      "decided": [170],
+      "app": {"opens_links": true},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "callRendererFunction": {
+              "functionCallId": "c1",
+              "callFunction": {"@call": "openUrl", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"url": "https://example.com"}}
+            }
+          },
+          "sends": [
+            {
+              "message": {"version": "1.0", "rendererFunctionResponse": {"functionCallId": "c1", "error": {"code": "INVALID_FUNCTION_CALL", "message": "openUrl can't be called by an agent."}}}
+            }
+          ]
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "callRendererFunction": {"functionCallId": "c2", "callFunction": {"@call": "shout", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}}
+          },
+          "sends": [{"message": {"version": "1.0", "rendererFunctionResponse": {"functionCallId": "c2", "error": {"code": "INVALID_FUNCTION_CALL", "message": "The catalog has no function shout."}}}}]
+        },
+        {
+          "send": {"version": "1.0", "callRendererFunction": {"functionCallId": "c3", "callFunction": {"@call": "email", "catalogId": "https://example.com"}}},
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "rendererFunctionResponse": {"functionCallId": "c3", "error": {"code": "INVALID_FUNCTION_CALL", "message": "There is no catalog https://example.com here."}}
+              }
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "callRendererFunction": {"functionCallId": "c4", "callFunction": {"@call": "email"}}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INVALID_FUNCTION_CALL", "functionCallId": "c4", "message": "catalogId is missing."}}}]
+        },
+        {
+          "send": {"version": "1.0", "callRendererFunction": {"callFunction": {"@call": "email", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"}}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "", "path": "/functionCallId", "message": "functionCallId is missing."}}}]
+        },
+        {
+          "send": {"version": "1.0", "agentFunctionResponse": {"functionCallId": "c5", "value": 1}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "INVALID_FUNCTION_CALL", "functionCallId": "c5", "message": "Nobody called c5."}}}]
+        }
+      ]
+    },
+    {
+      "name": "expressions_that_cant_be_worked_out",
+      "why": "The option is as if it weren't there, the rest of the component is shown, and the agent hears of each once.",
+      "decided": [166, 169],
+      "app": {"opens_links": true},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b", "d", "e", "g"]},
+                {
+                  "id": "a",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "Hello ${/name"}}
+                },
+                {
+                  "id": "b",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${now()}"}}
+                },
+                {"id": "d", "component": "Text", "text": {"@call": "@index"}},
+                {
+                  "id": "e",
+                  "component": "Stat",
+                  "label": "Day",
+                  "value": {"@call": "formatDate", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "2026-02-30", "format": "d"}}
+                },
+                {
+                  "id": "g",
+                  "component": "Text",
+                  "text": {"@call": "openUrl", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"url": "https://example.com"}}
+                }
+              ]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "a.text: \"Hello ${/name\" can't be read as an expression."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "b.text: The catalog has no function now."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "d.text: @index is only for what is made from a list."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "e.value: This is no date."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "g.text: Only a person can cause openUrl."}}}
+          ],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text"}, {"component": "text"}, {"component": "text"}, {"component": "stat", "label": "Day"}, {"component": "text"}]}]},
+          "offers": {"main": []}
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": 1}}}
+      ]
+    }
+  ]
+}

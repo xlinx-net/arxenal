@@ -1,0 +1,203 @@
+{
+  "about": "reasons",
+  "generated_by": "lvgl/test/run.sh reasons",
+  "language": "en",
+  "reasons": [
+    {
+      "id": "required",
+      "words": "Required"
+    },
+    {
+      "id": "incomplete",
+      "words": "Not complete"
+    },
+    {
+      "id": "not_known",
+      "words": "Not known"
+    },
+    {
+      "id": "not_valid",
+      "words": "Not valid"
+    },
+    {
+      "id": "not_right",
+      "words": "Not right"
+    },
+    {
+      "id": "not_text",
+      "words": "Has signs that don't fit"
+    },
+    {
+      "id": "too_long",
+      "words": "Too long"
+    },
+    {
+      "id": "not_ipv4",
+      "words": "Not an IPv4 address"
+    },
+    {
+      "id": "not_private",
+      "words": "Not private"
+    },
+    {
+      "id": "not_for_a_device",
+      "words": "Not for a device"
+    },
+    {
+      "id": "broadcast",
+      "words": "Broadcast"
+    },
+    {
+      "id": "network_itself",
+      "words": "The network itself"
+    },
+    {
+      "id": "not_ipv6",
+      "words": "Not an IPv6 address"
+    },
+    {
+      "id": "not_a_prefix",
+      "words": "Not a prefix length"
+    },
+    {
+      "id": "not_a_mask",
+      "words": "Not a subnet mask"
+    },
+    {
+      "id": "not_a_network",
+      "words": "Not a network"
+    },
+    {
+      "id": "not_a_port",
+      "words": "Not a port"
+    },
+    {
+      "id": "not_a_mac",
+      "words": "Not a MAC address"
+    },
+    {
+      "id": "not_a_host",
+      "words": "Not a host"
+    },
+    {
+      "id": "not_a_code",
+      "words": "Not such a code"
+    },
+    {
+      "id": "not_hex",
+      "words": "Not hex digits"
+    },
+    {
+      "id": "wrong_length",
+      "words": "Not as many bytes"
+    },
+    {
+      "id": "wrong_separators",
+      "words": "Separators don't fit"
+    },
+    {
+      "id": "not_a_color",
+      "words": "Not a colour"
+    },
+    {
+      "id": "not_a_gradient",
+      "words": "Not a gradient"
+    },
+    {
+      "id": "no_alpha_here",
+      "words": "Can't be transparent"
+    },
+    {
+      "id": "not_a_percentage",
+      "words": "Not 0 to 100"
+    },
+    {
+      "id": "not_there",
+      "words": "Not one of these"
+    },
+    {
+      "id": "already_there",
+      "words": "Already there"
+    },
+    {
+      "id": "too_many",
+      "words": "No more fit"
+    },
+    {
+      "id": "locked",
+      "words": "Too many tries"
+    },
+    {
+      "id": "not_a_date",
+      "words": "Not a date"
+    },
+    {
+      "id": "not_a_time",
+      "words": "Not a time"
+    },
+    {
+      "id": "not_a_range",
+      "words": "Not from one date until another"
+    },
+    {
+      "id": "too_early",
+      "words": "Too early"
+    },
+    {
+      "id": "too_late",
+      "words": "Too late"
+    },
+    {
+      "id": "ends_before_it_begins",
+      "words": "Ends before it begins"
+    },
+    {
+      "id": "not_a_duration",
+      "words": "Not a length of time"
+    },
+    {
+      "id": "too_short",
+      "words": "Too short"
+    },
+    {
+      "id": "between_steps",
+      "words": "Between two steps"
+    },
+    {
+      "id": "not_a_note",
+      "words": "Not a note"
+    },
+    {
+      "id": "too_low",
+      "words": "Too low"
+    },
+    {
+      "id": "too_high",
+      "words": "Too high"
+    },
+    {
+      "id": "changed_elsewhere",
+      "words": "Is {now} now"
+    },
+    {
+      "id": "changed_elsewhere_unsaid",
+      "words": "Is another one now"
+    },
+    {
+      "id": "another_by_now",
+      "words": "There is another one by now"
+    },
+    {
+      "id": "hold_longer",
+      "words": "Hold until it is full"
+    },
+    {
+      "id": "slide_further",
+      "words": "Slide it all the way"
+    },
+    {
+      "id": "read_it_first",
+      "words": "Read to the end first"
+    }
+  ]
+}

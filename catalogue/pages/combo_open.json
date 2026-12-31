@@ -1,0 +1,106 @@
+{
+  "name": "combo_open",
+  "options": [
+    {
+      "component": "page",
+      "children": [
+        {
+          "component": "combo_box",
+          "label": "Country",
+          "choices": [
+            {
+              "label": "Austria"
+            },
+            {
+              "label": "Belgium"
+            },
+            {
+              "label": "Chile"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operate": {
+        "id": "country",
+        "op": "invoke"
+      },
+      "gives": "done"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 16,
+    "title": "Country",
+    "source": {
+      "kind": "app",
+      "id": "combo_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      },
+      {
+        "id": "country-options",
+        "key": "country-options#1",
+        "owner": "country"
+      }
+    ],
+    "affordances": [
+      {
+        "id": "country",
+        "kind": "action",
+        "context": "main",
+        "label": "Country: Belgium",
+        "choose_from": "country-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "country-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Country",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "main",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "country-options": {
+      "chosen": [
+        "belgium"
+      ]
+    }
+  },
+  "dial": {
+    "starts_at": "country-options-list/1",
+    "held": true,
+    "stops": [
+      "country-options-list/1",
+      "country-find/1"
+    ]
+  }
+}

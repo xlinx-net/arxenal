@@ -1,0 +1,197 @@
+{
+  "about": "arx::letters",
+  "says": [
+    {
+      "text": "",
+      "count": 0,
+      "letters": [],
+      "without_last": ""
+    },
+    {
+      "text": "abc",
+      "count": 3,
+      "letters": [
+        "a",
+        "b",
+        "c"
+      ],
+      "without_last": "ab"
+    },
+    {
+      "text": "Zoë",
+      "count": 3,
+      "letters": [
+        "Z",
+        "o",
+        "ë"
+      ],
+      "without_last": "Zo"
+    },
+    {
+      "text": "🙂",
+      "count": 1,
+      "letters": [
+        "🙂"
+      ],
+      "without_last": ""
+    },
+    {
+      "text": "a🙂bé",
+      "count": 4,
+      "letters": [
+        "a",
+        "🙂",
+        "b",
+        "é"
+      ],
+      "without_last": "a🙂b"
+    },
+    {
+      "text": "é",
+      "count": 2,
+      "letters": [
+        "e",
+        "́"
+      ],
+      "without_last": "e"
+    }
+  ],
+  "wheel": "abc",
+  "turned": [
+    {
+      "text": "ab",
+      "place": 0,
+      "steps": 1,
+      "most": 9,
+      "gives": "bb"
+    },
+    {
+      "text": "ab",
+      "place": 0,
+      "steps": -1,
+      "most": 9,
+      "gives": "cb"
+    },
+    {
+      "text": "ab",
+      "place": 1,
+      "steps": 1,
+      "most": 9,
+      "gives": "ac"
+    },
+    {
+      "text": "ab",
+      "place": 1,
+      "steps": 2,
+      "most": 9,
+      "gives": "a"
+    },
+    {
+      "text": "ab",
+      "place": 1,
+      "steps": 3,
+      "most": 9,
+      "gives": "aa"
+    },
+    {
+      "text": "ab",
+      "place": 2,
+      "steps": 1,
+      "most": 9,
+      "gives": "aba"
+    },
+    {
+      "text": "ab",
+      "place": 2,
+      "steps": -1,
+      "most": 9,
+      "gives": "abc"
+    },
+    {
+      "text": "ab",
+      "place": 2,
+      "steps": 4,
+      "most": 9,
+      "gives": "ab"
+    },
+    {
+      "text": "",
+      "place": 0,
+      "steps": 1,
+      "most": 9,
+      "gives": "a"
+    },
+    {
+      "text": "ab",
+      "place": 2,
+      "steps": 1,
+      "most": 2,
+      "gives": "ab"
+    },
+    {
+      "text": "xb",
+      "place": 0,
+      "steps": 1,
+      "most": 9,
+      "gives": "ab"
+    },
+    {
+      "text": "xb",
+      "place": 0,
+      "steps": -1,
+      "most": 9,
+      "gives": "cb"
+    },
+    {
+      "text": "ax",
+      "place": 1,
+      "steps": -1,
+      "most": 9,
+      "gives": "a"
+    },
+    {
+      "text": "a🙂",
+      "place": 1,
+      "steps": 1,
+      "most": 9,
+      "gives": "aa"
+    }
+  ],
+  "found": [
+    {
+      "text": "Living room",
+      "wanted": "ROOM liv",
+      "found": true
+    },
+    {
+      "text": "Living room",
+      "wanted": "room x",
+      "found": false
+    },
+    {
+      "text": "Living room",
+      "wanted": "",
+      "found": true
+    },
+    {
+      "text": "Living room",
+      "wanted": "  ",
+      "found": true
+    },
+    {
+      "text": "Café",
+      "wanted": "fé",
+      "found": true
+    },
+    {
+      "text": "Café",
+      "wanted": "É",
+      "found": false
+    },
+    {
+      "text": "",
+      "wanted": "a",
+      "found": false
+    }
+  ]
+}

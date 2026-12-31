@@ -1,0 +1,104 @@
+{
+  "name": "radial_open",
+  "options": [
+    {
+      "component": "page",
+      "children": [
+        {
+          "component": "menu",
+          "label": "Mode",
+          "items": [
+            {
+              "label": "Heat",
+              "icon": "flame",
+              "on_press": true
+            },
+            {
+              "label": "Cool",
+              "icon": "snow",
+              "on_press": true
+            },
+            {
+              "label": "Off",
+              "icon": "power",
+              "on_press": true
+            }
+          ],
+          "radial": true
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "operate": {
+        "id": "mode",
+        "op": "invoke"
+      },
+      "gives": "done"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 11,
+    "title": "Radial",
+    "source": {
+      "kind": "app",
+      "id": "radial_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      },
+      {
+        "id": "mode-options",
+        "key": "mode-options#1",
+        "owner": "mode"
+      }
+    ],
+    "affordances": [
+      {
+        "id": "mode",
+        "kind": "action",
+        "context": "main",
+        "label": "Mode",
+        "choose_from": "mode-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "mode-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Mode",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "main",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "mode-options-ring/1",
+      "mode-options-ring/2",
+      "mode-options-ring/3"
+    ]
+  }
+}

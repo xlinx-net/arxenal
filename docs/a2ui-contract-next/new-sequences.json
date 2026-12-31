@@ -1,0 +1,260 @@
+{
+  "about": "new",
+  "cases": [
+    {
+      "name": "a_place_that_becomes_secret",
+      "why": "Nothing shows what is in a place from the moment on that a secret field is bound to it, also what comes before that field.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["before", "pass"]},
+                {"id": "before", "component": "Text", "text": {"@path": "/pass"}},
+                {"id": "pass", "component": "SecretField", "label": "Password", "value": {"@path": "/pass"}}
+              ],
+              "dataModel": {"pass": "hunter2"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text"}, {"component": "secret_field", "id": "pass", "label": "Password", "value": "hunter2", "on_change": true}]}]},
+          "offers": {"main": [{"id": "pass", "kind": "action", "label": "Password: set"}]}
+        }
+      ]
+    },
+    {
+      "name": "told_once_whatever_was_typed",
+      "why": "What was told and then goes by what a person typed isn't told again after that, whether that was right or not: being told again would say so. What the agent itself made right is told anew.",
+      "decided": [166, 168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "level"]},
+                {"id": "x", "component": "TextField", "label": "X", "value": {"@path": "/x"}},
+                {"id": "level", "component": "Slider", "label": "Level", "value": {"@path": "/x"}}
+              ],
+              "dataModel": {"x": "no"}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["5"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "5", "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 5, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 5"}, {"id": "level", "kind": "range", "label": "Level", "value": 5, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": "no"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": 1}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "1", "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": 1, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 1"}, {"id": "level", "kind": "range", "label": "Level", "value": 1, "min": 0, "max": 100}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/x", "value": "no"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What level.value is bound to has to be a number."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true}, {"component": "slider", "id": "level", "label": "Level", "value": null, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}, {"id": "level", "kind": "range", "label": "Level", "value": null, "min": 0, "max": 100}]}
+        }
+      ]
+    },
+    {
+      "name": "there_only_because_of_what_was_typed",
+      "why": "If an option that has to be there goes by what a person typed, nothing is told of that component, nor of what is in it: that it is there would say what was typed.",
+      "decided": [168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "dots"]},
+                {"id": "x", "component": "TextField", "label": "X", "value": {"@path": "/x"}},
+                {
+                  "id": "dots",
+                  "component": "Dots",
+                  "count": {"@path": "/x"},
+                  "now": {"@call": "formatDate", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "zz", "format": "d"}}
+                }
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text_field", "id": "x", "label": "X", "on_change": true}]}]},
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: not set"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["5"]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text_field", "id": "x", "label": "X", "value": "5", "on_change": true}, {"component": "dots", "count": 5}]}]},
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: 5"}]}
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "x", "call": "on_change", "with": ["no"]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text_field", "id": "x", "label": "X", "value": "no", "on_change": true}]}]},
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: no"}]}
+        }
+      ]
+    },
+    {
+      "name": "faders_without_ids",
+      "why": "A fader without an id and a label is fader-1 and so on, and what a person does with it is kept.",
+      "decided": [160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["play"]}, {"id": "play", "component": "XyzSurface", "label": "Play", "mode": "faders", "faders": {"@path": "/faders"}}],
+              "dataModel": {"faders": [{"value": 0.1}, {"label": "Mix", "value": 0.2}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "xyz_surface", "id": "play", "label": "Play", "mode": "faders", "faders": [{"value": 0.1}, {"label": "Mix", "value": 0.2}], "on_fader": true, "on_mode": true}]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "play-fader-1", "kind": "range", "label": "Play, fader 1", "value": 0.1, "min": 0, "max": 1},
+              {"id": "play-mix", "kind": "range", "label": "Play, Mix", "value": 0.2, "min": 0, "max": 1},
+              {"id": "play-mode", "kind": "choice", "label": "Play, mode", "selected": "faders", "items": ["faders"], "focused": 0}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "play-fader-1", "op": "set", "value": 0.5}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "xyz_surface", "id": "play", "label": "Play", "mode": "faders", "faders": [{"value": 0.5}, {"label": "Mix", "value": 0.2}], "on_fader": true, "on_mode": true}]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "play-fader-1", "kind": "range", "label": "Play, fader 1", "value": 0.5, "min": 0, "max": 1},
+              {"id": "play-mix", "kind": "range", "label": "Play, Mix", "value": 0.2, "min": 0, "max": 1},
+              {"id": "play-mode", "kind": "choice", "label": "Play, mode", "selected": "faders", "items": ["faders"], "focused": 0}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_pattern_that_takes_too_long",
+      "why": "It can't be read, and the others are looked for all the same.",
+      "decided": [170, 171],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "y"]},
+                {
+                  "id": "x",
+                  "component": "TextField",
+                  "label": "X",
+                  "value": {"@path": "/x"},
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${/long}"}},
+                          "pattern": "(?:a?){2499}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "y",
+                  "component": "TextField",
+                  "label": "Y",
+                  "value": "b",
+                  "@checks": [{"condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "b", "pattern": "b"}}}]
+                }
+              ],
+              "dataModel": {
+                "long": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "x.@checks: The pattern can't be read."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "on_change": true, "validate": {"valid": false, "why": "The pattern can't be read."}},
+                  {"component": "text_field", "id": "y", "label": "Y", "value": "b", "on_change": true, "validate": {"valid": true}}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: not set", "why_not": "not_valid"}, {"id": "y", "kind": "action", "label": "Y: b"}]}
+        }
+      ]
+    }
+  ]
+}

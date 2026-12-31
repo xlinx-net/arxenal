@@ -1,0 +1,72 @@
+{
+  "name": "toast_and_hint",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "toast",
+      "text": "Moved to the archive",
+      "icon": "check",
+      "action": "Undo",
+      "on_action": true,
+      "ms": 100000
+    },
+    {
+      "component": "hint",
+      "about": "under",
+      "text": "Does nothing"
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 8,
+    "title": "Notices",
+    "source": {
+      "kind": "app",
+      "id": "toast_and_hint"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "under",
+        "kind": "action",
+        "context": "main",
+        "label": "Under",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "undo",
+        "kind": "action",
+        "context": "main",
+        "label": "Undo",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "under/1",
+      "undo/1"
+    ]
+  }
+}

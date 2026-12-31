@@ -1,0 +1,248 @@
+{
+  "name": "cards",
+  "options": [
+    {
+      "component": "page",
+      "title": "Cards",
+      "children": [
+        {
+          "component": "card",
+          "title": "Living room",
+          "gap": 0,
+          "children": [
+            {
+              "component": "toggle",
+              "label": "Lights",
+              "width": "fill",
+              "on_change": true
+            },
+            {
+              "component": "card",
+              "text": "A card on a card.",
+              "children": [
+                {
+                  "component": "slider",
+                  "label": "Heat",
+                  "value": 20,
+                  "on_change": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "component": "card",
+          "title": "Kitchen",
+          "text": "Two lights are on.",
+          "icon": "bulb",
+          "on_press": true
+        },
+        {
+          "component": "accordion",
+          "label": "Filter",
+          "open": true,
+          "on_change": true,
+          "children": [
+            {
+              "component": "button",
+              "label": "Rinsed",
+              "on_press": true
+            }
+          ]
+        },
+        {
+          "component": "accordion",
+          "label": "Water",
+          "icon": "drop",
+          "on_change": true,
+          "children": [
+            {
+              "component": "button",
+              "label": "Filled",
+              "on_press": true
+            }
+          ]
+        },
+        {
+          "component": "accordion",
+          "label": "Beans",
+          "text": "About two days."
+        },
+        {
+          "component": "carousel",
+          "label": "Rooms",
+          "height": 160,
+          "on_change": true,
+          "chosen": 1,
+          "pages": [
+            {
+              "label": "Hall",
+              "children": [
+                {
+                  "component": "stat",
+                  "label": "Hall",
+                  "value": "19"
+                }
+              ]
+            },
+            {
+              "label": "Attic",
+              "children": [
+                {
+                  "component": "button",
+                  "label": "Air it",
+                  "on_press": true
+                }
+              ]
+            },
+            {
+              "label": "Hall"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 32,
+    "title": "Cards",
+    "source": {
+      "kind": "app",
+      "id": "cards"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "lights",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Lights",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "heat",
+        "kind": "range",
+        "context": "main",
+        "label": "Heat",
+        "state": {
+          "value": 20,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "kitchen",
+        "kind": "action",
+        "context": "main",
+        "label": "Kitchen",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "filter",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Filter",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "rinsed",
+        "kind": "action",
+        "context": "main",
+        "label": "Rinsed",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "water",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Water",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "beans",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Beans",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "rooms",
+        "kind": "list",
+        "context": "main",
+        "label": "Rooms",
+        "state": {
+          "items": [
+            {
+              "id": "hall",
+              "label": "Hall"
+            },
+            {
+              "id": "attic",
+              "label": "Attic"
+            },
+            {
+              "id": "hall-2",
+              "label": "Hall"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 3,
+          "more": false
+        }
+      },
+      {
+        "id": "air-it",
+        "kind": "action",
+        "context": "main",
+        "label": "Air it",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "rooms": {
+      "chosen": [
+        "attic"
+      ]
+    }
+  },
+  "reads": {
+    "hall": "Hall, 19"
+  },
+  "dial": {
+    "stops": [
+      "lights/1",
+      "heat/1",
+      "kitchen/1",
+      "filter/1",
+      "rinsed/1",
+      "water/1",
+      "beans/1",
+      "rooms/1",
+      "air-it/1"
+    ]
+  }
+}

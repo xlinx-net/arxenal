@@ -1,0 +1,251 @@
+{
+  "name": "charts",
+  "options": [
+    {
+      "component": "page",
+      "title": "Weather",
+      "children": [
+        {
+          "component": "line_chart",
+          "label": "Outside",
+          "points": [
+            {
+              "label": "Mon",
+              "value": 3
+            },
+            {
+              "label": "Tue",
+              "value": 7.5
+            },
+            {
+              "label": "Wed",
+              "value": 12
+            },
+            {
+              "label": "Thu",
+              "value": 9
+            },
+            {
+              "label": "Fri",
+              "value": 11.5
+            }
+          ],
+          "step": 0.5,
+          "unit": "°",
+          "filled": true,
+          "on_change": true
+        },
+        {
+          "component": "bar_chart",
+          "label": "Rain",
+          "points": [
+            {
+              "label": "Mon",
+              "value": 4
+            },
+            {
+              "label": "Tue",
+              "value": 0
+            },
+            {
+              "label": "Mon",
+              "value": 12
+            },
+            {
+              "value": 7
+            }
+          ],
+          "point": 1,
+          "unit": "mm",
+          "tone": "success",
+          "height": 120,
+          "on_change": true
+        },
+        {
+          "component": "line_chart",
+          "label": "Snow",
+          "points": [],
+          "max": 10,
+          "on_change": true
+        },
+        {
+          "component": "level_meter",
+          "label": "Wind",
+          "value": 34,
+          "peak": 71,
+          "max": 120,
+          "unit": "km/h",
+          "bands": [
+            {
+              "to": 50,
+              "tone": "success"
+            },
+            {
+              "to": 80,
+              "tone": "warning"
+            },
+            {
+              "to": 120,
+              "tone": "danger"
+            }
+          ]
+        },
+        {
+          "component": "level_meter",
+          "value": 20
+        },
+        {
+          "component": "range_bar",
+          "label": "Humidity",
+          "value": 72,
+          "low": 40,
+          "high": 60,
+          "unit": "%"
+        },
+        {
+          "component": "range_bar",
+          "value": 1013,
+          "low": 1000,
+          "high": 1020,
+          "min": 950,
+          "max": 1050,
+          "unit": "hPa"
+        },
+        {
+          "component": "stat",
+          "label": "Sun",
+          "value": "4.5",
+          "unit": "h",
+          "change": "1.2 h",
+          "trend": "up"
+        },
+        {
+          "component": "sparkline",
+          "label": "Cloud",
+          "values": [
+            80,
+            60,
+            20,
+            45
+          ],
+          "marked": 2,
+          "unit": "%",
+          "height": 60
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 20,
+    "title": "Weather",
+    "source": {
+      "kind": "app",
+      "id": "charts"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "outside",
+        "kind": "list",
+        "context": "main",
+        "label": "Outside: 5 points, from 3.0° to 12.0°, last 11.5°",
+        "state": {
+          "items": [
+            {
+              "id": "mon",
+              "label": "Mon: 3.0°"
+            },
+            {
+              "id": "tue",
+              "label": "Tue: 7.5°"
+            },
+            {
+              "id": "wed",
+              "label": "Wed: 12.0°"
+            },
+            {
+              "id": "thu",
+              "label": "Thu: 9.0°"
+            },
+            {
+              "id": "fri",
+              "label": "Fri: 11.5°"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 4,
+          "total": 5,
+          "more": false
+        }
+      },
+      {
+        "id": "rain",
+        "kind": "list",
+        "context": "main",
+        "label": "Rain: 4 points, from 0 mm to 12 mm, last 7 mm",
+        "state": {
+          "items": [
+            {
+              "id": "mon",
+              "label": "Mon: 4 mm"
+            },
+            {
+              "id": "tue",
+              "label": "Tue: 0 mm"
+            },
+            {
+              "id": "mon-2",
+              "label": "Mon: 12 mm"
+            },
+            {
+              "id": "item-4",
+              "label": "point 4: 7 mm"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 4,
+          "more": false
+        }
+      },
+      {
+        "id": "snow",
+        "kind": "list",
+        "context": "main",
+        "label": "Snow: Nothing yet",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 0,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "cloud": "Cloud: 4 points, from 20% to 80%, last 45%",
+    "control": "20",
+    "control-2": "1013 hPa, between 1000 hPa and 1020 hPa",
+    "humidity": "Humidity: 72%, above 60%",
+    "outside": "Outside: 5 points, from 3.0° to 12.0°, last 11.5°",
+    "rain": "Rain: 4 points, from 0 mm to 12 mm, last 7 mm",
+    "snow": "Snow: Nothing yet",
+    "sun": "Sun, 4.5 h, up 1.2 h",
+    "wind": "Wind: 34 km/h, peak 71 km/h"
+  },
+  "dial": {
+    "stops": [
+      "outside/1",
+      "rain/1"
+    ]
+  }
+}

@@ -1,0 +1,599 @@
+{
+  "name": "places",
+  "options": [
+    {
+      "component": "page",
+      "title": "Remote",
+      "children": [
+        {
+          "component": "envelope",
+          "label": "Amp",
+          "stages": [
+            {
+              "id": "attack",
+              "level": 1,
+              "place": 0.2,
+              "default_place": 0.1,
+              "time_says": [
+                {
+                  "value": 0.2,
+                  "text": "4.6 ms"
+                }
+              ],
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "place": 0.45,
+              "time_says": [
+                {
+                  "value": 0.44,
+                  "text": "142 ms"
+                }
+              ]
+            },
+            {
+              "id": "sustain",
+              "level": 0.7,
+              "level_steps": 127,
+              "level_says": [
+                {
+                  "value": 0.7,
+                  "text": "-3.1 dB"
+                }
+              ]
+            },
+            {
+              "id": "release",
+              "level": 0,
+              "place": 0.5,
+              "fixed": true
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "xy_field",
+          "label": "Filter",
+          "targets": [
+            {
+              "id": "cutoff",
+              "label": "Cutoff",
+              "value": 0.6,
+              "max": 1,
+              "scale": "even",
+              "steps": 200,
+              "says": [
+                {
+                  "value": 0.6,
+                  "text": "1.3 kHz"
+                }
+              ]
+            },
+            {
+              "id": "peak",
+              "label": "Peak",
+              "value": 0.2,
+              "max": 1,
+              "scale": "even",
+              "steps": 200,
+              "says": []
+            }
+          ],
+          "can_choose": false,
+          "on_change": true
+        },
+        {
+          "component": "range_slider",
+          "label": "Band",
+          "low": 40,
+          "high": 150,
+          "max": 200,
+          "on_change": true,
+          "low_says": [
+            {
+              "value": 40,
+              "text": "80 Hz"
+            }
+          ],
+          "high_says": [
+            {
+              "value": 149,
+              "text": "3.5 kHz"
+            }
+          ]
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Drums",
+          "level": 0.82,
+          "min": 0,
+          "max": 1,
+          "level_steps": 200,
+          "pan": 64,
+          "pan_min": 0,
+          "pan_max": 127,
+          "pan_middle": 64,
+          "left": 0.6,
+          "on_level": true,
+          "on_pan": true,
+          "level_says": [
+            {
+              "value": 0.82,
+              "text": "-5.9 dB"
+            }
+          ]
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Bass",
+          "level": 0.5,
+          "min": 0,
+          "max": 1,
+          "level_steps": 50,
+          "pan": -0.3,
+          "pan_min": -1,
+          "pan_max": 1,
+          "pan_step": 0.01,
+          "on_level": true,
+          "on_pan": true,
+          "pan_says": [
+            {
+              "value": -0.3,
+              "text": "30% left"
+            }
+          ]
+        },
+        {
+          "component": "transport",
+          "on_play": true,
+          "tempo": 60,
+          "slowest": 0,
+          "fastest": 200,
+          "on_tempo": true,
+          "tempo_says": [
+            {
+              "value": 60,
+              "text": "120.0"
+            }
+          ],
+          "position": 960
+        },
+        {
+          "component": "cell",
+          "label": "Echo",
+          "on": true,
+          "amount": 0.5,
+          "on_change": true,
+          "on_amount": true,
+          "amount_says": [
+            {
+              "value": 0.5,
+              "text": "-6 dB"
+            }
+          ]
+        },
+        {
+          "component": "slider",
+          "label": "Glide",
+          "value": 89,
+          "max": 200,
+          "on_change": true,
+          "says": [
+            {
+              "value": 88,
+              "text": "5 ms"
+            }
+          ],
+          "only_says": true
+        },
+        {
+          "component": "number",
+          "label": "Voices",
+          "value": 3,
+          "max": 8,
+          "on_change": true,
+          "says": [
+            {
+              "value": 3,
+              "text": "Three"
+            }
+          ],
+          "only_says": true
+        },
+        {
+          "component": "card_hand",
+          "label": "Hand",
+          "cards": [
+            {
+              "card": "7H"
+            },
+            {
+              "face_up": false
+            }
+          ],
+          "on_play": true
+        },
+        {
+          "component": "playing_card",
+          "label": "Trump",
+          "face_up": false
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 34,
+    "title": "Remote",
+    "source": {
+      "kind": "app",
+      "id": "places"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "amp-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Attack",
+        "state": {
+          "value": 0.2,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 40,
+          "default": 0.1,
+          "default_at": 20,
+          "says": "4.6 ms"
+        }
+      },
+      {
+        "id": "amp-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Decay",
+        "state": {
+          "value": 0.45,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 90,
+          "says": ""
+        }
+      },
+      {
+        "id": "amp-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Sustain",
+        "state": {
+          "value": 0.7,
+          "min": 0,
+          "max": 1,
+          "steps": 127,
+          "at": 89,
+          "says": "-3.1 dB"
+        }
+      },
+      {
+        "id": "amp-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Release",
+        "state": {
+          "value": 0.5,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 100,
+          "says": "50.0%"
+        }
+      },
+      {
+        "id": "filter-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Cutoff",
+        "state": {
+          "value": 0.6,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 120,
+          "says": "1.3 kHz"
+        }
+      },
+      {
+        "id": "filter-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Peak",
+        "state": {
+          "value": 0.2,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 40,
+          "says": ""
+        }
+      },
+      {
+        "id": "band-low",
+        "kind": "range",
+        "context": "main",
+        "label": "Band from",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 150,
+          "step": 1,
+          "says": "80 Hz"
+        }
+      },
+      {
+        "id": "band-high",
+        "kind": "range",
+        "context": "main",
+        "label": "Band to",
+        "state": {
+          "value": 150,
+          "min": 40,
+          "max": 200,
+          "step": 1,
+          "says": ""
+        }
+      },
+      {
+        "id": "drums-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, pan",
+        "state": {
+          "value": 64,
+          "min": 0,
+          "max": 127,
+          "step": 1,
+          "default": 64,
+          "says": "C",
+          "marks": [
+            {
+              "value": 64
+            }
+          ]
+        }
+      },
+      {
+        "id": "drums-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, level",
+        "state": {
+          "value": 0.82,
+          "min": 0,
+          "max": 1,
+          "steps": 200,
+          "at": 164,
+          "says": "-5.9 dB"
+        }
+      },
+      {
+        "id": "bass-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, pan",
+        "state": {
+          "value": -0.3,
+          "min": -1,
+          "max": 1,
+          "step": 0.01,
+          "default": 0,
+          "says": "30% left",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "bass-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Bass, level",
+        "state": {
+          "value": 0.5,
+          "min": 0,
+          "max": 1,
+          "steps": 50,
+          "at": 25,
+          "says": "50%"
+        }
+      },
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "player-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Tempo",
+        "state": {
+          "value": 60,
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "says": "120.0"
+        }
+      },
+      {
+        "id": "echo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Echo",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "echo-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Echo, amount",
+        "state": {
+          "value": 0.5,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "says": "-6 dB"
+        }
+      },
+      {
+        "id": "glide",
+        "kind": "range",
+        "context": "main",
+        "label": "Glide",
+        "state": {
+          "value": 89,
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "says": ""
+        }
+      },
+      {
+        "id": "voices",
+        "kind": "range",
+        "context": "main",
+        "label": "Voices",
+        "state": {
+          "value": 3,
+          "min": 0,
+          "max": 8,
+          "step": 1,
+          "says": "Three"
+        }
+      },
+      {
+        "id": "hand",
+        "kind": "list",
+        "context": "main",
+        "label": "Hand",
+        "state": {
+          "items": [
+            {
+              "id": "card-1",
+              "label": "Seven of hearts, face up"
+            },
+            {
+              "id": "card-2",
+              "label": "a card, face down"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "amp-attack": {
+      "together": "amp",
+      "scale": "even"
+    },
+    "amp-decay": {
+      "together": "amp",
+      "scale": "even"
+    },
+    "amp-sustain": {
+      "together": "amp",
+      "scale": "even"
+    },
+    "amp-release": {
+      "together": "amp",
+      "scale": "even"
+    },
+    "filter-x": {
+      "together": "filter",
+      "scale": "even"
+    },
+    "filter-y": {
+      "together": "filter",
+      "scale": "even"
+    },
+    "drums-pan": {
+      "together": "drums"
+    },
+    "drums-level": {
+      "together": "drums",
+      "scale": "even"
+    },
+    "bass-pan": {
+      "together": "bass"
+    },
+    "bass-level": {
+      "together": "bass",
+      "scale": "even"
+    },
+    "player-play": {
+      "together": "player"
+    },
+    "player-tempo": {
+      "together": "player"
+    },
+    "echo": {
+      "together": "echo"
+    },
+    "echo-amount": {
+      "together": "echo"
+    }
+  },
+  "reads": {
+    "amp": "Amp: Attack 4.6 ms, Decay not known, Sustain -3.1 dB, Release 50.0%",
+    "bass": "Bass: 50%, pan 30% left",
+    "drums": "Drums: -5.9 dB, pan C",
+    "echo": "Echo: on, -6 dB",
+    "filter": "Filter: Cutoff 1.3 kHz, Peak not known",
+    "glide": "Glide: not known",
+    "hand": "Hand: Seven of hearts. 1 card face down",
+    "player": "Position 1.3.0, 120.0",
+    "trump": "Trump: a card, face down"
+  },
+  "dial": {
+    "stops": [
+      "amp/1",
+      "amp/2",
+      "amp/3",
+      "amp/4",
+      "filter/1",
+      "band/1",
+      "drums-pan/1",
+      "drums-level/1",
+      "bass-pan/1",
+      "bass-level/1",
+      "player/1",
+      "player/2",
+      "echo/1",
+      "glide/1",
+      "voices/1",
+      "hand/1",
+      "hand/2"
+    ]
+  }
+}

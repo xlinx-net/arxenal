@@ -1,0 +1,8 @@
+{
+  "about": "What this platform lacks, by its name in ../catalogue/components.json, with the reason. The tests read it.",
+  "components": {},
+  "a2ui": {},
+  "methods": {
+    "obj": "It is the LVGL object. SwiftUI has no such thing; a component is laid out as the view it is."
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "name": "form_values",
+  "options": [
+    {
+      "component": "page",
+      "title": "Not saved",
+      "children": [
+        {
+          "component": "toggle",
+          "label": "Pump",
+          "on": true,
+          "width": "fill",
+          "on_change": true,
+          "changed": true,
+          "now": "off"
+        },
+        {
+          "component": "row",
+          "label": "Night mode",
+          "trailing": "switch",
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "slider",
+          "label": "Level",
+          "value": 60,
+          "unit": "%",
+          "on_change": true,
+          "now": "55%"
+        },
+        {
+          "component": "range_slider",
+          "label": "Comfort",
+          "low": 19,
+          "high": 23,
+          "min": 10,
+          "max": 30,
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "select",
+          "label": "Mode",
+          "choices": [
+            {
+              "label": "Heat"
+            },
+            {
+              "label": "Cool"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true,
+          "changed": true,
+          "now": "Heat"
+        },
+        {
+          "component": "radio",
+          "label": "Source",
+          "choices": [
+            {
+              "label": "Gas"
+            },
+            {
+              "label": "Oil"
+            }
+          ],
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "time_picker",
+          "label": "Start",
+          "hour": 6,
+          "minute": 30,
+          "on_change": true,
+          "now": "7:00"
+        },
+        {
+          "component": "host_field",
+          "label": "Broker",
+          "value": "nas.",
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "code_field",
+          "label": "Code",
+          "value": "40",
+          "digits": 4,
+          "on_change": true,
+          "on_done": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 30,
+    "title": "Boiler",
+    "source": {
+      "kind": "app",
+      "id": "form_values"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "pump",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Pump",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "night-mode",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Night mode",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "level",
+        "kind": "range",
+        "context": "main",
+        "label": "Level",
+        "state": {
+          "value": 60,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "comfort-low",
+        "kind": "range",
+        "context": "main",
+        "label": "Comfort from",
+        "state": {
+          "value": 19,
+          "min": 10,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "comfort-high",
+        "kind": "range",
+        "context": "main",
+        "label": "Comfort to",
+        "state": {
+          "value": 23,
+          "min": 19,
+          "max": 30,
+          "step": 1
+        }
+      },
+      {
+        "id": "mode",
+        "kind": "action",
+        "context": "main",
+        "label": "Mode: Cool",
+        "choose_from": "mode-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "mode-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Mode",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": true
+        }
+      },
+      {
+        "id": "source",
+        "kind": "choice",
+        "context": "main",
+        "label": "Source",
+        "state": {
+          "options": [
+            {
+              "id": "gas",
+              "label": "Gas"
+            },
+            {
+              "id": "oil",
+              "label": "Oil"
+            }
+          ],
+          "selected": "gas"
+        }
+      },
+      {
+        "id": "start-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Start, hours",
+        "state": {
+          "value": 6,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "start-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Start, minutes",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "broker",
+        "kind": "action",
+        "context": "main",
+        "label": "Broker: nas.",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "code",
+        "kind": "action",
+        "context": "main",
+        "label": "Code: 40--",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "pump": {
+      "changed": true,
+      "now": "off"
+    },
+    "night-mode": {
+      "changed": true
+    },
+    "level": {
+      "now": "55%"
+    },
+    "comfort-low": {
+      "changed": true
+    },
+    "comfort-high": {
+      "changed": true
+    },
+    "mode": {
+      "changed": true,
+      "now": "Heat"
+    },
+    "mode-options": {
+      "chosen": [
+        "cool"
+      ]
+    },
+    "source": {
+      "changed": true
+    },
+    "start-hour": {
+      "now": "7:00"
+    },
+    "start-minute": {
+      "now": "7:00"
+    },
+    "broker": {
+      "changed": true,
+      "why_not": "not_a_host"
+    },
+    "code": {
+      "why_not": "incomplete"
+    }
+  },
+  "dial": {
+    "stops": [
+      "pump/1",
+      "night-mode/1",
+      "level/1",
+      "comfort/1",
+      "mode/1",
+      "source/1",
+      "source/2",
+      "start/1",
+      "broker/1",
+      "broker/2",
+      "broker/3",
+      "broker/4",
+      "broker/5",
+      "code/1",
+      "code/2",
+      "code/3",
+      "code/4"
+    ]
+  }
+}

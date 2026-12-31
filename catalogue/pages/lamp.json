@@ -1,0 +1,138 @@
+{
+  "name": "lamp",
+  "options": [
+    {
+      "component": "page",
+      "title": "Lamp",
+      "children": [
+        {
+          "component": "toggle",
+          "label": "On",
+          "on": true,
+          "width": "fill",
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Brightness",
+          "value": 60,
+          "unit": "%",
+          "on_change": true
+        },
+        {
+          "component": "select",
+          "label": "Scene",
+          "choices": [
+            {
+              "label": "Reading"
+            },
+            {
+              "label": "Movie night"
+            },
+            {
+              "id": "off",
+              "label": "Nothing"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true
+        },
+        {
+          "component": "button",
+          "label": "Save",
+          "primary": true,
+          "on_press": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 10,
+    "title": "Lamp",
+    "source": {
+      "kind": "app",
+      "id": "lamp"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "save",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "on",
+        "kind": "toggle",
+        "context": "main",
+        "label": "On",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "brightness",
+        "kind": "range",
+        "context": "main",
+        "label": "Brightness",
+        "state": {
+          "value": 60,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "scene",
+        "kind": "action",
+        "context": "main",
+        "label": "Scene: Movie night",
+        "choose_from": "scene-options",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "scene-options",
+        "kind": "list",
+        "context": "main",
+        "label": "Scene",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "save",
+        "kind": "action",
+        "context": "main",
+        "label": "Save",
+        "emphasis": "primary",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "scene-options": {
+      "chosen": [
+        "movie-night"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "on/1",
+      "brightness/1",
+      "scene/1",
+      "save/1"
+    ]
+  }
+}

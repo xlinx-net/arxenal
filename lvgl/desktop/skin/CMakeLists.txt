@@ -1,0 +1,16 @@
+# arxenal-skin by itself. As WebAssembly with emcmake: README.md
+cmake_minimum_required(VERSION 3.24)
+project(arxenal_skin_tool C CXX)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+include(../../cmake/lvgl.cmake)
+arxenal_add_lvgl(${CMAKE_CURRENT_SOURCE_DIR}/../../test)      # The configuration of the tests, which has no window
+add_subdirectory(../.. arxenal)
+include(skin.cmake)
+if(MSVC)
+    target_compile_options(arxenal PUBLIC /utf-8)
+else()
+    target_compile_options(lvgl PRIVATE -w)
+    target_compile_options(arxenal PUBLIC -Wall -Wextra -fno-exceptions -fno-rtti)
+endif()

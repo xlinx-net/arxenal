@@ -1,0 +1,723 @@
+{
+  "about": "ids",
+  "generated_by": "lvgl/test/run.sh ids",
+  "from_label": [
+    {
+      "label": "Living room",
+      "id": "living-room"
+    },
+    {
+      "label": "Wi-Fi",
+      "id": "wi-fi"
+    },
+    {
+      "label": "  Two  spaces ",
+      "id": "two-spaces"
+    },
+    {
+      "label": "Café au lait",
+      "id": "caf-au-lait"
+    },
+    {
+      "label": "歌",
+      "id": ""
+    },
+    {
+      "label": "100 %",
+      "id": "100"
+    },
+    {
+      "label": "under_score",
+      "id": "under_score"
+    },
+    {
+      "label": "a/b\\c",
+      "id": "a-b-c"
+    },
+    {
+      "label": "-Dash-",
+      "id": "-dash"
+    },
+    {
+      "label": "UPPER",
+      "id": "upper"
+    },
+    {
+      "label": "",
+      "id": ""
+    },
+    {
+      "label": "A label that is longer than the forty-eight characters that an id may have",
+      "id": "a-label-that-is-longer-than-the-forty-eight-char"
+    },
+    {
+      "label": "Über uns",
+      "id": "ber-uns"
+    },
+    {
+      "label": "What?!",
+      "id": "what"
+    }
+  ],
+  "fitted": [
+    {
+      "made": "tree-open-music",
+      "id": "tree-open-music"
+    },
+    {
+      "made": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "made": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "id": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-14721c98"
+    },
+    {
+      "made": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+      "id": "folders-open-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-17722151"
+    },
+    {
+      "made": "pictures-from-all-of-our-holidays-open-holidays-by-the-sea-in-the-year-2023",
+      "id": "pictures-from-all-of-our-holidays-open-holidays-by-the--0530a1e5"
+    },
+    {
+      "made": "pictures-from-all-of-our-holidays-open-holidays-by-the-sea-in-the-year-2024",
+      "id": "pictures-from-all-of-our-holidays-open-holidays-by-the--fe3096e0"
+    }
+  ],
+  "on_a_stage": [
+    {
+      "why": "A number for each that is taken, whatever has it",
+      "options": [
+        {
+          "component": "page",
+          "children": [
+            {
+              "component": "button",
+              "label": "Go"
+            },
+            {
+              "component": "button",
+              "label": "Go"
+            },
+            {
+              "component": "toggle",
+              "label": "Go"
+            },
+            {
+              "component": "button",
+              "label": "Go 2"
+            }
+          ]
+        }
+      ],
+      "ids": [
+        "go",
+        "go-2",
+        "go-3",
+        "go-2-2"
+      ]
+    },
+    {
+      "why": "back is the way out, and nothing else has it",
+      "options": [
+        {
+          "component": "page",
+          "children": [
+            {
+              "component": "button",
+              "label": "Back"
+            },
+            {
+              "component": "button",
+              "label": "Return",
+              "id": "back"
+            }
+          ]
+        }
+      ],
+      "ids": [
+        "back-2",
+        "back-3"
+      ]
+    },
+    {
+      "why": "What offers nothing takes one as well",
+      "options": [
+        {
+          "component": "page",
+          "children": [
+            {
+              "component": "text",
+              "text": "One"
+            },
+            {
+              "component": "text",
+              "text": "Two"
+            },
+            {
+              "component": "button",
+              "label": "Text"
+            },
+            {
+              "component": "button",
+              "label": "Page"
+            },
+            {
+              "component": "section",
+              "label": "Network"
+            },
+            {
+              "component": "button",
+              "label": "Section"
+            },
+            {
+              "component": "badge"
+            },
+            {
+              "component": "divider"
+            }
+          ]
+        }
+      ],
+      "ids": [
+        "text",
+        "text-2",
+        "text-3",
+        "page-2",
+        "section",
+        "section-2",
+        "badge",
+        "divider"
+      ]
+    },
+    {
+      "why": "A label that gives nothing",
+      "options": [
+        {
+          "component": "page",
+          "children": [
+            {
+              "component": "button",
+              "label": "é"
+            },
+            {
+              "component": "button"
+            },
+            {
+              "component": "slider"
+            }
+          ]
+        }
+      ],
+      "ids": [
+        "control",
+        "control-2",
+        "control-3"
+      ]
+    },
+    {
+      "why": "What a component adds for its parts is taken, too",
+      "options": [
+        {
+          "component": "page",
+          "children": [
+            {
+              "component": "button",
+              "label": "Theme options"
+            },
+            {
+              "component": "select",
+              "label": "Theme",
+              "choices": [
+                {
+                  "label": "Slate"
+                }
+              ]
+            },
+            {
+              "component": "range_slider",
+              "label": "Heat"
+            },
+            {
+              "component": "button",
+              "label": "Heat low"
+            }
+          ]
+        }
+      ],
+      "ids": [
+        "theme-options",
+        "theme-2",
+        "heat",
+        "heat-low-2"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "items": [
+        {
+          "label": "Intro"
+        },
+        {
+          "label": "Verse"
+        },
+        {
+          "label": "Intro"
+        }
+      ],
+      "ids": [
+        "intro",
+        "verse",
+        "intro-2"
+      ]
+    },
+    {
+      "items": [
+        {
+          "label": "Intro"
+        },
+        {
+          "label": "Intro"
+        },
+        {
+          "label": "Intro 2"
+        }
+      ],
+      "ids": [
+        "intro",
+        "intro-2",
+        "intro-2-2"
+      ]
+    },
+    {
+      "items": [
+        {
+          "label": "Intro"
+        },
+        {
+          "label": "Intro 2"
+        },
+        {
+          "label": "Intro"
+        }
+      ],
+      "ids": [
+        "intro",
+        "intro-2",
+        "intro-3"
+      ]
+    },
+    {
+      "items": [
+        {
+          "label": "歌"
+        },
+        {
+          "label": "One"
+        },
+        {
+          "label": ""
+        }
+      ],
+      "ids": [
+        "item-1",
+        "one",
+        "item-3"
+      ]
+    },
+    {
+      "items": [
+        {
+          "id": "a",
+          "label": "One"
+        },
+        {
+          "id": "a",
+          "label": "Two"
+        },
+        {
+          "label": "A"
+        }
+      ],
+      "ids": [
+        "a",
+        "a-2",
+        "a-3"
+      ]
+    }
+  ],
+  "fixed": {
+    "page": "page",
+    "button": "control",
+    "segmented": "control",
+    "toggle": "control",
+    "checkbox": "control",
+    "radio": "control",
+    "chip": "control",
+    "slider": "control",
+    "range_slider": "control",
+    "dial": "control",
+    "number": "control",
+    "rating": "rating",
+    "fader": "control",
+    "cell": "cell",
+    "cell_grid": "grid",
+    "progress": "control",
+    "progress_ring": "control",
+    "gauge": "control",
+    "spinner": "control",
+    "skeleton": "control",
+    "stat": "control",
+    "sparkline": "control",
+    "reading": "reading",
+    "marquee": "marquee",
+    "badge": "badge",
+    "avatar": "avatar",
+    "card": "card",
+    "row": "control",
+    "section": "section",
+    "divider": "divider",
+    "text": "text",
+    "alert": "close",
+    "empty": "empty",
+    "timeline": "timeline",
+    "steps": "steps",
+    "breadcrumb": "control",
+    "table": "table",
+    "tabs": "control",
+    "dots": "dots",
+    "carousel": "control",
+    "list": "control",
+    "wheel": "control",
+    "select": "control",
+    "menu": "more",
+    "radial": "control",
+    "accordion": "control",
+    "dialog": "dialog",
+    "sheet": "sheet",
+    "chooser": "chooser",
+    "toast": "toast",
+    "keypad": "keypad",
+    "time_picker": "time",
+    "color_picker": "color",
+    "calendar": "calendar",
+    "transport": "player",
+    "now_playing": "player-position",
+    "ipv4_field": "address",
+    "ipv6_field": "address",
+    "prefix_field": "prefix",
+    "mask_field": "mask",
+    "cidr_field": "network",
+    "port_field": "port",
+    "mac_field": "mac-address",
+    "host_field": "host",
+    "signal": "signal",
+    "network_row": "control",
+    "color_field": "color",
+    "alpha_slider": "alpha",
+    "channels": "color",
+    "swatches": "swatches",
+    "color_well": "color",
+    "keyboard": "keyboard",
+    "text_field": "text",
+    "secret_field": "password",
+    "unseen_field": "text",
+    "search_field": "search",
+    "code_field": "code",
+    "hex_field": "bytes",
+    "line_chart": "control",
+    "bar_chart": "control",
+    "level_meter": "control",
+    "range_bar": "control",
+    "gradient_field": "gradient",
+    "tree": "tree",
+    "transfer_list": "transfer",
+    "tag_field": "tags",
+    "combo_box": "control",
+    "stepper": "control",
+    "pin_pad": "pin",
+    "qr_code": "control",
+    "log_view": "log",
+    "key_values": "control",
+    "code_block": "code",
+    "badge_row": "control",
+    "step_progress": "step-progress",
+    "date_field": "date",
+    "date_range": "dates",
+    "duration_field": "duration",
+    "time_field": "time",
+    "countdown": "control",
+    "stopwatch": "control",
+    "clock": "clock",
+    "weekdays": "weekdays",
+    "date_picker": "date",
+    "donut": "donut",
+    "usage_bar": "usage-bar",
+    "status_dot": "status",
+    "pad": "pad",
+    "reorder_list": "order",
+    "pager": "pager",
+    "bottom_bar": "bottom-bar",
+    "drawer": "drawer",
+    "level": "level",
+    "attitude": "attitude",
+    "compass": "compass",
+    "axes": "axes",
+    "thermometer": "thermometer",
+    "hygrometer": "hygrometer",
+    "barometer": "barometer",
+    "altimeter": "altimeter",
+    "air_quality": "air-quality",
+    "light_level": "light-level",
+    "wind": "wind",
+    "battery": "battery",
+    "power_meter": "power-meter",
+    "position": "position",
+    "distance": "distance",
+    "presence": "presence",
+    "tank": "tank",
+    "scale": "scale",
+    "pulse": "pulse",
+    "envelope": "envelope",
+    "waveform": "waveform",
+    "scope": "scope",
+    "spectrum": "spectrum",
+    "keys": "keys",
+    "step_sequencer": "steps",
+    "piano_roll": "roll",
+    "clip_grid": "clips",
+    "scale_chooser": "scale",
+    "stereo_meter": "meter",
+    "mixer_strip": "strip",
+    "note_field": "note",
+    "note_lanes": "lanes",
+    "mpe_keys": "keys",
+    "xy_field": "xy",
+    "xyz_surface": "surface",
+    "playing_card": "card",
+    "card_hand": "hand",
+    "card_pile": "pile",
+    "midi_monitor": "log",
+    "hold_to_confirm": "control",
+    "slide_to_confirm": "control",
+    "read_first": "control"
+  },
+  "endings": {
+    "range_slider": [
+      "-low",
+      "-high"
+    ],
+    "cell": [
+      "-amount"
+    ],
+    "cell_grid": [
+      "-one-two",
+      "-one-two-amount"
+    ],
+    "select": [
+      "-options"
+    ],
+    "menu": [
+      "-options"
+    ],
+    "time_picker": [
+      "-hour",
+      "-minute",
+      "-second"
+    ],
+    "color_picker": [
+      "-hue",
+      "-saturation",
+      "-light",
+      "-value",
+      "-alpha"
+    ],
+    "transport": [
+      "-previous",
+      "-play",
+      "-next"
+    ],
+    "ipv4_field": [
+      "-part-1",
+      "-part-2",
+      "-part-3",
+      "-part-4"
+    ],
+    "cidr_field": [
+      "-part-1",
+      "-part-2",
+      "-part-3",
+      "-part-4",
+      "-prefix"
+    ],
+    "channels": [
+      "-red",
+      "-green",
+      "-blue",
+      "-hue",
+      "-saturation",
+      "-value",
+      "-light",
+      "-alpha"
+    ],
+    "gradient_field": [
+      "-add",
+      "-remove",
+      "-colors"
+    ],
+    "transfer_list": [
+      "-available",
+      "-chosen"
+    ],
+    "tag_field": [
+      "-add",
+      "-remove",
+      "-tags"
+    ],
+    "combo_box": [
+      "-options"
+    ],
+    "stepper": [
+      "-unit"
+    ],
+    "date_field": [
+      "-day",
+      "-month",
+      "-year"
+    ],
+    "time_field": [
+      "-hour",
+      "-minute",
+      "-second"
+    ],
+    "date_range": [
+      "-from-day",
+      "-from-month",
+      "-from-year",
+      "-until-day",
+      "-until-month",
+      "-until-year"
+    ],
+    "duration_field": [
+      "-days",
+      "-hours",
+      "-minutes",
+      "-seconds"
+    ],
+    "weekdays": [
+      "-monday",
+      "-tuesday",
+      "-wednesday",
+      "-thursday",
+      "-friday",
+      "-saturday",
+      "-sunday"
+    ],
+    "date_picker": [
+      "-day",
+      "-month",
+      "-year"
+    ],
+    "pad": [
+      "-x",
+      "-y"
+    ],
+    "reorder_list": [
+      "-up",
+      "-down"
+    ],
+    "level": [
+      "-zero"
+    ],
+    "compass": [
+      "-calibrate"
+    ],
+    "axes": [
+      "-zero"
+    ],
+    "altimeter": [
+      "-reference"
+    ],
+    "air_quality": [
+      "-calibrate"
+    ],
+    "power_meter": [
+      "-reset"
+    ],
+    "scale": [
+      "-tare"
+    ],
+    "envelope": [
+      "-attack",
+      "-decay",
+      "-sustain",
+      "-release"
+    ],
+    "waveform": [
+      "-start",
+      "-loop-from",
+      "-loop-to",
+      "-end"
+    ],
+    "keys": [
+      "-octave"
+    ],
+    "step_sequencer": [
+      "-1",
+      "-2",
+      "-1-amount",
+      "-2-amount",
+      "-length"
+    ],
+    "piano_roll": [
+      "-add",
+      "-remove",
+      "-one-at",
+      "-one-pitch",
+      "-one-length",
+      "-two-at",
+      "-two-pitch",
+      "-two-length"
+    ],
+    "clip_grid": [
+      "-one-two",
+      "-scene-two",
+      "-stop-one"
+    ],
+    "scale_chooser": [
+      "-root",
+      "-mode"
+    ],
+    "stereo_meter": [
+      "-clear"
+    ],
+    "mixer_strip": [
+      "-pan",
+      "-mute",
+      "-solo",
+      "-arm",
+      "-level",
+      "-meter"
+    ],
+    "note_field": [
+      "-pitch",
+      "-octave"
+    ],
+    "mpe_keys": [
+      "-octave"
+    ],
+    "xy_field": [
+      "-x",
+      "-y"
+    ],
+    "xyz_surface": [
+      "-mode",
+      "-fader-1",
+      "-fader-2",
+      "-fader-3",
+      "-fader-4"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.24)
+project(arxenal_gallery C CXX)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+find_package(SDL2 CONFIG QUIET)
+if(NOT SDL2_FOUND)
+    message(FATAL_ERROR " SDL2 is missing. Install it: brew install sdl2 (macOS), apt install libsdl2-dev (Debian, Ubuntu), dnf install SDL2-devel (Fedora), vcpkg install sdl2 (MSVC), pacman -S mingw-w64-ucrt-x86_64-SDL2 (MSYS2)")
+endif()
+
+include(../cmake/lvgl.cmake)
+arxenal_add_lvgl(${CMAKE_CURRENT_SOURCE_DIR})
+if(TARGET SDL2::SDL2)
+    target_link_libraries(lvgl PUBLIC SDL2::SDL2)
+else()          # Older packages only say where it is
+    target_include_directories(lvgl PUBLIC ${SDL2_INCLUDE_DIRS})
+    target_link_libraries(lvgl PUBLIC ${SDL2_LIBRARIES})
+endif()
+add_subdirectory(.. arxenal)
+
+# The font is in the program, so that it runs from anywhere
+set(font "${CMAKE_CURRENT_SOURCE_DIR}/../test/fonts/Poppins.ttf")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${font}")
+file(READ "${font}" bytes HEX)
+string(REGEX REPLACE "(..)" "0x\\1," bytes "${bytes}")
+file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/poppins.hpp" CONTENT "inline constexpr unsigned char POPPINS[] = {@bytes@};\n" @ONLY)
+
+add_executable(arxenal-gallery gallery.cpp)
+target_include_directories(arxenal-gallery PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+target_compile_features(arxenal-gallery PRIVATE cxx_std_20)
+target_link_libraries(arxenal-gallery PRIVATE arxenal)
+target_compile_definitions(arxenal-gallery PRIVATE AGENT_FILE="${CMAKE_CURRENT_SOURCE_DIR}/agent.jsonl")
+include(skin/skin.cmake)         # And arxenal-skin. skin/ builds it alone, without SDL
+if(MSVC)
+    target_compile_options(arxenal PUBLIC /utf-8)
+else()
+    target_compile_options(lvgl PRIVATE -w)
+    target_compile_options(arxenal PUBLIC -Wall -Wextra -fno-exceptions -fno-rtti)
+endif()

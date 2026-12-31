@@ -1,0 +1,878 @@
+{
+  "name": "none_or_unknown",
+  "options": [
+    {
+      "component": "page",
+      "title": "Boat",
+      "children": [
+        {
+          "component": "date_field",
+          "label": "Booked",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "time_field",
+          "label": "Leaves",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "port_field",
+          "label": "Port",
+          "value": "",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "port_field",
+          "label": "Other port",
+          "value": "",
+          "on_change": true,
+          "required": true
+        },
+        {
+          "component": "text_field",
+          "label": "Name",
+          "allow_empty": false,
+          "on_change": true
+        },
+        {
+          "component": "text_field",
+          "label": "Name there",
+          "value": null,
+          "placeholder": "Who?",
+          "on_change": true
+        },
+        {
+          "component": "secret_field",
+          "label": "Password",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "code_field",
+          "label": "Code",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "hex_field",
+          "label": "Serial",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "color_field",
+          "label": "Hull",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "date_field",
+          "label": "Built",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "date_range",
+          "label": "Away",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "time_field",
+          "label": "Back",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Takes",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "ipv4_field",
+          "label": "Gateway",
+          "value": null,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "ipv6_field",
+          "label": "Name server",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "prefix_field",
+          "label": "Prefix",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "mask_field",
+          "label": "Mask",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "cidr_field",
+          "label": "Network",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "port_field",
+          "label": "Port there",
+          "value": null,
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "mac_field",
+          "label": "Radio",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "host_field",
+          "label": "Host",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "note_field",
+          "label": "Horn",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "search_field",
+          "label": "Find",
+          "value": null,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 51,
+    "title": "Boat",
+    "source": {
+      "kind": "app",
+      "id": "none_or_unknown"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "booked",
+        "kind": "action",
+        "context": "main",
+        "label": "Booked: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "booked-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, day",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, month",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, year",
+        "state": {
+          "value": 2000,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "leaves",
+        "kind": "action",
+        "context": "main",
+        "label": "Leaves: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "leaves-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Leaves, hours",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "leaves-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Leaves, minutes",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "port",
+        "kind": "range",
+        "context": "main",
+        "label": "Port",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 65535,
+          "step": 1,
+          "says": "not set"
+        }
+      },
+      {
+        "id": "other-port",
+        "kind": "range",
+        "context": "main",
+        "label": "Other port",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 65535,
+          "step": 1,
+          "says": "not set"
+        }
+      },
+      {
+        "id": "name",
+        "kind": "action",
+        "context": "main",
+        "label": "Name: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "name-there",
+        "kind": "action",
+        "context": "main",
+        "label": "Name there: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "password",
+        "kind": "action",
+        "context": "main",
+        "label": "Password: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "code",
+        "kind": "action",
+        "context": "main",
+        "label": "Code: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "serial",
+        "kind": "action",
+        "context": "main",
+        "label": "Serial: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "hull",
+        "kind": "action",
+        "context": "main",
+        "label": "Hull: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "built",
+        "kind": "action",
+        "context": "main",
+        "label": "Built: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "built-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Built, day",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "built-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Built, month",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "built-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Built, year",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "away",
+        "kind": "action",
+        "context": "main",
+        "label": "Away: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "away-from-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, day",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, month",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, year",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, day",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, month",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, year",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2",
+        "kind": "action",
+        "context": "main",
+        "label": "Back: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back-2-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, hours",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, minutes",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes",
+        "kind": "action",
+        "context": "main",
+        "label": "Takes: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "takes-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, hours",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, minutes",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "takes-seconds",
+        "kind": "range",
+        "context": "main",
+        "label": "Takes, seconds",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway",
+        "kind": "action",
+        "context": "main",
+        "label": "Gateway: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "gateway-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 1",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 2",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 3",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "gateway-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Gateway, part 4",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "name-server",
+        "kind": "action",
+        "context": "main",
+        "label": "Name server: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Prefix",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "mask",
+        "kind": "range",
+        "context": "main",
+        "label": "Mask",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "network",
+        "kind": "action",
+        "context": "main",
+        "label": "Network: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "network-part-1",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 1",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-2",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 2",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-3",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 3",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-part-4",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, part 4",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "network-prefix",
+        "kind": "range",
+        "context": "main",
+        "label": "Network, prefix",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 32,
+          "step": 1
+        }
+      },
+      {
+        "id": "port-there",
+        "kind": "range",
+        "context": "main",
+        "label": "Port there",
+        "state": {
+          "value": null,
+          "min": 1,
+          "max": 65535,
+          "step": 1
+        }
+      },
+      {
+        "id": "radio",
+        "kind": "action",
+        "context": "main",
+        "label": "Radio: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "host",
+        "kind": "action",
+        "context": "main",
+        "label": "Host: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "horn",
+        "kind": "action",
+        "context": "main",
+        "label": "Horn: not known",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "horn-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Horn, note",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 11,
+          "step": 1
+        }
+      },
+      {
+        "id": "horn-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Horn, octave",
+        "state": {
+          "value": null,
+          "min": -2,
+          "max": 8,
+          "step": 1
+        }
+      },
+      {
+        "id": "find",
+        "kind": "action",
+        "context": "main",
+        "label": "Find: not known",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "other-port": {
+      "required": true,
+      "why_not": "required"
+    },
+    "name": {
+      "why_not": "required"
+    },
+    "name-there": {
+      "why_not": "not_known"
+    },
+    "password": {
+      "why_not": "not_known"
+    },
+    "code": {
+      "why_not": "not_known"
+    },
+    "serial": {
+      "why_not": "not_known"
+    },
+    "hull": {
+      "why_not": "not_known"
+    },
+    "built": {
+      "why_not": "not_known"
+    },
+    "away": {
+      "why_not": "not_known"
+    },
+    "back-2": {
+      "why_not": "not_known"
+    },
+    "takes": {
+      "why_not": "not_known"
+    },
+    "gateway": {
+      "why_not": "not_known"
+    },
+    "name-server": {
+      "why_not": "not_known"
+    },
+    "prefix": {
+      "why_not": "not_known"
+    },
+    "mask": {
+      "why_not": "not_known"
+    },
+    "network": {
+      "why_not": "not_known"
+    },
+    "port-there": {
+      "why_not": "not_known"
+    },
+    "radio": {
+      "why_not": "not_known"
+    },
+    "host": {
+      "why_not": "not_known"
+    },
+    "horn": {
+      "why_not": "not_known"
+    },
+    "find": {
+      "why_not": "not_known"
+    }
+  },
+  "dial": {
+    "stops": [
+      "booked/1",
+      "booked/2",
+      "booked/3",
+      "leaves/1",
+      "leaves/2",
+      "port/1",
+      "port/2",
+      "port/3",
+      "port/4",
+      "port/5",
+      "other-port/1",
+      "other-port/2",
+      "other-port/3",
+      "other-port/4",
+      "other-port/5",
+      "name/1",
+      "name-there/1",
+      "password/1",
+      "code/1",
+      "serial/1",
+      "hull/1",
+      "built/1",
+      "away/1",
+      "back-2/1",
+      "takes/1",
+      "gateway/1",
+      "gateway/2",
+      "name-server/1",
+      "prefix/1",
+      "mask/1",
+      "network/1",
+      "port-there/1",
+      "port-there/2",
+      "radio/1",
+      "host/1",
+      "horn/1",
+      "find/1"
+    ]
+  }
+}

@@ -1,0 +1,1751 @@
+{
+  "about": "arx::ranges",
+  "ways": [
+    {
+      "why": "By step, as without any of this",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "marks": [],
+      "turned": [
+        {
+          "from": {
+            "value": 40
+          },
+          "turns": [
+            1,
+            1,
+            -3
+          ],
+          "gives": [
+            {
+              "value": 45
+            },
+            {
+              "value": 50
+            },
+            {
+              "value": 35
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": 95
+          },
+          "turns": [
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": 100
+            },
+            {
+              "value": 100
+            }
+          ]
+        }
+      ],
+      "under": [
+        {
+          "share": 0,
+          "gives": {
+            "value": 0
+          }
+        },
+        {
+          "share": 0.333,
+          "gives": {
+            "value": 35
+          }
+        },
+        {
+          "share": 0.5,
+          "gives": {
+            "value": 50
+          }
+        },
+        {
+          "share": 1,
+          "gives": {
+            "value": 100
+          }
+        }
+      ],
+      "lit": [
+        {
+          "value": 0,
+          "fill": "zero",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": 0,
+          "fill": "start",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": 25,
+          "fill": "zero",
+          "from": 0,
+          "to": 0.25
+        },
+        {
+          "value": 25,
+          "fill": "start",
+          "from": 0,
+          "to": 0.25
+        },
+        {
+          "value": 100,
+          "fill": "zero",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "value": 100,
+          "fill": "start",
+          "from": 0,
+          "to": 1
+        }
+      ],
+      "ruled": {
+        "most": 5,
+        "gives": [
+          0,
+          20,
+          40,
+          60,
+          80,
+          100
+        ]
+      }
+    },
+    {
+      "why": "The middle of a pan. A dial stops there, and one more step goes on. Back needs none",
+      "options": {
+        "min": -50,
+        "max": 50,
+        "step": 1,
+        "marks": [
+          {
+            "value": 0,
+            "word": "Middle"
+          }
+        ]
+      },
+      "marks": [
+        {
+          "value": 0,
+          "word": "Middle"
+        }
+      ],
+      "turned": [
+        {
+          "from": {
+            "value": -2
+          },
+          "turns": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": -1
+            },
+            {
+              "value": 0
+            },
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": -2
+          },
+          "turns": [
+            2,
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": 0
+            },
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": -2
+          },
+          "turns": [
+            5
+          ],
+          "gives": [
+            {
+              "value": 2
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": -2
+          },
+          "turns": [
+            2,
+            -1
+          ],
+          "gives": [
+            {
+              "value": 0
+            },
+            {
+              "value": -1
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": 2
+          },
+          "turns": [
+            -2,
+            -1,
+            -1
+          ],
+          "gives": [
+            {
+              "value": 0
+            },
+            {
+              "value": 0
+            },
+            {
+              "value": -1
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": -50
+          },
+          "turns": [
+            200,
+            1
+          ],
+          "gives": [
+            {
+              "value": 50
+            },
+            {
+              "value": 50
+            }
+          ]
+        }
+      ],
+      "under": [
+        {
+          "share": 0.498,
+          "gives": {
+            "value": 0
+          }
+        },
+        {
+          "share": 0.5,
+          "gives": {
+            "value": 0
+          }
+        },
+        {
+          "share": 0.506,
+          "gives": {
+            "value": 1
+          }
+        }
+      ],
+      "lit": [
+        {
+          "value": -50,
+          "fill": "zero",
+          "from": 0,
+          "to": 0.5
+        },
+        {
+          "value": -50,
+          "fill": "start",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": -50,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0,
+          "to": 0.5
+        },
+        {
+          "value": -25,
+          "fill": "zero",
+          "from": 0.25,
+          "to": 0.5
+        },
+        {
+          "value": -25,
+          "fill": "start",
+          "from": 0,
+          "to": 0.25
+        },
+        {
+          "value": -25,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.25,
+          "to": 0.5
+        },
+        {
+          "value": 0,
+          "fill": "zero",
+          "from": 0.5,
+          "to": 0.5
+        },
+        {
+          "value": 0,
+          "fill": "start",
+          "from": 0,
+          "to": 0.5
+        },
+        {
+          "value": 0,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.5,
+          "to": 0.5
+        },
+        {
+          "value": 50,
+          "fill": "zero",
+          "from": 0.5,
+          "to": 1
+        },
+        {
+          "value": 50,
+          "fill": "start",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "value": 50,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.5,
+          "to": 1
+        }
+      ],
+      "ruled": {
+        "most": 4,
+        "gives": [
+          -50,
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "why": "A mark that lies between two steps is on the nearest one",
+      "options": {
+        "min": 0,
+        "max": 10,
+        "step": 2,
+        "marks": [
+          {
+            "value": 4.6,
+            "word": "Four"
+          },
+          {
+            "value": 99
+          }
+        ]
+      },
+      "marks": [
+        {
+          "value": 4,
+          "word": "Four"
+        }
+      ],
+      "turned": [
+        {
+          "from": {
+            "value": 0
+          },
+          "turns": [
+            2,
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": 4
+            },
+            {
+              "value": 4
+            },
+            {
+              "value": 6
+            }
+          ]
+        }
+      ],
+      "under": [
+        {
+          "share": 0.34,
+          "gives": {
+            "value": 4
+          }
+        }
+      ],
+      "lit": [
+        {
+          "value": 4,
+          "fill": "zero",
+          "from": 0,
+          "to": 0.4
+        },
+        {
+          "value": 4,
+          "fill": "start",
+          "from": 0,
+          "to": 0.4
+        },
+        {
+          "value": 4,
+          "fill": "start",
+          "fill_from": 4,
+          "from": 0.4,
+          "to": 0.4
+        }
+      ],
+      "ruled": {
+        "most": 5,
+        "gives": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "why": "With a scale, marks given by their value or by their step",
+      "options": {
+        "min": 20,
+        "max": 20000,
+        "step": 1,
+        "scale": "log",
+        "steps": 30,
+        "marks": [
+          {
+            "value": 440,
+            "word": "A"
+          },
+          {
+            "at": 15,
+            "word": "Middle"
+          },
+          {
+            "at": 31,
+            "word": "Beyond"
+          }
+        ]
+      },
+      "marks": [
+        {
+          "value": 440,
+          "at": 13,
+          "word": "A"
+        },
+        {
+          "value": 632.4555,
+          "at": 15,
+          "word": "Middle"
+        }
+      ],
+      "turned": [
+        {
+          "from": {
+            "value": 440,
+            "at": 13
+          },
+          "turns": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": 502.3773,
+              "at": 14
+            },
+            {
+              "value": 632.4555,
+              "at": 15
+            },
+            {
+              "value": 632.4555,
+              "at": 15
+            },
+            {
+              "value": 796.21436,
+              "at": 16
+            },
+            {
+              "value": 1002.37445,
+              "at": 17
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": 20,
+            "at": 0
+          },
+          "turns": [
+            40
+          ],
+          "gives": [
+            {
+              "value": 20000,
+              "at": 30
+            }
+          ]
+        }
+      ],
+      "under": [
+        {
+          "share": 0,
+          "gives": {
+            "value": 20,
+            "at": 0
+          }
+        },
+        {
+          "share": 0.25,
+          "gives": {
+            "value": 100.23745,
+            "at": 7
+          }
+        },
+        {
+          "share": 0.445,
+          "gives": {
+            "value": 440,
+            "at": 13
+          }
+        },
+        {
+          "share": 0.5,
+          "gives": {
+            "value": 632.4555,
+            "at": 15
+          }
+        },
+        {
+          "share": 1,
+          "gives": {
+            "value": 20000,
+            "at": 30
+          }
+        }
+      ],
+      "lit": [
+        {
+          "value": 20,
+          "fill": "zero",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": 20,
+          "fill": "start",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": 20,
+          "fill": "start",
+          "fill_from": 440,
+          "from": 0,
+          "to": 0.433333
+        },
+        {
+          "value": 200,
+          "fill": "zero",
+          "from": 0,
+          "to": 0.333333
+        },
+        {
+          "value": 200,
+          "fill": "start",
+          "from": 0,
+          "to": 0.333333
+        },
+        {
+          "value": 200,
+          "fill": "start",
+          "fill_from": 440,
+          "from": 0.333333,
+          "to": 0.433333
+        },
+        {
+          "value": 20000,
+          "fill": "zero",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "value": 20000,
+          "fill": "start",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "value": 20000,
+          "fill": "start",
+          "fill_from": 440,
+          "from": 0.433333,
+          "to": 1
+        }
+      ],
+      "ruled": {
+        "most": 6,
+        "gives": [
+          30,
+          100,
+          300,
+          1000,
+          3000,
+          10000
+        ]
+      }
+    },
+    {
+      "why": "A level: silence is far down and isn't lit",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5,
+        "scale": [
+          {
+            "at": 0,
+            "value": -60
+          },
+          {
+            "at": 0.2,
+            "value": -30
+          },
+          {
+            "at": 0.55,
+            "value": -10
+          },
+          {
+            "at": 0.8,
+            "value": 0
+          },
+          {
+            "at": 1,
+            "value": 6
+          }
+        ],
+        "steps": 20,
+        "marks": [
+          {
+            "value": 0,
+            "word": "0 dB"
+          }
+        ]
+      },
+      "marks": [
+        {
+          "value": 0,
+          "at": 16,
+          "word": "0 dB"
+        }
+      ],
+      "turned": [
+        {
+          "from": {
+            "value": -2,
+            "at": 15
+          },
+          "turns": [
+            1,
+            1,
+            1
+          ],
+          "gives": [
+            {
+              "value": 0,
+              "at": 16
+            },
+            {
+              "value": 0,
+              "at": 16
+            },
+            {
+              "value": 1.5,
+              "at": 17
+            }
+          ]
+        },
+        {
+          "from": {
+            "value": 6,
+            "at": 20
+          },
+          "turns": [
+            -3,
+            -2
+          ],
+          "gives": [
+            {
+              "value": 1.5,
+              "at": 17
+            },
+            {
+              "value": 0,
+              "at": 16
+            }
+          ]
+        }
+      ],
+      "under": [
+        {
+          "share": 0.1,
+          "gives": {
+            "value": -45,
+            "at": 2
+          }
+        },
+        {
+          "share": 0.77,
+          "gives": {
+            "value": -2,
+            "at": 15
+          }
+        },
+        {
+          "share": 0.78,
+          "gives": {
+            "value": 0,
+            "at": 16
+          }
+        },
+        {
+          "share": 0.81,
+          "gives": {
+            "value": 0,
+            "at": 16
+          }
+        }
+      ],
+      "lit": [
+        {
+          "value": -60,
+          "fill": "zero",
+          "from": 0,
+          "to": 0.8
+        },
+        {
+          "value": -60,
+          "fill": "start",
+          "from": 0,
+          "to": 0
+        },
+        {
+          "value": -60,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0,
+          "to": 0.8
+        },
+        {
+          "value": -30,
+          "fill": "zero",
+          "from": 0.2,
+          "to": 0.8
+        },
+        {
+          "value": -30,
+          "fill": "start",
+          "from": 0,
+          "to": 0.2
+        },
+        {
+          "value": -30,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.2,
+          "to": 0.8
+        },
+        {
+          "value": 0,
+          "fill": "zero",
+          "from": 0.8,
+          "to": 0.8
+        },
+        {
+          "value": 0,
+          "fill": "start",
+          "from": 0,
+          "to": 0.8
+        },
+        {
+          "value": 0,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.8,
+          "to": 0.8
+        },
+        {
+          "value": 3,
+          "fill": "zero",
+          "from": 0.8,
+          "to": 0.9
+        },
+        {
+          "value": 3,
+          "fill": "start",
+          "from": 0,
+          "to": 0.9
+        },
+        {
+          "value": 3,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.8,
+          "to": 0.9
+        },
+        {
+          "value": 6,
+          "fill": "zero",
+          "from": 0.8,
+          "to": 1
+        },
+        {
+          "value": 6,
+          "fill": "start",
+          "from": 0,
+          "to": 1
+        },
+        {
+          "value": 6,
+          "fill": "start",
+          "fill_from": 0,
+          "from": 0.8,
+          "to": 1
+        }
+      ],
+      "ruled": {
+        "most": 6,
+        "gives": [
+          -60,
+          -30,
+          -10,
+          0,
+          6
+        ]
+      }
+    }
+  ],
+  "touch": 0.02,
+  "hands": [
+    {
+      "why": "It has the value from where it reaches it or goes past it on. Two places with the value between them are past it",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "value": 40,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 10,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 30,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 62,
+          "is": 60,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 45,
+          "is": 45,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": 80,
+          "is": 80,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 55,
+          "is": 80,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 85,
+          "is": 85,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "It has it as soon as it is on the step of the value. Trembling within a step sets nothing",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 5
+      },
+      "value": 40,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 40,
+          "is": 40,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 50,
+          "is": 50,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 51,
+          "is": 50,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 49,
+          "is": 50,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 53,
+          "is": 55,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "At once: 0.02 of its way from where it was when it last held nothing, and never the first place that anybody knows of",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 40,
+      "takes_hold": "jump",
+      "told": [
+        {
+          "at": 75,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 76,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 74,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 78,
+          "is": 78,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 77,
+          "is": 77,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": 20,
+          "is": 20,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 78,
+          "is": 20,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 75,
+          "is": 75,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "Exactly 0.02 is enough, on a way of any length",
+      "options": {
+        "min": -7,
+        "max": 3,
+        "step": 0.1
+      },
+      "value": 3,
+      "takes_hold": "jump",
+      "told": [
+        {
+          "at": -5,
+          "is": 3,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": -4.9,
+          "is": 3,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": -4.8,
+          "is": -4.8,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "With `pickup` the place that counts follows the control, so a change of the way counts from now on",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 90,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 20,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 50,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 80,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "takes_hold": "jump",
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 80.5,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "takes_hold": "scaled",
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 81,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "takes_hold": "pickup",
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 60,
+          "is": 90,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "value": null,
+          "is": null,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 60.5,
+          "is": null,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 65,
+          "is": 65,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "By a share of the way that is left, with one bend. The same place gives the same value, and at an end the two are together from then on",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 25,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 50,
+          "is": 25,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 75,
+          "is": 62.5,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 25,
+          "is": 12.5,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 75,
+          "is": 62.5,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 100,
+          "is": 100,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 50,
+          "is": 50,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "Taken at an end there is only one side, and the bend stays at that end",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 50,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 100,
+          "is": 50,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 90,
+          "is": 45,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 100,
+          "is": 50,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 20,
+          "is": 10,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 0,
+          "is": 0,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 30,
+          "is": 30,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "Scaled takes hold without a bend where it reaches the value or goes past it",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "value": 50,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 49.5,
+          "is": 50,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 51,
+          "is": 51,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 80,
+          "is": 80,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "One that holds the value and hears of another way keeps what it has",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 25,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 50,
+          "is": 25,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 75,
+          "is": 62.5,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "takes_hold": "pickup",
+          "is": 62.5,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 50,
+          "is": 25,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 60,
+          "is": 40,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "On a scale all of it is of the way, and not of the value",
+      "options": {
+        "min": 20,
+        "max": 20000,
+        "step": 1,
+        "scale": "log",
+        "steps": 300
+      },
+      "value": 200,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 2000,
+          "is": 200,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 6324.555,
+          "is": 2000,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 20,
+          "is": 20,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 200,
+          "is": 200,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "While nobody knows the value it is at once, whichever way it is. The lowest value is told, too, and that it is still unknown is no reason to let go",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": null,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 0,
+          "is": null,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 1,
+          "is": null,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 50,
+          "is": 50,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": null,
+          "is": null,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 50.1,
+          "is": null,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 51,
+          "is": 51,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": null,
+          "is": null,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 0,
+          "is": 0,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": 0,
+          "is": 0,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 25,
+          "is": 25,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "What moves while there is nothing that it may change is only remembered, and what it had it has no more",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 0.5
+      },
+      "value": 40,
+      "takes_hold": "jump",
+      "told": [
+        {
+          "at": 40,
+          "is": 40,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 45,
+          "is": 45,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "only_moved_to": 80,
+          "is": 45,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 81,
+          "is": 45,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 83,
+          "is": 83,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "Where it lies then on the step of the value it has that",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "value": 40,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 20,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "only_moved_to": 60,
+          "is": 40,
+          "sets": false,
+          "has": false,
+          "shows": "down"
+        },
+        {
+          "only_moved_to": 40,
+          "is": 40,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 41,
+          "is": 41,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "only_moved_to": 50,
+          "is": 41,
+          "sets": false,
+          "has": false,
+          "shows": "down"
+        },
+        {
+          "at": 48,
+          "is": 41,
+          "sets": false,
+          "has": false,
+          "shows": "down"
+        },
+        {
+          "at": 41,
+          "is": 41,
+          "sets": false,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "A value between two steps counts as its nearest one: what comes there has it and leaves it as it is, and the next step sets",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "value": 40.25,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 20,
+          "is": 40.25,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 39.8,
+          "is": 40.25,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 40.4,
+          "is": 40.25,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 41,
+          "is": 41,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 40,
+          "is": 40,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "The same on a scale, and by going past it to that very step",
+      "options": {
+        "min": 20,
+        "max": 20000,
+        "step": 1,
+        "scale": "log",
+        "steps": 200
+      },
+      "value": 440,
+      "takes_hold": "pickup",
+      "told": [
+        {
+          "at": 100,
+          "is": 440,
+          "sets": false,
+          "has": false,
+          "shows": "up"
+        },
+        {
+          "at": 432.5437,
+          "is": 440,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 447.7442,
+          "is": 447.74423,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "value": 440,
+          "is": 440,
+          "sets": false,
+          "has": false,
+          "shows": "down"
+        },
+        {
+          "at": 400,
+          "is": 403.67328,
+          "sets": true,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 600,
+          "is": 590.2418,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    },
+    {
+      "why": "And with the other ways, where a share of the way can lead to that step as well",
+      "options": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "value": 0.25,
+      "takes_hold": "scaled",
+      "told": [
+        {
+          "at": 50,
+          "is": 0.25,
+          "sets": false,
+          "has": false,
+          "shows": null
+        },
+        {
+          "at": 48,
+          "is": 0.25,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 10,
+          "is": 0.25,
+          "sets": false,
+          "has": true,
+          "shows": null
+        },
+        {
+          "at": 60,
+          "is": 20,
+          "sets": true,
+          "has": true,
+          "shows": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "about": "arx::series",
+  "scales": [
+    {
+      "values": [
+        3,
+        41,
+        38
+      ],
+      "from_zero": false,
+      "most": 4,
+      "low": 0,
+      "high": 60,
+      "step": 20
+    },
+    {
+      "values": [
+        3,
+        41,
+        38
+      ],
+      "from_zero": true,
+      "most": 4,
+      "low": 0,
+      "high": 60,
+      "step": 20
+    },
+    {
+      "values": [
+        3,
+        41,
+        38
+      ],
+      "from_zero": false,
+      "most": 2,
+      "low": 0,
+      "high": 50,
+      "step": 50
+    },
+    {
+      "values": [
+        0.12,
+        0.31
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": 0.1,
+      "high": 0.4,
+      "step": 0.1
+    },
+    {
+      "values": [
+        -15,
+        40
+      ],
+      "from_zero": true,
+      "most": 3,
+      "low": -20,
+      "high": 40,
+      "step": 20
+    },
+    {
+      "values": [
+        -30,
+        -12
+      ],
+      "from_zero": true,
+      "most": 3,
+      "low": -30,
+      "high": 0,
+      "step": 10
+    },
+    {
+      "values": [
+        -30,
+        -12
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": -30,
+      "high": -10,
+      "step": 10
+    },
+    {
+      "values": [
+        21.5,
+        21.5
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": 10,
+      "high": 40,
+      "step": 10
+    },
+    {
+      "values": [
+        7
+      ],
+      "from_zero": true,
+      "most": 3,
+      "low": 0,
+      "high": 10,
+      "step": 5
+    },
+    {
+      "values": [
+        0
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": -1,
+      "high": 1,
+      "step": 1
+    },
+    {
+      "values": [
+        0,
+        100
+      ],
+      "from_zero": false,
+      "most": 4,
+      "low": 0,
+      "high": 100,
+      "step": 50
+    },
+    {
+      "values": [
+        0,
+        101
+      ],
+      "from_zero": false,
+      "most": 4,
+      "low": 0,
+      "high": 150,
+      "step": 50
+    },
+    {
+      "values": [
+        1000,
+        1013,
+        1020
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": 1000,
+      "high": 1020,
+      "step": 10
+    },
+    {
+      "values": [
+        12000,
+        98000
+      ],
+      "from_zero": true,
+      "most": 3,
+      "low": 0,
+      "high": 100000,
+      "step": 50000
+    },
+    {
+      "values": [],
+      "from_zero": false,
+      "most": 3,
+      "low": 0,
+      "high": 1,
+      "step": 1
+    },
+    {
+      "values": [
+        3,
+        null,
+        41,
+        null,
+        38
+      ],
+      "from_zero": false,
+      "most": 4,
+      "low": 0,
+      "high": 60,
+      "step": 20
+    },
+    {
+      "values": [
+        null,
+        null
+      ],
+      "from_zero": false,
+      "most": 3,
+      "low": 0,
+      "high": 1,
+      "step": 1
+    }
+  ],
+  "summaries": [
+    {
+      "values": [
+        3,
+        41,
+        38
+      ],
+      "count": 3,
+      "low": 3,
+      "high": 41,
+      "last": 38,
+      "holes": 0,
+      "ends_in_a_hole": false
+    },
+    {
+      "values": [
+        7
+      ],
+      "count": 1,
+      "low": 7,
+      "high": 7,
+      "last": 7,
+      "holes": 0,
+      "ends_in_a_hole": false
+    },
+    {
+      "values": [
+        -1,
+        -5
+      ],
+      "count": 2,
+      "low": -5,
+      "high": -1,
+      "last": -5,
+      "holes": 0,
+      "ends_in_a_hole": false
+    },
+    {
+      "values": [],
+      "count": 0,
+      "holes": 0,
+      "ends_in_a_hole": false
+    },
+    {
+      "values": [
+        3,
+        null,
+        41,
+        38
+      ],
+      "count": 3,
+      "low": 3,
+      "high": 41,
+      "last": 38,
+      "holes": 1,
+      "ends_in_a_hole": false
+    },
+    {
+      "values": [
+        null,
+        7,
+        null
+      ],
+      "count": 1,
+      "low": 7,
+      "high": 7,
+      "last": 7,
+      "holes": 2,
+      "ends_in_a_hole": true
+    },
+    {
+      "values": [
+        null,
+        null
+      ],
+      "count": 0,
+      "holes": 2,
+      "ends_in_a_hole": true
+    }
+  ],
+  "nearest": [
+    {
+      "share": 0,
+      "count": 5,
+      "gives": 0
+    },
+    {
+      "share": 0.12,
+      "count": 5,
+      "gives": 0
+    },
+    {
+      "share": 0.13,
+      "count": 5,
+      "gives": 1
+    },
+    {
+      "share": 0.5,
+      "count": 5,
+      "gives": 2
+    },
+    {
+      "share": 1,
+      "count": 5,
+      "gives": 4
+    },
+    {
+      "share": -2,
+      "count": 5,
+      "gives": 0
+    },
+    {
+      "share": 7,
+      "count": 5,
+      "gives": 4
+    },
+    {
+      "share": 0.7,
+      "count": 1,
+      "gives": 0
+    },
+    {
+      "share": 0.6,
+      "count": 2,
+      "gives": 1
+    }
+  ],
+  "spans": [
+    {
+      "values": [
+        21,
+        21.1,
+        21
+      ],
+      "least_step": 0.1,
+      "low": 20.55,
+      "high": 21.55,
+      "shares": [
+        0.45,
+        0.55,
+        0.45
+      ]
+    },
+    {
+      "values": [
+        15,
+        20,
+        25
+      ],
+      "least_step": 0.1,
+      "low": 15,
+      "high": 25,
+      "shares": [
+        0,
+        0.5,
+        1
+      ]
+    },
+    {
+      "values": [
+        21,
+        21.1,
+        21
+      ],
+      "least_step": null,
+      "low": 21,
+      "high": 21.1,
+      "shares": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "values": [
+        21,
+        22
+      ],
+      "least_step": 0.1,
+      "low": 21,
+      "high": 22,
+      "shares": [
+        0,
+        1
+      ]
+    },
+    {
+      "values": [
+        7,
+        7,
+        null
+      ],
+      "least_step": 1,
+      "low": 2,
+      "high": 12,
+      "shares": [
+        0.5,
+        0.5,
+        null
+      ]
+    },
+    {
+      "values": [
+        null,
+        -3,
+        1
+      ],
+      "least_step": 1,
+      "low": -6,
+      "high": 4,
+      "shares": [
+        null,
+        0.3,
+        0.7
+      ]
+    },
+    {
+      "values": [
+        null
+      ],
+      "least_step": 1,
+      "low": null,
+      "high": null,
+      "shares": [
+        null
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "pieces": [
+        {
+          "from": 0,
+          "to": 2
+        }
+      ]
+    },
+    {
+      "values": [
+        null,
+        1,
+        2,
+        null,
+        3,
+        null,
+        null,
+        4,
+        5
+      ],
+      "pieces": [
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "to": 8
+        }
+      ]
+    },
+    {
+      "values": [
+        null,
+        7,
+        null
+      ],
+      "pieces": [
+        {
+          "from": 1,
+          "to": 1
+        }
+      ]
+    },
+    {
+      "values": [
+        null,
+        null
+      ],
+      "pieces": []
+    },
+    {
+      "values": [],
+      "pieces": []
+    }
+  ],
+  "newest": [
+    {
+      "count": 120,
+      "room": 110,
+      "each": 3,
+      "first": 84
+    },
+    {
+      "count": 36,
+      "room": 110,
+      "each": 3,
+      "first": 0
+    },
+    {
+      "count": 37,
+      "room": 110,
+      "each": 3,
+      "first": 1
+    },
+    {
+      "count": 48,
+      "room": 24,
+      "each": 1,
+      "first": 24
+    },
+    {
+      "count": 3,
+      "room": 110,
+      "each": 3,
+      "first": 0
+    },
+    {
+      "count": 0,
+      "room": 110,
+      "each": 3,
+      "first": 0
+    },
+    {
+      "count": 5,
+      "room": 0,
+      "each": 3,
+      "first": 5
+    },
+    {
+      "count": 5,
+      "room": 4,
+      "each": 0,
+      "first": 1
+    }
+  ],
+  "strokes": [
+    {
+      "lengths": [],
+      "tiny": [],
+      "dot": "disc"
+    },
+    {
+      "lengths": [
+        16,
+        10,
+        16,
+        10
+      ],
+      "tiny": [
+        4,
+        2,
+        4,
+        2
+      ],
+      "dot": "square"
+    },
+    {
+      "lengths": [
+        2,
+        9,
+        2,
+        9
+      ],
+      "tiny": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "dot": "triangle"
+    },
+    {
+      "lengths": [
+        18,
+        8,
+        2,
+        8
+      ],
+      "tiny": [
+        5,
+        2,
+        1,
+        2
+      ],
+      "dot": "ring"
+    }
+  ]
+}

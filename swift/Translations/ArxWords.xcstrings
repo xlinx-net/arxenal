@@ -1,0 +1,7152 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "above": {
+      "comment": "range_bar while it is more",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{value}, above {high}"
+          }
+        }
+      }
+    },
+    "add": {
+      "comment": "tag_field without tags, in the place for one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "address": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
+    "addresses": {
+      "comment": "cidr_field with IPv6. {n} is a power of two, such as 2^64",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} address"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} addresses"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ago": {
+      "comment": "How old a value is. The time is a length of time in words, by its largest unit",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{time} ago"
+          }
+        }
+      }
+    },
+    "all_done": {
+      "comment": "step_progress after its last step",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All done"
+          }
+        }
+      }
+    },
+    "all_off": {
+      "comment": "cell_grid while none is on or has an amount",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "all off"
+          }
+        }
+      }
+    },
+    "alpha": {
+      "comment": "The same, and alpha_slider without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alpha"
+          }
+        }
+      }
+    },
+    "alpha_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A"
+          }
+        }
+      }
+    },
+    "alpha_percent": {
+      "comment": "color_field with alpha",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alpha {n}%"
+          }
+        }
+      }
+    },
+    "am": {
+      "comment": "time_picker, time_field and clock with twelve",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AM"
+          }
+        }
+      }
+    },
+    "amount_of": {
+      "comment": "tank and usage_bar: how much of all there is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{amount} of {all}"
+          }
+        }
+      }
+    },
+    "april": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "April"
+          }
+        }
+      }
+    },
+    "arm_letter": {
+      "comment": "On a switch of mixer_strip. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "R"
+          }
+        }
+      }
+    },
+    "as_usual": {
+      "comment": "air_quality with the VOC index: up to its average",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as usual, or less"
+          }
+        }
+      }
+    },
+    "assigned_to": {
+      "comment": "The same once it was given a control. That is named by the app",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "assigned to {what}"
+          }
+        }
+      }
+    },
+    "august": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "August"
+          }
+        }
+      }
+    },
+    "available": {
+      "comment": "transfer_list, over its first list, if the app gives nothing else",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Available"
+          }
+        }
+      }
+    },
+    "back": {
+      "comment": "The way out of what is open, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "bars_of": {
+      "comment": "signal: its strength",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} of {all} bars"
+          }
+        }
+      }
+    },
+    "battery_empty": {
+      "comment": "battery up to 10 percent",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nearly empty"
+          }
+        }
+      }
+    },
+    "battery_low": {
+      "comment": "battery up to 20 percent",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "low"
+          }
+        }
+      }
+    },
+    "beats": {
+      "comment": "pulse",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} beat per minute"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} beats per minute"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "below": {
+      "comment": "range_bar while it is less",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{value}, below {low}"
+          }
+        }
+      }
+    },
+    "between": {
+      "comment": "range_bar while the value is within what is usual",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{value}, between {low} and {high}"
+          }
+        }
+      }
+    },
+    "blue": {
+      "comment": "color_field, across from its label: which colour the digit is of",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blue"
+          }
+        }
+      }
+    },
+    "blue_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        }
+      }
+    },
+    "bpm": {
+      "comment": "pulse: the same as a unit",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bpm"
+          }
+        }
+      }
+    },
+    "bright_indoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bright indoors"
+          }
+        }
+      }
+    },
+    "busy": {
+      "comment": "A button that is loading",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Busy"
+          }
+        }
+      }
+    },
+    "button": {
+      "comment": "An action without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button"
+          }
+        }
+      }
+    },
+    "byte_of": {
+      "comment": "hex_field, while the dial is on it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Byte {n} of {all}"
+          }
+        }
+      }
+    },
+    "bytes": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bytes"
+          }
+        }
+      }
+    },
+    "calibrate": {
+      "comment": "A button of compass and air_quality, that has to be held",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calibrate"
+          }
+        }
+      }
+    },
+    "calm": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "calm"
+          }
+        }
+      }
+    },
+    "capitals_on": {
+      "comment": "The same while all letters are",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capitals, on"
+          }
+        }
+      }
+    },
+    "card": {
+      "comment": "A card with on_press and without a title, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card"
+          }
+        }
+      }
+    },
+    "card_down": {
+      "comment": "One that can't. Never which one it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a card, face down"
+          }
+        }
+      }
+    },
+    "card_joker": {
+      "comment": "A black joker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joker"
+          }
+        }
+      }
+    },
+    "card_joker_red": {
+      "comment": "A red one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red joker"
+          }
+        }
+      }
+    },
+    "card_name": {
+      "comment": "What a playing card is called: playing_card, card_hand, card_pile",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{rank} of {suit}"
+          }
+        }
+      }
+    },
+    "card_none": {
+      "comment": "A place for a card, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no card"
+          }
+        }
+      }
+    },
+    "card_on_top": {
+      "comment": "card_pile: the one on top, if it is face up, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{card} on top"
+          }
+        }
+      }
+    },
+    "card_picked": {
+      "comment": "card_hand: after a card that is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "picked"
+          }
+        }
+      }
+    },
+    "card_up": {
+      "comment": "A card that can be seen, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{card}, face up"
+          }
+        }
+      }
+    },
+    "cards": {
+      "comment": "card_hand and card_pile: how many there are",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} card"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} cards"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cards_down": {
+      "comment": "card_hand: those that can't be seen",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} card face down"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} cards face down"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cell": {
+      "comment": "cell without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cell"
+          }
+        }
+      }
+    },
+    "cell_kept": {
+      "comment": "The same: one that is off and has an amount all the same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "off, {amount} kept"
+          }
+        }
+      }
+    },
+    "cell_off": {
+      "comment": "The same without one. cell_grid has it across from its label, too",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "off"
+          }
+        }
+      }
+    },
+    "cell_on": {
+      "comment": "cell and cell_grid: one that is on, and its amount",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "on, {amount}"
+          }
+        }
+      }
+    },
+    "changed": {
+      "comment": "The dot of what wasn't sent yet",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed"
+          }
+        }
+      }
+    },
+    "charging": {
+      "comment": "battery",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "charging"
+          }
+        }
+      }
+    },
+    "choices": {
+      "comment": "A list without a label, to others: segmented, radio, tabs, bottom_bar, select, combo_box, list, wheel, radial, carousel, reorder_list",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choices"
+          }
+        }
+      }
+    },
+    "choose": {
+      "comment": "select while nothing is chosen, if the app gives no hint",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        }
+      }
+    },
+    "chosen": {
+      "comment": "The same over its second",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chosen"
+          }
+        }
+      }
+    },
+    "clip_empty": {
+      "comment": "clip_grid: a state, across from its label and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "empty"
+          }
+        }
+      }
+    },
+    "clip_playing": {
+      "comment": "clip_grid: a state, across from its label and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "playing"
+          }
+        }
+      }
+    },
+    "clip_queued": {
+      "comment": "clip_grid: a state, across from its label and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting to play"
+          }
+        }
+      }
+    },
+    "clip_recording": {
+      "comment": "clip_grid: a state, across from its label and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recording"
+          }
+        }
+      }
+    },
+    "clip_stopped": {
+      "comment": "clip_grid: a state, across from its label and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stopped"
+          }
+        }
+      }
+    },
+    "clipped": {
+      "comment": "stereo_meter: a mark for that is lit",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too loud"
+          }
+        }
+      }
+    },
+    "clips": {
+      "comment": "clip_grid without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clips"
+          }
+        }
+      }
+    },
+    "close": {
+      "comment": "The same if it has no title",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "close_it": {
+      "comment": "alert's cross, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close {title}"
+          }
+        }
+      }
+    },
+    "cloudy_outdoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cloudy outdoors"
+          }
+        }
+      }
+    },
+    "co2": {
+      "comment": "air_quality without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CO2"
+          }
+        }
+      }
+    },
+    "code": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code"
+          }
+        }
+      }
+    },
+    "color": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        }
+      }
+    },
+    "color_value": {
+      "comment": "A part of color_picker: on the screen while it is set, and to others if there is no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        }
+      }
+    },
+    "color_value_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "V"
+          }
+        }
+      }
+    },
+    "colors": {
+      "comment": "swatches without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colors"
+          }
+        }
+      }
+    },
+    "columns_and_rows": {
+      "comment": "xyz_surface: how many pads there are beside and below each other",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{columns} by {rows}"
+          }
+        }
+      }
+    },
+    "comfortable": {
+      "comment": "hygrometer. A word of humidity_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "comfortable"
+          }
+        }
+      }
+    },
+    "confirm_it": {
+      "comment": "hold_to_confirm and slide_to_confirm after a click: the button that does it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm: {label}"
+          }
+        }
+      }
+    },
+    "control_down": {
+      "comment": "The same the other way",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "its control is at {value}, move it down"
+          }
+        }
+      }
+    },
+    "control_up": {
+      "comment": "fader and dial with pickup, while the control in the hand is somewhere else",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "its control is at {value}, move it up"
+          }
+        }
+      }
+    },
+    "correlation": {
+      "comment": "stereo_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correlation"
+          }
+        }
+      }
+    },
+    "course": {
+      "comment": "position: where it goes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{degrees} {point}"
+          }
+        }
+      }
+    },
+    "current": {
+      "comment": "power_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "current"
+          }
+        }
+      }
+    },
+    "dark_indoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dark indoors"
+          }
+        }
+      }
+    },
+    "date": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "dates": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dates"
+          }
+        }
+      }
+    },
+    "day": {
+      "comment": "calendar without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "day_and_month": {
+      "comment": "A day of calendar, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{day} {month}"
+          }
+        }
+      }
+    },
+    "days": {
+      "comment": "duration_field, across from its label, while the dial is on them. Hours and minutes are said there as well",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days"
+          }
+        }
+      }
+    },
+    "days_long": {
+      "comment": "date_range, across from its label: both ends count",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "december": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "December"
+          }
+        }
+      }
+    },
+    "delete": {
+      "comment": "A key of keypad and keyboard, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "dew_point": {
+      "comment": "hygrometer with a temperature",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dew point {value}"
+          }
+        }
+      }
+    },
+    "digits_of": {
+      "comment": "hex_field, over the keyboard: how many digits there are. tag_field and transfer_list: how many of `most`. pager: which page",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} of {all}"
+          }
+        }
+      }
+    },
+    "dim_indoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dim indoors"
+          }
+        }
+      }
+    },
+    "dim_outdoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dim outdoors"
+          }
+        }
+      }
+    },
+    "direct_sunlight": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "direct sunlight"
+          }
+        }
+      }
+    },
+    "done": {
+      "comment": "color_well's button that closes it, and the key of keypad and keyboard",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "down_by": {
+      "comment": "stat with an arrow down",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "down {change}"
+          }
+        }
+      }
+    },
+    "drum_crash": {
+      "comment": "The same: a cymbal",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash"
+          }
+        }
+      }
+    },
+    "drum_hat": {
+      "comment": "The same: a closed one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi-hat"
+          }
+        }
+      }
+    },
+    "drum_hat_open": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open hat"
+          }
+        }
+      }
+    },
+    "drum_kick": {
+      "comment": "A place of xyz_surface with drums",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kick"
+          }
+        }
+      }
+    },
+    "drum_ride": {
+      "comment": "The same: another one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ride"
+          }
+        }
+      }
+    },
+    "drum_snare": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snare"
+          }
+        }
+      }
+    },
+    "drum_tom_high": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High tom"
+          }
+        }
+      }
+    },
+    "drum_tom_low": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low tom"
+          }
+        }
+      }
+    },
+    "dry": {
+      "comment": "hygrometer. A word of humidity_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dry"
+          }
+        }
+      }
+    },
+    "duration": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration"
+          }
+        }
+      }
+    },
+    "east": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "east"
+          }
+        }
+      }
+    },
+    "east_northeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "east-northeast"
+          }
+        }
+      }
+    },
+    "east_northeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENE"
+          }
+        }
+      }
+    },
+    "east_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E"
+          }
+        }
+      }
+    },
+    "east_southeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "east-southeast"
+          }
+        }
+      }
+    },
+    "east_southeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESE"
+          }
+        }
+      }
+    },
+    "energy": {
+      "comment": "power_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "energy"
+          }
+        }
+      }
+    },
+    "entered": {
+      "comment": "unseen_field while there is something that it doesn't know: in its box, and to others as the value of label_and_value",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entered"
+          }
+        }
+      }
+    },
+    "envelope": {
+      "comment": "envelope without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envelope"
+          }
+        }
+      }
+    },
+    "fader_n": {
+      "comment": "The same for a fader",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fader {n}"
+          }
+        }
+      }
+    },
+    "fair": {
+      "comment": "air_quality. A word of air_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fair"
+          }
+        }
+      }
+    },
+    "falling": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falling"
+          }
+        }
+      }
+    },
+    "falling_quickly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falling quickly"
+          }
+        }
+      }
+    },
+    "falling_slowly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falling slowly"
+          }
+        }
+      }
+    },
+    "falling_very_rapidly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "falling very rapidly"
+          }
+        }
+      }
+    },
+    "february": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "February"
+          }
+        }
+      }
+    },
+    "feels_like": {
+      "comment": "thermometer",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "feels like {value}"
+          }
+        }
+      }
+    },
+    "first_digit": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{color}, first digit"
+          }
+        }
+      }
+    },
+    "fix_2d": {
+      "comment": "position with enough satellites to say where it is, and not how high",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2D fix"
+          }
+        }
+      }
+    },
+    "fix_3d": {
+      "comment": "position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D fix"
+          }
+        }
+      }
+    },
+    "found": {
+      "comment": "search_field with a list",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} found"
+          }
+        }
+      }
+    },
+    "fresh_breeze": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fresh breeze"
+          }
+        }
+      }
+    },
+    "friday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friday"
+          }
+        }
+      }
+    },
+    "friday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F"
+          }
+        }
+      }
+    },
+    "from": {
+      "comment": "range_slider's lower end, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{label} from"
+          }
+        }
+      }
+    },
+    "from_the": {
+      "comment": "wind: where it comes from",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from the {point}"
+          }
+        }
+      }
+    },
+    "gale": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gale"
+          }
+        }
+      }
+    },
+    "gentle_breeze": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gentle breeze"
+          }
+        }
+      }
+    },
+    "good": {
+      "comment": "air_quality. A word of air_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "good"
+          }
+        }
+      }
+    },
+    "gradient": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gradient"
+          }
+        }
+      }
+    },
+    "green": {
+      "comment": "color_field, across from its label: which colour the digit is of",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Green"
+          }
+        }
+      }
+    },
+    "green_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G"
+          }
+        }
+      }
+    },
+    "group_of": {
+      "comment": "ipv6_field, while the dial is on it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group {n} of {all}"
+          }
+        }
+      }
+    },
+    "gusts": {
+      "comment": "wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gusts {value}"
+          }
+        }
+      }
+    },
+    "hand": {
+      "comment": "card_hand without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hand"
+          }
+        }
+      }
+    },
+    "hand_left": {
+      "comment": "note_lanes: a note for the left hand",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{note} left hand"
+          }
+        }
+      }
+    },
+    "hand_left_short": {
+      "comment": "note_lanes, on a note for the left hand. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L"
+          }
+        }
+      }
+    },
+    "hand_right": {
+      "comment": "The same for the right one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{note} right hand"
+          }
+        }
+      }
+    },
+    "hand_right_short": {
+      "comment": "The same for the right one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "R"
+          }
+        }
+      }
+    },
+    "heading": {
+      "comment": "compass",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heading {n} degrees, {point}"
+          }
+        }
+      }
+    },
+    "held": {
+      "comment": "The same: a hand has it, or somebody keeps it. After what it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "held"
+          }
+        }
+      }
+    },
+    "hide": {
+      "comment": "secret_field's eye while the text shows",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        }
+      }
+    },
+    "high": {
+      "comment": "position: how high it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{value} high"
+          }
+        }
+      }
+    },
+    "higher_bottom": {
+      "comment": "The same for the near side",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} higher at the bottom"
+          }
+        }
+      }
+    },
+    "higher_left": {
+      "comment": "level",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} higher at the left"
+          }
+        }
+      }
+    },
+    "higher_right": {
+      "comment": "level",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} higher at the right"
+          }
+        }
+      }
+    },
+    "higher_top": {
+      "comment": "level with two axes: the side away from who looks at it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} higher at the top"
+          }
+        }
+      }
+    },
+    "highest_at": {
+      "comment": "spectrum",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "highest {value} at {at}"
+          }
+        }
+      }
+    },
+    "host": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host"
+          }
+        }
+      }
+    },
+    "host_name": {
+      "comment": "host_field: it is a name",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "host_v4": {
+      "comment": "host_field: it is an IPv4 address",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPv4"
+          }
+        }
+      }
+    },
+    "host_v6": {
+      "comment": "host_field: it is an IPv6 address",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IPv6"
+          }
+        }
+      }
+    },
+    "hosts": {
+      "comment": "cidr_field with IPv4",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} host"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} hosts"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "hours": {
+      "comment": "time_picker without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours"
+          }
+        }
+      }
+    },
+    "hue": {
+      "comment": "A part of color_picker: on the screen while it is set, and to others if there is no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hue"
+          }
+        }
+      }
+    },
+    "hue_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "H"
+          }
+        }
+      }
+    },
+    "humid": {
+      "comment": "hygrometer. A word of humidity_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "humid"
+          }
+        }
+      }
+    },
+    "hundreds": {
+      "comment": "A digit of a port",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hundreds"
+          }
+        }
+      }
+    },
+    "hurricane": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hurricane"
+          }
+        }
+      }
+    },
+    "in_all": {
+      "comment": "axes: how much it is, whichever way",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in all {value}"
+          }
+        }
+      }
+    },
+    "in_hours": {
+      "comment": "barometer, after how it changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{change} in {n} hour"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{change} in {n} hours"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "in_use": {
+      "comment": "network_row, after its name to others: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in use"
+          }
+        }
+      }
+    },
+    "is_closed": {
+      "comment": "accordion while it doesn't",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "closed"
+          }
+        }
+      }
+    },
+    "is_level": {
+      "comment": "level while it is as good as level, and attitude with neither pitch nor roll",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "level"
+          }
+        }
+      }
+    },
+    "is_open": {
+      "comment": "accordion while it shows what is in it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        }
+      }
+    },
+    "january": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "January"
+          }
+        }
+      }
+    },
+    "joined": {
+      "comment": "Parts of one thing that are read out after each other, from the first on: what stat has, a moment of timeline, a row with its detail and value",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{before}, {after}"
+          }
+        }
+      }
+    },
+    "july": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "July"
+          }
+        }
+      }
+    },
+    "june": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "June"
+          }
+        }
+      }
+    },
+    "just_now": {
+      "comment": "How old a value is: less than a second",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "key_done": {
+      "comment": "The key for done on a tiny screen, which has no room for its icon",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ok"
+          }
+        }
+      }
+    },
+    "key_letters": {
+      "comment": "The same on the key itself",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "abc"
+          }
+        }
+      }
+    },
+    "key_numbers": {
+      "comment": "The same on the key itself",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "123"
+          }
+        }
+      }
+    },
+    "key_signs": {
+      "comment": "The same on the key itself",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#+="
+          }
+        }
+      }
+    },
+    "keyboard": {
+      "comment": "keyboard without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard"
+          }
+        }
+      }
+    },
+    "keypad": {
+      "comment": "keypad without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keypad"
+          }
+        }
+      }
+    },
+    "keys": {
+      "comment": "keys without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keys"
+          }
+        }
+      }
+    },
+    "label_and_part": {
+      "comment": "One part of something, to others: fields, time_picker, color_picker, channels, network_row",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{label}, {part}"
+          }
+        }
+      }
+    },
+    "label_and_value": {
+      "comment": "What something is and what is in it, to others: fields, select, color_well, and what each of several lines of a chart shows",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{label}: {value}"
+          }
+        }
+      }
+    },
+    "lanes": {
+      "comment": "note_lanes without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falling notes"
+          }
+        }
+      }
+    },
+    "lanes_now": {
+      "comment": "note_lanes: the notes that are due",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "now {notes}"
+          }
+        }
+      }
+    },
+    "lanes_over": {
+      "comment": "note_lanes after the last one",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no more notes"
+          }
+        }
+      }
+    },
+    "lanes_then": {
+      "comment": "note_lanes: those that come next, and after how much time, in quarters or what the app counts in",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "then {notes} in {n}"
+          }
+        }
+      }
+    },
+    "lately": {
+      "comment": "reading, after its value: between which it was",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lately from {low} to {high}"
+          }
+        }
+      }
+    },
+    "learning": {
+      "comment": "Everything with learning, after what it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "waiting to be assigned"
+          }
+        }
+      }
+    },
+    "light": {
+      "comment": "light_level without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "light_air": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "light air"
+          }
+        }
+      }
+    },
+    "light_breeze": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "light breeze"
+          }
+        }
+      }
+    },
+    "lightness": {
+      "comment": "A part of color_picker: on the screen while it is set, and to others if there is no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lightness"
+          }
+        }
+      }
+    },
+    "lightness_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L"
+          }
+        }
+      }
+    },
+    "line_n": {
+      "comment": "One of several lines of a chart that has no label, also on the screen",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "line {n}"
+          }
+        }
+      }
+    },
+    "lit": {
+      "comment": "xyz_surface: before the pads that are",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lit"
+          }
+        }
+      }
+    },
+    "loading": {
+      "comment": "spinner and skeleton",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
+          }
+        }
+      }
+    },
+    "local": {
+      "comment": "mac_field: a program made it up",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local"
+          }
+        }
+      }
+    },
+    "local_multicast": {
+      "comment": "mac_field: both",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local, multicast"
+          }
+        }
+      }
+    },
+    "log": {
+      "comment": "log_view without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log"
+          }
+        }
+      }
+    },
+    "loop": {
+      "comment": "transport, to others and when it is read out",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop"
+          }
+        }
+      }
+    },
+    "loop_from": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop from"
+          }
+        }
+      }
+    },
+    "loop_to": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loop to"
+          }
+        }
+      }
+    },
+    "low_to_high": {
+      "comment": "range_slider, across from its label, and range_bar below what is usual if its ends are near to each other",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{low} - {high}"
+          }
+        }
+      }
+    },
+    "mac_address": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC address"
+          }
+        }
+      }
+    },
+    "march": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "March"
+          }
+        }
+      }
+    },
+    "mark_end": {
+      "comment": "A mark of waveform: across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "end"
+          }
+        }
+      }
+    },
+    "mark_loop_from": {
+      "comment": "A mark of waveform: across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loop from"
+          }
+        }
+      }
+    },
+    "mark_loop_to": {
+      "comment": "A mark of waveform: across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "loop to"
+          }
+        }
+      }
+    },
+    "mark_start": {
+      "comment": "A mark of waveform: across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "start"
+          }
+        }
+      }
+    },
+    "mask": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mask"
+          }
+        }
+      }
+    },
+    "may": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "May"
+          }
+        }
+      }
+    },
+    "measuring": {
+      "comment": "pulse while it is worn and there is no value yet",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "measuring"
+          }
+        }
+      }
+    },
+    "meter": {
+      "comment": "stereo_meter without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meter"
+          }
+        }
+      }
+    },
+    "metronome": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metronome"
+          }
+        }
+      }
+    },
+    "midi_bend": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bend {value}"
+          }
+        }
+      }
+    },
+    "midi_channel": {
+      "comment": "midi_monitor: a line, after what it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ch {channel}"
+          }
+        }
+      }
+    },
+    "midi_clock": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clock"
+          }
+        }
+      }
+    },
+    "midi_continue": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "midi_control": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Control {number}: {value}"
+          }
+        }
+      }
+    },
+    "midi_note_off": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note off {number}, velocity {value}"
+          }
+        }
+      }
+    },
+    "midi_note_on": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note on {number}, velocity {value}"
+          }
+        }
+      }
+    },
+    "midi_other": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "midi_poly_pressure": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure on {number}: {value}"
+          }
+        }
+      }
+    },
+    "midi_pressure": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressure {value}"
+          }
+        }
+      }
+    },
+    "midi_program": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Program {number}"
+          }
+        }
+      }
+    },
+    "midi_start": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "midi_stop": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "midi_sysex": {
+      "comment": "midi_monitor: a line",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "System exclusive, {n} byte"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "System exclusive, {n} bytes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "minutes": {
+      "comment": "time_picker without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes"
+          }
+        }
+      }
+    },
+    "mode_blues": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blues"
+          }
+        }
+      }
+    },
+    "mode_chromatic": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chromatic"
+          }
+        }
+      }
+    },
+    "mode_dorian": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dorian"
+          }
+        }
+      }
+    },
+    "mode_harmonic_minor": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harmonic minor"
+          }
+        }
+      }
+    },
+    "mode_locrian": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locrian"
+          }
+        }
+      }
+    },
+    "mode_lydian": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lydian"
+          }
+        }
+      }
+    },
+    "mode_major": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Major"
+          }
+        }
+      }
+    },
+    "mode_major_pentatonic": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Major pentatonic"
+          }
+        }
+      }
+    },
+    "mode_melodic_minor": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melodic minor"
+          }
+        }
+      }
+    },
+    "mode_minor": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minor"
+          }
+        }
+      }
+    },
+    "mode_minor_pentatonic": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minor pentatonic"
+          }
+        }
+      }
+    },
+    "mode_mixolydian": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixolydian"
+          }
+        }
+      }
+    },
+    "mode_phrygian": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phrygian"
+          }
+        }
+      }
+    },
+    "mode_whole_tone": {
+      "comment": "A mode of scale_chooser",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whole tone"
+          }
+        }
+      }
+    },
+    "moderate_breeze": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moderate breeze"
+          }
+        }
+      }
+    },
+    "monday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monday"
+          }
+        }
+      }
+    },
+    "monday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M"
+          }
+        }
+      }
+    },
+    "month_and_year": {
+      "comment": "calendar, over the days",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{month} {year}"
+          }
+        }
+      }
+    },
+    "more": {
+      "comment": "menu without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "more_than_usual": {
+      "comment": "The same above that",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "more than usual"
+          }
+        }
+      }
+    },
+    "multicast": {
+      "comment": "mac_field: it is for several",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multicast"
+          }
+        }
+      }
+    },
+    "mute_letter": {
+      "comment": "On a switch of mixer_strip. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M"
+          }
+        }
+      }
+    },
+    "n_days": {
+      "comment": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} day"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} days"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n_hours": {
+      "comment": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} hour"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} hours"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n_minutes": {
+      "comment": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} minute"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} minutes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "n_more": {
+      "comment": "badge_row: how many aren't shown",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+{n}"
+          }
+        }
+      }
+    },
+    "n_new": {
+      "comment": "log_view: lines that arrived below what is in view",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} new"
+          }
+        }
+      }
+    },
+    "n_seconds": {
+      "comment": "A length of time that is read out: countdown and stopwatch. Several are joined",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} second"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} seconds"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "name_and_value": {
+      "comment": "One of several values that are read out: axes, power_meter, donut, usage_bar, and a point of a line_chart with several lines",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{name} {value}"
+          }
+        }
+      }
+    },
+    "near": {
+      "comment": "distance",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "near"
+          }
+        }
+      }
+    },
+    "near_gale": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "near gale"
+          }
+        }
+      }
+    },
+    "network": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        }
+      }
+    },
+    "next": {
+      "comment": "transport and now_playing, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "next_month": {
+      "comment": "calendar's arrow",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next month"
+          }
+        }
+      }
+    },
+    "no_fix": {
+      "comment": "position while it is looking for satellites",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no fix"
+          }
+        }
+      }
+    },
+    "no_points": {
+      "comment": "The same without any, also on the screen, and log_view without lines",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet"
+          }
+        }
+      }
+    },
+    "nobody": {
+      "comment": "presence",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nobody"
+          }
+        }
+      }
+    },
+    "none": {
+      "comment": "transfer_list, in a list without items, reorder_list and pager. Every field that may be empty, across from its label: while there is none, and while the dial is on the place at its end that says so. To others that place is label_and_part with this",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "normal_indoors": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "normal indoors"
+          }
+        }
+      }
+    },
+    "north": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "north"
+          }
+        }
+      }
+    },
+    "north_northeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "north-northeast"
+          }
+        }
+      }
+    },
+    "north_northeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NNE"
+          }
+        }
+      }
+    },
+    "north_northwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "north-northwest"
+          }
+        }
+      }
+    },
+    "north_northwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NNW"
+          }
+        }
+      }
+    },
+    "north_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N"
+          }
+        }
+      }
+    },
+    "northeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "northeast"
+          }
+        }
+      }
+    },
+    "northeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NE"
+          }
+        }
+      }
+    },
+    "northwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "northwest"
+          }
+        }
+      }
+    },
+    "northwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NW"
+          }
+        }
+      }
+    },
+    "nose_down": {
+      "comment": "attitude",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nose down {angle}"
+          }
+        }
+      }
+    },
+    "nose_up": {
+      "comment": "attitude",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nose up {angle}"
+          }
+        }
+      }
+    },
+    "not_held": {
+      "comment": "cell that is momentary: no hand has it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not held"
+          }
+        }
+      }
+    },
+    "not_known": {
+      "comment": "Everything that shows or sets a value, while nobody knows it: what a sensor says, a point of a chart, a fader, a toggle. On the screen the value is two hyphens then. Words of sensors that stand alone on the screen begin with a capital there",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not known"
+          }
+        }
+      }
+    },
+    "not_set": {
+      "comment": "A field with nothing in it, to others: the value of label_and_value",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not set"
+          }
+        }
+      }
+    },
+    "not_worn": {
+      "comment": "pulse while there is nothing to measure",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not on a finger"
+          }
+        }
+      }
+    },
+    "note": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        }
+      }
+    },
+    "note_a": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A"
+          }
+        }
+      }
+    },
+    "note_a_flat": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ab"
+          }
+        }
+      }
+    },
+    "note_a_sharp": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A#"
+          }
+        }
+      }
+    },
+    "note_b": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "B"
+          }
+        }
+      }
+    },
+    "note_b_flat": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bb"
+          }
+        }
+      }
+    },
+    "note_c": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C"
+          }
+        }
+      }
+    },
+    "note_c_sharp": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C#"
+          }
+        }
+      }
+    },
+    "note_d": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D"
+          }
+        }
+      }
+    },
+    "note_d_flat": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Db"
+          }
+        }
+      }
+    },
+    "note_d_sharp": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D#"
+          }
+        }
+      }
+    },
+    "note_e": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E"
+          }
+        }
+      }
+    },
+    "note_e_flat": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eb"
+          }
+        }
+      }
+    },
+    "note_f": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F"
+          }
+        }
+      }
+    },
+    "note_f_sharp": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "F#"
+          }
+        }
+      }
+    },
+    "note_g": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G"
+          }
+        }
+      }
+    },
+    "note_g_flat": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gb"
+          }
+        }
+      }
+    },
+    "note_g_sharp": {
+      "comment": "The name of a note, without its octave: keys, piano_roll, note_field, scale_chooser, midi_monitor",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "G#"
+          }
+        }
+      }
+    },
+    "note_name": {
+      "comment": "A note with its octave",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{note}{octave}"
+          }
+        }
+      }
+    },
+    "note_number": {
+      "comment": "note_field, across from its label: the number of the note",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n}"
+          }
+        }
+      }
+    },
+    "nothing_plays": {
+      "comment": "clip_grid",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nothing plays"
+          }
+        }
+      }
+    },
+    "november": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "November"
+          }
+        }
+      }
+    },
+    "october": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "October"
+          }
+        }
+      }
+    },
+    "ones": {
+      "comment": "A digit of a port",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ones"
+          }
+        }
+      }
+    },
+    "only_from": {
+      "comment": "range_slider, across from its label, while the app has no words for its upper end",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from {value}"
+          }
+        }
+      }
+    },
+    "only_to": {
+      "comment": "The same while it has none for its lower end",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to {value}"
+          }
+        }
+      }
+    },
+    "out_of_range": {
+      "comment": "distance: farther away than the sensor can see, or nearer",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "out of range"
+          }
+        }
+      }
+    },
+    "oxygen": {
+      "comment": "pulse, below the oxygen in the blood",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oxygen"
+          }
+        }
+      }
+    },
+    "oxygen_is": {
+      "comment": "The same when it is read out",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oxygen {value}"
+          }
+        }
+      }
+    },
+    "pad_n": {
+      "comment": "A pad of xyz_surface that has no label and no note, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pad {n}"
+          }
+        }
+      }
+    },
+    "page": {
+      "comment": "pager without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "page_letters": {
+      "comment": "The key that goes there, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letters"
+          }
+        }
+      }
+    },
+    "page_numbers": {
+      "comment": "The key that goes there, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers"
+          }
+        }
+      }
+    },
+    "page_signs": {
+      "comment": "The key that goes there, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signs"
+          }
+        }
+      }
+    },
+    "pan_left": {
+      "comment": "mixer_strip: so far to the left, of 50",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n}L"
+          }
+        }
+      }
+    },
+    "pan_middle": {
+      "comment": "mixer_strip: in the middle",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C"
+          }
+        }
+      }
+    },
+    "pan_right": {
+      "comment": "mixer_strip: so far to the right",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n}R"
+          }
+        }
+      }
+    },
+    "part": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "part {n}"
+          }
+        }
+      }
+    },
+    "part_add": {
+      "comment": "tag_field and gradient_field: what adds one, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add"
+          }
+        }
+      }
+    },
+    "part_alpha": {
+      "comment": "A part of color_picker and channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alpha"
+          }
+        }
+      }
+    },
+    "part_amount": {
+      "comment": "cell and cell_grid: how much, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "amount"
+          }
+        }
+      }
+    },
+    "part_arm": {
+      "comment": "A part of mixer_strip, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "record"
+          }
+        }
+      }
+    },
+    "part_at": {
+      "comment": "piano_roll: where a note begins, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beat"
+          }
+        }
+      }
+    },
+    "part_blue": {
+      "comment": "A part of channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "blue"
+          }
+        }
+      }
+    },
+    "part_box": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "box {n}"
+          }
+        }
+      }
+    },
+    "part_byte": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "byte {n}"
+          }
+        }
+      }
+    },
+    "part_change": {
+      "comment": "piano_roll: what changes notes by their ids, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "change"
+          }
+        }
+      }
+    },
+    "part_clear": {
+      "comment": "stereo_meter: the button that puts out the marks for too loud, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "clear"
+          }
+        }
+      }
+    },
+    "part_color_value": {
+      "comment": "A part of color_picker and channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "value"
+          }
+        }
+      }
+    },
+    "part_colors": {
+      "comment": "What gradient_field has, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "colors"
+          }
+        }
+      }
+    },
+    "part_curve": {
+      "comment": "How a stage of envelope bends",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "curve"
+          }
+        }
+      }
+    },
+    "part_day": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day"
+          }
+        }
+      }
+    },
+    "part_days": {
+      "comment": "A part of duration_field, to others. Hours, minutes and seconds of time_field as well",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
+          }
+        }
+      }
+    },
+    "part_down": {
+      "comment": "The same the other way",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move down"
+          }
+        }
+      }
+    },
+    "part_free": {
+      "comment": "The place after the last letter of a text",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the free place"
+          }
+        }
+      }
+    },
+    "part_from": {
+      "comment": "A part of the first date of date_range, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from, {part}"
+          }
+        }
+      }
+    },
+    "part_green": {
+      "comment": "A part of channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "green"
+          }
+        }
+      }
+    },
+    "part_group": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "group {n}"
+          }
+        }
+      }
+    },
+    "part_half": {
+      "comment": "time_field with twelve: the part after all others, which says what half of the day it is. After its label, with label_and_part. What it is at is am or pm",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AM or PM"
+          }
+        }
+      }
+    },
+    "part_hours": {
+      "comment": "The same after a label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hours"
+          }
+        }
+      }
+    },
+    "part_hue": {
+      "comment": "A part of color_picker and channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hue"
+          }
+        }
+      }
+    },
+    "part_length": {
+      "comment": "step_sequencer: how many steps are played. piano_roll: how long a note is. To others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "length"
+          }
+        }
+      }
+    },
+    "part_letter": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "letter {n}"
+          }
+        }
+      }
+    },
+    "part_level": {
+      "comment": "The level of a stage of envelope that has a time as well, and the fader of mixer_strip, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "level"
+          }
+        }
+      }
+    },
+    "part_lightness": {
+      "comment": "A part of color_picker and channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lightness"
+          }
+        }
+      }
+    },
+    "part_mask": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mask"
+          }
+        }
+      }
+    },
+    "part_minutes": {
+      "comment": "The same after a label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes"
+          }
+        }
+      }
+    },
+    "part_mode": {
+      "comment": "scale_chooser: its second wheel, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mode"
+          }
+        }
+      }
+    },
+    "part_month": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "month"
+          }
+        }
+      }
+    },
+    "part_mute": {
+      "comment": "A part of mixer_strip, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mute"
+          }
+        }
+      }
+    },
+    "part_octave": {
+      "comment": "By how many octaves keys are moved, and the octave of note_field, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "octave"
+          }
+        }
+      }
+    },
+    "part_open": {
+      "comment": "What a branch of tree is called to others: whether it is open",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open"
+          }
+        }
+      }
+    },
+    "part_pan": {
+      "comment": "A part of mixer_strip, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pan"
+          }
+        }
+      }
+    },
+    "part_pitch": {
+      "comment": "piano_roll and note_field: how high a note is, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "note"
+          }
+        }
+      }
+    },
+    "part_place": {
+      "comment": "Where a colour of gradient_field is, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "place of {color}"
+          }
+        }
+      }
+    },
+    "part_prefix": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "prefix"
+          }
+        }
+      }
+    },
+    "part_put_back": {
+      "comment": "card_hand: what takes a picked card back into the hand, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "put back"
+          }
+        }
+      }
+    },
+    "part_red": {
+      "comment": "A part of channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "red"
+          }
+        }
+      }
+    },
+    "part_remove": {
+      "comment": "The same for what takes one away",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remove"
+          }
+        }
+      }
+    },
+    "part_root": {
+      "comment": "scale_chooser: its first wheel, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "root"
+          }
+        }
+      }
+    },
+    "part_saturation": {
+      "comment": "A part of color_picker and channels, after the label: label_and_part",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saturation"
+          }
+        }
+      }
+    },
+    "part_seconds": {
+      "comment": "A part of duration_field, to others. Hours, minutes and seconds of time_field as well",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "seconds"
+          }
+        }
+      }
+    },
+    "part_solo": {
+      "comment": "A part of mixer_strip, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "solo"
+          }
+        }
+      }
+    },
+    "part_split": {
+      "comment": "piano_roll: what cuts notes in two, to others, and across from its label while the dial is on that button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "split"
+          }
+        }
+      }
+    },
+    "part_tags": {
+      "comment": "What tag_field has, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tags"
+          }
+        }
+      }
+    },
+    "part_unit": {
+      "comment": "The units of a stepper, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unit"
+          }
+        }
+      }
+    },
+    "part_until": {
+      "comment": "A part of its last date, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "until, {part}"
+          }
+        }
+      }
+    },
+    "part_up": {
+      "comment": "reorder_list: what moves an item, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move up"
+          }
+        }
+      }
+    },
+    "part_velocity": {
+      "comment": "piano_roll: how hard a note is played, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "velocity"
+          }
+        }
+      }
+    },
+    "part_x": {
+      "comment": "pad: its value to the right, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "x"
+          }
+        }
+      }
+    },
+    "part_y": {
+      "comment": "pad: its value upwards, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "y"
+          }
+        }
+      }
+    },
+    "part_year": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "year"
+          }
+        }
+      }
+    },
+    "part_zoom": {
+      "comment": "piano_roll: how close it is in time, as part_split",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zoom"
+          }
+        }
+      }
+    },
+    "part_zoom_notes": {
+      "comment": "The same for how high notes are",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zoom of notes"
+          }
+        }
+      }
+    },
+    "particles": {
+      "comment": "air_quality without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM2.5"
+          }
+        }
+      }
+    },
+    "password": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
+          }
+        }
+      }
+    },
+    "pause": {
+      "comment": "Its button for who doesn't see it, while it plays. Never to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "paused": {
+      "comment": "countdown and stopwatch while they stand still",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paused"
+          }
+        }
+      }
+    },
+    "peak": {
+      "comment": "level_meter, after its value",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "peak {peak}"
+          }
+        }
+      }
+    },
+    "pile": {
+      "comment": "card_pile without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pile"
+          }
+        }
+      }
+    },
+    "pile_down": {
+      "comment": "card_pile: if it isn't, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "face down"
+          }
+        }
+      }
+    },
+    "pile_empty": {
+      "comment": "card_pile without cards, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "empty"
+          }
+        }
+      }
+    },
+    "pin": {
+      "comment": "pin_pad without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN"
+          }
+        }
+      }
+    },
+    "pitch_black": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pitch black"
+          }
+        }
+      }
+    },
+    "place": {
+      "comment": "position: a latitude or a longitude",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{degrees} {point}"
+          }
+        }
+      }
+    },
+    "play": {
+      "comment": "transport and now_playing, to others: always, as it is on while it plays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "pm": {
+      "comment": "time_picker, time_field and clock with twelve",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PM"
+          }
+        }
+      }
+    },
+    "point_n": {
+      "comment": "A point of a chart that has no label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "point {n}"
+          }
+        }
+      }
+    },
+    "points": {
+      "comment": "line_chart, bar_chart and sparkline: what they show, in words",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} point, {last}"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} points, from {low} to {high}, last {last}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "points_unknown": {
+      "comment": "After points, joined: how many of them nobody knew, which are holes. If the last of all is one then not_known stands for {last}, but for a single point",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} not known"
+          }
+        }
+      }
+    },
+    "poor": {
+      "comment": "air_quality. A word of air_zones()",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "poor"
+          }
+        }
+      }
+    },
+    "port": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port"
+          }
+        }
+      }
+    },
+    "position": {
+      "comment": "now_playing, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "power": {
+      "comment": "power_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "power"
+          }
+        }
+      }
+    },
+    "prefix": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prefix"
+          }
+        }
+      }
+    },
+    "previous": {
+      "comment": "transport and now_playing, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
+          }
+        }
+      }
+    },
+    "previous_month": {
+      "comment": "calendar's arrow",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous month"
+          }
+        }
+      }
+    },
+    "progress": {
+      "comment": "progress and progress_ring without a label, before how far it is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "qr_code": {
+      "comment": "qr_code, after its label. Never what is in it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR code"
+          }
+        }
+      }
+    },
+    "rank_10": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten"
+          }
+        }
+      }
+    },
+    "rank_2": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two"
+          }
+        }
+      }
+    },
+    "rank_3": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three"
+          }
+        }
+      }
+    },
+    "rank_4": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four"
+          }
+        }
+      }
+    },
+    "rank_5": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five"
+          }
+        }
+      }
+    },
+    "rank_6": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Six"
+          }
+        }
+      }
+    },
+    "rank_7": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven"
+          }
+        }
+      }
+    },
+    "rank_8": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eight"
+          }
+        }
+      }
+    },
+    "rank_9": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine"
+          }
+        }
+      }
+    },
+    "rank_ace": {
+      "comment": "The rank of a card, in card_name",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ace"
+          }
+        }
+      }
+    },
+    "rank_jack": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jack"
+          }
+        }
+      }
+    },
+    "rank_king": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "King"
+          }
+        }
+      }
+    },
+    "rank_queen": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Queen"
+          }
+        }
+      }
+    },
+    "rank_short_ace": {
+      "comment": "At the corners of a card. One letter or two. From 2 to 10 it is the number",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A"
+          }
+        }
+      }
+    },
+    "rank_short_jack": {
+      "comment": "At the corners of a card. One letter or two. From 2 to 10 it is the number",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J"
+          }
+        }
+      }
+    },
+    "rank_short_king": {
+      "comment": "At the corners of a card. One letter or two. From 2 to 10 it is the number",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "K"
+          }
+        }
+      }
+    },
+    "rank_short_queen": {
+      "comment": "At the corners of a card. One letter or two. From 2 to 10 it is the number",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Q"
+          }
+        }
+      }
+    },
+    "rating": {
+      "comment": "rating without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rating"
+          }
+        }
+      }
+    },
+    "record": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record"
+          }
+        }
+      }
+    },
+    "red": {
+      "comment": "color_field, across from its label: which colour the digit is of",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red"
+          }
+        }
+      }
+    },
+    "red_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "R"
+          }
+        }
+      }
+    },
+    "reference": {
+      "comment": "altimeter, over the pressure that it is set to",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At sea level"
+          }
+        }
+      }
+    },
+    "reference_is": {
+      "comment": "altimeter without on_reference, and when it is read out",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{value} at sea level"
+          }
+        }
+      }
+    },
+    "remove": {
+      "comment": "gradient_field's button that takes a colour away",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "reset": {
+      "comment": "power_meter's button for its energy, that has to be held",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset"
+          }
+        }
+      }
+    },
+    "rising": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rising"
+          }
+        }
+      }
+    },
+    "rising_quickly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rising quickly"
+          }
+        }
+      }
+    },
+    "rising_slowly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rising slowly"
+          }
+        }
+      }
+    },
+    "rising_very_rapidly": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rising very rapidly"
+          }
+        }
+      }
+    },
+    "roll": {
+      "comment": "piano_roll without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        }
+      }
+    },
+    "roll_at": {
+      "comment": "piano_roll, across from its label while a note is moved",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beat {n}"
+          }
+        }
+      }
+    },
+    "roll_length": {
+      "comment": "The same while its length is changed",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} long"
+          }
+        }
+      }
+    },
+    "roll_n_selected": {
+      "comment": "piano_roll, across from its label while several notes are",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n} selected"
+          }
+        }
+      }
+    },
+    "roll_note": {
+      "comment": "piano_roll: a note, to others. Beats count from 1, and its length is in beats",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{note}, beat {at}, {length} long"
+          }
+        }
+      }
+    },
+    "roll_selected": {
+      "comment": "piano_roll: after a note that is",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "selected"
+          }
+        }
+      }
+    },
+    "roll_several": {
+      "comment": "piano_roll: the button after which a press or a tap selects a note or leaves it, across from its label while the dial is on it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "select several"
+          }
+        }
+      }
+    },
+    "roll_velocity": {
+      "comment": "The same while how hard it is played is changed",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "velocity {n}"
+          }
+        }
+      }
+    },
+    "rolled_left": {
+      "comment": "attitude",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rolled left {angle}"
+          }
+        }
+      }
+    },
+    "rolled_right": {
+      "comment": "attitude",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rolled right {angle}"
+          }
+        }
+      }
+    },
+    "satellites": {
+      "comment": "position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} satellite"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} satellites"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "saturation": {
+      "comment": "A part of color_picker: on the screen while it is set, and to others if there is no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saturation"
+          }
+        }
+      }
+    },
+    "saturation_letter": {
+      "comment": "Before a track of channels and of color_picker's sliders. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
+    "saturday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saturday"
+          }
+        }
+      }
+    },
+    "saturday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
+    "scale_chooser": {
+      "comment": "scale_chooser without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scale"
+          }
+        }
+      }
+    },
+    "scene_named": {
+      "comment": "clip_grid: the button of a scene, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play {scene}"
+          }
+        }
+      }
+    },
+    "scope": {
+      "comment": "scope without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scope"
+          }
+        }
+      }
+    },
+    "search": {
+      "comment": "What search_field is called to others without a label, and what it shows while it is empty if the app gives no placeholder",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "second_digit": {
+      "comment": "What a part of a field is called",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{color}, second digit"
+          }
+        }
+      }
+    },
+    "seconds": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
+          }
+        }
+      }
+    },
+    "secured": {
+      "comment": "network_row with a lock",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "secured"
+          }
+        }
+      }
+    },
+    "sentences": {
+      "comment": "The same for what are sentences of their own: the title and the text of dialog, alert, card and empty",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{before}. {after}"
+          }
+        }
+      }
+    },
+    "sentences_after_a_mark": {
+      "comment": "The same if the first ends with a . ! ? or : of its own",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{before} {after}"
+          }
+        }
+      }
+    },
+    "september": {
+      "comment": "calendar, if the app gives no months, and date_picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "September"
+          }
+        }
+      }
+    },
+    "set": {
+      "comment": "secret_field with something in it, to others: the value of label_and_value",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "set"
+          }
+        }
+      }
+    },
+    "set_zero": {
+      "comment": "A button of level and axes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set to zero"
+          }
+        }
+      }
+    },
+    "settling": {
+      "comment": "scale before that",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "settling"
+          }
+        }
+      }
+    },
+    "shift": {
+      "comment": "A key, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift"
+          }
+        }
+      }
+    },
+    "shift_on": {
+      "comment": "The same while the next letter is a capital",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift, on"
+          }
+        }
+      }
+    },
+    "show": {
+      "comment": "secret_field's eye while the text is hidden",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "side_left": {
+      "comment": "stereo_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "left"
+          }
+        }
+      }
+    },
+    "side_right": {
+      "comment": "stereo_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "right"
+          }
+        }
+      }
+    },
+    "signal": {
+      "comment": "signal",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signal"
+          }
+        }
+      }
+    },
+    "since": {
+      "comment": "presence. The time is written by the app",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "since {time}"
+          }
+        }
+      }
+    },
+    "solo_letter": {
+      "comment": "On a switch of mixer_strip. One letter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
+    "somebody": {
+      "comment": "presence",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "somebody"
+          }
+        }
+      }
+    },
+    "south": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "south"
+          }
+        }
+      }
+    },
+    "south_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
+    "south_southeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "south-southeast"
+          }
+        }
+      }
+    },
+    "south_southeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSE"
+          }
+        }
+      }
+    },
+    "south_southwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "south-southwest"
+          }
+        }
+      }
+    },
+    "south_southwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSW"
+          }
+        }
+      }
+    },
+    "southeast": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "southeast"
+          }
+        }
+      }
+    },
+    "southeast_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SE"
+          }
+        }
+      }
+    },
+    "southwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "southwest"
+          }
+        }
+      }
+    },
+    "southwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SW"
+          }
+        }
+      }
+    },
+    "space": {
+      "comment": "A key, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space"
+          }
+        }
+      }
+    },
+    "spectrum": {
+      "comment": "spectrum without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spectrum"
+          }
+        }
+      }
+    },
+    "stable": {
+      "comment": "scale when the weight doesn't change any more",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stable"
+          }
+        }
+      }
+    },
+    "stage_attack": {
+      "comment": "A stage of envelope: below it, across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attack"
+          }
+        }
+      }
+    },
+    "stage_decay": {
+      "comment": "A stage of envelope: below it, across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decay"
+          }
+        }
+      }
+    },
+    "stage_hold": {
+      "comment": "A stage of envelope: below it, across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold"
+          }
+        }
+      }
+    },
+    "stage_release": {
+      "comment": "A stage of envelope: below it, across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Release"
+          }
+        }
+      }
+    },
+    "stage_sustain": {
+      "comment": "A stage of envelope: below it, across from its label, and to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sustain"
+          }
+        }
+      }
+    },
+    "steady": {
+      "comment": "barometer: how the pressure changes",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "steady"
+          }
+        }
+      }
+    },
+    "step": {
+      "comment": "step_sequencer: a step of a row without a name",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step"
+          }
+        }
+      }
+    },
+    "step_of": {
+      "comment": "step_progress",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step {n} of {all}"
+          }
+        }
+      }
+    },
+    "steps": {
+      "comment": "step_sequencer without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steps"
+          }
+        }
+      }
+    },
+    "stop": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "stop_named": {
+      "comment": "clip_grid: the button of a track, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop {track}"
+          }
+        }
+      }
+    },
+    "storm": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "storm"
+          }
+        }
+      }
+    },
+    "straight_on": {
+      "comment": "compass when it points to its target",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "straight on"
+          }
+        }
+      }
+    },
+    "strip": {
+      "comment": "mixer_strip without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Channel"
+          }
+        }
+      }
+    },
+    "strong_breeze": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "strong breeze"
+          }
+        }
+      }
+    },
+    "strong_gale": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "strong gale"
+          }
+        }
+      }
+    },
+    "suit_clubs": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "clubs"
+          }
+        }
+      }
+    },
+    "suit_diamonds": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diamonds"
+          }
+        }
+      }
+    },
+    "suit_hearts": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hearts"
+          }
+        }
+      }
+    },
+    "suit_spades": {
+      "comment": "The suit of a card, in card_name",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spades"
+          }
+        }
+      }
+    },
+    "sunday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunday"
+          }
+        }
+      }
+    },
+    "sunday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S"
+          }
+        }
+      }
+    },
+    "surface": {
+      "comment": "xyz_surface without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surface"
+          }
+        }
+      }
+    },
+    "surface_drums": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drums"
+          }
+        }
+      }
+    },
+    "surface_faders": {
+      "comment": "The same",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faders"
+          }
+        }
+      }
+    },
+    "surface_free": {
+      "comment": "The same: nothing but the surface",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free"
+          }
+        }
+      }
+    },
+    "surface_pads": {
+      "comment": "A mode of xyz_surface, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pads"
+          }
+        }
+      }
+    },
+    "swing": {
+      "comment": "scope: the lowest and the highest that it shows",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "from {low} to {high}"
+          }
+        }
+      }
+    },
+    "switch": {
+      "comment": "A toggle without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch"
+          }
+        }
+      }
+    },
+    "tags": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        }
+      }
+    },
+    "tap": {
+      "comment": "transport: the button to tap the tempo. Not to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap"
+          }
+        }
+      }
+    },
+    "tare": {
+      "comment": "scale's button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tare"
+          }
+        }
+      }
+    },
+    "tare_of": {
+      "comment": "scale: the tare that was taken away",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tare {value}"
+          }
+        }
+      }
+    },
+    "target_at": {
+      "comment": "compass with a target",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "target {n} degrees"
+          }
+        }
+      }
+    },
+    "tempo": {
+      "comment": "transport, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo"
+          }
+        }
+      }
+    },
+    "ten_thousands": {
+      "comment": "A digit of a port",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ten thousands"
+          }
+        }
+      }
+    },
+    "tens": {
+      "comment": "A digit of a port",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tens"
+          }
+        }
+      }
+    },
+    "text": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
+    "thousands": {
+      "comment": "A digit of a port",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "thousands"
+          }
+        }
+      }
+    },
+    "thursday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thursday"
+          }
+        }
+      }
+    },
+    "thursday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T"
+          }
+        }
+      }
+    },
+    "time": {
+      "comment": "What a field is called to others if it has no label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "time_left": {
+      "comment": "countdown. The time is a length of time in words",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{time} left"
+          }
+        }
+      }
+    },
+    "time_over": {
+      "comment": "countdown when nothing is left",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "time is up"
+          }
+        }
+      }
+    },
+    "time_to_full": {
+      "comment": "battery while it is charging. Otherwise it is time_left",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{time} until full"
+          }
+        }
+      }
+    },
+    "times": {
+      "comment": "piano_roll: how many times closer it is than all of it",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{n}x"
+          }
+        }
+      }
+    },
+    "to": {
+      "comment": "range_slider's upper end, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{label} to"
+          }
+        }
+      }
+    },
+    "to_the_left": {
+      "comment": "The same the other way",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} to the left"
+          }
+        }
+      }
+    },
+    "to_the_right": {
+      "comment": "compass: how far to turn to its target",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{angle} to the right"
+          }
+        }
+      }
+    },
+    "too_heavy": {
+      "comment": "scale beyond what it can carry",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "too heavy"
+          }
+        }
+      }
+    },
+    "tree": {
+      "comment": "tree without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tree"
+          }
+        }
+      }
+    },
+    "tries_left": {
+      "comment": "pin_pad after a wrong code",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@n@"
+          },
+          "substitutions": {
+            "n": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} try left"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "{n} tries left"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "tuesday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuesday"
+          }
+        }
+      }
+    },
+    "tuesday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "T"
+          }
+        }
+      }
+    },
+    "unit": {
+      "comment": "The units of a stepper without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit"
+          }
+        }
+      }
+    },
+    "up_by": {
+      "comment": "stat with an arrow up",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "up {change}"
+          }
+        }
+      }
+    },
+    "uv_extreme": {
+      "comment": "light_level with the UV index",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extreme"
+          }
+        }
+      }
+    },
+    "uv_high": {
+      "comment": "light_level with the UV index",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "high"
+          }
+        }
+      }
+    },
+    "uv_index": {
+      "comment": "light_level without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UV index"
+          }
+        }
+      }
+    },
+    "uv_low": {
+      "comment": "light_level with the UV index",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "low"
+          }
+        }
+      }
+    },
+    "uv_moderate": {
+      "comment": "light_level with the UV index",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moderate"
+          }
+        }
+      }
+    },
+    "uv_very_high": {
+      "comment": "light_level with the UV index",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "very high"
+          }
+        }
+      }
+    },
+    "value": {
+      "comment": "A range without a label, to others: slider, fader, dial, number, stepper, range_slider",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Value"
+          }
+        }
+      }
+    },
+    "very_dark": {
+      "comment": "light_level with lux",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "very dark"
+          }
+        }
+      }
+    },
+    "violent_storm": {
+      "comment": "wind. A word of the Beaufort scale",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "violent storm"
+          }
+        }
+      }
+    },
+    "voc_index": {
+      "comment": "air_quality without a label",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VOC index"
+          }
+        }
+      }
+    },
+    "voltage": {
+      "comment": "power_meter",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "voltage"
+          }
+        }
+      }
+    },
+    "wave_saw": {
+      "comment": "waveform with a shape",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saw"
+          }
+        }
+      }
+    },
+    "wave_saw_down": {
+      "comment": "waveform with a shape",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "saw, falling"
+          }
+        }
+      }
+    },
+    "wave_sine": {
+      "comment": "waveform with a shape",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sine"
+          }
+        }
+      }
+    },
+    "wave_square": {
+      "comment": "waveform with a shape",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "square"
+          }
+        }
+      }
+    },
+    "wave_triangle": {
+      "comment": "waveform with a shape",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "triangle"
+          }
+        }
+      }
+    },
+    "waveform": {
+      "comment": "waveform without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waveform"
+          }
+        }
+      }
+    },
+    "wednesday": {
+      "comment": "date_field, across from its label, and weekdays to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wednesday"
+          }
+        }
+      }
+    },
+    "wednesday_letter": {
+      "comment": "calendar, over its columns, if the app gives no weekdays, and weekdays",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W"
+          }
+        }
+      }
+    },
+    "weekday_and_week": {
+      "comment": "The same with `week`",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "{weekday}, week {week}"
+          }
+        }
+      }
+    },
+    "west": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "west"
+          }
+        }
+      }
+    },
+    "west_northwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "west-northwest"
+          }
+        }
+      }
+    },
+    "west_northwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WNW"
+          }
+        }
+      }
+    },
+    "west_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W"
+          }
+        }
+      }
+    },
+    "west_southwest": {
+      "comment": "A point of the compass: compass, wind",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "west-southwest"
+          }
+        }
+      }
+    },
+    "west_southwest_short": {
+      "comment": "The same as letters: compass, wind, position",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WSW"
+          }
+        }
+      }
+    },
+    "xy_field": {
+      "comment": "xy_field without a label, to others",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Field"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

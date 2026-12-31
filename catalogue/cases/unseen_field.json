@@ -1,0 +1,251 @@
+{
+  "component": "unseen_field",
+  "says": [
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "mark": "b",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "a",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "mark": "a",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "mark": "b",
+          "another": false
+        },
+        {
+          "value": "x",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "value": "xy",
+          "another": true
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "value": "",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "value": "",
+          "another": false
+        },
+        {
+          "value": "y",
+          "another": false
+        }
+      ],
+      "from": []
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "enter": true,
+          "another": false
+        }
+      ],
+      "from": [
+        "a"
+      ]
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "enter": true,
+          "another": true
+        },
+        {
+          "enter": true,
+          "another": true
+        }
+      ],
+      "from": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "enter": true,
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "enter": true,
+          "another": true
+        }
+      ],
+      "from": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "entered": true,
+      "mark": "a",
+      "steps": [
+        {
+          "value": "x",
+          "another": false
+        },
+        {
+          "enter": true,
+          "another": false
+        },
+        {
+          "mark": "b",
+          "another": true
+        },
+        {
+          "mark": "c",
+          "another": true
+        },
+        {
+          "enter": true,
+          "another": true
+        }
+      ],
+      "from": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

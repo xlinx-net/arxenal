@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "bubble",
+  "name": "Bubble",
+  "shape": "bubble",
+  "corners": {
+    "controls": 100,
+    "cards": 40
+  },
+  "line": 4,
+  "spacing": 106,
+  "dark": {
+    "page": "#25164F",
+    "card": "#3A2776",
+    "raised": "#55409F",
+    "text": "#FFFFFF",
+    "accent": "#FFC93C",
+    "danger": "#FF8494",
+    "good": "#62E3A5",
+    "warning": "#FFA552",
+    "muted": "#CFC4F5",
+    "line": "#6E5ABF",
+    "focus": "#86F3FF",
+    "on_accent": "#3A2500",
+    "on_danger": "#3A0009",
+    "on_good": "#06291A",
+    "on_warning": "#341800"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

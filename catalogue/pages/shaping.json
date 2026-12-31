@@ -1,0 +1,563 @@
+{
+  "name": "shaping",
+  "options": [
+    {
+      "component": "page",
+      "title": "Shaping",
+      "children": [
+        {
+          "component": "envelope",
+          "label": "Filter",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 10,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "hold",
+              "time": 20,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 400
+            },
+            {
+              "id": "sustain",
+              "level": 0.6
+            },
+            {
+              "id": "release",
+              "time": 900,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "marks": [
+            {
+              "value": 100,
+              "word": "100"
+            }
+          ],
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "envelope",
+          "label": "Pitch",
+          "stages": [
+            {
+              "id": "rise",
+              "label": "Rise",
+              "time": 30,
+              "level": 0.8,
+              "default_time": 20
+            },
+            {
+              "id": "decay",
+              "time": 250,
+              "level": 0,
+              "fixed": true,
+              "curve": 0.5
+            }
+          ],
+          "longest": 5000,
+          "curves": true,
+          "on_change": true
+        },
+        {
+          "component": "envelope",
+          "on_change": true,
+          "disabled": true,
+          "why_disabled": "Nothing is loaded"
+        },
+        {
+          "component": "waveform",
+          "label": "Sample",
+          "samples": [
+            0,
+            0.9,
+            -0.8,
+            0.6,
+            -0.5,
+            0.3,
+            -0.2,
+            0.1,
+            0
+          ],
+          "length": 2,
+          "step": 0.01,
+          "unit": "s",
+          "start": 0.1,
+          "end": 1.8,
+          "loop_from": 0.5,
+          "loop_to": 1.2,
+          "playhead": 0.4,
+          "zoom": 2,
+          "on_change": true
+        },
+        {
+          "component": "waveform",
+          "label": "LFO",
+          "shape": "saw_down",
+          "turns": 3,
+          "tone": "success"
+        },
+        {
+          "component": "scope",
+          "label": "Out",
+          "samples": [
+            0.4,
+            -0.2,
+            0.1,
+            0.7,
+            0.2,
+            -0.6
+          ],
+          "trigger": 0
+        },
+        {
+          "component": "scope"
+        },
+        {
+          "component": "spectrum",
+          "label": "Out",
+          "levels": [
+            -60,
+            -30,
+            -12,
+            -40,
+            -80
+          ],
+          "peaks": [
+            -50,
+            -20,
+            -10,
+            -30,
+            -70
+          ],
+          "low": 100,
+          "high": 10000
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 21,
+    "title": "Shaping",
+    "source": {
+      "kind": "app",
+      "id": "shaping"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "filter-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Attack",
+        "state": {
+          "value": 10,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 50,
+          "unit": "ms",
+          "says": "10 ms",
+          "marks": [
+            {
+              "value": 100,
+              "at": 100,
+              "word": "100"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter-hold",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Hold",
+        "state": {
+          "value": 20,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 65,
+          "unit": "ms",
+          "says": "20 ms",
+          "marks": [
+            {
+              "value": 100,
+              "at": 100,
+              "word": "100"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Decay",
+        "state": {
+          "value": 400,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 130,
+          "unit": "ms",
+          "says": "400 ms",
+          "marks": [
+            {
+              "value": 100,
+              "at": 100,
+              "word": "100"
+            }
+          ]
+        }
+      },
+      {
+        "id": "filter-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Sustain",
+        "state": {
+          "value": 0.6,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "60%"
+        }
+      },
+      {
+        "id": "filter-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Release",
+        "state": {
+          "value": 900,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 148,
+          "unit": "ms",
+          "says": "900 ms",
+          "marks": [
+            {
+              "value": 100,
+              "at": 100,
+              "word": "100"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch-rise",
+        "kind": "range",
+        "context": "main",
+        "label": "Pitch, Rise",
+        "state": {
+          "value": 30,
+          "min": 1,
+          "max": 5000,
+          "steps": 200,
+          "at": 80,
+          "default": 20,
+          "default_at": 70,
+          "unit": "ms",
+          "says": "30 ms"
+        }
+      },
+      {
+        "id": "pitch-rise-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Pitch, Rise, level",
+        "state": {
+          "value": 0.8,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "80%"
+        }
+      },
+      {
+        "id": "pitch-rise-curve",
+        "kind": "range",
+        "context": "main",
+        "label": "Pitch, Rise, curve",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0,
+          "says": "0",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "pitch-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Pitch, Decay",
+        "state": {
+          "value": 250,
+          "min": 1,
+          "max": 5000,
+          "steps": 200,
+          "at": 130,
+          "unit": "ms",
+          "says": "250 ms"
+        }
+      },
+      {
+        "id": "pitch-decay-curve",
+        "kind": "range",
+        "context": "main",
+        "label": "Pitch, Decay, curve",
+        "state": {
+          "value": 0.5,
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "default": 0,
+          "says": "50",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "envelope-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Attack",
+        "state": {
+          "value": 10,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 50,
+          "unit": "ms",
+          "says": "10 ms",
+          "enabled": false
+        }
+      },
+      {
+        "id": "envelope-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Decay",
+        "state": {
+          "value": 200,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 115,
+          "unit": "ms",
+          "says": "200 ms",
+          "enabled": false
+        }
+      },
+      {
+        "id": "envelope-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Sustain",
+        "state": {
+          "value": 0.7,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "70%",
+          "enabled": false
+        }
+      },
+      {
+        "id": "envelope-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Envelope, Release",
+        "state": {
+          "value": 300,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 124,
+          "unit": "ms",
+          "says": "300 ms",
+          "enabled": false
+        }
+      },
+      {
+        "id": "sample-start",
+        "kind": "range",
+        "context": "main",
+        "label": "Sample, start",
+        "state": {
+          "value": 0.1,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "sample-loop-from",
+        "kind": "range",
+        "context": "main",
+        "label": "Sample, loop from",
+        "state": {
+          "value": 0.5,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "sample-loop-to",
+        "kind": "range",
+        "context": "main",
+        "label": "Sample, loop to",
+        "state": {
+          "value": 1.2,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "s"
+        }
+      },
+      {
+        "id": "sample-end",
+        "kind": "range",
+        "context": "main",
+        "label": "Sample, end",
+        "state": {
+          "value": 1.8,
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "unit": "s"
+        }
+      }
+    ]
+  },
+  "more": {
+    "filter-attack": {
+      "changed": true,
+      "together": "filter",
+      "scale": "log"
+    },
+    "filter-hold": {
+      "changed": true,
+      "together": "filter",
+      "scale": "log"
+    },
+    "filter-decay": {
+      "changed": true,
+      "together": "filter",
+      "scale": "log"
+    },
+    "filter-sustain": {
+      "changed": true,
+      "together": "filter"
+    },
+    "filter-release": {
+      "changed": true,
+      "together": "filter",
+      "scale": "log"
+    },
+    "pitch-rise": {
+      "together": "pitch",
+      "scale": "log"
+    },
+    "pitch-rise-level": {
+      "together": "pitch"
+    },
+    "pitch-rise-curve": {
+      "together": "pitch"
+    },
+    "pitch-decay": {
+      "together": "pitch",
+      "scale": "log"
+    },
+    "pitch-decay-curve": {
+      "together": "pitch"
+    },
+    "envelope-attack": {
+      "why": "Nothing is loaded",
+      "together": "envelope",
+      "scale": "log"
+    },
+    "envelope-decay": {
+      "why": "Nothing is loaded",
+      "together": "envelope",
+      "scale": "log"
+    },
+    "envelope-sustain": {
+      "why": "Nothing is loaded",
+      "together": "envelope"
+    },
+    "envelope-release": {
+      "why": "Nothing is loaded",
+      "together": "envelope",
+      "scale": "log"
+    },
+    "sample-start": {
+      "together": "sample"
+    },
+    "sample-loop-from": {
+      "together": "sample"
+    },
+    "sample-loop-to": {
+      "together": "sample"
+    },
+    "sample-end": {
+      "together": "sample"
+    }
+  },
+  "reads": {
+    "envelope": "Envelope: Attack 10 ms, Decay 200 ms, Sustain 70%, Release 300 ms",
+    "filter": "Filter: Attack 10 ms, Hold 20 ms, Decay 400 ms, Sustain 60%, Release 900 ms",
+    "lfo": "LFO: saw, falling",
+    "out": "Out: from -0.60 to 0.70",
+    "out-2": "Out: highest -12 dB at 1.0 kHz",
+    "pitch": "Pitch: Rise 30 ms, 80%, Decay 250 ms",
+    "sample": "Sample: start 0.10 s, loop from 0.50 s, loop to 1.20 s, end 1.80 s",
+    "scope": "Scope: Nothing yet"
+  },
+  "dial": {
+    "stops": [
+      "filter/1",
+      "filter/2",
+      "filter/3",
+      "filter/4",
+      "filter/5",
+      "pitch/1",
+      "pitch/2",
+      "sample/1",
+      "sample/2",
+      "sample/3",
+      "sample/4"
+    ]
+  }
+}

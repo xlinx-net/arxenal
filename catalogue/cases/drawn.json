@@ -1,0 +1,1185 @@
+{
+  "about": "drawn",
+  "horizon": [
+    {
+      "pitch": 0,
+      "roll": 0,
+      "higher_end": "neither",
+      "crosses": 0,
+      "places": [
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 8,
+      "roll": 14,
+      "higher_end": "right",
+      "crosses": 0.2061,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 8,
+      "roll": -14,
+      "higher_end": "left",
+      "crosses": 0.2061,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 0,
+      "roll": 30,
+      "higher_end": "right",
+      "crosses": 0,
+      "places": [
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 0,
+      "roll": -30,
+      "higher_end": "left",
+      "crosses": 0,
+      "places": [
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": -20,
+      "roll": 5,
+      "higher_end": "right",
+      "crosses": -0.5019,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 20,
+      "roll": -5,
+      "higher_end": "left",
+      "crosses": 0.5019,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 0,
+      "roll": 90,
+      "higher_end": "neither",
+      "crosses": null,
+      "places": [
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 0,
+      "roll": -90,
+      "higher_end": "neither",
+      "crosses": null,
+      "places": [
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "ground"
+        }
+      ]
+    },
+    {
+      "pitch": 10,
+      "roll": 180,
+      "higher_end": "neither",
+      "crosses": -0.25,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "ground"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "sky"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "ground"
+        }
+      ]
+    },
+    {
+      "pitch": 0,
+      "roll": 120,
+      "higher_end": "left",
+      "crosses": 0,
+      "places": [
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "ground"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "sky"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": 60,
+      "roll": 20,
+      "higher_end": "right",
+      "crosses": 1.5963,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "sky"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "sky"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "sky"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "sky"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "sky"
+        }
+      ]
+    },
+    {
+      "pitch": -90,
+      "roll": 0,
+      "higher_end": "neither",
+      "crosses": -2.25,
+      "places": [
+        {
+          "x": 0,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0,
+          "y": -0.9,
+          "is": "ground"
+        },
+        {
+          "x": 0,
+          "y": 0.9,
+          "is": "ground"
+        },
+        {
+          "x": -0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.9,
+          "y": 0,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": -0.6,
+          "is": "ground"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": 0.6,
+          "is": "ground"
+        },
+        {
+          "x": -0.6,
+          "y": -0.6,
+          "is": "ground"
+        }
+      ]
+    }
+  ],
+  "cell_bar": [
+    {
+      "amount": 0,
+      "two_sided": false,
+      "from": 0,
+      "to": 0
+    },
+    {
+      "amount": 0.4,
+      "two_sided": false,
+      "from": 0,
+      "to": 0.4
+    },
+    {
+      "amount": 1,
+      "two_sided": false,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "amount": 0,
+      "two_sided": true,
+      "from": 0.5,
+      "to": 0.5
+    },
+    {
+      "amount": 0.5,
+      "two_sided": true,
+      "from": 0.5,
+      "to": 0.75
+    },
+    {
+      "amount": -0.5,
+      "two_sided": true,
+      "from": 0.25,
+      "to": 0.5
+    },
+    {
+      "amount": -1,
+      "two_sided": true,
+      "from": 0,
+      "to": 0.5
+    }
+  ],
+  "envelope": [
+    {
+      "stages": [
+        {
+          "id": "attack",
+          "time": 10000,
+          "level": 1,
+          "fixed": true
+        },
+        {
+          "id": "decay",
+          "time": 10000
+        },
+        {
+          "id": "sustain",
+          "level": 0.5
+        },
+        {
+          "id": "release",
+          "time": 10000,
+          "level": 0,
+          "fixed": true
+        }
+      ],
+      "places": [
+        {
+          "x": 0.05,
+          "y": 0.5,
+          "is": "above"
+        },
+        {
+          "x": 0.2,
+          "y": 0.6,
+          "is": "below"
+        },
+        {
+          "x": 0.2,
+          "y": 0.95,
+          "is": "above"
+        },
+        {
+          "x": 0.3,
+          "y": 0.7,
+          "is": "below"
+        },
+        {
+          "x": 0.3,
+          "y": 0.95,
+          "is": "above"
+        },
+        {
+          "x": 0.6,
+          "y": 0.4,
+          "is": "below"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "above"
+        },
+        {
+          "x": 0.8,
+          "y": 0.25,
+          "is": "below"
+        },
+        {
+          "x": 0.95,
+          "y": 0.25,
+          "is": "above"
+        },
+        {
+          "x": 0.95,
+          "y": 0.02,
+          "is": "below"
+        }
+      ]
+    },
+    {
+      "stages": [
+        {
+          "id": "attack",
+          "time": 10000,
+          "level": 1,
+          "fixed": true,
+          "curve": 0.8
+        },
+        {
+          "id": "decay",
+          "time": 10000,
+          "curve": 0.8
+        },
+        {
+          "id": "sustain",
+          "level": 0.5
+        },
+        {
+          "id": "release",
+          "time": 10000,
+          "level": 0,
+          "fixed": true,
+          "curve": 0.8
+        }
+      ],
+      "places": [
+        {
+          "x": 0.05,
+          "y": 0.5,
+          "is": "below"
+        },
+        {
+          "x": 0.125,
+          "y": 0.5,
+          "is": "below"
+        },
+        {
+          "x": 0.2,
+          "y": 0.6,
+          "is": "below"
+        },
+        {
+          "x": 0.2,
+          "y": 0.95,
+          "is": "below"
+        },
+        {
+          "x": 0.3,
+          "y": 0.95,
+          "is": "above"
+        },
+        {
+          "x": 0.45,
+          "y": 0.6,
+          "is": "above"
+        },
+        {
+          "x": 0.6,
+          "y": 0.4,
+          "is": "below"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "above"
+        },
+        {
+          "x": 0.8,
+          "y": 0.25,
+          "is": "above"
+        },
+        {
+          "x": 0.95,
+          "y": 0.25,
+          "is": "above"
+        }
+      ]
+    },
+    {
+      "stages": [
+        {
+          "id": "attack",
+          "time": 10000,
+          "level": 1,
+          "fixed": true,
+          "curve": -0.8
+        },
+        {
+          "id": "decay",
+          "time": 10000,
+          "curve": -0.8
+        },
+        {
+          "id": "sustain",
+          "level": 0.5
+        },
+        {
+          "id": "release",
+          "time": 10000,
+          "level": 0,
+          "fixed": true,
+          "curve": -0.8
+        }
+      ],
+      "places": [
+        {
+          "x": 0.05,
+          "y": 0.5,
+          "is": "above"
+        },
+        {
+          "x": 0.125,
+          "y": 0.5,
+          "is": "above"
+        },
+        {
+          "x": 0.2,
+          "y": 0.6,
+          "is": "above"
+        },
+        {
+          "x": 0.2,
+          "y": 0.95,
+          "is": "above"
+        },
+        {
+          "x": 0.3,
+          "y": 0.7,
+          "is": "below"
+        },
+        {
+          "x": 0.3,
+          "y": 0.95,
+          "is": "below"
+        },
+        {
+          "x": 0.45,
+          "y": 0.6,
+          "is": "below"
+        },
+        {
+          "x": 0.6,
+          "y": 0.4,
+          "is": "below"
+        },
+        {
+          "x": 0.6,
+          "y": 0.6,
+          "is": "above"
+        },
+        {
+          "x": 0.8,
+          "y": 0.25,
+          "is": "below"
+        },
+        {
+          "x": 0.95,
+          "y": 0.25,
+          "is": "below"
+        },
+        {
+          "x": 0.95,
+          "y": 0.02,
+          "is": "below"
+        }
+      ]
+    }
+  ],
+  "meter": [
+    {
+      "hangs": false,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": -24,
+      "from": 0,
+      "to": 0
+    },
+    {
+      "hangs": false,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": -18,
+      "from": 0,
+      "to": 0.25
+    },
+    {
+      "hangs": false,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": 0,
+      "from": 0,
+      "to": 1
+    },
+    {
+      "hangs": true,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": 0,
+      "from": 1,
+      "to": 1
+    },
+    {
+      "hangs": true,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": -6,
+      "from": 0.75,
+      "to": 1
+    },
+    {
+      "hangs": true,
+      "min": -24,
+      "max": 0,
+      "scale": "even",
+      "value": -24,
+      "from": 0,
+      "to": 1
+    }
+  ],
+  "keys": {
+    "from": 60,
+    "to": 71,
+    "each": [
+      {
+        "note": 60,
+        "black": false,
+        "middle": 0.07
+      },
+      {
+        "note": 61,
+        "black": true,
+        "middle": 0.14
+      },
+      {
+        "note": 62,
+        "black": false,
+        "middle": 0.21
+      },
+      {
+        "note": 63,
+        "black": true,
+        "middle": 0.29
+      },
+      {
+        "note": 64,
+        "black": false,
+        "middle": 0.36
+      },
+      {
+        "note": 65,
+        "black": false,
+        "middle": 0.5
+      },
+      {
+        "note": 66,
+        "black": true,
+        "middle": 0.57
+      },
+      {
+        "note": 67,
+        "black": false,
+        "middle": 0.64
+      },
+      {
+        "note": 68,
+        "black": true,
+        "middle": 0.71
+      },
+      {
+        "note": 69,
+        "black": false,
+        "middle": 0.79
+      },
+      {
+        "note": 70,
+        "black": true,
+        "middle": 0.86
+      },
+      {
+        "note": 71,
+        "black": false,
+        "middle": 0.93
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "from": 48,
+      "to": 72,
+      "time": 0,
+      "shows": 4,
+      "notes": [
+        {
+          "note": 48,
+          "at": 0,
+          "length": 1,
+          "middle": 0.0333,
+          "from": 0,
+          "to": 0.25
+        },
+        {
+          "note": 49,
+          "at": 1,
+          "length": 0.5,
+          "middle": 0.0667,
+          "from": 0.25,
+          "to": 0.375
+        },
+        {
+          "note": 60,
+          "at": 2,
+          "length": 1,
+          "middle": 0.5,
+          "from": 0.5,
+          "to": 0.75
+        },
+        {
+          "note": 64,
+          "at": 3.5,
+          "length": 2,
+          "middle": 0.6333,
+          "from": 0.875,
+          "to": 1
+        },
+        {
+          "note": 72,
+          "at": 5,
+          "length": 1
+        },
+        {
+          "note": 80,
+          "at": 1,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "from": 48,
+      "to": 72,
+      "time": 0.5,
+      "shows": 4,
+      "notes": [
+        {
+          "note": 48,
+          "at": 0,
+          "length": 1,
+          "middle": 0.0333,
+          "from": 0,
+          "to": 0.125
+        },
+        {
+          "note": 49,
+          "at": 1,
+          "length": 0.5,
+          "middle": 0.0667,
+          "from": 0.125,
+          "to": 0.25
+        },
+        {
+          "note": 60,
+          "at": 2,
+          "length": 1,
+          "middle": 0.5,
+          "from": 0.375,
+          "to": 0.625
+        },
+        {
+          "note": 64,
+          "at": 3.5,
+          "length": 2,
+          "middle": 0.6333,
+          "from": 0.75,
+          "to": 1
+        },
+        {
+          "note": 72,
+          "at": 5,
+          "length": 1
+        },
+        {
+          "note": 80,
+          "at": 1,
+          "length": 1
+        }
+      ]
+    },
+    {
+      "from": 48,
+      "to": 72,
+      "time": 2,
+      "shows": 4,
+      "notes": [
+        {
+          "note": 48,
+          "at": 0,
+          "length": 1
+        },
+        {
+          "note": 49,
+          "at": 1,
+          "length": 0.5
+        },
+        {
+          "note": 60,
+          "at": 2,
+          "length": 1,
+          "middle": 0.5,
+          "from": 0,
+          "to": 0.25
+        },
+        {
+          "note": 64,
+          "at": 3.5,
+          "length": 2,
+          "middle": 0.6333,
+          "from": 0.375,
+          "to": 0.875
+        },
+        {
+          "note": 72,
+          "at": 5,
+          "length": 1,
+          "middle": 0.9667,
+          "from": 0.75,
+          "to": 1
+        },
+        {
+          "note": 80,
+          "at": 1,
+          "length": 1
+        }
+      ]
+    }
+  ]
+}

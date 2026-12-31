@@ -1,0 +1,543 @@
+{
+  "name": "dates",
+  "options": [
+    {
+      "component": "page",
+      "title": "Trip",
+      "children": [
+        {
+          "component": "date_field",
+          "label": "Day",
+          "value": "2026-12-28",
+          "week": true,
+          "on_change": true
+        },
+        {
+          "component": "date_field",
+          "label": "Booked",
+          "order": "month_day_year",
+          "today": "2026-12-28",
+          "on_change": true,
+          "required": true
+        },
+        {
+          "component": "date_field",
+          "value": "2027-02-01",
+          "order": "year_month_day",
+          "first": "2026-01-01",
+          "last": "2026-12-31",
+          "on_change": true,
+          "changed": true,
+          "now": "31 December"
+        },
+        {
+          "component": "date_range",
+          "label": "Away",
+          "value": "2026-12-24/2027-01-02",
+          "on_change": true
+        },
+        {
+          "component": "date_range",
+          "label": "Back",
+          "value": "2027-01-02/2026-12-24",
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Nap",
+          "value": 5400,
+          "seconds": false,
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Flight",
+          "value": 100000,
+          "days": true,
+          "max": 86400,
+          "on_change": true
+        },
+        {
+          "component": "countdown",
+          "label": "Tea",
+          "length": 240000,
+          "elapsed": 39500,
+          "at": 7000,
+          "on_done": true
+        },
+        {
+          "component": "countdown",
+          "elapsed": 60000,
+          "running": false,
+          "tone": "success",
+          "size": 120
+        },
+        {
+          "component": "stopwatch",
+          "label": "Lap",
+          "elapsed": 3800550,
+          "running": false,
+          "tenths": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 25,
+    "title": "Trip",
+    "source": {
+      "kind": "app",
+      "id": "dates"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "day",
+        "kind": "action",
+        "context": "main",
+        "label": "Day: 2026-12-28",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "day-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Day, day",
+        "state": {
+          "value": 28,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "day-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Day, month",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "day-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Day, year",
+        "state": {
+          "value": 2026,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked",
+        "kind": "action",
+        "context": "main",
+        "label": "Booked: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "booked-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, month",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, day",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "booked-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Booked, year",
+        "state": {
+          "value": 2000,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "date",
+        "kind": "action",
+        "context": "main",
+        "label": "Date: 2027-02-01",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "date-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Date, year",
+        "state": {
+          "value": 2027,
+          "min": 2026,
+          "max": 2026,
+          "step": 1
+        }
+      },
+      {
+        "id": "date-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Date, month",
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "date-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Date, day",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 28,
+          "step": 1
+        }
+      },
+      {
+        "id": "away",
+        "kind": "action",
+        "context": "main",
+        "label": "Away: 2026-12-24/2027-01-02",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "away-from-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, day",
+        "state": {
+          "value": 24,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, month",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-from-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, from, year",
+        "state": {
+          "value": 2026,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, day",
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, month",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "away-until-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Away, until, year",
+        "state": {
+          "value": 2027,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2",
+        "kind": "action",
+        "context": "main",
+        "label": "Back: 2027-01-02/2026-12-24",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "back-2-from-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, from, day",
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-from-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, from, month",
+        "state": {
+          "value": 1,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-from-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, from, year",
+        "state": {
+          "value": 2027,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-until-day",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, until, day",
+        "state": {
+          "value": 24,
+          "min": 1,
+          "max": 31,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-until-month",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, until, month",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 12,
+          "step": 1
+        }
+      },
+      {
+        "id": "back-2-until-year",
+        "kind": "range",
+        "context": "main",
+        "label": "Back, until, year",
+        "state": {
+          "value": 2026,
+          "min": 1,
+          "max": 9999,
+          "step": 1
+        }
+      },
+      {
+        "id": "nap",
+        "kind": "action",
+        "context": "main",
+        "label": "Nap: 1:30",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "nap-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Nap, hours",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "nap-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Nap, minutes",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "flight",
+        "kind": "action",
+        "context": "main",
+        "label": "Flight: 1:03:46:40",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "flight-days",
+        "kind": "range",
+        "context": "main",
+        "label": "Flight, days",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "flight-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Flight, hours",
+        "state": {
+          "value": 3,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "flight-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Flight, minutes",
+        "state": {
+          "value": 46,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "flight-seconds",
+        "kind": "range",
+        "context": "main",
+        "label": "Flight, seconds",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      }
+    ]
+  },
+  "more": {
+    "booked": {
+      "required": true,
+      "why_not": "required"
+    },
+    "date": {
+      "changed": true,
+      "why_not": "too_late",
+      "now": "31 December"
+    },
+    "back-2": {
+      "why_not": "ends_before_it_begins"
+    },
+    "flight": {
+      "why_not": "too_long"
+    }
+  },
+  "reads": {
+    "control": "time is up",
+    "lap": "Lap, 1 hour, 3 minutes, 20 seconds, paused",
+    "tea": "Tea, 3 minutes, 21 seconds left"
+  },
+  "dial": {
+    "stops": [
+      "day/1",
+      "day/2",
+      "day/3",
+      "booked/1",
+      "booked/2",
+      "booked/3",
+      "date/1",
+      "date/2",
+      "date/3",
+      "away/1",
+      "away/2",
+      "away/3",
+      "away/4",
+      "away/5",
+      "away/6",
+      "back-2/1",
+      "back-2/2",
+      "back-2/3",
+      "back-2/4",
+      "back-2/5",
+      "back-2/6",
+      "nap/1",
+      "nap/2",
+      "flight/1",
+      "flight/2",
+      "flight/3",
+      "flight/4"
+    ]
+  }
+}

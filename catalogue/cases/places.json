@@ -1,0 +1,75 @@
+{
+  "about": "arx::places",
+  "written": [
+    {
+      "degrees": 27.5916,
+      "decimal": "27.59160°",
+      "minutes": "27° 35.496'",
+      "seconds": "27° 35' 29.8\"",
+      "negative": false
+    },
+    {
+      "degrees": 86.564,
+      "decimal": "86.56400°",
+      "minutes": "86° 33.840'",
+      "seconds": "86° 33' 50.4\"",
+      "negative": false
+    },
+    {
+      "degrees": 54.31872,
+      "decimal": "54.31872°",
+      "minutes": "54° 19.123'",
+      "seconds": "54° 19' 07.4\"",
+      "negative": false
+    },
+    {
+      "degrees": -10.14033,
+      "decimal": "10.14033°",
+      "minutes": "10° 08.420'",
+      "seconds": "10° 08' 25.2\"",
+      "negative": true
+    },
+    {
+      "degrees": 0,
+      "decimal": "0.00000°",
+      "minutes": "0° 00.000'",
+      "seconds": "0° 00' 00.0\"",
+      "negative": false
+    },
+    {
+      "degrees": -0.5,
+      "decimal": "0.50000°",
+      "minutes": "0° 30.000'",
+      "seconds": "0° 30' 00.0\"",
+      "negative": true
+    },
+    {
+      "degrees": 9.9999999,
+      "decimal": "10.00000°",
+      "minutes": "10° 00.000'",
+      "seconds": "10° 00' 00.0\"",
+      "negative": false
+    },
+    {
+      "degrees": -1e-07,
+      "decimal": "0.00000°",
+      "minutes": "0° 00.000'",
+      "seconds": "0° 00' 00.0\"",
+      "negative": false
+    },
+    {
+      "degrees": 180,
+      "decimal": "180.00000°",
+      "minutes": "180° 00.000'",
+      "seconds": "180° 00' 00.0\"",
+      "negative": false
+    },
+    {
+      "degrees": -89.99999,
+      "decimal": "89.99999°",
+      "minutes": "89° 59.999'",
+      "seconds": "90° 00' 00.0\"",
+      "negative": true
+    }
+  ]
+}

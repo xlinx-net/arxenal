@@ -1,0 +1,157 @@
+{
+  "about": "arx::gradient",
+  "at": [
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 0,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 0.25,
+      "color": "#bf0040ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 0.5,
+      "color": "#800080ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 0.55,
+      "color": "#73008cff"
+    },
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 1,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 0,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 0.25,
+      "color": "#808000ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 0.5,
+      "color": "#00ff00ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 0.55,
+      "color": "#00e61aff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 1,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 0,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 0.25,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 0.5,
+      "color": "#80007fff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 0.55,
+      "color": "#4000bfff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 1,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 0,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 0.25,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 0.5,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 0.55,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 1,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 0,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 0.25,
+      "color": "#40bf00ff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 0.5,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 0.55,
+      "color": "#0000ffff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 1,
+      "color": "#0000ffff"
+    }
+  ],
+  "between": [
+    {
+      "gradient": "#ff0000 0%, #0000ff 100%",
+      "place": 0.5,
+      "color": "#800080ff"
+    },
+    {
+      "gradient": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "place": 0.25,
+      "color": "#808000ff"
+    },
+    {
+      "gradient": "#ff0000 40%, #0000ff 60%",
+      "place": 0.2,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 90%, #0000ff 100%",
+      "place": 0.45,
+      "color": "#ff0000ff"
+    },
+    {
+      "gradient": "#ff0000 10%, #00ff00 30%, #0000ff 31%",
+      "place": 0.66,
+      "color": "#0000ffff"
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+  "name": "midi",
+  "options": [
+    {
+      "component": "page",
+      "title": "MIDI",
+      "children": [
+        {
+          "component": "note_field",
+          "label": "Root",
+          "value": 61,
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "note_field",
+          "label": "Split",
+          "value": 70,
+          "max": 64,
+          "middle_c": "c4",
+          "flats": true,
+          "on_change": true,
+          "now": "Bb3"
+        },
+        {
+          "component": "midi_monitor",
+          "label": "In",
+          "events": [
+            {
+              "kind": "note_on",
+              "channel": 1,
+              "number": 61,
+              "value": 100,
+              "at": "0:01",
+              "port": "USB"
+            },
+            {
+              "kind": "note_off",
+              "channel": 1,
+              "number": 61
+            },
+            {
+              "kind": "poly_pressure",
+              "channel": 1,
+              "number": 60,
+              "value": 5
+            },
+            {
+              "kind": "control",
+              "channel": 16,
+              "number": 74,
+              "value": 64
+            },
+            {
+              "kind": "program",
+              "channel": 2,
+              "number": 4
+            },
+            {
+              "kind": "pressure",
+              "channel": 2,
+              "value": 9
+            },
+            {
+              "kind": "bend",
+              "channel": 2,
+              "value": -8192
+            },
+            {
+              "kind": "clock"
+            },
+            {
+              "kind": "start"
+            },
+            {
+              "kind": "continue"
+            },
+            {
+              "kind": "stop"
+            },
+            {
+              "kind": "sysex",
+              "value": 12
+            },
+            {
+              "kind": "other"
+            }
+          ],
+          "rows": 4
+        },
+        {
+          "component": "slider",
+          "label": "Cutoff",
+          "value": 40,
+          "on_change": true,
+          "learning": true
+        },
+        {
+          "component": "tree",
+          "label": "Program",
+          "nodes": [
+            {
+              "id": "0",
+              "label": "Factory"
+            },
+            {
+              "id": "0-0",
+              "label": "Piano",
+              "parent": "0",
+              "detail": "1"
+            },
+            {
+              "id": "0-4",
+              "label": "Electric piano",
+              "parent": "0",
+              "detail": "5"
+            },
+            {
+              "id": "1",
+              "label": "Mine"
+            },
+            {
+              "id": "1-0",
+              "label": "Bell",
+              "parent": "1",
+              "detail": "1"
+            }
+          ],
+          "open": [
+            "0"
+          ],
+          "chosen": "0-4",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 15,
+    "title": "MIDI",
+    "source": {
+      "kind": "app",
+      "id": "midi"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "root",
+        "kind": "action",
+        "context": "main",
+        "label": "Root: C#3",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "root-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Root, note",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 11,
+          "step": 1,
+          "says": "C#"
+        }
+      },
+      {
+        "id": "root-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Root, octave",
+        "state": {
+          "value": 3,
+          "min": -2,
+          "max": 8,
+          "step": 1
+        }
+      },
+      {
+        "id": "split",
+        "kind": "action",
+        "context": "main",
+        "label": "Split: Bb4",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "split-pitch",
+        "kind": "range",
+        "context": "main",
+        "label": "Split, note",
+        "state": {
+          "value": 10,
+          "min": 0,
+          "max": 10,
+          "step": 1,
+          "says": "Bb"
+        }
+      },
+      {
+        "id": "split-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Split, octave",
+        "state": {
+          "value": 4,
+          "min": -1,
+          "max": 4,
+          "step": 1
+        }
+      },
+      {
+        "id": "in",
+        "kind": "list",
+        "context": "main",
+        "label": "In",
+        "state": {
+          "items": [
+            {
+              "id": "line-1",
+              "label": "0:01 Note on C#3, velocity 100, ch 1, USB"
+            },
+            {
+              "id": "line-2",
+              "label": "Note off C#3, velocity 0, ch 1"
+            },
+            {
+              "id": "line-3",
+              "label": "Pressure on C3: 5, ch 1"
+            },
+            {
+              "id": "line-4",
+              "label": "Control 74: 64, ch 16"
+            },
+            {
+              "id": "line-5",
+              "label": "Program 4, ch 2"
+            },
+            {
+              "id": "line-6",
+              "label": "Pressure 9, ch 2"
+            },
+            {
+              "id": "line-7",
+              "label": "Bend -8192, ch 2"
+            },
+            {
+              "id": "line-8",
+              "label": "Clock"
+            },
+            {
+              "id": "line-9",
+              "label": "Start"
+            },
+            {
+              "id": "line-10",
+              "label": "Continue"
+            },
+            {
+              "id": "line-11",
+              "label": "Stop"
+            },
+            {
+              "id": "line-12",
+              "label": "System exclusive, 12 bytes"
+            },
+            {
+              "id": "line-13",
+              "label": "Other"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 12,
+          "total": 13,
+          "more": false
+        }
+      },
+      {
+        "id": "cutoff",
+        "kind": "range",
+        "context": "main",
+        "label": "Cutoff",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "program",
+        "kind": "list",
+        "context": "main",
+        "label": "Program",
+        "state": {
+          "items": [
+            {
+              "id": "0-0",
+              "label": "Piano"
+            },
+            {
+              "id": "0-4",
+              "label": "Electric piano"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 2,
+          "more": false
+        }
+      },
+      {
+        "id": "program-open-0",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Factory, open",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "program-open-1",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Mine, open",
+        "state": {
+          "on": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "root": {
+      "changed": true
+    },
+    "split": {
+      "why_not": "too_high",
+      "now": "Bb3"
+    },
+    "cutoff": {
+      "learning": true
+    },
+    "program": {
+      "chosen": [
+        "0-4"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "root/1",
+      "root/2",
+      "split/1",
+      "split/2",
+      "in/1",
+      "cutoff/1",
+      "program/1",
+      "program/2",
+      "program/3",
+      "program/4"
+    ]
+  }
+}

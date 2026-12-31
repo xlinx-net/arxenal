@@ -1,0 +1,1840 @@
+{
+  "about": "basic",
+  "cases": [
+    {
+      "name": "a_form",
+      "why": "An agent that knows only A2UI's basic catalog gets the kit's components. A text needs no mark of Markdown. What a check finds stands with a field, and disables a button.",
+      "decided": [156, 167],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Card", "child": "all"},
+                {"id": "all", "component": "Column", "children": ["head", "names", "email", "phone", "by", "line", "news", "send"]},
+                {"id": "head", "component": "Text", "text": "# Contact **us**"},
+                {"id": "names", "component": "Row", "children": ["first", "last"]},
+                {"id": "first", "component": "TextField", "label": "First name", "value": {"@path": "/contact/first"}, "weight": 1},
+                {"id": "last", "component": "TextField", "label": "Last name", "value": {"@path": "/contact/last"}, "weight": 1},
+                {
+                  "id": "email",
+                  "component": "TextField",
+                  "label": "Email",
+                  "value": {"@path": "/contact/email"},
+                  "@checks": [
+                    {"condition": {"@call": "required", "args": {"value": {"@path": "/contact/email"}}}, "message": "Email is required."},
+                    {"condition": {"@call": "email", "args": {"value": {"@path": "/contact/email"}}}}
+                  ]
+                },
+                {"id": "phone", "component": "TextField", "label": "Phone", "value": {"@path": "/contact/phone"}, "variant": "number"},
+                {
+                  "id": "by",
+                  "component": "ChoicePicker",
+                  "label": "Answer by",
+                  "options": [{"label": "Email", "value": "email"}, {"label": "Phone", "value": "phone"}],
+                  "value": {"@path": "/contact/by"}
+                },
+                {"id": "line", "component": "Divider"},
+                {"id": "news", "component": "CheckBox", "label": "News", "value": {"@path": "/contact/news"}},
+                {"id": "send_label", "component": "Text", "text": "Send"},
+                {
+                  "id": "send",
+                  "component": "Button",
+                  "child": "send_label",
+                  "variant": "primary",
+                  "action": {
+                    "event": {
+                      "name": "send",
+                      "context": {
+                        "email": {"@path": "/contact/email"},
+                        "by": {"@path": "/contact/by"},
+                        "when": {"@call": "formatDate", "args": {"value": "2026-02-02T15:17:00Z", "format": "E MMM d, yyyy h:mm a"}}
+                      }
+                    }
+                  },
+                  "@checks": [
+                    {
+                      "condition": {"@call": "and", "args": {"values": [{"@call": "email", "args": {"value": {"@path": "/contact/email"}}}, {"@path": "/contact/news"}]}},
+                      "message": "Email and news, please"
+                    }
+                  ]
+                }
+              ],
+              "dataModel": {"contact": {"first": "John", "email": "", "by": ["email"], "news": false}}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "root",
+                    "children": [
+                      {
+                        "component": "in_a_column",
+                        "children": [
+                          {"component": "text", "text": "Contact us", "title": true},
+                          {
+                            "component": "in_a_row",
+                            "children": [
+                              {"component": "text_field", "id": "first", "label": "First name", "value": "John", "on_change": true},
+                              {"component": "text_field", "id": "last", "label": "Last name", "value": "", "on_change": true}
+                            ]
+                          },
+                          {"component": "text_field", "id": "email", "label": "Email", "value": "", "on_change": true, "validate": {"valid": false, "why": "Email is required."}},
+                          {"component": "text_field", "id": "phone", "label": "Phone", "value": "", "kind": "number", "on_change": true},
+                          {
+                            "component": "segmented",
+                            "id": "by",
+                            "label": "Answer by",
+                            "choices": [{"id": "email", "label": "Email"}, {"id": "phone", "label": "Phone"}],
+                            "chosen": 0,
+                            "on_change": true
+                          },
+                          {"component": "divider"},
+                          {"component": "checkbox", "id": "news", "label": "News", "on": false, "on_change": true},
+                          {"component": "button", "id": "send", "label": "Send", "variant": "solid", "primary": true, "disabled": true, "why_disabled": "Email and news, please", "on_press": true}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "first", "kind": "action", "label": "First name: John"},
+              {"id": "last", "kind": "action", "label": "Last name: not set"},
+              {"id": "email", "kind": "action", "label": "Email: not set", "why_not": "not_valid"},
+              {"id": "phone", "kind": "action", "label": "Phone: not set"},
+              {"id": "by", "kind": "choice", "label": "Answer by", "selected": "email", "items": ["email", "phone"], "focused": 0},
+              {"id": "news", "kind": "toggle", "label": "News", "on": false},
+              {"id": "send", "kind": "action", "label": "Send", "enabled": false, "why": "Email and news, please"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "email", "call": "on_change", "with": ["john@"]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "root",
+                    "children": [
+                      {
+                        "component": "in_a_column",
+                        "children": [
+                          {"component": "text", "text": "Contact us", "title": true},
+                          {
+                            "component": "in_a_row",
+                            "children": [
+                              {"component": "text_field", "id": "first", "label": "First name", "value": "John", "on_change": true},
+                              {"component": "text_field", "id": "last", "label": "Last name", "value": "", "on_change": true}
+                            ]
+                          },
+                          {
+                            "component": "text_field",
+                            "id": "email",
+                            "label": "Email",
+                            "value": "john@",
+                            "on_change": true,
+                            "validate": {"valid": false, "why": "Please enter a valid email address (e.g. user@example.com)."}
+                          },
+                          {"component": "text_field", "id": "phone", "label": "Phone", "value": "", "kind": "number", "on_change": true},
+                          {
+                            "component": "segmented",
+                            "id": "by",
+                            "label": "Answer by",
+                            "choices": [{"id": "email", "label": "Email"}, {"id": "phone", "label": "Phone"}],
+                            "chosen": 0,
+                            "on_change": true
+                          },
+                          {"component": "divider"},
+                          {"component": "checkbox", "id": "news", "label": "News", "on": false, "on_change": true},
+                          {"component": "button", "id": "send", "label": "Send", "variant": "solid", "primary": true, "disabled": true, "why_disabled": "Email and news, please", "on_press": true}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "first", "kind": "action", "label": "First name: John"},
+              {"id": "last", "kind": "action", "label": "Last name: not set"},
+              {"id": "email", "kind": "action", "label": "Email: john@", "why_not": "not_valid"},
+              {"id": "phone", "kind": "action", "label": "Phone: not set"},
+              {"id": "by", "kind": "choice", "label": "Answer by", "selected": "email", "items": ["email", "phone"], "focused": 0},
+              {"id": "news", "kind": "toggle", "label": "News", "on": false},
+              {"id": "send", "kind": "action", "label": "Send", "enabled": false, "why": "Email and news, please"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "email", "op": "invoke", "option": "john@example.com"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "root",
+                    "children": [
+                      {
+                        "component": "in_a_column",
+                        "children": [
+                          {"component": "text", "text": "Contact us", "title": true},
+                          {
+                            "component": "in_a_row",
+                            "children": [
+                              {"component": "text_field", "id": "first", "label": "First name", "value": "John", "on_change": true},
+                              {"component": "text_field", "id": "last", "label": "Last name", "value": "", "on_change": true}
+                            ]
+                          },
+                          {"component": "text_field", "id": "email", "label": "Email", "value": "john@example.com", "on_change": true, "validate": {"valid": true}},
+                          {"component": "text_field", "id": "phone", "label": "Phone", "value": "", "kind": "number", "on_change": true},
+                          {
+                            "component": "segmented",
+                            "id": "by",
+                            "label": "Answer by",
+                            "choices": [{"id": "email", "label": "Email"}, {"id": "phone", "label": "Phone"}],
+                            "chosen": 0,
+                            "on_change": true
+                          },
+                          {"component": "divider"},
+                          {"component": "checkbox", "id": "news", "label": "News", "on": false, "on_change": true},
+                          {"component": "button", "id": "send", "label": "Send", "variant": "solid", "primary": true, "disabled": true, "why_disabled": "Email and news, please", "on_press": true}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "first", "kind": "action", "label": "First name: John"},
+              {"id": "last", "kind": "action", "label": "Last name: not set"},
+              {"id": "email", "kind": "action", "label": "Email: john@example.com"},
+              {"id": "phone", "kind": "action", "label": "Phone: not set"},
+              {"id": "by", "kind": "choice", "label": "Answer by", "selected": "email", "items": ["email", "phone"], "focused": 0},
+              {"id": "news", "kind": "toggle", "label": "News", "on": false},
+              {"id": "send", "kind": "action", "label": "Send", "enabled": false, "why": "Email and news, please"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "news", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "root",
+                    "children": [
+                      {
+                        "component": "in_a_column",
+                        "children": [
+                          {"component": "text", "text": "Contact us", "title": true},
+                          {
+                            "component": "in_a_row",
+                            "children": [
+                              {"component": "text_field", "id": "first", "label": "First name", "value": "John", "on_change": true},
+                              {"component": "text_field", "id": "last", "label": "Last name", "value": "", "on_change": true}
+                            ]
+                          },
+                          {"component": "text_field", "id": "email", "label": "Email", "value": "john@example.com", "on_change": true, "validate": {"valid": true}},
+                          {"component": "text_field", "id": "phone", "label": "Phone", "value": "", "kind": "number", "on_change": true},
+                          {
+                            "component": "segmented",
+                            "id": "by",
+                            "label": "Answer by",
+                            "choices": [{"id": "email", "label": "Email"}, {"id": "phone", "label": "Phone"}],
+                            "chosen": 0,
+                            "on_change": true
+                          },
+                          {"component": "divider"},
+                          {"component": "checkbox", "id": "news", "label": "News", "on": true, "on_change": true},
+                          {"component": "button", "id": "send", "label": "Send", "variant": "solid", "primary": true, "on_press": true}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "first", "kind": "action", "label": "First name: John"},
+              {"id": "last", "kind": "action", "label": "Last name: not set"},
+              {"id": "email", "kind": "action", "label": "Email: john@example.com"},
+              {"id": "phone", "kind": "action", "label": "Phone: not set"},
+              {"id": "by", "kind": "choice", "label": "Answer by", "selected": "email", "items": ["email", "phone"], "focused": 0},
+              {"id": "news", "kind": "toggle", "label": "News", "on": true},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "by", "op": "choose", "option": "phone"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "root",
+                    "children": [
+                      {
+                        "component": "in_a_column",
+                        "children": [
+                          {"component": "text", "text": "Contact us", "title": true},
+                          {
+                            "component": "in_a_row",
+                            "children": [
+                              {"component": "text_field", "id": "first", "label": "First name", "value": "John", "on_change": true},
+                              {"component": "text_field", "id": "last", "label": "Last name", "value": "", "on_change": true}
+                            ]
+                          },
+                          {"component": "text_field", "id": "email", "label": "Email", "value": "john@example.com", "on_change": true, "validate": {"valid": true}},
+                          {"component": "text_field", "id": "phone", "label": "Phone", "value": "", "kind": "number", "on_change": true},
+                          {
+                            "component": "segmented",
+                            "id": "by",
+                            "label": "Answer by",
+                            "choices": [{"id": "email", "label": "Email"}, {"id": "phone", "label": "Phone"}],
+                            "chosen": 1,
+                            "on_change": true
+                          },
+                          {"component": "divider"},
+                          {"component": "checkbox", "id": "news", "label": "News", "on": true, "on_change": true},
+                          {"component": "button", "id": "send", "label": "Send", "variant": "solid", "primary": true, "on_press": true}
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "first", "kind": "action", "label": "First name: John"},
+              {"id": "last", "kind": "action", "label": "Last name: not set"},
+              {"id": "email", "kind": "action", "label": "Email: john@example.com"},
+              {"id": "phone", "kind": "action", "label": "Phone: not set"},
+              {"id": "by", "kind": "choice", "label": "Answer by", "selected": "phone", "items": ["email", "phone"], "focused": 1},
+              {"id": "news", "kind": "toggle", "label": "News", "on": true},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "send", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "send",
+                  "surfaceId": "main",
+                  "sourceComponentId": "send",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "context": {"email": "john@example.com", "by": ["phone"], "when": "Mon Feb 2, 2026 3:17 PM"}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pictures_icons_and_sound",
+      "why": "What the kit has no counterpart for is said in words. A picture is only loaded from where the app allows it.",
+      "decided": [156, 169],
+      "app": {"pictures": ["https://pictures.example/"]},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["a", "b", "c", "d", "e", "f", "g", "h"]},
+                {"id": "a", "component": "Image", "url": "https://pictures.example/ada.png", "description": "Ada", "variant": "avatar"},
+                {"id": "b", "component": "Image", "url": "https://elsewhere.example/x.png?who=ada", "description": "Grace"},
+                {"id": "c", "component": "Icon", "name": "delete"},
+                {"id": "d", "component": "Icon", "name": "shoppingCart"},
+                {"id": "e", "component": "Video", "url": "https://pictures.example/film.mp4"},
+                {"id": "f", "component": "AudioPlayer", "url": "https://pictures.example/song.mp3", "description": "A song"},
+                {"id": "g", "component": "Divider", "axis": "vertical"},
+                {"id": "h", "component": "Icon", "name": {"svgPath": "M0 0L24 24"}}
+              ]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "NOT_ALLOWED", "surfaceId": "main", "message": "This app doesn't load the picture of b.url."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "avatar", "name": "Ada", "picture": "https://pictures.example/ada.png"},
+                  {"component": "avatar", "name": "Grace", "size": "large"},
+                  {"component": "avatar", "name": "Delete", "icon": "trash"},
+                  {"component": "avatar", "name": "Shopping cart"},
+                  {"component": "text", "text": "A video can't be shown here", "muted": true},
+                  {"component": "text", "text": "A song"},
+                  {"component": "text", "text": "This can't be played here", "muted": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "marks_in_a_text",
+      "why": "Markdown's marks are taken off, and what stands for itself stays.",
+      "decided": [156],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["a", "b", "c", "d"]},
+                {"id": "a", "component": "Text", "text": "## Heading"},
+                {"id": "b", "component": "Text", "text": "**Bold** and *so* and _so_ and `code`, see [here](https://example.com) ![A cat](x.png)\n- one\n- two"},
+                {"id": "c", "component": "Text", "text": "2 * 3 * 4, snake_case_name, **open, [not a link]"},
+                {"id": "d", "component": "Text", "text": "Small", "variant": "caption"}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text", "text": "Heading", "title": true},
+                  {"component": "text", "text": "Bold and so and so and code, see here A cat\n• one\n• two"},
+                  {"component": "text", "text": "2 * 3 * 4, snake_case_name, **open, [not a link]"},
+                  {"component": "text", "text": "Small", "muted": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "buttons",
+      "why": "The words of what is in a button are its label, and an icon alone makes a button with only that.",
+      "decided": [156],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["a", "b", "c", "d"]},
+                {"id": "t", "component": "Text", "text": "Save"},
+                {"id": "a", "component": "Button", "child": "t", "action": {"event": {"name": "a"}}},
+                {"id": "i", "component": "Icon", "name": "search"},
+                {"id": "b", "component": "Button", "child": "i", "variant": "borderless", "action": {"event": {"name": "b"}}},
+                {"id": "both", "component": "Row", "children": ["i2", "t2"]},
+                {"id": "i2", "component": "Icon", "name": "mail"},
+                {"id": "t2", "component": "Text", "text": "Mail"},
+                {"id": "c", "component": "Button", "child": "both", "action": {"event": {"name": "c"}}},
+                {"id": "i3", "component": "Icon", "name": "send"},
+                {"id": "d", "component": "Button", "child": "i3", "variant": "primary", "action": {"event": {"name": "d"}}}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "a", "label": "Save", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "icon_button", "icon": "search", "label": "Search", "variant": "ghost", "on_press": true},
+                  {"component": "button", "id": "c", "label": "Mail", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "button", "id": "d", "label": "Send", "variant": "solid", "primary": true, "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "action", "label": "Save"},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "c", "kind": "action", "label": "Mail"},
+              {"id": "d", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "search", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "b", "surfaceId": "main", "sourceComponentId": "b", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "d", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "d", "surfaceId": "main", "sourceComponentId": "d", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        }
+      ]
+    },
+    {
+      "name": "pickers",
+      "why": "Which component it becomes goes by how many there are and how long they are. The value is a list of ids, also of one.",
+      "decided": [156, 160],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["few", "some", "many", "search", "several", "chips"]},
+                {"id": "few", "component": "ChoicePicker", "label": "Few", "options": [{"label": "A", "value": "a"}, {"label": "B", "value": "b"}], "value": {"@path": "/few"}},
+                {
+                  "id": "some",
+                  "component": "ChoicePicker",
+                  "label": "Some",
+                  "options": [{"label": "In the morning", "value": "in_the_morning"}, {"label": "At noon", "value": "at_noon"}, {"label": "At night", "value": "at_night"}],
+                  "value": {"@path": "/some"}
+                },
+                {
+                  "id": "many",
+                  "component": "ChoicePicker",
+                  "label": "Many",
+                  "options": [
+                    {"label": "a", "value": "a"},
+                    {"label": "b", "value": "b"},
+                    {"label": "c", "value": "c"},
+                    {"label": "d", "value": "d"},
+                    {"label": "e", "value": "e"},
+                    {"label": "f", "value": "f"},
+                    {"label": "g", "value": "g"}
+                  ],
+                  "value": ["c"]
+                },
+                {
+                  "id": "search",
+                  "component": "ChoicePicker",
+                  "label": "Search",
+                  "filterable": true,
+                  "options": [{"label": "Here", "value": "here"}, {"label": "There", "value": "there"}],
+                  "value": {"@path": "/search"}
+                },
+                {
+                  "id": "several",
+                  "component": "ChoicePicker",
+                  "label": "Several",
+                  "variant": "multipleSelection",
+                  "options": [{"label": "One", "value": "one"}, {"label": "Two", "value": "two"}, {"label": "Three", "value": "three"}],
+                  "value": {"@path": "/several"}
+                },
+                {
+                  "id": "chips",
+                  "component": "ChoicePicker",
+                  "variant": "multipleSelection",
+                  "displayStyle": "chips",
+                  "options": [{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}],
+                  "value": {"@path": "/chips"}
+                }
+              ],
+              "dataModel": {"few": [], "several": ["three"]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": -1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": -1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": true, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": false, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "items": ["a", "b"], "focused": null},
+              {"id": "some", "kind": "choice", "label": "Some", "items": ["in_the_morning", "at_noon", "at_night"], "focused": null},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": false},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": true},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": false}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "few", "op": "choose", "option": "b"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": -1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": true, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": false, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "items": ["in_the_morning", "at_noon", "at_night"], "focused": null},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": false},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": true},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": false}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "some", "op": "choose", "option": "at_noon"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": 1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": true, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": false, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "selected": "at_noon", "items": ["in_the_morning", "at_noon", "at_night"], "focused": 1},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": false},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": true},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": false}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "several-1", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": 1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": true, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": true, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": false, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "selected": "at_noon", "items": ["in_the_morning", "at_noon", "at_night"], "focused": 1},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": true},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": true},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": false}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "chips-2", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": 1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": true, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": true, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": true, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "selected": "at_noon", "items": ["in_the_morning", "at_noon", "at_night"], "focused": 1},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": true},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": true},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": true}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "several-3", "op": "flip", "on": false}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": 1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 2,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": true, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": false, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": true, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "selected": "at_noon", "items": ["in_the_morning", "at_noon", "at_night"], "focused": 1},
+              {"id": "many", "kind": "action", "label": "Many: c"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["c"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": true},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": false},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": true}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "many", "call": "on_change", "with": [0]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "segmented", "id": "few", "label": "Few", "choices": [{"id": "a", "label": "A"}, {"id": "b", "label": "B"}], "chosen": 1, "on_change": true},
+                  {
+                    "component": "radio",
+                    "id": "some",
+                    "label": "Some",
+                    "choices": [{"id": "in_the_morning", "label": "In the morning"}, {"id": "at_noon", "label": "At noon"}, {"id": "at_night", "label": "At night"}],
+                    "chosen": 1,
+                    "on_change": true
+                  },
+                  {
+                    "component": "select",
+                    "id": "many",
+                    "label": "Many",
+                    "choices": [
+                      {"id": "a", "label": "a"},
+                      {"id": "b", "label": "b"},
+                      {"id": "c", "label": "c"},
+                      {"id": "d", "label": "d"},
+                      {"id": "e", "label": "e"},
+                      {"id": "f", "label": "f"},
+                      {"id": "g", "label": "g"}
+                    ],
+                    "chosen": 0,
+                    "on_change": true
+                  },
+                  {"component": "combo_box", "id": "search", "label": "Search", "choices": [{"id": "here", "label": "Here"}, {"id": "there", "label": "There"}], "chosen": -1, "on_change": true},
+                  {"component": "text", "text": "Several", "muted": true},
+                  {"component": "checkbox", "id": "several-1", "label": "One", "on": true, "on_change": true},
+                  {"component": "checkbox", "id": "several-2", "label": "Two", "on": false, "on_change": true},
+                  {"component": "checkbox", "id": "several-3", "label": "Three", "on": false, "on_change": true},
+                  {
+                    "component": "in_a_row",
+                    "children": [{"component": "chip", "id": "chips-1", "label": "Red", "on": false, "on_change": true}, {"component": "chip", "id": "chips-2", "label": "Blue", "on": true, "on_change": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "few", "kind": "choice", "label": "Few", "selected": "b", "items": ["a", "b"], "focused": 1},
+              {"id": "some", "kind": "choice", "label": "Some", "selected": "at_noon", "items": ["in_the_morning", "at_noon", "at_night"], "focused": 1},
+              {"id": "many", "kind": "action", "label": "Many: a"},
+              {"id": "many-options", "kind": "list", "label": "Many", "chosen": ["a"], "items": ["a", "b", "c", "d", "e", "f", "g"], "focused": null},
+              {"id": "search", "kind": "action", "label": "Search"},
+              {"id": "search-options", "kind": "list", "label": "Search", "items": ["here", "there"], "focused": null},
+              {"id": "several-1", "kind": "toggle", "label": "One", "on": true},
+              {"id": "several-2", "kind": "toggle", "label": "Two", "on": false},
+              {"id": "several-3", "kind": "toggle", "label": "Three", "on": false},
+              {"id": "chips-1", "kind": "toggle", "label": "Red", "on": false},
+              {"id": "chips-2", "kind": "toggle", "label": "Blue", "on": true}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_slider_and_times",
+      "why": "Steps are divisions there, and how far one goes here. A date and a time keep the zone that they came with.",
+      "decided": [156, 160, 167, 318],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "List", "children": ["vol", "day", "time", "both"]},
+                {
+                  "id": "vol",
+                  "component": "Slider",
+                  "label": "Volume",
+                  "max": 10,
+                  "steps": 5,
+                  "value": {"@path": "/vol"},
+                  "@checks": [{"condition": {"@call": "numeric", "args": {"value": {"@path": "/vol"}, "max": 6}}, "message": "That is loud"}]
+                },
+                {"id": "day", "component": "DateTimeInput", "label": "Day", "enableDate": true, "value": {"@path": "/day"}, "min": "2026-01-01"},
+                {"id": "time", "component": "DateTimeInput", "label": "Time", "enableTime": true, "value": {"@path": "/time"}},
+                {"id": "both", "component": "DateTimeInput", "label": "Both", "enableDate": true, "enableTime": true, "value": {"@path": "/both"}}
+              ],
+              "dataModel": {"vol": 4, "day": "2026-12-24", "time": "07:30", "both": "2026-12-24T18:00:00Z"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 4, "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-24", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "07:30", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 18, "minute": 0, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 4, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-24"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 24, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 07:30"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 7, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "vol", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 6, "on_change": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-24", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "07:30", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 18, "minute": 0, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 6, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-24"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 24, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 07:30"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 7, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "vol", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 8, "on_change": true},
+                  {"component": "text", "text": "That is loud", "muted": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-24", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "07:30", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 18, "minute": 0, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 8, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-24"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 24, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 07:30"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 7, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "day", "call": "on_change", "with": ["2026-12-25", true]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 8, "on_change": true},
+                  {"component": "text", "text": "That is loud", "muted": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-25", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "07:30", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 18, "minute": 0, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 8, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-25"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 25, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 07:30"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 7, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "time", "call": "on_change", "with": ["08:05", true]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 8, "on_change": true},
+                  {"component": "text", "text": "That is loud", "muted": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-25", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "08:05", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 18, "minute": 0, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 8, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-25"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 25, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 08:05"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 8, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 5, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "both-time", "call": "on_change", "with": [19, 30]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 8, "on_change": true},
+                  {"component": "text", "text": "That is loud", "muted": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-25", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "08:05", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-24", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 19, "minute": 30, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 8, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-25"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 25, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 08:05"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 8, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 5, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-24"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 24, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 19, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 30, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "tell": {"id": "both-date", "call": "on_change", "with": ["2026-12-31", true]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "vol", "label": "Volume", "min": 0, "max": 10, "step": 2, "value": 8, "on_change": true},
+                  {"component": "text", "text": "That is loud", "muted": true},
+                  {"component": "date_field", "id": "day", "label": "Day", "value": "2026-12-25", "first": "2026-01-01", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "time", "label": "Time", "value": "08:05", "allow_empty": true, "on_change": true},
+                  {"component": "date_field", "id": "both-date", "label": "Both", "value": "2026-12-31", "allow_empty": true, "on_change": true},
+                  {"component": "time_picker", "id": "both-time", "label": "Both", "hour": 19, "minute": 30, "step": 1, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "vol", "kind": "range", "label": "Volume", "value": 8, "min": 0, "max": 10},
+              {"id": "day", "kind": "action", "label": "Day: 2026-12-25"},
+              {"id": "day-day", "kind": "range", "label": "Day, day", "value": 25, "min": 1, "max": 31},
+              {"id": "day-month", "kind": "range", "label": "Day, month", "value": 12, "min": 1, "max": 12},
+              {"id": "day-year", "kind": "range", "label": "Day, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "time", "kind": "action", "label": "Time: 08:05"},
+              {"id": "time-hour", "kind": "range", "label": "Time, hours", "value": 8, "min": 0, "max": 23},
+              {"id": "time-minute", "kind": "range", "label": "Time, minutes", "value": 5, "min": 0, "max": 59},
+              {"id": "both-date", "kind": "action", "label": "Both: 2026-12-31"},
+              {"id": "both-date-day", "kind": "range", "label": "Both, day", "value": 31, "min": 1, "max": 31},
+              {"id": "both-date-month", "kind": "range", "label": "Both, month", "value": 12, "min": 1, "max": 12},
+              {"id": "both-date-year", "kind": "range", "label": "Both, year", "value": 2026, "min": 1, "max": 9999},
+              {"id": "both-time-hour", "kind": "range", "label": "Both, hours", "value": 19, "min": 0, "max": 23},
+              {"id": "both-time-minute", "kind": "range", "label": "Both, minutes", "value": 30, "min": 0, "max": 59}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "why": "Below the tabs is what belongs to the one that is chosen, and nothing of the others.",
+      "decided": [156],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Tabs", "tabs": [{"title": "One", "child": "a"}, {"title": {"@path": "/two"}, "child": "b"}]},
+                {"id": "a", "component": "Text", "text": "First"},
+                {"id": "b", "component": "CheckBox", "label": "Second", "value": false}
+              ],
+              "dataModel": {"two": "Two"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "tabs", "id": "root-tabs", "choices": [{"label": "One"}, {"label": "Two"}], "chosen": 0, "on_change": true}, {"component": "text", "text": "First"}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "root-tabs", "kind": "choice", "label": "Choices", "selected": "one", "items": ["one", "two"], "focused": 0}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "root-tabs", "op": "choose", "option": "two"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "tabs", "id": "root-tabs", "choices": [{"label": "One"}, {"label": "Two"}], "chosen": 1, "on_change": true},
+                  {"component": "checkbox", "id": "b", "label": "Second", "on": false, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "root-tabs", "kind": "choice", "label": "Choices", "selected": "two", "items": ["one", "two"], "focused": 1}, {"id": "b", "kind": "toggle", "label": "Second", "on": false}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "b", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "tabs", "id": "root-tabs", "choices": [{"label": "One"}, {"label": "Two"}], "chosen": 1, "on_change": true},
+                  {"component": "checkbox", "id": "b", "label": "Second", "on": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "root-tabs", "kind": "choice", "label": "Choices", "selected": "two", "items": ["one", "two"], "focused": 1}, {"id": "b", "kind": "toggle", "label": "Second", "on": true}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "root-tabs", "op": "choose", "option": "one"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "tabs", "id": "root-tabs", "choices": [{"label": "One"}, {"label": "Two"}], "chosen": 0, "on_change": true}, {"component": "text", "text": "First"}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "root-tabs", "kind": "choice", "label": "Choices", "selected": "one", "items": ["one", "two"], "focused": 0}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "root-tabs", "op": "choose", "option": "two"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "tabs", "id": "root-tabs", "choices": [{"label": "One"}, {"label": "Two"}], "chosen": 1, "on_change": true},
+                  {"component": "checkbox", "id": "b", "label": "Second", "on": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "root-tabs", "kind": "choice", "label": "Choices", "selected": "two", "items": ["one", "two"], "focused": 1}, {"id": "b", "kind": "toggle", "label": "Second", "on": true}]}
+        }
+      ]
+    },
+    {
+      "name": "a_modal",
+      "why": "It is open from when a person used its trigger, and never by itself. A trigger that is no button becomes one.",
+      "decided": [156, 159],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["a", "b"]},
+                {"id": "a", "component": "Modal", "trigger": "open", "content": "inside"},
+                {"id": "open", "component": "Button", "child": "open_label", "action": {"event": {"name": "opened"}}},
+                {"id": "open_label", "component": "Text", "text": "Open"},
+                {"id": "inside", "component": "Column", "children": ["words"]},
+                {"id": "words", "component": "Text", "text": "Inside"},
+                {"id": "b", "component": "Modal", "trigger": "plain", "content": "other"},
+                {"id": "plain", "component": "Text", "text": "More"},
+                {"id": "other", "component": "Text", "text": "Other"}
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "open", "label": "Open", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "button", "id": "b-open", "label": "More", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "open", "kind": "action", "label": "Open"}, {"id": "b-open", "kind": "action", "label": "More"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "open", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "opened", "surfaceId": "main", "sourceComponentId": "open", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}],
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "open", "label": "Open", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "button", "id": "b-open", "label": "More", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              },
+              {"component": "sheet", "id": "a-sheet", "on_closed": true, "children": [{"component": "in_a_column", "children": [{"component": "text", "text": "Inside"}]}]}
+            ]
+          },
+          "offers": {"main": [{"id": "back", "kind": "action", "label": "Back"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "back", "op": "invoke"}},
+          "gives": "done",
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "open", "label": "Open", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "button", "id": "b-open", "label": "More", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "open", "kind": "action", "label": "Open"}, {"id": "b-open", "kind": "action", "label": "More"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "b-open", "op": "invoke"}},
+          "gives": "done",
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "open", "label": "Open", "variant": "soft", "tone": "neutral", "on_press": true},
+                  {"component": "button", "id": "b-open", "label": "More", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              },
+              {"component": "sheet", "id": "b-sheet", "on_closed": true, "children": [{"component": "text", "text": "Other"}]}
+            ]
+          },
+          "offers": {"main": [{"id": "back", "kind": "action", "label": "Back"}]}
+        }
+      ]
+    },
+    {
+      "name": "both_catalogs_on_one_surface",
+      "why": "A component can say which catalog it is from, and an action then says so as well. A call in it is from that of the surface all the same, if it doesn't say another.",
+      "decided": [156, 164],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "Column", "children": ["knob", "go"]},
+                {
+                  "id": "knob",
+                  "@catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+                  "component": "Dial",
+                  "label": {"@call": "formatString", "args": {"value": "Knob ${/x}"}},
+                  "value": {"@path": "/x"},
+                  "onChange": {"event": {"name": "knob"}}
+                },
+                {"id": "l", "component": "Text", "text": {"@call": "formatString", "args": {"value": "At ${/x}"}}},
+                {"id": "go", "component": "Button", "child": "l", "action": {"event": {"name": "go"}}}
+              ],
+              "dataModel": {"x": 5}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "dial", "id": "knob", "label": "Knob 5", "value": 5, "on_change": true},
+                  {"component": "button", "id": "go", "label": "At 5", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "knob", "kind": "range", "label": "Knob 5", "value": 5, "min": 0, "max": 100}, {"id": "go", "kind": "action", "label": "At 5"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "knob", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "knob",
+                  "surfaceId": "main",
+                  "sourceComponentId": "knob",
+                  "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "context": {"value": 6}
+                }
+              }
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "dial", "id": "knob", "label": "Knob 6", "value": 6, "on_change": true},
+                  {"component": "button", "id": "go", "label": "At 6", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "knob", "kind": "range", "label": "Knob 6", "value": 6, "min": 0, "max": 100}, {"id": "go", "kind": "action", "label": "At 6"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "go", "surfaceId": "main", "sourceComponentId": "go", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}]
+        }
+      ]
+    },
+    {
+      "name": "icons_without_a_picture",
+      "why": "What the kit has no picture for is an avatar with the name in words, and in a button only these words.",
+      "decided": [156],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "Column",
+                  "children": [
+                    "i0",
+                    "i1",
+                    "i2",
+                    "i3",
+                    "i4",
+                    "i5",
+                    "i6",
+                    "i7",
+                    "i8",
+                    "i9",
+                    "i10",
+                    "i11",
+                    "i12",
+                    "i13",
+                    "i14",
+                    "i15",
+                    "i16",
+                    "i17",
+                    "i18",
+                    "i19",
+                    "i20",
+                    "i21",
+                    "i22",
+                    "b",
+                    "none"
+                  ]
+                },
+                {"id": "i0", "component": "Icon", "name": "attachFile"},
+                {"id": "i1", "component": "Icon", "name": "call"},
+                {"id": "i2", "component": "Icon", "name": "camera"},
+                {"id": "i3", "component": "Icon", "name": "download"},
+                {"id": "i4", "component": "Icon", "name": "favoriteOff"},
+                {"id": "i5", "component": "Icon", "name": "folder"},
+                {"id": "i6", "component": "Icon", "name": "help"},
+                {"id": "i7", "component": "Icon", "name": "locationOn"},
+                {"id": "i8", "component": "Icon", "name": "lockOpen"},
+                {"id": "i9", "component": "Icon", "name": "mail"},
+                {"id": "i10", "component": "Icon", "name": "notificationsOff"},
+                {"id": "i11", "component": "Icon", "name": "payment"},
+                {"id": "i12", "component": "Icon", "name": "phone"},
+                {"id": "i13", "component": "Icon", "name": "photo"},
+                {"id": "i14", "component": "Icon", "name": "print"},
+                {"id": "i15", "component": "Icon", "name": "rewind"},
+                {"id": "i16", "component": "Icon", "name": "fastForward"},
+                {"id": "i17", "component": "Icon", "name": "send"},
+                {"id": "i18", "component": "Icon", "name": "shoppingCart"},
+                {"id": "i19", "component": "Icon", "name": "starHalf"},
+                {"id": "i20", "component": "Icon", "name": "starOff"},
+                {"id": "i21", "component": "Icon", "name": "upload"},
+                {"id": "i22", "component": "Icon", "name": "visibilityOff"},
+                {"id": "own", "component": "Icon", "name": "send"},
+                {"id": "b", "component": "Button", "child": "own", "action": {"event": {"name": "send"}}},
+                {"id": "none", "component": "Icon", "name": "aTree"}
+              ]
+            }
+          },
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/26/name", "message": "This has to be the name of an icon."}
+              }
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "avatar", "name": "Attach file"},
+                  {"component": "avatar", "name": "Call"},
+                  {"component": "avatar", "name": "Camera"},
+                  {"component": "avatar", "name": "Download"},
+                  {"component": "avatar", "name": "Favorite off"},
+                  {"component": "avatar", "name": "Folder"},
+                  {"component": "avatar", "name": "Help"},
+                  {"component": "avatar", "name": "Location on"},
+                  {"component": "avatar", "name": "Lock open"},
+                  {"component": "avatar", "name": "Mail"},
+                  {"component": "avatar", "name": "Notifications off"},
+                  {"component": "avatar", "name": "Payment"},
+                  {"component": "avatar", "name": "Phone"},
+                  {"component": "avatar", "name": "Photo"},
+                  {"component": "avatar", "name": "Print"},
+                  {"component": "avatar", "name": "Rewind"},
+                  {"component": "avatar", "name": "Fast forward"},
+                  {"component": "avatar", "name": "Send"},
+                  {"component": "avatar", "name": "Shopping cart"},
+                  {"component": "avatar", "name": "Star half"},
+                  {"component": "avatar", "name": "Star off"},
+                  {"component": "avatar", "name": "Upload"},
+                  {"component": "avatar", "name": "Visibility off"},
+                  {"component": "button", "id": "b", "label": "Send", "variant": "soft", "tone": "neutral", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "b", "kind": "action", "label": "Send"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_time_by_itself",
+      "why": "A time without a day is one value, so it is a time_field. There may be none, as with a day. Its seconds are seen if it has some, and what stood after them stays there. A first and a last time that a night lies between are left out, as nothing of one day would do.",
+      "decided": [156, 270, 296, 318],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+              "components": [
+                {"id": "root", "component": "List", "children": ["bell", "shop", "quiet"]},
+                {"id": "bell", "component": "DateTimeInput", "label": "Bell", "enableTime": true, "value": {"@path": "/bell"}},
+                {"id": "shop", "component": "DateTimeInput", "label": "Shop", "enableTime": true, "value": {"@path": "/shop"}, "min": "08:00", "max": "20:00"},
+                {"id": "quiet", "component": "DateTimeInput", "label": "Quiet", "enableTime": true, "value": {"@path": "/quiet"}, "min": "22:00", "max": "06:00"}
+              ],
+              "dataModel": {"bell": "18:05:30Z", "quiet": "23:00"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "time_field", "id": "bell", "label": "Bell", "value": "18:05:30", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "shop", "label": "Shop", "value": "", "first": "08:00", "last": "20:00", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "quiet", "label": "Quiet", "value": "23:00", "allow_empty": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "bell", "kind": "action", "label": "Bell: 18:05:30"},
+              {"id": "bell-hour", "kind": "range", "label": "Bell, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "bell-minute", "kind": "range", "label": "Bell, minutes", "value": 5, "min": 0, "max": 59},
+              {"id": "bell-second", "kind": "range", "label": "Bell, seconds", "value": 30, "min": 0, "max": 59},
+              {"id": "shop", "kind": "action", "label": "Shop: not set"},
+              {"id": "shop-hour", "kind": "range", "label": "Shop, hours", "value": 8, "min": 0, "max": 23},
+              {"id": "shop-minute", "kind": "range", "label": "Shop, minutes", "value": 0, "min": 0, "max": 59},
+              {"id": "quiet", "kind": "action", "label": "Quiet: 23:00"},
+              {"id": "quiet-hour", "kind": "range", "label": "Quiet, hours", "value": 23, "min": 0, "max": 23},
+              {"id": "quiet-minute", "kind": "range", "label": "Quiet, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "bell-minute", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "time_field", "id": "bell", "label": "Bell", "value": "18:06:30", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "shop", "label": "Shop", "value": "", "first": "08:00", "last": "20:00", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "quiet", "label": "Quiet", "value": "23:00", "allow_empty": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "bell", "kind": "action", "label": "Bell: 18:06:30"},
+              {"id": "bell-hour", "kind": "range", "label": "Bell, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "bell-minute", "kind": "range", "label": "Bell, minutes", "value": 6, "min": 0, "max": 59},
+              {"id": "bell-second", "kind": "range", "label": "Bell, seconds", "value": 30, "min": 0, "max": 59},
+              {"id": "shop", "kind": "action", "label": "Shop: not set"},
+              {"id": "shop-hour", "kind": "range", "label": "Shop, hours", "value": 8, "min": 0, "max": 23},
+              {"id": "shop-minute", "kind": "range", "label": "Shop, minutes", "value": 0, "min": 0, "max": 59},
+              {"id": "quiet", "kind": "action", "label": "Quiet: 23:00"},
+              {"id": "quiet-hour", "kind": "range", "label": "Quiet, hours", "value": 23, "min": 0, "max": 23},
+              {"id": "quiet-minute", "kind": "range", "label": "Quiet, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "shop", "op": "set", "option": "09:30"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "time_field", "id": "bell", "label": "Bell", "value": "18:06:30", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "shop", "label": "Shop", "value": "09:30", "first": "08:00", "last": "20:00", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "quiet", "label": "Quiet", "value": "23:00", "allow_empty": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "bell", "kind": "action", "label": "Bell: 18:06:30"},
+              {"id": "bell-hour", "kind": "range", "label": "Bell, hours", "value": 18, "min": 0, "max": 23},
+              {"id": "bell-minute", "kind": "range", "label": "Bell, minutes", "value": 6, "min": 0, "max": 59},
+              {"id": "bell-second", "kind": "range", "label": "Bell, seconds", "value": 30, "min": 0, "max": 59},
+              {"id": "shop", "kind": "action", "label": "Shop: 09:30"},
+              {"id": "shop-hour", "kind": "range", "label": "Shop, hours", "value": 9, "min": 0, "max": 23},
+              {"id": "shop-minute", "kind": "range", "label": "Shop, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "quiet", "kind": "action", "label": "Quiet: 23:00"},
+              {"id": "quiet-hour", "kind": "range", "label": "Quiet, hours", "value": 23, "min": 0, "max": 23},
+              {"id": "quiet-minute", "kind": "range", "label": "Quiet, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "bell", "op": "set", "option": ""}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "time_field", "id": "bell", "label": "Bell", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "shop", "label": "Shop", "value": "09:30", "first": "08:00", "last": "20:00", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "quiet", "label": "Quiet", "value": "23:00", "allow_empty": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "bell", "kind": "action", "label": "Bell: not set"},
+              {"id": "bell-hour", "kind": "range", "label": "Bell, hours", "value": 0, "min": 0, "max": 23},
+              {"id": "bell-minute", "kind": "range", "label": "Bell, minutes", "value": 0, "min": 0, "max": 59},
+              {"id": "shop", "kind": "action", "label": "Shop: 09:30"},
+              {"id": "shop-hour", "kind": "range", "label": "Shop, hours", "value": 9, "min": 0, "max": 23},
+              {"id": "shop-minute", "kind": "range", "label": "Shop, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "quiet", "kind": "action", "label": "Quiet: 23:00"},
+              {"id": "quiet-hour", "kind": "range", "label": "Quiet, hours", "value": 23, "min": 0, "max": 23},
+              {"id": "quiet-minute", "kind": "range", "label": "Quiet, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        },
+        {"do": {"on": "main", "operate": {"id": "shop", "op": "set", "option": "21:00"}}, "gives": "bad_args"},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/quiet", "value": "noon"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "time_field", "id": "bell", "label": "Bell", "value": "", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "shop", "label": "Shop", "value": "09:30", "first": "08:00", "last": "20:00", "allow_empty": true, "on_change": true},
+                  {"component": "time_field", "id": "quiet", "label": "Quiet", "value": "", "allow_empty": true, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "bell", "kind": "action", "label": "Bell: not set"},
+              {"id": "bell-hour", "kind": "range", "label": "Bell, hours", "value": 0, "min": 0, "max": 23},
+              {"id": "bell-minute", "kind": "range", "label": "Bell, minutes", "value": 0, "min": 0, "max": 59},
+              {"id": "shop", "kind": "action", "label": "Shop: 09:30"},
+              {"id": "shop-hour", "kind": "range", "label": "Shop, hours", "value": 9, "min": 0, "max": 23},
+              {"id": "shop-minute", "kind": "range", "label": "Shop, minutes", "value": 30, "min": 0, "max": 59},
+              {"id": "quiet", "kind": "action", "label": "Quiet: not set"},
+              {"id": "quiet-hour", "kind": "range", "label": "Quiet, hours", "value": 0, "min": 0, "max": 23},
+              {"id": "quiet-minute", "kind": "range", "label": "Quiet, minutes", "value": 0, "min": 0, "max": 59}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

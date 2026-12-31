@@ -1,0 +1,536 @@
+{
+  "component": "text_field",
+  "valid": [
+    "",
+    "a",
+    " ",
+    "Zoë",
+    "🙂",
+    "\"\\"
+  ],
+  "invalid": [
+    {
+      "value": "a\nb",
+      "why": "not_text"
+    },
+    {
+      "value": "a\tb",
+      "why": "not_text"
+    }
+  ],
+  "shown": [
+    {
+      "value": "Zoë",
+      "shows": "Zoë"
+    }
+  ],
+  "dial": [
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "bb"
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -2
+        }
+      ],
+      "value": "a"
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 3
+        }
+      ],
+      "value": "ae"
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "aba"
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "ab "
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 8
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 9
+        }
+      ],
+      "value": "hi"
+    },
+    {
+      "start": "Zoë",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "Zoa"
+    },
+    {
+      "start": "Zoë",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "Zo"
+    },
+    {
+      "start": "a🙂",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        }
+      ],
+      "value": "a🙂b"
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "ab"
+    }
+  ],
+  "typing": [
+    {
+      "start": "ab",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "xy"
+        }
+      ],
+      "value": "axyb",
+      "on": 3
+    },
+    {
+      "start": "ab",
+      "at": 2,
+      "keys": [
+        {
+          "paste": " x y\n"
+        }
+      ],
+      "value": "abx y",
+      "on": 5
+    },
+    {
+      "start": "",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "Zoë"
+        }
+      ],
+      "value": "Zoë",
+      "on": 3
+    },
+    {
+      "start": "ab",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "x\ty"
+        }
+      ],
+      "value": "ab",
+      "on": 1,
+      "why": "not_text"
+    },
+    {
+      "start": "ab",
+      "at": 1,
+      "keys": [
+        {
+          "paste": " "
+        }
+      ],
+      "value": "ab",
+      "on": 1
+    }
+  ],
+  "holds": [
+    {
+      "before": "Ada",
+      "value": "Zoë",
+      "has": "Zoë"
+    },
+    {
+      "before": "Ada",
+      "value": "a\tb",
+      "has": ""
+    },
+    {
+      "before": "Ada",
+      "value": "",
+      "has": ""
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "max_length": 3
+      },
+      "valid": [
+        "abc",
+        "ééé"
+      ],
+      "invalid": [
+        {
+          "value": "abcd",
+          "why": "too_long"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "abc",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "abc"
+        },
+        {
+          "start": "abc",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "abd"
+        },
+        {
+          "start": "ab",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "aba"
+        }
+      ],
+      "typing": [
+        {
+          "start": "ab",
+          "at": 2,
+          "keys": [
+            {
+              "paste": "c"
+            }
+          ],
+          "value": "abc",
+          "on": 3
+        },
+        {
+          "start": "ab",
+          "at": 2,
+          "keys": [
+            {
+              "paste": "cd"
+            }
+          ],
+          "value": "ab",
+          "on": 2,
+          "why": "too_long"
+        }
+      ],
+      "holds": [
+        {
+          "before": "abc",
+          "value": "abcd",
+          "has": "abc"
+        }
+      ]
+    },
+    {
+      "options": {
+        "required": true
+      },
+      "valid": [
+        "a"
+      ],
+      "invalid": [
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [],
+      "holds": [
+        {
+          "before": "a",
+          "value": "",
+          "has": "",
+          "why": "required"
+        }
+      ]
+    },
+    {
+      "options": {
+        "kind": "number"
+      },
+      "valid": [
+        "12",
+        "abc"
+      ],
+      "invalid": [],
+      "shown": [],
+      "dial": [
+        {
+          "start": "12",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "120"
+        },
+        {
+          "start": "12",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "12."
+        },
+        {
+          "start": "19",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "1-"
+        }
+      ]
+    }
+  ],
+  "says": [
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "ab",
+      "done": [
+        "ab"
+      ]
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "aba",
+      "done": []
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "aba",
+      "done": [
+        "aba"
+      ]
+    },
+    {
+      "start": "ab",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "ab",
+      "done": []
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "",
+      "done": [
+        ""
+      ]
+    }
+  ]
+}

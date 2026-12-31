@@ -1,0 +1,141 @@
+{
+  "name": "undone",
+  "options": [
+    {
+      "component": "page",
+      "title": "Boat",
+      "children": [
+        {
+          "component": "read_first",
+          "title": "Before you sail",
+          "text": "The boat is yours until Sunday. Bring it back with a full tank. Whoever scratches it tells the harbour master. Dogs are welcome, but not at the wheel. After dark nobody sails without lights.",
+          "id": "terms",
+          "button": "I agree",
+          "on_confirm": true
+        },
+        {
+          "component": "read_first",
+          "text": "Mind the step.",
+          "button": "All right",
+          "tone": "success",
+          "height": 120,
+          "on_confirm": true
+        },
+        {
+          "component": "slide_to_confirm",
+          "label": "Cast off",
+          "icon": "arrow_right",
+          "tone": "primary",
+          "on_confirm": true
+        },
+        {
+          "component": "hold_to_confirm",
+          "label": "Delete the log",
+          "icon": "trash",
+          "on_confirm": true
+        },
+        {
+          "component": "hold_to_confirm",
+          "label": "Sink it",
+          "ms": 4000,
+          "on_confirm": true,
+          "disabled": true,
+          "why_disabled": "Somebody is aboard"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 18,
+    "title": "Boat",
+    "source": {
+      "kind": "app",
+      "id": "undone"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#2",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "terms",
+        "kind": "action",
+        "context": "main",
+        "label": "I agree",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "all-right",
+        "kind": "action",
+        "context": "main",
+        "label": "All right",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "cast-off",
+        "kind": "action",
+        "context": "main",
+        "label": "Cast off",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "delete-the-log",
+        "kind": "action",
+        "context": "main",
+        "label": "Delete the log",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "sink-it",
+        "kind": "action",
+        "context": "main",
+        "label": "Sink it",
+        "state": {
+          "enabled": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "terms": {
+      "confirm": "read",
+      "read_first": "Before you sail. The boat is yours until Sunday. Bring it back with a full tank. Whoever scratches it tells the harbour master. Dogs are welcome, but not at the wheel. After dark nobody sails without lights."
+    },
+    "all-right": {
+      "confirm": "read",
+      "read_first": "Mind the step."
+    },
+    "cast-off": {
+      "confirm": "slide"
+    },
+    "delete-the-log": {
+      "confirm": "hold"
+    },
+    "sink-it": {
+      "why": "Somebody is aboard",
+      "confirm": "hold"
+    }
+  },
+  "dial": {
+    "stops": [
+      "terms/1",
+      "terms/2",
+      "all-right/1",
+      "all-right/2",
+      "cast-off/1",
+      "delete-the-log/1"
+    ]
+  }
+}

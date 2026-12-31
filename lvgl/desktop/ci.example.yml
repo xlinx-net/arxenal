@@ -1,0 +1,43 @@
+# AN EXAMPLE THAT HAS NEVER RUN. To use it, copy it to .github/workflows/ of the repository, and expect to fix something.
+# It builds the kit, runs its tests, and lets the gallery draw a picture, on Linux and on Windows (MSYS2, not MSVC).
+name: Arxenal for LVGL
+
+on: [push, pull_request]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y g++ cmake ninja-build libsdl2-dev
+      - name: Tests
+        run: ARXENAL_BUILD="$RUNNER_TEMP/arxenal-test" ./lvgl/test/run.sh
+      - name: Gallery
+        run: |
+          cmake -S lvgl/desktop -B "$RUNNER_TEMP/gallery" -G Ninja
+          cmake --build "$RUNNER_TEMP/gallery"
+          "$RUNNER_TEMP/gallery/arxenal-gallery" --picture gallery.png --keys "right return"
+      - uses: actions/upload-artifact@v4
+        with: {name: gallery-linux, path: gallery.png}
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-SDL2
+      - name: Tests                # Without sanitizers, which MinGW doesn't have
+        run: ARXENAL_BUILD=/tmp/arxenal-test ./lvgl/test/run.sh
+      - name: Gallery
+        run: |
+          cmake -S lvgl/desktop -B /tmp/gallery -G Ninja
+          cmake --build /tmp/gallery
+          /tmp/gallery/arxenal-gallery.exe --picture gallery.png --keys "right return"
+      - uses: actions/upload-artifact@v4
+        with: {name: gallery-windows, path: gallery.png}

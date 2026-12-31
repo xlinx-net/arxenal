@@ -1,0 +1,438 @@
+{
+  "component": "color_field",
+  "valid": [
+    "#fa0",
+    "fa0",
+    "#FFAA00",
+    "123456"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "#",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#ff",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#fffff",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#fa08",
+      "why": "no_alpha_here"
+    },
+    {
+      "value": "#ffaa00ff",
+      "why": "no_alpha_here"
+    },
+    {
+      "value": "red",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#gggggg",
+      "why": "not_a_color"
+    },
+    {
+      "value": " #fff",
+      "why": "not_a_color"
+    }
+  ],
+  "shown": [
+    {
+      "value": "#FA0",
+      "shows": "#ffaa00"
+    },
+    {
+      "value": "3D9BFF",
+      "shows": "#3d9bff"
+    }
+  ],
+  "dial": [
+    {
+      "start": "#000000",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#100000"
+    },
+    {
+      "start": "#ffffff",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#0fffff"
+    },
+    {
+      "start": "#000000",
+      "steps": [
+        {
+          "turn": 5
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "#00000f"
+    },
+    {
+      "start": "#3d9bff",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -2
+        }
+      ],
+      "value": "#3dc9ff"
+    },
+    {
+      "start": "#123456",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 16
+        }
+      ],
+      "value": "#123456"
+    },
+    {
+      "start": "#123456",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 35
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#423456"
+    },
+    {
+      "start": "#123456",
+      "steps": [
+        {
+          "turn": 6
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#123456"
+    }
+  ],
+  "typing": [
+    {
+      "start": "#000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "#3D9bff"
+        }
+      ],
+      "value": "#3d9bff",
+      "on": 5
+    },
+    {
+      "start": "#000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "3d9bff"
+        }
+      ],
+      "value": "#3d9bff",
+      "on": 5
+    },
+    {
+      "start": "#000000",
+      "at": 0,
+      "keys": [
+        {
+          "type": "fa0"
+        }
+      ],
+      "value": "#fa0000",
+      "on": 3
+    },
+    {
+      "start": "#000000",
+      "at": 2,
+      "keys": [
+        {
+          "type": "#f"
+        }
+      ],
+      "value": "#f00000",
+      "on": 1
+    },
+    {
+      "start": "#000000",
+      "at": 5,
+      "keys": [
+        {
+          "type": "12"
+        }
+      ],
+      "value": "#000002",
+      "on": 5
+    },
+    {
+      "start": "#123456",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "#120456",
+      "on": 2
+    },
+    {
+      "start": "#123456",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 2
+        }
+      ],
+      "value": "#120456",
+      "on": 1
+    },
+    {
+      "start": "#123456",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "#100456",
+      "on": 1
+    },
+    {
+      "start": "#123456",
+      "at": 0,
+      "keys": [
+        {
+          "type": "fx9"
+        }
+      ],
+      "value": "#f93456",
+      "on": 2
+    },
+    {
+      "start": "#000000",
+      "at": 3,
+      "keys": [
+        {
+          "paste": " #FA0 "
+        }
+      ],
+      "value": "#ffaa00",
+      "on": 3
+    },
+    {
+      "start": "#000000",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "xyz"
+        }
+      ],
+      "value": "#000000",
+      "on": 0,
+      "why": "not_a_color"
+    },
+    {
+      "start": "#123456",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "red"
+        }
+      ],
+      "value": "#123456",
+      "on": 0,
+      "why": "not_a_color"
+    },
+    {
+      "start": "#123456",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "#12345680"
+        }
+      ],
+      "value": "#123456",
+      "on": 0,
+      "why": "no_alpha_here"
+    }
+  ],
+  "holds": [
+    {
+      "before": "#123456",
+      "value": "#fa0",
+      "has": "#ffaa00"
+    },
+    {
+      "before": "#123456",
+      "value": "#fa08",
+      "has": "#123456"
+    },
+    {
+      "before": "#123456",
+      "value": "red",
+      "has": "#123456"
+    }
+  ],
+  "asides": [
+    {
+      "value": "#123456",
+      "words": ""
+    },
+    {
+      "value": "#123456",
+      "on": 0,
+      "words": "Red"
+    },
+    {
+      "value": "#123456",
+      "on": 3,
+      "words": "Green"
+    },
+    {
+      "value": "#123456",
+      "on": 5,
+      "words": "Blue"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "alpha": true
+      },
+      "valid": [
+        "#fa0",
+        "#fa08",
+        "#ffaa00",
+        "#FFAA0080"
+      ],
+      "invalid": [
+        {
+          "value": "",
+          "why": "required"
+        },
+        {
+          "value": "#fffffff",
+          "why": "not_a_color"
+        }
+      ],
+      "shown": [
+        {
+          "value": "#fa0",
+          "shows": "#ffaa00ff"
+        },
+        {
+          "value": "#fa08",
+          "shows": "#ffaa0088"
+        }
+      ],
+      "dial": [
+        {
+          "start": "#00000000",
+          "steps": [
+            {
+              "turn": 7
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "#0000000f"
+        },
+        {
+          "start": "#fff",
+          "steps": [
+            {
+              "turn": 6
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "#ffffff0f"
+        }
+      ],
+      "asides": [
+        {
+          "value": "#3d9bffcc",
+          "words": "Alpha 80%"
+        },
+        {
+          "value": "#3d9bff",
+          "words": "Alpha 100%"
+        },
+        {
+          "value": "#3d9bffcc",
+          "on": 7,
+          "words": "Alpha 80%"
+        },
+        {
+          "value": "#3d9bffcc",
+          "on": 4,
+          "words": "Blue"
+        }
+      ]
+    }
+  ]
+}

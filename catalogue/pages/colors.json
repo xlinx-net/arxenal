@@ -1,0 +1,293 @@
+{
+  "name": "colors",
+  "options": [
+    {
+      "component": "page",
+      "title": "Colours",
+      "children": [
+        {
+          "component": "color_field",
+          "label": "Accent",
+          "value": "#3d9bffcc",
+          "alpha": true,
+          "on_change": true
+        },
+        {
+          "component": "alpha_slider",
+          "label": "Tint",
+          "color": "#3D9BFF",
+          "value": 40,
+          "on_change": true
+        },
+        {
+          "component": "channels",
+          "label": "Glow",
+          "value": "#ffc93c",
+          "space": "hsl",
+          "on_change": true
+        },
+        {
+          "component": "swatches",
+          "label": "Paint",
+          "colors": [
+            {
+              "color": "#ff6f73",
+              "name": "Coral"
+            },
+            {
+              "color": "#fc3"
+            },
+            {
+              "color": "no",
+              "name": "Not a colour"
+            }
+          ],
+          "value": "#ffcc33",
+          "remember": 2,
+          "on_change": true
+        },
+        {
+          "component": "color_well",
+          "label": "Ground",
+          "value": "#17181e",
+          "on_change": true
+        },
+        {
+          "component": "color_picker",
+          "label": "Lamp",
+          "hue": 200,
+          "light": 55,
+          "size": 300,
+          "on_change": true
+        },
+        {
+          "component": "color_picker",
+          "label": "Shade",
+          "hue": 210,
+          "light": 60,
+          "size": 300,
+          "on_change": true,
+          "saturation": 60,
+          "alpha": 80,
+          "layout": "square"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 16,
+    "title": "Colours",
+    "source": {
+      "kind": "app",
+      "id": "colors"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "accent",
+        "kind": "action",
+        "context": "main",
+        "label": "Accent: #3d9bffcc",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "tint",
+        "kind": "range",
+        "context": "main",
+        "label": "Tint",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "glow-hue",
+        "kind": "range",
+        "context": "main",
+        "label": "Glow, hue",
+        "state": {
+          "value": 43,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "glow-saturation",
+        "kind": "range",
+        "context": "main",
+        "label": "Glow, saturation",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "glow-light",
+        "kind": "range",
+        "context": "main",
+        "label": "Glow, lightness",
+        "state": {
+          "value": 62,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "paint",
+        "kind": "list",
+        "context": "main",
+        "label": "Paint",
+        "state": {
+          "items": [
+            {
+              "id": "ff6f73",
+              "label": "Coral"
+            },
+            {
+              "id": "ffcc33",
+              "label": "#ffcc33"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 2,
+          "more": false
+        }
+      },
+      {
+        "id": "ground",
+        "kind": "action",
+        "context": "main",
+        "label": "Ground: #17181e",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "lamp-hue",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, hue",
+        "state": {
+          "value": 200,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "lamp-light",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, lightness",
+        "state": {
+          "value": 55,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "shade-hue",
+        "kind": "range",
+        "context": "main",
+        "label": "Shade, hue",
+        "state": {
+          "value": 210,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "shade-saturation",
+        "kind": "range",
+        "context": "main",
+        "label": "Shade, saturation",
+        "state": {
+          "value": 57,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "shade-value",
+        "kind": "range",
+        "context": "main",
+        "label": "Shade, value",
+        "state": {
+          "value": 84,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "shade-alpha",
+        "kind": "range",
+        "context": "main",
+        "label": "Shade, alpha",
+        "state": {
+          "value": 80,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      }
+    ]
+  },
+  "more": {
+    "paint": {
+      "chosen": [
+        "ffcc33"
+      ]
+    }
+  },
+  "dial": {
+    "stops": [
+      "accent/1",
+      "accent/2",
+      "accent/3",
+      "accent/4",
+      "accent/5",
+      "accent/6",
+      "accent/7",
+      "accent/8",
+      "tint/1",
+      "glow/1",
+      "glow/2",
+      "glow/3",
+      "paint/1",
+      "paint/2",
+      "ground/1",
+      "lamp/1",
+      "shade/1"
+    ]
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "name": "morning",
+  "options": [
+    {
+      "component": "page",
+      "title": "Morning",
+      "children": [
+        {
+          "component": "stat",
+          "label": "Outside",
+          "value": "7",
+          "unit": "°",
+          "change": "+2",
+          "change_tone": "warning",
+          "icon": "sun"
+        },
+        {
+          "component": "alert",
+          "title": "Rain at noon",
+          "text": "Take a coat.",
+          "can_close": true,
+          "on_close": true
+        },
+        {
+          "component": "time_picker",
+          "label": "Wake up",
+          "hour": 6,
+          "minute": 45,
+          "step": 5,
+          "on_change": true
+        },
+        {
+          "component": "radio",
+          "label": "Sound",
+          "choices": [
+            {
+              "label": "Birds"
+            },
+            {
+              "label": "Radio"
+            },
+            {
+              "label": "None"
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "number",
+          "label": "Snooze",
+          "value": 9,
+          "min": 1,
+          "max": 30,
+          "on_change": true
+        },
+        {
+          "component": "toggle",
+          "label": "Light",
+          "on": true,
+          "width": "fill",
+          "on_change": true
+        },
+        {
+          "component": "toggle",
+          "label": "Light",
+          "width": "fill",
+          "on_change": true
+        },
+        {
+          "component": "rating",
+          "value": 4,
+          "on_change": true
+        },
+        {
+          "component": "transport",
+          "id": "radio",
+          "playing": true,
+          "on_next": true,
+          "on_play": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 20,
+    "title": "Morning",
+    "source": {
+      "kind": "app",
+      "id": "morning"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "radio-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "close-rain-at-noon",
+        "kind": "action",
+        "context": "main",
+        "label": "Close Rain at noon",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "wake-up-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Wake up, hours",
+        "state": {
+          "value": 6,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "wake-up-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Wake up, minutes",
+        "state": {
+          "value": 45,
+          "min": 0,
+          "max": 55,
+          "step": 5
+        }
+      },
+      {
+        "id": "sound",
+        "kind": "choice",
+        "context": "main",
+        "label": "Sound",
+        "state": {
+          "options": [
+            {
+              "id": "birds",
+              "label": "Birds"
+            },
+            {
+              "id": "radio",
+              "label": "Radio"
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "selected": "birds"
+        }
+      },
+      {
+        "id": "snooze",
+        "kind": "range",
+        "context": "main",
+        "label": "Snooze",
+        "state": {
+          "value": 9,
+          "min": 1,
+          "max": 30,
+          "step": 1
+        }
+      },
+      {
+        "id": "light",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Light",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "light-2",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Light",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "rating",
+        "kind": "range",
+        "context": "main",
+        "label": "Rating",
+        "state": {
+          "value": 4,
+          "min": 0,
+          "max": 5,
+          "step": 1
+        }
+      },
+      {
+        "id": "radio-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "radio-next",
+        "kind": "action",
+        "context": "main",
+        "label": "Next",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "radio-play": {
+      "together": "radio"
+    },
+    "radio-next": {
+      "together": "radio"
+    }
+  },
+  "reads": {
+    "outside": "Outside, 7°, +2"
+  },
+  "dial": {
+    "stops": [
+      "close-rain-at-noon/1",
+      "wake-up/1",
+      "sound/1",
+      "sound/2",
+      "sound/3",
+      "snooze/1",
+      "light/1",
+      "light-2/1",
+      "rating/1",
+      "radio/1",
+      "radio/2"
+    ]
+  }
+}

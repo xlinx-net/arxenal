@@ -1,0 +1,32 @@
+{
+  "v": 1,
+  "id": "paper",
+  "name": "Paper",
+  "shape": "paper",
+  "corners": {
+    "controls": 36,
+    "cards": 18
+  },
+  "line": 2,
+  "spacing": 96,
+  "light": {
+    "page": "#EFEBDE",
+    "card": "#FFFDF8",
+    "raised": "#DED7C6",
+    "text": "#24211C",
+    "accent": "#1F5D50",
+    "danger": "#B0362B",
+    "good": "#2B7548",
+    "warning": "#8F5300",
+    "muted": "#5A5548",
+    "line": "#C6BEAD",
+    "focus": "#C8552D",
+    "on_accent": "#FFFFFF",
+    "on_danger": "#FFFFFF",
+    "on_good": "#FFFFFF",
+    "on_warning": "#FFFFFF"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

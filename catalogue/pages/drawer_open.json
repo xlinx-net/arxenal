@@ -1,0 +1,101 @@
+{
+  "name": "drawer_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "drawer",
+      "title": "House",
+      "choices": [
+        {
+          "label": "Kitchen",
+          "icon": "flame"
+        },
+        {
+          "label": "Living room",
+          "icon": "home"
+        },
+        {
+          "label": "Garden",
+          "icon": "sun"
+        }
+      ],
+      "chosen": 1,
+      "on_change": true,
+      "on_closed": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 11,
+    "title": "House",
+    "source": {
+      "kind": "app",
+      "id": "drawer_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "drawer",
+        "key": "drawer#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "drawer-list",
+        "kind": "choice",
+        "context": "drawer",
+        "label": "House",
+        "state": {
+          "options": [
+            {
+              "id": "kitchen",
+              "label": "Kitchen"
+            },
+            {
+              "id": "living-room",
+              "label": "Living room"
+            },
+            {
+              "id": "garden",
+              "label": "Garden"
+            }
+          ],
+          "selected": "living-room"
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "drawer",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "drawer-list/2",
+    "held": false,
+    "stops": [
+      "drawer-list/1",
+      "drawer-list/2",
+      "drawer-list/3"
+    ]
+  }
+}

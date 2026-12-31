@@ -1,0 +1,94 @@
+{
+  "name": "sheet_open",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "sheet",
+      "title": "Lamp",
+      "centered": true,
+      "on_closed": true,
+      "children": [
+        {
+          "component": "slider",
+          "label": "Bright",
+          "value": 60,
+          "on_change": true
+        },
+        {
+          "component": "toggle",
+          "label": "Follow the sun",
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 15,
+    "title": "Sheet",
+    "source": {
+      "kind": "app",
+      "id": "sheet_open"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "sheet",
+        "key": "sheet#1",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "bright",
+        "kind": "range",
+        "context": "sheet",
+        "label": "Bright",
+        "state": {
+          "value": 60,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "follow-the-sun",
+        "kind": "toggle",
+        "context": "sheet",
+        "label": "Follow the sun",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "back",
+        "kind": "action",
+        "context": "sheet",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "bright/1",
+      "follow-the-sun/1"
+    ]
+  }
+}

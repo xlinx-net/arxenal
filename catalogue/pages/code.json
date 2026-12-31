@@ -1,0 +1,108 @@
+{
+  "name": "code",
+  "options": [
+    {
+      "component": "keypad",
+      "label": "Enter the code",
+      "digits": 0,
+      "on_done": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 2,
+    "title": "Code",
+    "source": {
+      "kind": "app",
+      "id": "code"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "enter-the-code",
+        "kind": "list",
+        "context": "main",
+        "label": "Enter the code",
+        "state": {
+          "items": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            },
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "8",
+              "label": "8"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": "done",
+              "label": "Done"
+            },
+            {
+              "id": "0",
+              "label": "0"
+            },
+            {
+              "id": "delete",
+              "label": "Delete"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 12,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "enter-the-code/1",
+      "enter-the-code/2",
+      "enter-the-code/3",
+      "enter-the-code/4",
+      "enter-the-code/5",
+      "enter-the-code/6",
+      "enter-the-code/7",
+      "enter-the-code/8",
+      "enter-the-code/9",
+      "enter-the-code/10",
+      "enter-the-code/11",
+      "enter-the-code/12"
+    ]
+  }
+}

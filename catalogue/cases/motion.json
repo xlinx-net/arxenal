@@ -1,0 +1,634 @@
+{
+  "about": "arx::motion",
+  "tilt": [
+    {
+      "gravity": [
+        0,
+        0,
+        9.81
+      ],
+      "pitch": 0,
+      "roll": 0,
+      "off_level": 0
+    },
+    {
+      "gravity": [
+        0,
+        0,
+        -9.81
+      ],
+      "pitch": 0,
+      "roll": 180,
+      "off_level": 180
+    },
+    {
+      "gravity": [
+        0,
+        1,
+        0
+      ],
+      "pitch": 0,
+      "roll": 90,
+      "off_level": 90
+    },
+    {
+      "gravity": [
+        0,
+        -1,
+        0
+      ],
+      "pitch": 0,
+      "roll": -90,
+      "off_level": 90
+    },
+    {
+      "gravity": [
+        -1,
+        0,
+        0
+      ],
+      "pitch": 90,
+      "roll": 0,
+      "off_level": 90
+    },
+    {
+      "gravity": [
+        1,
+        0,
+        0
+      ],
+      "pitch": -90,
+      "roll": 0,
+      "off_level": 90
+    },
+    {
+      "gravity": [
+        -1,
+        1,
+        1
+      ],
+      "pitch": 35.26,
+      "roll": 45,
+      "off_level": 54.74
+    },
+    {
+      "gravity": [
+        0.1736,
+        0,
+        0.9848
+      ],
+      "pitch": -10,
+      "roll": 0,
+      "off_level": 10
+    },
+    {
+      "gravity": [
+        0,
+        0,
+        0
+      ],
+      "pitch": null,
+      "roll": null
+    }
+  ],
+  "heading": [
+    {
+      "gravity": [
+        0,
+        0,
+        9.81
+      ],
+      "field": [
+        25,
+        0,
+        43.3013
+      ],
+      "gives": 0
+    },
+    {
+      "gravity": [
+        0,
+        0,
+        9.81
+      ],
+      "field": [
+        0,
+        -25,
+        43.3013
+      ],
+      "gives": 90
+    },
+    {
+      "gravity": [
+        0,
+        0,
+        9.81
+      ],
+      "field": [
+        0,
+        25,
+        43.3013
+      ],
+      "gives": 270
+    },
+    {
+      "gravity": [
+        -4.905,
+        0,
+        8.4957
+      ],
+      "field": [
+        -6.3413,
+        -17.6777,
+        46.3388
+      ],
+      "gives": 45
+    },
+    {
+      "gravity": [
+        0,
+        -6.3057,
+        7.5149
+      ],
+      "field": [
+        -23.4923,
+        -21.2835,
+        38.6669
+      ],
+      "gives": 200
+    },
+    {
+      "gravity": [
+        4.1459,
+        7.6997,
+        4.4454
+      ],
+      "field": [
+        32.864,
+        37.6806,
+        -0.3589
+      ],
+      "gives": 310
+    },
+    {
+      "gravity": [
+        -8.4957,
+        0.8517,
+        -4.8305
+      ],
+      "field": [
+        -25.0019,
+        7.0889,
+        -42.7159
+      ],
+      "gives": 359
+    },
+    {
+      "gravity": [
+        0,
+        0,
+        1
+      ],
+      "field": [
+        0,
+        0,
+        50
+      ],
+      "gives": null
+    }
+  ],
+  "names": [
+    {
+      "name": "north",
+      "letters": "N"
+    },
+    {
+      "name": "north-northeast",
+      "letters": "NNE"
+    },
+    {
+      "name": "northeast",
+      "letters": "NE"
+    },
+    {
+      "name": "east-northeast",
+      "letters": "ENE"
+    },
+    {
+      "name": "east",
+      "letters": "E"
+    },
+    {
+      "name": "east-southeast",
+      "letters": "ESE"
+    },
+    {
+      "name": "southeast",
+      "letters": "SE"
+    },
+    {
+      "name": "south-southeast",
+      "letters": "SSE"
+    },
+    {
+      "name": "south",
+      "letters": "S"
+    },
+    {
+      "name": "south-southwest",
+      "letters": "SSW"
+    },
+    {
+      "name": "southwest",
+      "letters": "SW"
+    },
+    {
+      "name": "west-southwest",
+      "letters": "WSW"
+    },
+    {
+      "name": "west",
+      "letters": "W"
+    },
+    {
+      "name": "west-northwest",
+      "letters": "WNW"
+    },
+    {
+      "name": "northwest",
+      "letters": "NW"
+    },
+    {
+      "name": "north-northwest",
+      "letters": "NNW"
+    }
+  ],
+  "points": [
+    {
+      "degrees": 0,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 0
+    },
+    {
+      "degrees": 11.2,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 0
+    },
+    {
+      "degrees": 11.25,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 1
+    },
+    {
+      "degrees": 22.4,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 1
+    },
+    {
+      "degrees": 22.5,
+      "of_4": 0,
+      "of_8": 2,
+      "of_16": 1
+    },
+    {
+      "degrees": 44,
+      "of_4": 0,
+      "of_8": 2,
+      "of_16": 2
+    },
+    {
+      "degrees": 45,
+      "of_4": 4,
+      "of_8": 2,
+      "of_16": 2
+    },
+    {
+      "degrees": 100,
+      "of_4": 4,
+      "of_8": 4,
+      "of_16": 4
+    },
+    {
+      "degrees": 200,
+      "of_4": 8,
+      "of_8": 8,
+      "of_16": 9
+    },
+    {
+      "degrees": 271,
+      "of_4": 12,
+      "of_8": 12,
+      "of_16": 12
+    },
+    {
+      "degrees": 337.4,
+      "of_4": 0,
+      "of_8": 14,
+      "of_16": 15
+    },
+    {
+      "degrees": 337.5,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 15
+    },
+    {
+      "degrees": 348.75,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 0
+    },
+    {
+      "degrees": 359.9,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 0
+    },
+    {
+      "degrees": 360,
+      "of_4": 0,
+      "of_8": 0,
+      "of_16": 0
+    },
+    {
+      "degrees": -90,
+      "of_4": 12,
+      "of_8": 12,
+      "of_16": 12
+    }
+  ],
+  "turn": [
+    {
+      "from": 350,
+      "to": 10,
+      "gives": 20
+    },
+    {
+      "from": 10,
+      "to": 350,
+      "gives": -20
+    },
+    {
+      "from": 0,
+      "to": 180,
+      "gives": 180
+    },
+    {
+      "from": 180,
+      "to": 0,
+      "gives": 180
+    },
+    {
+      "from": 271,
+      "to": 300,
+      "gives": 29
+    },
+    {
+      "from": 5,
+      "to": 5,
+      "gives": 0
+    },
+    {
+      "from": 0,
+      "to": 181,
+      "gives": -179
+    }
+  ],
+  "gone_by": [
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": -1,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 0,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 1999,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 2000,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 2013,
+      "gives": 1
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 3000,
+      "gives": 80
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 6999,
+      "gives": 399
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 7000,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 9000,
+      "gives": 0
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 9500,
+      "gives": 40
+    },
+    {
+      "words": 340,
+      "gap": 60,
+      "each": 80,
+      "after": 700003000,
+      "gives": 80
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": -1,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 0,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 1999,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 2000,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 2013,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 3000,
+      "gives": 20
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 6999,
+      "gives": 99
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 7000,
+      "gives": 100
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 9000,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 9500,
+      "gives": 0
+    },
+    {
+      "words": 101,
+      "gap": 12,
+      "each": 20,
+      "after": 700003000,
+      "gives": 61
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": -1,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 0,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 1999,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 2000,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 2013,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 3000,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 6999,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 7000,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 9000,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 9500,
+      "gives": 0
+    },
+    {
+      "words": 100,
+      "gap": 60,
+      "each": 0,
+      "after": 700003000,
+      "gives": 0
+    }
+  ]
+}

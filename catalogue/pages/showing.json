@@ -1,0 +1,162 @@
+{
+  "name": "showing",
+  "options": [
+    {
+      "component": "page",
+      "title": "Showing",
+      "gap": 8,
+      "children": [
+        {
+          "component": "badge",
+          "text": "New",
+          "tone": "success",
+          "variant": "soft"
+        },
+        {
+          "component": "avatar",
+          "name": "Ada Byron",
+          "size": "large",
+          "dot": true
+        },
+        {
+          "component": "divider",
+          "label": "or"
+        },
+        {
+          "component": "text",
+          "text": "It will rain from four.",
+          "muted": true,
+          "align": "left",
+          "max_lines": 2
+        },
+        {
+          "component": "empty",
+          "icon": "bell",
+          "title": "All quiet",
+          "text": "Messages show up here."
+        },
+        {
+          "component": "timeline",
+          "moments": [
+            {
+              "title": "Ordered",
+              "detail": "In Berlin",
+              "time": "9:12"
+            },
+            {
+              "title": "On its way",
+              "done": false
+            }
+          ]
+        },
+        {
+          "component": "steps",
+          "steps": [
+            "Account",
+            "Address",
+            "Pay"
+          ],
+          "now": 1
+        },
+        {
+          "component": "breadcrumb",
+          "label": "Where",
+          "path": [
+            {
+              "id": "home",
+              "label": "Home",
+              "icon": "home"
+            },
+            {
+              "label": "Music"
+            },
+            {
+              "label": "Jazz"
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "table",
+          "head": [
+            "Day",
+            "High"
+          ],
+          "rows": [
+            [
+              "Mon",
+              "21"
+            ],
+            [
+              "Tue",
+              "19"
+            ]
+          ],
+          "align": [
+            "left",
+            "right"
+          ]
+        },
+        {
+          "component": "dots",
+          "count": 5,
+          "now": 2
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 22,
+    "title": "Showing",
+    "source": {
+      "kind": "app",
+      "id": "showing"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "where",
+        "kind": "list",
+        "context": "main",
+        "label": "Where",
+        "state": {
+          "items": [
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "music",
+              "label": "Music"
+            },
+            {
+              "id": "jazz",
+              "label": "Jazz"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": false
+        }
+      }
+    ]
+  },
+  "more": {},
+  "reads": {
+    "empty": "All quiet. Messages show up here."
+  },
+  "dial": {
+    "stops": [
+      "where/1",
+      "where/2"
+    ]
+  }
+}

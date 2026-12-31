@@ -1,0 +1,277 @@
+{
+  "name": "house",
+  "options": [
+    {
+      "component": "page",
+      "title": "House",
+      "children": [
+        {
+          "component": "status_dot",
+          "text": "Connected"
+        },
+        {
+          "component": "status_dot",
+          "text": "Asleep",
+          "tone": "neutral",
+          "hollow": true
+        },
+        {
+          "component": "donut",
+          "label": "This week",
+          "shares": [
+            {
+              "label": "Sun",
+              "value": 42
+            },
+            {
+              "label": "Wind",
+              "value": 27
+            },
+            {
+              "label": "Bought",
+              "value": 11
+            }
+          ],
+          "unit": "kWh",
+          "size": 160
+        },
+        {
+          "component": "usage_bar",
+          "label": "Disk",
+          "shares": [
+            {
+              "label": "Photos",
+              "value": 118
+            },
+            {
+              "label": "Music",
+              "value": 64.5
+            },
+            {
+              "label": "Photos",
+              "value": -3
+            }
+          ],
+          "total": 512,
+          "step": 0.5,
+          "unit": "GB"
+        },
+        {
+          "component": "usage_bar",
+          "shares": [],
+          "legend": false
+        },
+        {
+          "component": "pad",
+          "label": "Camera",
+          "x": 35,
+          "y": 200,
+          "unit": "°",
+          "on_change": true
+        },
+        {
+          "component": "reorder_list",
+          "label": "Sources",
+          "items": [
+            {
+              "label": "Radio",
+              "icon": "music"
+            },
+            {
+              "label": "Phone"
+            },
+            {
+              "label": "Radio"
+            }
+          ],
+          "on_change": true,
+          "changed": true
+        },
+        {
+          "component": "reorder_list",
+          "items": [],
+          "on_change": true
+        },
+        {
+          "component": "pager",
+          "page": 1,
+          "count": 9,
+          "on_change": true
+        },
+        {
+          "component": "pager",
+          "label": "Pages of one"
+        },
+        {
+          "component": "bottom_bar",
+          "label": "Go to",
+          "choices": [
+            {
+              "label": "Home",
+              "icon": "home"
+            },
+            {
+              "label": "Light",
+              "icon": "bulb"
+            },
+            {
+              "label": "Heat",
+              "icon": "flame"
+            }
+          ],
+          "chosen": 1,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 25,
+    "title": "House",
+    "source": {
+      "kind": "app",
+      "id": "house"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "camera-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Camera, x",
+        "state": {
+          "value": 35,
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "camera-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Camera, y",
+        "state": {
+          "value": 100,
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "sources",
+        "kind": "list",
+        "context": "main",
+        "label": "Sources",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 3,
+          "more": true
+        }
+      },
+      {
+        "id": "sources-up",
+        "kind": "action",
+        "context": "main",
+        "label": "Sources, move up",
+        "choose_from": "sources",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "sources-down",
+        "kind": "action",
+        "context": "main",
+        "label": "Sources, move down",
+        "choose_from": "sources",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "order",
+        "kind": "list",
+        "context": "main",
+        "label": "Choices",
+        "state": {
+          "items": [],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 0,
+          "more": false
+        }
+      },
+      {
+        "id": "pager",
+        "kind": "range",
+        "context": "main",
+        "label": "Page",
+        "state": {
+          "value": 2,
+          "min": 1,
+          "max": 9,
+          "step": 1
+        }
+      },
+      {
+        "id": "go-to",
+        "kind": "choice",
+        "context": "main",
+        "label": "Go to",
+        "state": {
+          "options": [
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "light",
+              "label": "Light"
+            },
+            {
+              "id": "heat",
+              "label": "Heat"
+            }
+          ],
+          "selected": "light"
+        }
+      }
+    ]
+  },
+  "more": {
+    "sources": {
+      "changed": true
+    }
+  },
+  "reads": {
+    "disk": "Disk: Photos 118.0 GB, 23%, Music 64.5 GB, 13%, Photos 0.0 GB, 0%",
+    "status": "Connected",
+    "status-2": "Asleep",
+    "this-week": "This week: Sun 42 kWh, 53%, Wind 27 kWh, 34%, Bought 11 kWh, 14%",
+    "usage-bar": "Nothing yet"
+  },
+  "dial": {
+    "stops": [
+      "camera/1",
+      "sources/1",
+      "sources/2",
+      "sources/3",
+      "pager/1",
+      "go-to/1",
+      "go-to/2",
+      "go-to/3"
+    ]
+  }
+}

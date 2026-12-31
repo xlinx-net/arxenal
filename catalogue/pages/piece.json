@@ -1,0 +1,161 @@
+{
+  "name": "piece",
+  "options": [
+    {
+      "component": "page",
+      "title": "Aurora",
+      "gap": 0,
+      "children": [
+        {
+          "component": "note_lanes",
+          "label": "Aurora",
+          "notes": [
+            {
+              "note": 48,
+              "at": 1,
+              "length": 1,
+              "hand": "left",
+              "state": "due"
+            },
+            {
+              "note": 55,
+              "at": 1,
+              "length": 1,
+              "hand": "left",
+              "state": "hit"
+            },
+            {
+              "note": 64,
+              "at": 1.5,
+              "length": 0.5,
+              "hand": "right"
+            },
+            {
+              "note": 67,
+              "at": 1.5,
+              "length": 0.5,
+              "hand": "right"
+            },
+            {
+              "id": "end",
+              "note": 72,
+              "at": 3,
+              "length": 1.5,
+              "hand": "right",
+              "color": "#FFC93C"
+            }
+          ],
+          "time": 1.25
+        },
+        {
+          "component": "keys",
+          "least_octave": 0,
+          "most_octave": 0,
+          "held": [
+            48,
+            55
+          ],
+          "on_note": true
+        },
+        {
+          "component": "transport",
+          "playing": true,
+          "on_play": true,
+          "tempo": 72,
+          "on_tempo": true,
+          "position": 600
+        },
+        {
+          "component": "note_lanes"
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 10,
+    "title": "Aurora",
+    "source": {
+      "kind": "app",
+      "id": "piece"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "player-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Tempo",
+        "state": {
+          "value": 72,
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "unit": "bpm"
+        }
+      }
+    ]
+  },
+  "more": {
+    "player-play": {
+      "together": "player"
+    },
+    "player-tempo": {
+      "together": "player"
+    }
+  },
+  "reads": {
+    "aurora": "Aurora: now C2 left hand, then E3 right hand, G3 right hand in 0.25",
+    "keys": "Keys: C2 - C4, held C2, G2",
+    "lanes": "Falling notes: no more notes",
+    "player": "Position 1.2.120, 0:01, 72 bpm"
+  },
+  "dial": {
+    "stops": [
+      "keys/1",
+      "keys/2",
+      "keys/3",
+      "keys/4",
+      "keys/5",
+      "keys/6",
+      "keys/7",
+      "keys/8",
+      "keys/9",
+      "keys/10",
+      "keys/11",
+      "keys/12",
+      "keys/13",
+      "keys/14",
+      "keys/15",
+      "keys/16",
+      "keys/17",
+      "keys/18",
+      "keys/19",
+      "keys/20",
+      "keys/21",
+      "keys/22",
+      "keys/23",
+      "keys/24",
+      "keys/25",
+      "player/1",
+      "player/2"
+    ]
+  }
+}

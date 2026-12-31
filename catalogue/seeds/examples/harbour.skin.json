@@ -1,0 +1,5344 @@
+{
+  "v": 18,
+  "generated_by": "arxenal-skin make",
+  "skins": [
+    {
+      "id": "harbour_dark",
+      "name": "Harbour (dark)",
+      "colors": {
+        "background": {
+          "color": "#0B1F2A",
+          "on": "#FFFFFF"
+        },
+        "surface": {
+          "color": "#20333D",
+          "on": "#FFFFFF"
+        },
+        "raised": {
+          "color": "#34454E",
+          "on": "#FFFFFF"
+        },
+        "primary": {
+          "color": "#FF9466",
+          "on": "#000000"
+        },
+        "success": {
+          "color": "#4CC38A",
+          "on": "#04170D"
+        },
+        "warning": {
+          "color": "#F0B429",
+          "on": "#211700"
+        },
+        "danger": {
+          "color": "#FF6F73",
+          "on": "#2A0405"
+        },
+        "muted": "#AAB1B5",
+        "outline": "#899398",
+        "focus": "#FF9466"
+      },
+      "surface": "chunky",
+      "track": "solid",
+      "thumb": "round",
+      "states": {
+        "focus": "ring",
+        "held_fills": true,
+        "pressed_mix": 8,
+        "disabled_opa": 40
+      },
+      "control_round": 44,
+      "card_radius": 22,
+      "stroke": 3,
+      "track_width": 22,
+      "density": 100,
+      "capitals": false,
+      "motion": {
+        "quick": 160,
+        "normal": 320,
+        "slow": 340,
+        "springy": true
+      },
+      "one_bit": false,
+      "derived": {
+        "background": {
+          "ground": "#0B1F2A",
+          "text": "#FFFFFF",
+          "muted": "#AAB1B5",
+          "tone_text": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          },
+          "tone_mark": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          },
+          "outline": "#899398",
+          "outline_faint": "#899398",
+          "outline_faintest": "#899398",
+          "dividing_line": "#56646C",
+          "picker_line": "#637077",
+          "focus": "#FF9466",
+          "held_fill": "#323133",
+          "row_pressed": "#1E303B",
+          "lightly_pressed": "#1E303B",
+          "card": {
+            "fill": "#20333D",
+            "ink": "#FFFFFF",
+            "edge": "#142026"
+          },
+          "card_pressed": "#31434C",
+          "list": {
+            "window": {
+              "fill": "#3B3636",
+              "text": "#FFFFFF",
+              "danger": "#FF7D81",
+              "detail": "#AAB1B5",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#FF9466",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF6F73"
+              }
+            },
+            "beside": {
+              "text": "#FFFFFF",
+              "danger": "#FF6F73",
+              "detail": "#AAB1B5",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#AAB1B5",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF6F73"
+              },
+              "farthest": {
+                "text": "#A2A9AE",
+                "danger": "#A25057",
+                "detail": "#6D7980",
+                "chosen": "#A2674F",
+                "icon": {
+                  "primary": "#A2674F",
+                  "neutral": "#6D7980",
+                  "success": "#338465",
+                  "warning": "#987B2A",
+                  "danger": "#A25057"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#34454E",
+            "ink": "#FFFFFF",
+            "next": "#758087",
+            "farthest": "#5A686F",
+            "fading": [
+              "#AAB1B5",
+              "#A2A9AE",
+              "#9AA2A7",
+              "#929BA0",
+              "#8A9399",
+              "#828C92",
+              "#7A858B",
+              "#727D84",
+              "#6A767D",
+              "#626F76",
+              "#5A686F"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#3B3636",
+              "icon": "#FF9466",
+              "title": "#FFFFFF",
+              "text": "#E2E1E1",
+              "close": "#AAB1B5"
+            },
+            "neutral": {
+              "fill": "#2A3C45",
+              "icon": "#AAB1B5",
+              "title": "#FFFFFF",
+              "text": "#E0E2E4",
+              "close": "#AAB1B5"
+            },
+            "success": {
+              "fill": "#183F3D",
+              "icon": "#4CC38A",
+              "title": "#FFFFFF",
+              "text": "#DDE3E2",
+              "close": "#AAB1B5"
+            },
+            "warning": {
+              "fill": "#383C2A",
+              "icon": "#F0B429",
+              "title": "#FFFFFF",
+              "text": "#E2E2E0",
+              "close": "#AAB1B5"
+            },
+            "danger": {
+              "fill": "#3B2F38",
+              "icon": "#FF6F73",
+              "title": "#FFFFFF",
+              "text": "#E2E0E2",
+              "close": "#AAB1B5"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#453B38",
+              "ink": "#FF9466"
+            },
+            "neutral": {
+              "fill": "#34454E",
+              "ink": "#FFFFFF"
+            },
+            "success": {
+              "fill": "#1A4641",
+              "ink": "#4CC38A"
+            },
+            "warning": {
+              "fill": "#41422A",
+              "ink": "#F0B429"
+            },
+            "danger": {
+              "fill": "#45323B",
+              "ink": "#FF7D81"
+            }
+          },
+          "art": {
+            "fill": "#453B38",
+            "ink": "#FF9466"
+          },
+          "past_bar": {
+            "primary": "#785345",
+            "neutral": "#526068",
+            "success": "#286855",
+            "warning": "#72622A",
+            "danger": "#78434A"
+          },
+          "area": {
+            "primary": "#453B38",
+            "neutral": "#31424B",
+            "success": "#1A4641",
+            "warning": "#41422A",
+            "danger": "#45323B"
+          },
+          "level_fill": {
+            "primary": "#363434",
+            "success": "#163C3B"
+          },
+          "horizon": {
+            "sky": "#785345",
+            "ground": "#405058",
+            "on_sky": "#FFFFFF",
+            "on_ground": "#FFFFFF",
+            "wings": "#F0B429"
+          },
+          "near_area": "#4B482A",
+          "presence_icon": "#0B1F2A",
+          "shares": [
+            "#FF9466",
+            "#4CC38A",
+            "#F0B429",
+            "#FF6F73",
+            "#AAB1B5",
+            "#92604B",
+            "#2F7A5F",
+            "#897129",
+            "#924B53",
+            "#637077"
+          ],
+          "knob": {
+            "fill": "#34454E",
+            "notch": "#FFFFFF",
+            "line": "#505F66"
+          },
+          "cell": {
+            "off": {
+              "fill": "#34454E",
+              "line": "#899398",
+              "bar": "#AAB1B5",
+              "rest": "#516067",
+              "ink": "#AAB1B5",
+              "ring": "#FF9466"
+            },
+            "on": {
+              "primary": {
+                "line": "#FF9466",
+                "fill": [
+                  "#856457",
+                  "#916959",
+                  "#9D6E5A",
+                  "#A9725B",
+                  "#B5775D",
+                  "#C27C5E",
+                  "#CE8160",
+                  "#DA8561",
+                  "#E68A63",
+                  "#F28F64",
+                  "#FF9466"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#A99289",
+                  "#B2968A",
+                  "#6E4D3F",
+                  "#775040",
+                  "#875C49",
+                  "#905F4A",
+                  "#98634B",
+                  "#A86D54",
+                  "#B17055",
+                  "#B97456",
+                  "#C27757"
+                ],
+                "ring": [
+                  "#FFB493",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "neutral": {
+                "line": "#AAB1B5",
+                "fill": [
+                  "#637077",
+                  "#6A767D",
+                  "#717D83",
+                  "#788389",
+                  "#7F8A8F",
+                  "#869096",
+                  "#8D979C",
+                  "#949DA2",
+                  "#9BA4A8",
+                  "#A2AAAE",
+                  "#AAB1B5"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#919A9F",
+                  "#969FA4",
+                  "#50585C",
+                  "#5C6468",
+                  "#61696C",
+                  "#666D71",
+                  "#6B7275",
+                  "#777E81",
+                  "#7C8385",
+                  "#81878A",
+                  "#878C8E"
+                ],
+                "ring": [
+                  "#FFBEA3",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "success": {
+                "line": "#4CC38A",
+                "fill": [
+                  "#3D7766",
+                  "#3F7E69",
+                  "#40866D",
+                  "#418E70",
+                  "#439574",
+                  "#449D78",
+                  "#46A47B",
+                  "#47AC7F",
+                  "#49B382",
+                  "#4ABB86",
+                  "#4CC38A"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#779F93",
+                  "#78A496",
+                  "#2D5E4D",
+                  "#366C57",
+                  "#377159",
+                  "#38765C",
+                  "#397B5E",
+                  "#418869",
+                  "#438D6B",
+                  "#44936E",
+                  "#459870"
+                ],
+                "ring": [
+                  "#FFB493",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33"
+                ]
+              },
+              "warning": {
+                "line": "#F0B429",
+                "fill": [
+                  "#7F7140",
+                  "#8A783D",
+                  "#957E3B",
+                  "#A18539",
+                  "#AC8C37",
+                  "#B79235",
+                  "#C29932",
+                  "#CEA030",
+                  "#D9A62E",
+                  "#E4AD2C",
+                  "#F0B429"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#4D4D4D"
+                ],
+                "rest": [
+                  "#A59B79",
+                  "#61542B",
+                  "#716032",
+                  "#796530",
+                  "#816A2F",
+                  "#886E2D",
+                  "#987B32",
+                  "#A08030",
+                  "#A8842F",
+                  "#AF892E",
+                  "#C09633"
+                ],
+                "ring": [
+                  "#FFBEA3",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "danger": {
+                "line": "#FF6F73",
+                "fill": [
+                  "#85555C",
+                  "#91585F",
+                  "#9D5A61",
+                  "#A95D63",
+                  "#B55F65",
+                  "#C26267",
+                  "#CE646A",
+                  "#DA676C",
+                  "#E6696E",
+                  "#F26C70",
+                  "#FF6F73"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333"
+                ],
+                "rest": [
+                  "#A9888C",
+                  "#B28A8F",
+                  "#BA8B90",
+                  "#C28D91",
+                  "#7F4347",
+                  "#884549",
+                  "#984E52",
+                  "#A15054",
+                  "#A95255",
+                  "#B25457",
+                  "#C25D60"
+                ],
+                "ring": [
+                  "#FF9E75",
+                  "#FFB493",
+                  "#FFBEA3",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#F1F2F3",
+            "black": "#2D3E47",
+            "line": "#505F67",
+            "down": "#E6865C",
+            "mark_white": "#B36848",
+            "mark_black": "#FF9466",
+            "ink_white": "#666B6D",
+            "ink_down": "#000000",
+            "gone_white": "#5C6971",
+            "gone_black": "#172A35"
+          },
+          "cards": {
+            "face": "#F8F9F9",
+            "line": "#BCC1C4",
+            "black": "#2D3E47",
+            "red": "#B34E51",
+            "back": "#CC7752",
+            "back_mark": "#DCA891",
+            "place": "#899398"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF9466"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#34454E"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#4CC38A"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#D8A225"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF6F73"
+            }
+          },
+          "learning": "#F0B429",
+          "no_further": "#7C878C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#FF9466",
+                  "ink": "#000000",
+                  "edge": "#9F5C40"
+                },
+                "pressed": {
+                  "fill": "#EB895E",
+                  "ink": "#000000",
+                  "edge": "#92553B"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#4CC38A",
+                  "ink": "#04170D",
+                  "edge": "#307956"
+                },
+                "pressed": {
+                  "fill": "#47B680",
+                  "ink": "#04170D",
+                  "edge": "#2D7150"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#F0B429",
+                  "ink": "#211700",
+                  "edge": "#95701A"
+                },
+                "pressed": {
+                  "fill": "#E0A826",
+                  "ink": "#211700",
+                  "edge": "#8B6918"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#FF6F73",
+                  "ink": "#2A0405",
+                  "edge": "#9F4548"
+                },
+                "pressed": {
+                  "fill": "#EE676B",
+                  "ink": "#2A0405",
+                  "edge": "#944043"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#3B3636",
+                  "ink": "#FF9466",
+                  "edge": "#252222"
+                },
+                "pressed": {
+                  "fill": "#4A3D39",
+                  "ink": "#FF9466",
+                  "edge": "#2E2624"
+                },
+                "disabled": {
+                  "fill": "#3B3636",
+                  "ink": "#FF9466",
+                  "edge": "#252222"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#183F3D",
+                  "ink": "#4CC38A",
+                  "edge": "#0F2826"
+                },
+                "pressed": {
+                  "fill": "#1C4943",
+                  "ink": "#4CC38A",
+                  "edge": "#122E2A"
+                },
+                "disabled": {
+                  "fill": "#183F3D",
+                  "ink": "#4CC38A",
+                  "edge": "#0F2826"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#383C2A",
+                  "ink": "#F0B429",
+                  "edge": "#23261B"
+                },
+                "pressed": {
+                  "fill": "#46452A",
+                  "ink": "#F0B429",
+                  "edge": "#2C2B1B"
+                },
+                "disabled": {
+                  "fill": "#383C2A",
+                  "ink": "#F0B429",
+                  "edge": "#23261B"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#3B2F38",
+                  "ink": "#FF6F73",
+                  "edge": "#251E23"
+                },
+                "pressed": {
+                  "fill": "#4A343C",
+                  "ink": "#FF6F73",
+                  "edge": "#2E2126"
+                },
+                "disabled": {
+                  "fill": "#3B2F38",
+                  "ink": "#FF6F73",
+                  "edge": "#251E23"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#1E282E",
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "pressed": {
+                  "fill": "#1E303B",
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#102C31",
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#1D2A2A",
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                },
+                "pressed": {
+                  "fill": "#1E252F",
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                },
+                "disabled": {
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#1E282E",
+                  "ink": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF"
+                },
+                "pressed": {
+                  "fill": "#1E303B",
+                  "ink": "#FFFFFF"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#102C31",
+                  "ink": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#1D2A2A",
+                  "ink": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF6F73"
+                },
+                "pressed": {
+                  "fill": "#1E252F",
+                  "ink": "#FF6F73"
+                },
+                "disabled": {
+                  "ink": "#FF6F73"
+                }
+              }
+            }
+          }
+        },
+        "surface": {
+          "ground": "#20333D",
+          "text": "#FFFFFF",
+          "muted": "#AAB1B5",
+          "tone_text": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          },
+          "tone_mark": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          },
+          "outline": "#899398",
+          "outline_faint": "#899398",
+          "outline_faintest": "#899398",
+          "dividing_line": "#5F6C73",
+          "picker_line": "#69767C",
+          "focus": "#FF9466",
+          "held_fill": "#434243",
+          "row_pressed": "#31434C",
+          "lightly_pressed": "#31434C",
+          "card": {
+            "fill": "#20333D",
+            "ink": "#FFFFFF",
+            "edge": "#142026"
+          },
+          "card_pressed": "#31434C",
+          "list": {
+            "window": {
+              "fill": "#4C4645",
+              "text": "#FFFFFF",
+              "danger": "#FF9A9D",
+              "detail": "#B2B8BC",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#FF9466",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF6F73"
+              }
+            },
+            "beside": {
+              "text": "#FFFFFF",
+              "danger": "#FF6F73",
+              "detail": "#AAB1B5",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#AAB1B5",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF6F73"
+              },
+              "farthest": {
+                "text": "#AAB1B5",
+                "danger": "#AA585E",
+                "detail": "#758187",
+                "chosen": "#AA6F56",
+                "icon": {
+                  "primary": "#AA6F56",
+                  "neutral": "#758187",
+                  "success": "#3B8C6C",
+                  "warning": "#A08231",
+                  "danger": "#AA585E"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#34454E",
+            "ink": "#FFFFFF",
+            "next": "#7C878D",
+            "farthest": "#657279",
+            "fading": [
+              "#AAB1B5",
+              "#A3AAAF",
+              "#9CA4A9",
+              "#959EA3",
+              "#8E979D",
+              "#879197",
+              "#808B91",
+              "#79848B",
+              "#727E85",
+              "#6B787F",
+              "#657279"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#4C4645",
+              "icon": "#FF9466",
+              "title": "#FFFFFF",
+              "text": "#E5E4E4",
+              "close": "#B2B8BC"
+            },
+            "neutral": {
+              "fill": "#3B4C55",
+              "icon": "#AAB1B5",
+              "title": "#FFFFFF",
+              "text": "#E2E5E6",
+              "close": "#BBC0C3"
+            },
+            "success": {
+              "fill": "#284F4C",
+              "icon": "#4CC38A",
+              "title": "#FFFFFF",
+              "text": "#DFE5E5",
+              "close": "#B2B8BC"
+            },
+            "warning": {
+              "fill": "#494C39",
+              "icon": "#F0B429",
+              "title": "#FFFFFF",
+              "text": "#E4E5E2",
+              "close": "#BBC0C3"
+            },
+            "danger": {
+              "fill": "#4C3F47",
+              "icon": "#FF6F73",
+              "title": "#FFFFFF",
+              "text": "#E5E3E4",
+              "close": "#AAB1B5"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#554A46",
+              "ink": "#FFA984"
+            },
+            "neutral": {
+              "fill": "#34454E",
+              "ink": "#FFFFFF"
+            },
+            "success": {
+              "fill": "#2A554F",
+              "ink": "#81D5AD"
+            },
+            "warning": {
+              "fill": "#515139",
+              "ink": "#F1BB3E"
+            },
+            "danger": {
+              "fill": "#554149",
+              "ink": "#FF9A9D"
+            }
+          },
+          "art": {
+            "fill": "#554A46",
+            "ink": "#FF9466"
+          },
+          "past_bar": {
+            "primary": "#845E4F",
+            "neutral": "#5E6B73",
+            "success": "#33735F",
+            "warning": "#7D6D34",
+            "danger": "#844E55"
+          },
+          "area": {
+            "primary": "#554A46",
+            "neutral": "#415159",
+            "success": "#2A554F",
+            "warning": "#515139",
+            "danger": "#554149"
+          },
+          "level_fill": {
+            "primary": "#484444",
+            "success": "#274C4A"
+          },
+          "horizon": {
+            "sky": "#845E4F",
+            "ground": "#515F67",
+            "on_sky": "#FFFFFF",
+            "on_ground": "#FFFFFF",
+            "wings": "#F0B429"
+          },
+          "near_area": "#5A5738",
+          "presence_icon": "#0B1F2A",
+          "shares": [
+            "#FF9466",
+            "#4CC38A",
+            "#F0B429",
+            "#FF6F73",
+            "#AAB1B5",
+            "#9B6954",
+            "#398368",
+            "#937A32",
+            "#9B545B",
+            "#6C797F"
+          ],
+          "knob": {
+            "fill": "#34454E",
+            "notch": "#FFFFFF",
+            "line": "#505F66"
+          },
+          "cell": {
+            "off": {
+              "fill": "#34454E",
+              "line": "#899398",
+              "bar": "#AAB1B5",
+              "rest": "#516067",
+              "ink": "#AAB1B5",
+              "ring": "#FF9466"
+            },
+            "on": {
+              "primary": {
+                "line": "#FF9466",
+                "fill": [
+                  "#856457",
+                  "#916959",
+                  "#9D6E5A",
+                  "#A9725B",
+                  "#B5775D",
+                  "#C27C5E",
+                  "#CE8160",
+                  "#DA8561",
+                  "#E68A63",
+                  "#F28F64",
+                  "#FF9466"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#A99289",
+                  "#B2968A",
+                  "#6E4D3F",
+                  "#775040",
+                  "#875C49",
+                  "#905F4A",
+                  "#98634B",
+                  "#A86D54",
+                  "#B17055",
+                  "#B97456",
+                  "#C27757"
+                ],
+                "ring": [
+                  "#FFB493",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "neutral": {
+                "line": "#AAB1B5",
+                "fill": [
+                  "#637077",
+                  "#6A767D",
+                  "#717D83",
+                  "#788389",
+                  "#7F8A8F",
+                  "#869096",
+                  "#8D979C",
+                  "#949DA2",
+                  "#9BA4A8",
+                  "#A2AAAE",
+                  "#AAB1B5"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#919A9F",
+                  "#969FA4",
+                  "#50585C",
+                  "#5C6468",
+                  "#61696C",
+                  "#666D71",
+                  "#6B7275",
+                  "#777E81",
+                  "#7C8385",
+                  "#81878A",
+                  "#878C8E"
+                ],
+                "ring": [
+                  "#FFBEA3",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "success": {
+                "line": "#4CC38A",
+                "fill": [
+                  "#3D7766",
+                  "#3F7E69",
+                  "#40866D",
+                  "#418E70",
+                  "#439574",
+                  "#449D78",
+                  "#46A47B",
+                  "#47AC7F",
+                  "#49B382",
+                  "#4ABB86",
+                  "#4CC38A"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#779F93",
+                  "#78A496",
+                  "#2D5E4D",
+                  "#366C57",
+                  "#377159",
+                  "#38765C",
+                  "#397B5E",
+                  "#418869",
+                  "#438D6B",
+                  "#44936E",
+                  "#459870"
+                ],
+                "ring": [
+                  "#FFB493",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33"
+                ]
+              },
+              "warning": {
+                "line": "#F0B429",
+                "fill": [
+                  "#7F7140",
+                  "#8A783D",
+                  "#957E3B",
+                  "#A18539",
+                  "#AC8C37",
+                  "#B79235",
+                  "#C29932",
+                  "#CEA030",
+                  "#D9A62E",
+                  "#E4AD2C",
+                  "#F0B429"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#4D4D4D"
+                ],
+                "rest": [
+                  "#A59B79",
+                  "#61542B",
+                  "#716032",
+                  "#796530",
+                  "#816A2F",
+                  "#886E2D",
+                  "#987B32",
+                  "#A08030",
+                  "#A8842F",
+                  "#AF892E",
+                  "#C09633"
+                ],
+                "ring": [
+                  "#FFBEA3",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "danger": {
+                "line": "#FF6F73",
+                "fill": [
+                  "#85555C",
+                  "#91585F",
+                  "#9D5A61",
+                  "#A95D63",
+                  "#B55F65",
+                  "#C26267",
+                  "#CE646A",
+                  "#DA676C",
+                  "#E6696E",
+                  "#F26C70",
+                  "#FF6F73"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333"
+                ],
+                "rest": [
+                  "#A9888C",
+                  "#B28A8F",
+                  "#BA8B90",
+                  "#C28D91",
+                  "#7F4347",
+                  "#884549",
+                  "#984E52",
+                  "#A15054",
+                  "#A95255",
+                  "#B25457",
+                  "#C25D60"
+                ],
+                "ring": [
+                  "#FF9E75",
+                  "#FFB493",
+                  "#FFBEA3",
+                  "#FFC9B2",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#F1F2F3",
+            "black": "#2D3E47",
+            "line": "#505F67",
+            "down": "#E6865C",
+            "mark_white": "#B36848",
+            "mark_black": "#FF9466",
+            "ink_white": "#666B6D",
+            "ink_down": "#000000",
+            "gone_white": "#6A767D",
+            "gone_black": "#253741"
+          },
+          "cards": {
+            "face": "#F8F9F9",
+            "line": "#BCC1C4",
+            "black": "#2D3E47",
+            "red": "#B34E51",
+            "back": "#CC7752",
+            "back_mark": "#DCA891",
+            "place": "#899398"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF9466"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#34454E"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#4CC38A"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#D8A225"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF6F73"
+            }
+          },
+          "learning": "#F0B429",
+          "no_further": "#7C878C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#FF9466",
+                  "ink": "#000000",
+                  "edge": "#9F5C40"
+                },
+                "pressed": {
+                  "fill": "#EB895E",
+                  "ink": "#000000",
+                  "edge": "#92553B"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#4CC38A",
+                  "ink": "#04170D",
+                  "edge": "#307956"
+                },
+                "pressed": {
+                  "fill": "#47B680",
+                  "ink": "#04170D",
+                  "edge": "#2D7150"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#F0B429",
+                  "ink": "#211700",
+                  "edge": "#95701A"
+                },
+                "pressed": {
+                  "fill": "#E0A826",
+                  "ink": "#211700",
+                  "edge": "#8B6918"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#FF6F73",
+                  "ink": "#2A0405",
+                  "edge": "#9F4548"
+                },
+                "pressed": {
+                  "fill": "#EE676B",
+                  "ink": "#2A0405",
+                  "edge": "#944043"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#4C4645",
+                  "ink": "#FF9E75",
+                  "edge": "#302C2B"
+                },
+                "pressed": {
+                  "fill": "#5A4D48",
+                  "ink": "#FF9E75",
+                  "edge": "#38302D"
+                },
+                "disabled": {
+                  "fill": "#4C4645",
+                  "ink": "#FF9E75",
+                  "edge": "#302C2B"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#284F4C",
+                  "ink": "#6FCFA1",
+                  "edge": "#193130"
+                },
+                "pressed": {
+                  "fill": "#2D5952",
+                  "ink": "#6FCFA1",
+                  "edge": "#1C3833"
+                },
+                "disabled": {
+                  "fill": "#284F4C",
+                  "ink": "#6FCFA1",
+                  "edge": "#193130"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#494C39",
+                  "ink": "#F0B429",
+                  "edge": "#2E3024"
+                },
+                "pressed": {
+                  "fill": "#565438",
+                  "ink": "#F0B429",
+                  "edge": "#363523"
+                },
+                "disabled": {
+                  "fill": "#494C39",
+                  "ink": "#F0B429",
+                  "edge": "#2E3024"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#4C3F47",
+                  "ink": "#FF9A9D",
+                  "edge": "#30282D"
+                },
+                "pressed": {
+                  "fill": "#5A464D",
+                  "ink": "#FF9A9D",
+                  "edge": "#382C30"
+                },
+                "disabled": {
+                  "fill": "#4C3F47",
+                  "ink": "#FF9A9D",
+                  "edge": "#30282D"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#313A40",
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "pressed": {
+                  "fill": "#31434C",
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#233E43",
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#303D3C",
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                },
+                "pressed": {
+                  "fill": "#313741",
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                },
+                "disabled": {
+                  "ink": "#FF6F73",
+                  "line": "#FF6F73"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#313A40",
+                  "ink": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF"
+                },
+                "pressed": {
+                  "fill": "#31434C",
+                  "ink": "#FFFFFF"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#233E43",
+                  "ink": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#303D3C",
+                  "ink": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF6F73"
+                },
+                "pressed": {
+                  "fill": "#313741",
+                  "ink": "#FF6F73"
+                },
+                "disabled": {
+                  "ink": "#FF6F73"
+                }
+              }
+            }
+          }
+        },
+        "raised": {
+          "ground": "#34454E",
+          "text": "#FFFFFF",
+          "muted": "#AAB1B5",
+          "tone_text": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF9A9D"
+          },
+          "tone_mark": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          },
+          "outline": "#899398",
+          "outline_faint": "#899398",
+          "outline_faintest": "#899398",
+          "dividing_line": "#67737A",
+          "picker_line": "#6F7B81",
+          "focus": "#FF9466",
+          "held_fill": "#545151",
+          "row_pressed": "#44535C",
+          "lightly_pressed": "#44535C",
+          "card": {
+            "fill": "#20333D",
+            "ink": "#FFFFFF",
+            "edge": "#142026"
+          },
+          "card_pressed": "#31434C",
+          "list": {
+            "window": {
+              "fill": "#5C5452",
+              "text": "#FFFFFF",
+              "danger": "#FFC5C7",
+              "detail": "#CCD0D2",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#FF9466",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF8B8F"
+              }
+            },
+            "beside": {
+              "text": "#FFFFFF",
+              "danger": "#FF9A9D",
+              "detail": "#AAB1B5",
+              "chosen": "#FF9466",
+              "icon": {
+                "primary": "#FF9466",
+                "neutral": "#AAB1B5",
+                "success": "#4CC38A",
+                "warning": "#F0B429",
+                "danger": "#FF6F73"
+              },
+              "farthest": {
+                "text": "#B1B8BB",
+                "danger": "#B1797E",
+                "detail": "#7D878D",
+                "chosen": "#B1755C",
+                "icon": {
+                  "primary": "#B1755C",
+                  "neutral": "#7D878D",
+                  "success": "#429373",
+                  "warning": "#A88938",
+                  "danger": "#B15F64"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#20333D",
+            "ink": "#FFFFFF",
+            "next": "#838D93",
+            "farthest": "#6F7B81",
+            "fading": [
+              "#AAB1B5",
+              "#A4ABAF",
+              "#9EA6AA",
+              "#98A0A5",
+              "#929BA0",
+              "#8C969B",
+              "#869096",
+              "#808B90",
+              "#7A858B",
+              "#748086",
+              "#6F7B81"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#5C5452",
+              "icon": "#FF9466",
+              "title": "#FFFFFF",
+              "text": "#E7E6E6",
+              "close": "#CCD0D2"
+            },
+            "neutral": {
+              "fill": "#4B5A62",
+              "icon": "#AAB1B5",
+              "title": "#FFFFFF",
+              "text": "#E4E7E8",
+              "close": "#CCD0D2"
+            },
+            "success": {
+              "fill": "#385E5A",
+              "icon": "#4CC38A",
+              "title": "#FFFFFF",
+              "text": "#E2E7E7",
+              "close": "#CCD0D2"
+            },
+            "warning": {
+              "fill": "#595B47",
+              "icon": "#F0B429",
+              "title": "#FFFFFF",
+              "text": "#E7E7E4",
+              "close": "#D4D8DA"
+            },
+            "danger": {
+              "fill": "#5C4D55",
+              "icon": "#FF7D81",
+              "title": "#FFFFFF",
+              "text": "#E7E5E6",
+              "close": "#C3C8CB"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#645753",
+              "ink": "#FFC9B2"
+            },
+            "neutral": {
+              "fill": "#34454E",
+              "ink": "#FFFFFF"
+            },
+            "success": {
+              "fill": "#39635C",
+              "ink": "#A5E1C4"
+            },
+            "warning": {
+              "fill": "#615F46",
+              "ink": "#F7D994"
+            },
+            "danger": {
+              "fill": "#644F56",
+              "ink": "#FFB7B9"
+            }
+          },
+          "art": {
+            "fill": "#645753",
+            "ink": "#FF9466"
+          },
+          "past_bar": {
+            "primary": "#8F6858",
+            "neutral": "#69757C",
+            "success": "#3E7D69",
+            "warning": "#88763E",
+            "danger": "#8F575E"
+          },
+          "area": {
+            "primary": "#645753",
+            "neutral": "#505E66",
+            "success": "#39635C",
+            "warning": "#615F46",
+            "danger": "#644F56"
+          },
+          "level_fill": {
+            "primary": "#585352",
+            "success": "#385B58"
+          },
+          "horizon": {
+            "sky": "#8F6858",
+            "ground": "#606D74",
+            "on_sky": "#FFFFFF",
+            "on_ground": "#FFFFFF",
+            "wings": "#F0B429"
+          },
+          "near_area": "#686444",
+          "presence_icon": "#0B1F2A",
+          "shares": [
+            "#FF9466",
+            "#4CC38A",
+            "#F0B429",
+            "#FF6F73",
+            "#AAB1B5",
+            "#A4715C",
+            "#428B6F",
+            "#9C8339",
+            "#A45D63",
+            "#758187"
+          ],
+          "knob": {
+            "fill": "#48575F",
+            "notch": "#FFFFFF",
+            "line": "#616E75"
+          },
+          "cell": {
+            "off": {
+              "fill": "#48575F",
+              "line": "#899398",
+              "bar": "#AAB1B5",
+              "rest": "#606D74",
+              "ink": "#CCD0D2",
+              "ring": "#FF9466"
+            },
+            "on": {
+              "primary": {
+                "line": "#FF9466",
+                "fill": [
+                  "#916F61",
+                  "#9C7362",
+                  "#A77662",
+                  "#B27A63",
+                  "#BD7E63",
+                  "#C88163",
+                  "#D38564",
+                  "#DE8964",
+                  "#E98C65",
+                  "#F49065",
+                  "#FF9466"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#664E44",
+                  "#6E5145",
+                  "#7D5B4D",
+                  "#855E4E",
+                  "#8D604E",
+                  "#94634E",
+                  "#9C654E",
+                  "#AB7056",
+                  "#B37256",
+                  "#BB7556",
+                  "#C27757"
+                ],
+                "ring": [
+                  "#331E15",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "neutral": {
+                "line": "#AAB1B5",
+                "fill": [
+                  "#6F7B81",
+                  "#758086",
+                  "#7A858B",
+                  "#808B90",
+                  "#869096",
+                  "#8C969B",
+                  "#929BA0",
+                  "#98A0A5",
+                  "#9EA6AA",
+                  "#A4ABAF",
+                  "#AAB1B5"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#4E575B",
+                  "#525A5E",
+                  "#5E656A",
+                  "#626A6D",
+                  "#666D71",
+                  "#6A7175",
+                  "#767C80",
+                  "#7A8083",
+                  "#7E8487",
+                  "#83878A",
+                  "#878C8E"
+                ],
+                "ring": [
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "success": {
+                "line": "#4CC38A",
+                "fill": [
+                  "#498270",
+                  "#498872",
+                  "#4A8F75",
+                  "#4A9577",
+                  "#4A9C7A",
+                  "#4AA27D",
+                  "#4BA97F",
+                  "#4BAF82",
+                  "#4BB684",
+                  "#4BBC87",
+                  "#4CC38A"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333"
+                ],
+                "rest": [
+                  "#345B4F",
+                  "#346050",
+                  "#3C6C5A",
+                  "#3C715C",
+                  "#3C755E",
+                  "#3C7A60",
+                  "#3D7F61",
+                  "#448A6B",
+                  "#448F6C",
+                  "#44936E",
+                  "#459870"
+                ],
+                "ring": [
+                  "#331E15",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33"
+                ]
+              },
+              "warning": {
+                "line": "#F0B429",
+                "fill": [
+                  "#8B7C4A",
+                  "#958147",
+                  "#9F8743",
+                  "#A98C40",
+                  "#B3923D",
+                  "#BD983A",
+                  "#C79D36",
+                  "#D1A333",
+                  "#DBA830",
+                  "#E5AE2D",
+                  "#F0B429"
+                ],
+                "ink": [
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#333333",
+                  "#4D4D4D"
+                ],
+                "rest": [
+                  "#625734",
+                  "#71633A",
+                  "#786737",
+                  "#7F6A35",
+                  "#866E33",
+                  "#947A38",
+                  "#9B7E36",
+                  "#A28233",
+                  "#A98530",
+                  "#B08A2E",
+                  "#C09633"
+                ],
+                "ring": [
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29",
+                  "#804A33",
+                  "#804A33",
+                  "#804A33",
+                  "#804A33"
+                ]
+              },
+              "danger": {
+                "line": "#FF6F73",
+                "fill": [
+                  "#916067",
+                  "#9C6268",
+                  "#A76369",
+                  "#B2646A",
+                  "#BD666B",
+                  "#C8676D",
+                  "#D3696E",
+                  "#DE6A6F",
+                  "#E96C70",
+                  "#F46D71",
+                  "#FF6F73"
+                ],
+                "ink": [
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#000000",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#1A1A1A",
+                  "#333333"
+                ],
+                "rest": [
+                  "#B28F94",
+                  "#B99195",
+                  "#C19196",
+                  "#7D464B",
+                  "#8D5053",
+                  "#945055",
+                  "#9C5255",
+                  "#A45256",
+                  "#AB5457",
+                  "#B35557",
+                  "#C25D60"
+                ],
+                "ring": [
+                  "#FFBEA3",
+                  "#FFBEA3",
+                  "#331E15",
+                  "#331E15",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#4D2D1F",
+                  "#663C29",
+                  "#663C29",
+                  "#663C29"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#F1F2F3",
+            "black": "#2D3E47",
+            "line": "#505F67",
+            "down": "#E6865C",
+            "mark_white": "#B36848",
+            "mark_black": "#FF9466",
+            "ink_white": "#666B6D",
+            "ink_down": "#000000",
+            "gone_white": "#778288",
+            "gone_black": "#31424B"
+          },
+          "cards": {
+            "face": "#F8F9F9",
+            "line": "#BCC1C4",
+            "black": "#2D3E47",
+            "red": "#B34E51",
+            "back": "#CC7752",
+            "back_mark": "#DCA891",
+            "place": "#899398"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF9466"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#34454E"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#4CC38A"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#D8A225"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#FFFFFF",
+              "line": "#FF6F73"
+            }
+          },
+          "learning": "#F0B429",
+          "no_further": "#7C878C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#FF9466",
+                  "ink": "#000000",
+                  "edge": "#9F5C40"
+                },
+                "pressed": {
+                  "fill": "#EB895E",
+                  "ink": "#000000",
+                  "edge": "#92553B"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#4CC38A",
+                  "ink": "#04170D",
+                  "edge": "#307956"
+                },
+                "pressed": {
+                  "fill": "#47B680",
+                  "ink": "#04170D",
+                  "edge": "#2D7150"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#F0B429",
+                  "ink": "#211700",
+                  "edge": "#95701A"
+                },
+                "pressed": {
+                  "fill": "#E0A826",
+                  "ink": "#211700",
+                  "edge": "#8B6918"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#FF6F73",
+                  "ink": "#2A0405",
+                  "edge": "#9F4548"
+                },
+                "pressed": {
+                  "fill": "#EE676B",
+                  "ink": "#2A0405",
+                  "edge": "#944043"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#5C5452",
+                  "ink": "#FFBEA3",
+                  "edge": "#3A3533"
+                },
+                "pressed": {
+                  "fill": "#695C58",
+                  "ink": "#FFBEA3",
+                  "edge": "#423A37"
+                },
+                "disabled": {
+                  "fill": "#5C5452",
+                  "ink": "#FFBEA3",
+                  "edge": "#3A3533"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "edge": "#2B343A"
+                },
+                "disabled": {
+                  "fill": "#34454E",
+                  "ink": "#FFFFFF",
+                  "edge": "#212B31"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#385E5A",
+                  "ink": "#A5E1C4",
+                  "edge": "#233B38"
+                },
+                "pressed": {
+                  "fill": "#406862",
+                  "ink": "#A5E1C4",
+                  "edge": "#28413D"
+                },
+                "disabled": {
+                  "fill": "#385E5A",
+                  "ink": "#A5E1C4",
+                  "edge": "#233B38"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#595B47",
+                  "ink": "#F6D27E",
+                  "edge": "#38392D"
+                },
+                "pressed": {
+                  "fill": "#65644B",
+                  "ink": "#F6D27E",
+                  "edge": "#3F3E2F"
+                },
+                "disabled": {
+                  "fill": "#595B47",
+                  "ink": "#F6D27E",
+                  "edge": "#38392D"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#5C4D55",
+                  "ink": "#FFB7B9",
+                  "edge": "#3A3035"
+                },
+                "pressed": {
+                  "fill": "#69555D",
+                  "ink": "#FFB7B9",
+                  "edge": "#42353A"
+                },
+                "disabled": {
+                  "fill": "#5C4D55",
+                  "ink": "#FFB7B9",
+                  "edge": "#3A3035"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#444B4F",
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466",
+                  "line": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF",
+                  "line": "#899398"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#354F52",
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A",
+                  "line": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#434D4C",
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429",
+                  "line": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF9A9D",
+                  "line": "#FF6F73"
+                },
+                "pressed": {
+                  "fill": "#444B54",
+                  "ink": "#FF9A9D",
+                  "line": "#FF6F73"
+                },
+                "disabled": {
+                  "ink": "#FF9A9D",
+                  "line": "#FF6F73"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#FF9466"
+                },
+                "pressed": {
+                  "fill": "#444B4F",
+                  "ink": "#FF9466"
+                },
+                "disabled": {
+                  "ink": "#FF9466"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#FFFFFF"
+                },
+                "pressed": {
+                  "fill": "#44535C",
+                  "ink": "#FFFFFF"
+                },
+                "disabled": {
+                  "ink": "#FFFFFF"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#4CC38A"
+                },
+                "pressed": {
+                  "fill": "#354F52",
+                  "ink": "#4CC38A"
+                },
+                "disabled": {
+                  "ink": "#4CC38A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#F0B429"
+                },
+                "pressed": {
+                  "fill": "#434D4C",
+                  "ink": "#F0B429"
+                },
+                "disabled": {
+                  "ink": "#F0B429"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#FF9A9D"
+                },
+                "pressed": {
+                  "fill": "#444B54",
+                  "ink": "#FF9A9D"
+                },
+                "disabled": {
+                  "ink": "#FF9A9D"
+                }
+              }
+            }
+          }
+        }
+      },
+      "track_empty": "#34454E",
+      "anywhere": {
+        "scrim": {
+          "color": "#000000",
+          "percent": 65
+        },
+        "toast": {
+          "fill": "#34454E",
+          "ink": "#FFFFFF",
+          "action": "#FF9466",
+          "icon": {
+            "primary": "#FF9466",
+            "neutral": "#AAB1B5",
+            "success": "#4CC38A",
+            "warning": "#F0B429",
+            "danger": "#FF6F73"
+          }
+        },
+        "hint": {
+          "fill": "#FFFFFF",
+          "ink": "#0B1F2A"
+        },
+        "switch": {
+          "on": {
+            "fill": "#FF9466",
+            "knob": "#000000"
+          },
+          "off": {
+            "fill": "#495860",
+            "knob": "#FFFFFF"
+          }
+        },
+        "position_handle": "#FFFFFF",
+        "skeleton": {
+          "from": "#34454E",
+          "to": "#5E6B73"
+        },
+        "shade": null,
+        "focus_glow": null,
+        "thumb_shade": {
+          "color": "#000000",
+          "percent": 35,
+          "down": 1
+        },
+        "tab_shine": null
+      }
+    },
+    {
+      "id": "harbour_light",
+      "name": "Harbour (light)",
+      "colors": {
+        "background": {
+          "color": "#E9F0EF",
+          "on": "#000000"
+        },
+        "surface": {
+          "color": "#FAFCFB",
+          "on": "#000000"
+        },
+        "raised": {
+          "color": "#D2D8D8",
+          "on": "#000000"
+        },
+        "primary": {
+          "color": "#A83C12",
+          "on": "#FFFFFF"
+        },
+        "success": {
+          "color": "#2B7548",
+          "on": "#FFFFFF"
+        },
+        "warning": {
+          "color": "#8F5300",
+          "on": "#FFFFFF"
+        },
+        "danger": {
+          "color": "#B0362B",
+          "on": "#FFFFFF"
+        },
+        "muted": "#515453",
+        "outline": "#707474",
+        "focus": "#A83C12"
+      },
+      "surface": "chunky",
+      "track": "solid",
+      "thumb": "round",
+      "states": {
+        "focus": "ring",
+        "held_fills": true,
+        "pressed_mix": 8,
+        "disabled_opa": 40
+      },
+      "control_round": 44,
+      "card_radius": 22,
+      "stroke": 3,
+      "track_width": 22,
+      "density": 100,
+      "capitals": false,
+      "motion": {
+        "quick": 160,
+        "normal": 320,
+        "slow": 340,
+        "springy": true
+      },
+      "one_bit": false,
+      "derived": {
+        "background": {
+          "ground": "#E9F0EF",
+          "text": "#000000",
+          "muted": "#515453",
+          "tone_text": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          },
+          "tone_mark": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          },
+          "outline": "#707474",
+          "outline_faint": "#707474",
+          "outline_faintest": "#707474",
+          "dividing_line": "#A1A6A6",
+          "picker_line": "#959A99",
+          "focus": "#A83C12",
+          "held_fill": "#DFD4CC",
+          "row_pressed": "#D7DDDC",
+          "lightly_pressed": "#D7DDDC",
+          "card": {
+            "fill": "#FAFCFB",
+            "ink": "#000000",
+            "edge": "#9B9D9C"
+          },
+          "card_pressed": "#E6E8E7",
+          "list": {
+            "window": {
+              "fill": "#DCCCC3",
+              "text": "#000000",
+              "danger": "#9F3127",
+              "detail": "#515453",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#A83C12",
+                "success": "#2B7548",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              }
+            },
+            "beside": {
+              "text": "#000000",
+              "danger": "#B0362B",
+              "detail": "#515453",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#515453",
+                "success": "#2B7548",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              },
+              "farthest": {
+                "text": "#595C5B",
+                "danger": "#C67D76",
+                "detail": "#8B908F",
+                "chosen": "#C18166",
+                "icon": {
+                  "primary": "#C18166",
+                  "neutral": "#8B908F",
+                  "success": "#74A488",
+                  "warning": "#B28F5B",
+                  "danger": "#C67D76"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#D2D8D8",
+            "ink": "#000000",
+            "next": "#848887",
+            "farthest": "#9DA2A1",
+            "fading": [
+              "#515453",
+              "#595C5B",
+              "#616463",
+              "#686C6B",
+              "#707473",
+              "#777B7A",
+              "#7F8382",
+              "#878B8A",
+              "#8E9392",
+              "#969B9A",
+              "#9DA2A1"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#DCCCC3",
+              "icon": "#A83C12",
+              "title": "#000000",
+              "text": "#211E1D",
+              "close": "#515453"
+            },
+            "neutral": {
+              "fill": "#CBD1D0",
+              "icon": "#515453",
+              "title": "#000000",
+              "text": "#1E1F1F",
+              "close": "#515453"
+            },
+            "success": {
+              "fill": "#C3D8CE",
+              "icon": "#2B7548",
+              "title": "#000000",
+              "text": "#1D201E",
+              "close": "#515453"
+            },
+            "warning": {
+              "fill": "#D7D1C0",
+              "icon": "#8F5300",
+              "title": "#000000",
+              "text": "#201F1C",
+              "close": "#515453"
+            },
+            "danger": {
+              "fill": "#DECBC8",
+              "icon": "#B0362B",
+              "title": "#000000",
+              "text": "#211E1E",
+              "close": "#515453"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#DAC5BA",
+              "ink": "#87300F"
+            },
+            "neutral": {
+              "fill": "#D2D8D8",
+              "ink": "#000000"
+            },
+            "success": {
+              "fill": "#BCD3C7",
+              "ink": "#235E3A"
+            },
+            "warning": {
+              "fill": "#D4CBB6",
+              "ink": "#734300"
+            },
+            "danger": {
+              "fill": "#DCC4C0",
+              "ink": "#8D2C23"
+            }
+          },
+          "art": {
+            "fill": "#DAC5BA",
+            "ink": "#A83C12"
+          },
+          "past_bar": {
+            "primary": "#CC9F8C",
+            "neutral": "#A5AAA9",
+            "success": "#94B9A4",
+            "warning": "#C1AA84",
+            "danger": "#D09D97"
+          },
+          "area": {
+            "primary": "#DAC5BA",
+            "neutral": "#C5CBCA",
+            "success": "#BCD3C7",
+            "warning": "#D4CBB6",
+            "danger": "#DCC4C0"
+          },
+          "level_fill": {
+            "primary": "#DED0C8",
+            "success": "#C7DAD1"
+          },
+          "horizon": {
+            "sky": "#CC9F8C",
+            "ground": "#B6BCBB",
+            "on_sky": "#000000",
+            "on_ground": "#000000",
+            "wings": "#8F5300"
+          },
+          "near_area": "#D0C5AD",
+          "presence_icon": "#E9F0EF",
+          "shares": [
+            "#A83C12",
+            "#2B7548",
+            "#8F5300",
+            "#B0362B",
+            "#515453",
+            "#C58D75",
+            "#80AC93",
+            "#B7996B",
+            "#C98983",
+            "#959A99"
+          ],
+          "knob": {
+            "fill": "#D2D8D8",
+            "notch": "#000000",
+            "line": "#B5BABA"
+          },
+          "cell": {
+            "off": {
+              "fill": "#D2D8D8",
+              "line": "#707474",
+              "bar": "#515453",
+              "rest": "#B2B7B7",
+              "ink": "#515453",
+              "ring": "#A83C12"
+            },
+            "on": {
+              "primary": {
+                "line": "#A83C12",
+                "fill": [
+                  "#C29A89",
+                  "#BF917D",
+                  "#BD8772",
+                  "#BA7E66",
+                  "#B8755A",
+                  "#B56B4E",
+                  "#B36242",
+                  "#B05936",
+                  "#AE4F2A",
+                  "#AB461E",
+                  "#A83C12"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#886C60",
+                  "#866658",
+                  "#855F50",
+                  "#835948",
+                  "#81523F",
+                  "#7F4B37",
+                  "#7E452F",
+                  "#C78A72",
+                  "#C68369",
+                  "#BC7559",
+                  "#BA6E51"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              },
+              "neutral": {
+                "line": "#515453",
+                "fill": [
+                  "#9FA4A3",
+                  "#979C9B",
+                  "#8F9493",
+                  "#888C8B",
+                  "#808483",
+                  "#787C7B",
+                  "#707473",
+                  "#696C6B",
+                  "#616463",
+                  "#595C5B",
+                  "#515453"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5",
+                  "#CCCCCC"
+                ],
+                "rest": [
+                  "#707373",
+                  "#6A6E6D",
+                  "#656867",
+                  "#606262",
+                  "#5A5D5C",
+                  "#545757",
+                  "#9A9D9D",
+                  "#969897",
+                  "#888A8A",
+                  "#838584",
+                  "#757877"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#DCB1A0",
+                  "#DCB1A0",
+                  "#D39D88"
+                ]
+              },
+              "success": {
+                "line": "#2B7548",
+                "fill": [
+                  "#90B19F",
+                  "#86AB96",
+                  "#7CA58E",
+                  "#729F85",
+                  "#68997C",
+                  "#5E9374",
+                  "#548D6B",
+                  "#4A8762",
+                  "#40815A",
+                  "#367B51",
+                  "#2B7548"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF"
+                ],
+                "rest": [
+                  "#657C70",
+                  "#5E7869",
+                  "#577464",
+                  "#50705E",
+                  "#496C57",
+                  "#426752",
+                  "#3B634B",
+                  "#345F45",
+                  "#2D5B3F",
+                  "#72A285",
+                  "#6A9E7E"
+                ],
+                "ring": [
+                  "#983611",
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7"
+                ]
+              },
+              "warning": {
+                "line": "#8F5300",
+                "fill": [
+                  "#B8A382",
+                  "#B49B75",
+                  "#B09368",
+                  "#AC8B5B",
+                  "#A8834E",
+                  "#A47B41",
+                  "#A07334",
+                  "#9C6B27",
+                  "#98631A",
+                  "#945B0D",
+                  "#8F5300"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#81735B",
+                  "#7E6D52",
+                  "#7C6749",
+                  "#796240",
+                  "#765C37",
+                  "#73572E",
+                  "#705125",
+                  "#6E4B1C",
+                  "#B6915E",
+                  "#B48C55",
+                  "#A87E44"
+                ],
+                "ring": [
+                  "#983611",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              },
+              "danger": {
+                "line": "#B0362B",
+                "fill": [
+                  "#C59893",
+                  "#C38E89",
+                  "#C1847F",
+                  "#BF7B74",
+                  "#BD716A",
+                  "#BB675F",
+                  "#B95D55",
+                  "#B7544B",
+                  "#B54A40",
+                  "#B34036",
+                  "#B0362B"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#8A6B67",
+                  "#896460",
+                  "#885D59",
+                  "#865752",
+                  "#85504B",
+                  "#834943",
+                  "#82423C",
+                  "#CC8781",
+                  "#CB8079",
+                  "#C2716A",
+                  "#BF6A62"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#DCE2E1",
+            "black": "#202121",
+            "line": "#424444",
+            "down": "#A83C12",
+            "mark_white": "#A83C12",
+            "mark_black": "#B04F29",
+            "ink_white": "#515453",
+            "ink_down": "#FFFFFF",
+            "gone_white": "#E4EBEA",
+            "gone_black": "#A2A7A6"
+          },
+          "cards": {
+            "face": "#EFF1F1",
+            "line": "#707474",
+            "black": "#202121",
+            "red": "#B0362B",
+            "back": "#A83C12",
+            "back_mark": "#C28066",
+            "place": "#707474"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#A83C12"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#A8ADAD"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#2B7548"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#8F5300"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#B0362B"
+            }
+          },
+          "learning": "#8F5300",
+          "no_further": "#888C8C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#A83C12",
+                  "ink": "#FFFFFF",
+                  "edge": "#69260C"
+                },
+                "pressed": {
+                  "fill": "#AE4B24",
+                  "ink": "#FFFFFF",
+                  "edge": "#6C2F17"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#2B7548",
+                  "ink": "#FFFFFF",
+                  "edge": "#1B492D"
+                },
+                "pressed": {
+                  "fill": "#3B8056",
+                  "ink": "#FFFFFF",
+                  "edge": "#255036"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#8F5300",
+                  "ink": "#FFFFFF",
+                  "edge": "#593400"
+                },
+                "pressed": {
+                  "fill": "#976014",
+                  "ink": "#FFFFFF",
+                  "edge": "#5E3C0D"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#B0362B",
+                  "ink": "#FFFFFF",
+                  "edge": "#6E221B"
+                },
+                "pressed": {
+                  "fill": "#B6463B",
+                  "ink": "#FFFFFF",
+                  "edge": "#712C25"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#DCCCC3",
+                  "ink": "#983611",
+                  "edge": "#897F79"
+                },
+                "pressed": {
+                  "fill": "#D7C0B5",
+                  "ink": "#983611",
+                  "edge": "#867871"
+                },
+                "disabled": {
+                  "fill": "#DCCCC3",
+                  "ink": "#983611",
+                  "edge": "#897F79"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#C3D8CE",
+                  "ink": "#235E3A",
+                  "edge": "#798680"
+                },
+                "pressed": {
+                  "fill": "#B7CFC3",
+                  "ink": "#235E3A",
+                  "edge": "#728179"
+                },
+                "disabled": {
+                  "fill": "#C3D8CE",
+                  "ink": "#235E3A",
+                  "edge": "#798680"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#D7D1C0",
+                  "ink": "#814B00",
+                  "edge": "#868278"
+                },
+                "pressed": {
+                  "fill": "#D1C7B1",
+                  "ink": "#814B00",
+                  "edge": "#827C6E"
+                },
+                "disabled": {
+                  "fill": "#D7D1C0",
+                  "ink": "#814B00",
+                  "edge": "#868278"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#DECBC8",
+                  "ink": "#9F3127",
+                  "edge": "#8A7E7C"
+                },
+                "pressed": {
+                  "fill": "#D9BFBC",
+                  "ink": "#9F3127",
+                  "edge": "#877775"
+                },
+                "disabled": {
+                  "fill": "#DECBC8",
+                  "ink": "#9F3127",
+                  "edge": "#8A7E7C"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                },
+                "pressed": {
+                  "fill": "#E4E2DE",
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                },
+                "disabled": {
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "pressed": {
+                  "fill": "#D7DDDC",
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "disabled": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                },
+                "pressed": {
+                  "fill": "#DAE7E2",
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                },
+                "disabled": {
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                },
+                "pressed": {
+                  "fill": "#E2E4DC",
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                },
+                "disabled": {
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                },
+                "pressed": {
+                  "fill": "#E5E2E0",
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                },
+                "disabled": {
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#A83C12"
+                },
+                "pressed": {
+                  "fill": "#E4E2DE",
+                  "ink": "#A83C12"
+                },
+                "disabled": {
+                  "ink": "#A83C12"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000"
+                },
+                "pressed": {
+                  "fill": "#D7DDDC",
+                  "ink": "#000000"
+                },
+                "disabled": {
+                  "ink": "#000000"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#2B7548"
+                },
+                "pressed": {
+                  "fill": "#DAE7E2",
+                  "ink": "#2B7548"
+                },
+                "disabled": {
+                  "ink": "#2B7548"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#8F5300"
+                },
+                "pressed": {
+                  "fill": "#E2E4DC",
+                  "ink": "#8F5300"
+                },
+                "disabled": {
+                  "ink": "#8F5300"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#B0362B"
+                },
+                "pressed": {
+                  "fill": "#E5E2E0",
+                  "ink": "#B0362B"
+                },
+                "disabled": {
+                  "ink": "#B0362B"
+                }
+              }
+            }
+          }
+        },
+        "surface": {
+          "ground": "#FAFCFB",
+          "text": "#000000",
+          "muted": "#515453",
+          "tone_text": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          },
+          "tone_mark": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          },
+          "outline": "#707474",
+          "outline_faint": "#707474",
+          "outline_faintest": "#707474",
+          "dividing_line": "#A8ABAA",
+          "picker_line": "#9A9D9D",
+          "focus": "#A83C12",
+          "held_fill": "#EDDED6",
+          "row_pressed": "#E6E8E7",
+          "lightly_pressed": "#E6E8E7",
+          "card": {
+            "fill": "#FAFCFB",
+            "ink": "#000000",
+            "edge": "#9B9D9C"
+          },
+          "card_pressed": "#E6E8E7",
+          "list": {
+            "window": {
+              "fill": "#EAD6CD",
+              "text": "#000000",
+              "danger": "#9F3127",
+              "detail": "#515453",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#A83C12",
+                "success": "#2B7548",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              }
+            },
+            "beside": {
+              "text": "#000000",
+              "danger": "#B0362B",
+              "detail": "#515453",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#515453",
+                "success": "#2B7548",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              },
+              "farthest": {
+                "text": "#5F6060",
+                "danger": "#CD827B",
+                "detail": "#929493",
+                "chosen": "#C8856B",
+                "icon": {
+                  "primary": "#C8856B",
+                  "neutral": "#929493",
+                  "success": "#7AA98D",
+                  "warning": "#B89460",
+                  "danger": "#CD827B"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#D2D8D8",
+            "ink": "#000000",
+            "next": "#898C8B",
+            "farthest": "#A6A8A7",
+            "fading": [
+              "#515453",
+              "#5A5D5C",
+              "#626564",
+              "#6B6E6D",
+              "#737675",
+              "#7C7E7D",
+              "#848786",
+              "#8D8F8E",
+              "#959897",
+              "#9EA09F",
+              "#A6A8A7"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#EAD6CD",
+              "icon": "#A83C12",
+              "title": "#000000",
+              "text": "#23201E",
+              "close": "#515453"
+            },
+            "neutral": {
+              "fill": "#D9DBDA",
+              "icon": "#515453",
+              "title": "#000000",
+              "text": "#202020",
+              "close": "#515453"
+            },
+            "success": {
+              "fill": "#D1E1D8",
+              "icon": "#2B7548",
+              "title": "#000000",
+              "text": "#1F2120",
+              "close": "#515453"
+            },
+            "warning": {
+              "fill": "#E5DBC9",
+              "icon": "#8F5300",
+              "title": "#000000",
+              "text": "#22201E",
+              "close": "#515453"
+            },
+            "danger": {
+              "fill": "#ECD5D2",
+              "icon": "#B0362B",
+              "title": "#000000",
+              "text": "#231F1F",
+              "close": "#515453"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#E7CEC4",
+              "ink": "#983611"
+            },
+            "neutral": {
+              "fill": "#D2D8D8",
+              "ink": "#000000"
+            },
+            "success": {
+              "fill": "#C9DCD1",
+              "ink": "#276A41"
+            },
+            "warning": {
+              "fill": "#E1D4BF",
+              "ink": "#814B00"
+            },
+            "danger": {
+              "fill": "#E9CDCA",
+              "ink": "#9F3127"
+            }
+          },
+          "art": {
+            "fill": "#E7CEC4",
+            "ink": "#A83C12"
+          },
+          "past_bar": {
+            "primary": "#D6A693",
+            "neutral": "#AEB1B0",
+            "success": "#9DC0AB",
+            "warning": "#CAB08B",
+            "danger": "#D9A39E"
+          },
+          "area": {
+            "primary": "#E7CEC4",
+            "neutral": "#D2D4D3",
+            "success": "#C9DCD1",
+            "warning": "#E1D4BF",
+            "danger": "#E9CDCA"
+          },
+          "level_fill": {
+            "primary": "#ECDAD2",
+            "success": "#D5E4DB"
+          },
+          "horizon": {
+            "sky": "#D6A693",
+            "ground": "#C3C5C4",
+            "on_sky": "#000000",
+            "on_ground": "#000000",
+            "wings": "#8F5300"
+          },
+          "near_area": "#DDCDB5",
+          "presence_icon": "#E9F0EF",
+          "shares": [
+            "#A83C12",
+            "#2B7548",
+            "#8F5300",
+            "#B0362B",
+            "#515453",
+            "#CC927A",
+            "#88B198",
+            "#BF9F70",
+            "#D18F88",
+            "#9D9F9E"
+          ],
+          "knob": {
+            "fill": "#D2D8D8",
+            "notch": "#000000",
+            "line": "#B5BABA"
+          },
+          "cell": {
+            "off": {
+              "fill": "#D2D8D8",
+              "line": "#707474",
+              "bar": "#515453",
+              "rest": "#B2B7B7",
+              "ink": "#515453",
+              "ring": "#A83C12"
+            },
+            "on": {
+              "primary": {
+                "line": "#A83C12",
+                "fill": [
+                  "#C29A89",
+                  "#BF917D",
+                  "#BD8772",
+                  "#BA7E66",
+                  "#B8755A",
+                  "#B56B4E",
+                  "#B36242",
+                  "#B05936",
+                  "#AE4F2A",
+                  "#AB461E",
+                  "#A83C12"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#886C60",
+                  "#866658",
+                  "#855F50",
+                  "#835948",
+                  "#81523F",
+                  "#7F4B37",
+                  "#7E452F",
+                  "#C78A72",
+                  "#C68369",
+                  "#BC7559",
+                  "#BA6E51"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              },
+              "neutral": {
+                "line": "#515453",
+                "fill": [
+                  "#9FA4A3",
+                  "#979C9B",
+                  "#8F9493",
+                  "#888C8B",
+                  "#808483",
+                  "#787C7B",
+                  "#707473",
+                  "#696C6B",
+                  "#616463",
+                  "#595C5B",
+                  "#515453"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5",
+                  "#CCCCCC"
+                ],
+                "rest": [
+                  "#707373",
+                  "#6A6E6D",
+                  "#656867",
+                  "#606262",
+                  "#5A5D5C",
+                  "#545757",
+                  "#9A9D9D",
+                  "#969897",
+                  "#888A8A",
+                  "#838584",
+                  "#757877"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#DCB1A0",
+                  "#DCB1A0",
+                  "#D39D88"
+                ]
+              },
+              "success": {
+                "line": "#2B7548",
+                "fill": [
+                  "#90B19F",
+                  "#86AB96",
+                  "#7CA58E",
+                  "#729F85",
+                  "#68997C",
+                  "#5E9374",
+                  "#548D6B",
+                  "#4A8762",
+                  "#40815A",
+                  "#367B51",
+                  "#2B7548"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF"
+                ],
+                "rest": [
+                  "#657C70",
+                  "#5E7869",
+                  "#577464",
+                  "#50705E",
+                  "#496C57",
+                  "#426752",
+                  "#3B634B",
+                  "#345F45",
+                  "#2D5B3F",
+                  "#72A285",
+                  "#6A9E7E"
+                ],
+                "ring": [
+                  "#983611",
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7"
+                ]
+              },
+              "warning": {
+                "line": "#8F5300",
+                "fill": [
+                  "#B8A382",
+                  "#B49B75",
+                  "#B09368",
+                  "#AC8B5B",
+                  "#A8834E",
+                  "#A47B41",
+                  "#A07334",
+                  "#9C6B27",
+                  "#98631A",
+                  "#945B0D",
+                  "#8F5300"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#81735B",
+                  "#7E6D52",
+                  "#7C6749",
+                  "#796240",
+                  "#765C37",
+                  "#73572E",
+                  "#705125",
+                  "#6E4B1C",
+                  "#B6915E",
+                  "#B48C55",
+                  "#A87E44"
+                ],
+                "ring": [
+                  "#983611",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              },
+              "danger": {
+                "line": "#B0362B",
+                "fill": [
+                  "#C59893",
+                  "#C38E89",
+                  "#C1847F",
+                  "#BF7B74",
+                  "#BD716A",
+                  "#BB675F",
+                  "#B95D55",
+                  "#B7544B",
+                  "#B54A40",
+                  "#B34036",
+                  "#B0362B"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#8A6B67",
+                  "#896460",
+                  "#885D59",
+                  "#865752",
+                  "#85504B",
+                  "#834943",
+                  "#82423C",
+                  "#CC8781",
+                  "#CB8079",
+                  "#C2716A",
+                  "#BF6A62"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#DCE2E1",
+            "black": "#202121",
+            "line": "#424444",
+            "down": "#A83C12",
+            "mark_white": "#A83C12",
+            "mark_black": "#B04F29",
+            "ink_white": "#515453",
+            "ink_down": "#FFFFFF",
+            "gone_white": "#EFF2F1",
+            "gone_black": "#ADAFAE"
+          },
+          "cards": {
+            "face": "#EFF1F1",
+            "line": "#707474",
+            "black": "#202121",
+            "red": "#B0362B",
+            "back": "#A83C12",
+            "back_mark": "#C28066",
+            "place": "#707474"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#A83C12"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#A8ADAD"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#2B7548"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#8F5300"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#808080",
+              "line": "#B0362B"
+            }
+          },
+          "learning": "#8F5300",
+          "no_further": "#888C8C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#A83C12",
+                  "ink": "#FFFFFF",
+                  "edge": "#69260C"
+                },
+                "pressed": {
+                  "fill": "#AE4B24",
+                  "ink": "#FFFFFF",
+                  "edge": "#6C2F17"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#2B7548",
+                  "ink": "#FFFFFF",
+                  "edge": "#1B492D"
+                },
+                "pressed": {
+                  "fill": "#3B8056",
+                  "ink": "#FFFFFF",
+                  "edge": "#255036"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#8F5300",
+                  "ink": "#FFFFFF",
+                  "edge": "#593400"
+                },
+                "pressed": {
+                  "fill": "#976014",
+                  "ink": "#FFFFFF",
+                  "edge": "#5E3C0D"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#B0362B",
+                  "ink": "#FFFFFF",
+                  "edge": "#6E221B"
+                },
+                "pressed": {
+                  "fill": "#B6463B",
+                  "ink": "#FFFFFF",
+                  "edge": "#712C25"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#EAD6CD",
+                  "ink": "#A83C12",
+                  "edge": "#928580"
+                },
+                "pressed": {
+                  "fill": "#E5CABF",
+                  "ink": "#A83C12",
+                  "edge": "#8E7E77"
+                },
+                "disabled": {
+                  "fill": "#EAD6CD",
+                  "ink": "#A83C12",
+                  "edge": "#928580"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#D1E1D8",
+                  "ink": "#276A41",
+                  "edge": "#828C86"
+                },
+                "pressed": {
+                  "fill": "#C4D8CC",
+                  "ink": "#276A41",
+                  "edge": "#7A867F"
+                },
+                "disabled": {
+                  "fill": "#D1E1D8",
+                  "ink": "#276A41",
+                  "edge": "#828C86"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#E5DBC9",
+                  "ink": "#814B00",
+                  "edge": "#8E887D"
+                },
+                "pressed": {
+                  "fill": "#DDD0B9",
+                  "ink": "#814B00",
+                  "edge": "#8A8173"
+                },
+                "disabled": {
+                  "fill": "#E5DBC9",
+                  "ink": "#814B00",
+                  "edge": "#8E887D"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#ECD5D2",
+                  "ink": "#9F3127",
+                  "edge": "#938583"
+                },
+                "pressed": {
+                  "fill": "#E6C8C5",
+                  "ink": "#9F3127",
+                  "edge": "#8F7C7B"
+                },
+                "disabled": {
+                  "fill": "#ECD5D2",
+                  "ink": "#9F3127",
+                  "edge": "#938583"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                },
+                "pressed": {
+                  "fill": "#F4EDE9",
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                },
+                "disabled": {
+                  "ink": "#A83C12",
+                  "line": "#A83C12"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "pressed": {
+                  "fill": "#E6E8E7",
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "disabled": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                },
+                "pressed": {
+                  "fill": "#EAF2ED",
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                },
+                "disabled": {
+                  "ink": "#2B7548",
+                  "line": "#2B7548"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                },
+                "pressed": {
+                  "fill": "#F2EFE7",
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                },
+                "disabled": {
+                  "ink": "#8F5300",
+                  "line": "#8F5300"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                },
+                "pressed": {
+                  "fill": "#F5EDEB",
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                },
+                "disabled": {
+                  "ink": "#B0362B",
+                  "line": "#B0362B"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#A83C12"
+                },
+                "pressed": {
+                  "fill": "#F4EDE9",
+                  "ink": "#A83C12"
+                },
+                "disabled": {
+                  "ink": "#A83C12"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000"
+                },
+                "pressed": {
+                  "fill": "#E6E8E7",
+                  "ink": "#000000"
+                },
+                "disabled": {
+                  "ink": "#000000"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#2B7548"
+                },
+                "pressed": {
+                  "fill": "#EAF2ED",
+                  "ink": "#2B7548"
+                },
+                "disabled": {
+                  "ink": "#2B7548"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#8F5300"
+                },
+                "pressed": {
+                  "fill": "#F2EFE7",
+                  "ink": "#8F5300"
+                },
+                "disabled": {
+                  "ink": "#8F5300"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#B0362B"
+                },
+                "pressed": {
+                  "fill": "#F5EDEB",
+                  "ink": "#B0362B"
+                },
+                "disabled": {
+                  "ink": "#B0362B"
+                }
+              }
+            }
+          }
+        },
+        "raised": {
+          "ground": "#D2D8D8",
+          "text": "#000000",
+          "muted": "#515453",
+          "tone_text": {
+            "primary": "#983611",
+            "neutral": "#515453",
+            "success": "#235E3A",
+            "warning": "#814B00",
+            "danger": "#9F3127"
+          },
+          "tone_mark": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          },
+          "outline": "#707474",
+          "outline_faint": "#707474",
+          "outline_faintest": "#707474",
+          "dividing_line": "#989C9C",
+          "picker_line": "#8E9292",
+          "focus": "#A83C12",
+          "held_fill": "#CCC0B9",
+          "row_pressed": "#C2C7C7",
+          "lightly_pressed": "#C2C7C7",
+          "card": {
+            "fill": "#FAFCFB",
+            "ink": "#000000",
+            "edge": "#9B9D9C"
+          },
+          "card_pressed": "#E6E8E7",
+          "list": {
+            "window": {
+              "fill": "#CAB9B1",
+              "text": "#000000",
+              "danger": "#7C261F",
+              "detail": "#494C4B",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#A83C12",
+                "success": "#276A41",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              }
+            },
+            "beside": {
+              "text": "#000000",
+              "danger": "#9F3127",
+              "detail": "#515453",
+              "chosen": "#A83C12",
+              "icon": {
+                "primary": "#A83C12",
+                "neutral": "#515453",
+                "success": "#2B7548",
+                "warning": "#8F5300",
+                "danger": "#B0362B"
+              },
+              "farthest": {
+                "text": "#505353",
+                "danger": "#B3716B",
+                "detail": "#838786",
+                "chosen": "#B8785E",
+                "icon": {
+                  "primary": "#B8785E",
+                  "neutral": "#838786",
+                  "success": "#6B9B7F",
+                  "warning": "#A98653",
+                  "danger": "#BD746D"
+                }
+              }
+            }
+          },
+          "wheel": {
+            "fill": "#FAFCFB",
+            "ink": "#000000",
+            "next": "#7C807F",
+            "farthest": "#929696",
+            "fading": [
+              "#515453",
+              "#585B5A",
+              "#5E6261",
+              "#656867",
+              "#6B6F6E",
+              "#727575",
+              "#787C7B",
+              "#7F8382",
+              "#858989",
+              "#8C908F",
+              "#929696"
+            ]
+          },
+          "alert": {
+            "primary": {
+              "fill": "#CAB9B1",
+              "icon": "#A83C12",
+              "title": "#000000",
+              "text": "#1E1B1A",
+              "close": "#494C4B"
+            },
+            "neutral": {
+              "fill": "#B9BEBE",
+              "icon": "#515453",
+              "title": "#000000",
+              "text": "#1B1C1C",
+              "close": "#494C4B"
+            },
+            "success": {
+              "fill": "#B1C5BC",
+              "icon": "#2B7548",
+              "title": "#000000",
+              "text": "#1A1D1C",
+              "close": "#494C4B"
+            },
+            "warning": {
+              "fill": "#C5BEAD",
+              "icon": "#8F5300",
+              "title": "#000000",
+              "text": "#1D1C19",
+              "close": "#494C4B"
+            },
+            "danger": {
+              "fill": "#CCB8B6",
+              "icon": "#B0362B",
+              "title": "#000000",
+              "text": "#1E1B1B",
+              "close": "#494C4B"
+            }
+          },
+          "avatar": {
+            "primary": {
+              "fill": "#C8B3A9",
+              "ink": "#762A0D"
+            },
+            "neutral": {
+              "fill": "#D2D8D8",
+              "ink": "#000000"
+            },
+            "success": {
+              "fill": "#AAC1B6",
+              "ink": "#1F5233"
+            },
+            "warning": {
+              "fill": "#C2B9A5",
+              "ink": "#653B00"
+            },
+            "danger": {
+              "fill": "#CAB2AF",
+              "ink": "#7C261F"
+            }
+          },
+          "art": {
+            "fill": "#C8B3A9",
+            "ink": "#A83C12"
+          },
+          "past_bar": {
+            "primary": "#C0927F",
+            "neutral": "#989D9D",
+            "success": "#87AC98",
+            "warning": "#B49D77",
+            "danger": "#C3908B"
+          },
+          "area": {
+            "primary": "#C8B3A9",
+            "neutral": "#B4B9B9",
+            "success": "#AAC1B6",
+            "warning": "#C2B9A5",
+            "danger": "#CAB2AF"
+          },
+          "level_fill": {
+            "primary": "#CBBCB5",
+            "success": "#B4C7BF"
+          },
+          "horizon": {
+            "sky": "#C0927F",
+            "ground": "#A4A9A9",
+            "on_sky": "#000000",
+            "on_ground": "#000000",
+            "wings": "#8F5300"
+          },
+          "near_area": "#C0B39C",
+          "presence_icon": "#E9F0EF",
+          "shares": [
+            "#A83C12",
+            "#2B7548",
+            "#8F5300",
+            "#B0362B",
+            "#515453",
+            "#BA826B",
+            "#76A188",
+            "#AD8E61",
+            "#BF7E78",
+            "#8B8F8E"
+          ],
+          "knob": {
+            "fill": "#BDC3C3",
+            "notch": "#000000",
+            "line": "#A3A8A8"
+          },
+          "cell": {
+            "off": {
+              "fill": "#BDC3C3",
+              "line": "#707474",
+              "bar": "#515453",
+              "rest": "#A2A8A7",
+              "ink": "#494C4B",
+              "ring": "#A83C12"
+            },
+            "on": {
+              "primary": {
+                "line": "#A83C12",
+                "fill": [
+                  "#B58D7D",
+                  "#B48572",
+                  "#B37D67",
+                  "#B1755D",
+                  "#B06D52",
+                  "#AF6548",
+                  "#AE5D3D",
+                  "#AC5532",
+                  "#AB4D28",
+                  "#AA451D",
+                  "#A83C12"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#7F6358",
+                  "#7E5E50",
+                  "#7E5849",
+                  "#7C5242",
+                  "#7C4D3A",
+                  "#7B4733",
+                  "#C68D77",
+                  "#C4886F",
+                  "#C48268",
+                  "#BB7559",
+                  "#BA6E51"
+                ],
+                "ring": [
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0",
+                  "#DCB1A0"
+                ]
+              },
+              "neutral": {
+                "line": "#515453",
+                "fill": [
+                  "#929797",
+                  "#8C9090",
+                  "#858A89",
+                  "#7F8383",
+                  "#787C7C",
+                  "#727675",
+                  "#6B6F6E",
+                  "#656868",
+                  "#5E6261",
+                  "#585B5A",
+                  "#515453"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5",
+                  "#CCCCCC"
+                ],
+                "rest": [
+                  "#676A6A",
+                  "#626565",
+                  "#5E6160",
+                  "#595C5C",
+                  "#545757",
+                  "#505352",
+                  "#979A99",
+                  "#939595",
+                  "#868988",
+                  "#828483",
+                  "#757877"
+                ],
+                "ring": [
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#441808",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0",
+                  "#DCB1A0",
+                  "#D39D88"
+                ]
+              },
+              "success": {
+                "line": "#2B7548",
+                "fill": [
+                  "#83A492",
+                  "#7AA08B",
+                  "#729B84",
+                  "#69967C",
+                  "#609275",
+                  "#578D6D",
+                  "#4F8866",
+                  "#46845F",
+                  "#3D7F57",
+                  "#347A50",
+                  "#2B7548"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF"
+                ],
+                "rest": [
+                  "#5C7367",
+                  "#567062",
+                  "#506D5D",
+                  "#4A6957",
+                  "#446752",
+                  "#3D634D",
+                  "#386048",
+                  "#315D43",
+                  "#77A589",
+                  "#70A184",
+                  "#6A9E7E"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7"
+                ]
+              },
+              "warning": {
+                "line": "#8F5300",
+                "fill": [
+                  "#AB9775",
+                  "#A8906A",
+                  "#A6895E",
+                  "#A38352",
+                  "#A07C47",
+                  "#9D753B",
+                  "#9B6E2F",
+                  "#986824",
+                  "#956118",
+                  "#925A0C",
+                  "#8F5300"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#786A52",
+                  "#76654B",
+                  "#756042",
+                  "#735C3A",
+                  "#705732",
+                  "#6E522A",
+                  "#6D4D21",
+                  "#B69565",
+                  "#B4905D",
+                  "#AA834D",
+                  "#A87E44"
+                ],
+                "ring": [
+                  "#87300F",
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              },
+              "danger": {
+                "line": "#B0362B",
+                "fill": [
+                  "#B88B87",
+                  "#B8837E",
+                  "#B77A74",
+                  "#B6726B",
+                  "#B56962",
+                  "#B46159",
+                  "#B45850",
+                  "#B35047",
+                  "#B2473E",
+                  "#B13F35",
+                  "#B0362B"
+                ],
+                "ink": [
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#000000",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#FFFFFF",
+                  "#E5E5E5",
+                  "#E5E5E5"
+                ],
+                "rest": [
+                  "#81625F",
+                  "#815C59",
+                  "#815652",
+                  "#80504B",
+                  "#7F4A45",
+                  "#7E443F",
+                  "#CA8A84",
+                  "#C9847E",
+                  "#C97E77",
+                  "#C07069",
+                  "#BF6A62"
+                ],
+                "ring": [
+                  "#762A0D",
+                  "#762A0D",
+                  "#65240B",
+                  "#65240B",
+                  "#541E09",
+                  "#541E09",
+                  "#EDD8CF",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#E4C4B7",
+                  "#DCB1A0"
+                ]
+              }
+            }
+          },
+          "keys": {
+            "white": "#DCE2E1",
+            "black": "#202121",
+            "line": "#424444",
+            "down": "#A83C12",
+            "mark_white": "#A83C12",
+            "mark_black": "#B04F29",
+            "ink_white": "#515453",
+            "ink_down": "#FFFFFF",
+            "gone_white": "#D6DCDC",
+            "gone_black": "#939797"
+          },
+          "cards": {
+            "face": "#EFF1F1",
+            "line": "#707474",
+            "black": "#202121",
+            "red": "#B0362B",
+            "back": "#A83C12",
+            "back_mark": "#C28066",
+            "place": "#707474"
+          },
+          "fader_cap": {
+            "primary": {
+              "fill": "#FFFFFF",
+              "edge": "#666666",
+              "line": "#A83C12"
+            },
+            "neutral": {
+              "fill": "#FFFFFF",
+              "edge": "#666666",
+              "line": "#A8ADAD"
+            },
+            "success": {
+              "fill": "#FFFFFF",
+              "edge": "#666666",
+              "line": "#2B7548"
+            },
+            "warning": {
+              "fill": "#FFFFFF",
+              "edge": "#666666",
+              "line": "#8F5300"
+            },
+            "danger": {
+              "fill": "#FFFFFF",
+              "edge": "#666666",
+              "line": "#B0362B"
+            }
+          },
+          "learning": "#8F5300",
+          "no_further": "#888C8C",
+          "controls": {
+            "solid": {
+              "primary": {
+                "normal": {
+                  "fill": "#A83C12",
+                  "ink": "#FFFFFF",
+                  "edge": "#69260C"
+                },
+                "pressed": {
+                  "fill": "#AE4B24",
+                  "ink": "#FFFFFF",
+                  "edge": "#6C2F17"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#2B7548",
+                  "ink": "#FFFFFF",
+                  "edge": "#1B492D"
+                },
+                "pressed": {
+                  "fill": "#3B8056",
+                  "ink": "#FFFFFF",
+                  "edge": "#255036"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#8F5300",
+                  "ink": "#FFFFFF",
+                  "edge": "#593400"
+                },
+                "pressed": {
+                  "fill": "#976014",
+                  "ink": "#FFFFFF",
+                  "edge": "#5E3C0D"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#B0362B",
+                  "ink": "#FFFFFF",
+                  "edge": "#6E221B"
+                },
+                "pressed": {
+                  "fill": "#B6463B",
+                  "ink": "#FFFFFF",
+                  "edge": "#712C25"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              }
+            },
+            "soft": {
+              "primary": {
+                "normal": {
+                  "fill": "#CAB9B1",
+                  "ink": "#87300F",
+                  "edge": "#7E736E"
+                },
+                "pressed": {
+                  "fill": "#C5AFA5",
+                  "ink": "#87300F",
+                  "edge": "#7B6D67"
+                },
+                "disabled": {
+                  "fill": "#CAB9B1",
+                  "ink": "#87300F",
+                  "edge": "#7E736E"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "edge": "#797C7C"
+                },
+                "disabled": {
+                  "fill": "#D2D8D8",
+                  "ink": "#000000",
+                  "edge": "#838686"
+                }
+              },
+              "success": {
+                "normal": {
+                  "fill": "#B1C5BC",
+                  "ink": "#1F5233",
+                  "edge": "#6E7B75"
+                },
+                "pressed": {
+                  "fill": "#A6BCB2",
+                  "ink": "#1F5233",
+                  "edge": "#67756F"
+                },
+                "disabled": {
+                  "fill": "#B1C5BC",
+                  "ink": "#1F5233",
+                  "edge": "#6E7B75"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "fill": "#C5BEAD",
+                  "ink": "#653B00",
+                  "edge": "#7B766C"
+                },
+                "pressed": {
+                  "fill": "#BEB4A0",
+                  "ink": "#653B00",
+                  "edge": "#767064"
+                },
+                "disabled": {
+                  "fill": "#C5BEAD",
+                  "ink": "#653B00",
+                  "edge": "#7B766C"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "fill": "#CCB8B6",
+                  "ink": "#7C261F",
+                  "edge": "#7F7371"
+                },
+                "pressed": {
+                  "fill": "#C6ADAA",
+                  "ink": "#7C261F",
+                  "edge": "#7B6C6A"
+                },
+                "disabled": {
+                  "fill": "#CCB8B6",
+                  "ink": "#7C261F",
+                  "edge": "#7F7371"
+                }
+              }
+            },
+            "outline": {
+              "primary": {
+                "normal": {
+                  "ink": "#983611",
+                  "line": "#A83C12"
+                },
+                "pressed": {
+                  "fill": "#CECCC9",
+                  "ink": "#983611",
+                  "line": "#A83C12"
+                },
+                "disabled": {
+                  "ink": "#983611",
+                  "line": "#A83C12"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000",
+                  "line": "#707474"
+                },
+                "disabled": {
+                  "ink": "#000000",
+                  "line": "#707474"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#235E3A",
+                  "line": "#2B7548"
+                },
+                "pressed": {
+                  "fill": "#C4CFCC",
+                  "ink": "#235E3A",
+                  "line": "#2B7548"
+                },
+                "disabled": {
+                  "ink": "#235E3A",
+                  "line": "#2B7548"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#814B00",
+                  "line": "#8F5300"
+                },
+                "pressed": {
+                  "fill": "#CCCDC7",
+                  "ink": "#814B00",
+                  "line": "#8F5300"
+                },
+                "disabled": {
+                  "ink": "#814B00",
+                  "line": "#8F5300"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#9F3127",
+                  "line": "#B0362B"
+                },
+                "pressed": {
+                  "fill": "#CECBCA",
+                  "ink": "#9F3127",
+                  "line": "#B0362B"
+                },
+                "disabled": {
+                  "ink": "#9F3127",
+                  "line": "#B0362B"
+                }
+              }
+            },
+            "ghost": {
+              "primary": {
+                "normal": {
+                  "ink": "#983611"
+                },
+                "pressed": {
+                  "fill": "#CECCC9",
+                  "ink": "#983611"
+                },
+                "disabled": {
+                  "ink": "#983611"
+                }
+              },
+              "neutral": {
+                "normal": {
+                  "ink": "#000000"
+                },
+                "pressed": {
+                  "fill": "#C2C7C7",
+                  "ink": "#000000"
+                },
+                "disabled": {
+                  "ink": "#000000"
+                }
+              },
+              "success": {
+                "normal": {
+                  "ink": "#235E3A"
+                },
+                "pressed": {
+                  "fill": "#C4CFCC",
+                  "ink": "#235E3A"
+                },
+                "disabled": {
+                  "ink": "#235E3A"
+                }
+              },
+              "warning": {
+                "normal": {
+                  "ink": "#814B00"
+                },
+                "pressed": {
+                  "fill": "#CCCDC7",
+                  "ink": "#814B00"
+                },
+                "disabled": {
+                  "ink": "#814B00"
+                }
+              },
+              "danger": {
+                "normal": {
+                  "ink": "#9F3127"
+                },
+                "pressed": {
+                  "fill": "#CECBCA",
+                  "ink": "#9F3127"
+                },
+                "disabled": {
+                  "ink": "#9F3127"
+                }
+              }
+            }
+          }
+        }
+      },
+      "track_empty": "#D2D8D8",
+      "anywhere": {
+        "scrim": {
+          "color": "#000000",
+          "percent": 45
+        },
+        "toast": {
+          "fill": "#D2D8D8",
+          "ink": "#000000",
+          "action": "#983611",
+          "icon": {
+            "primary": "#A83C12",
+            "neutral": "#515453",
+            "success": "#2B7548",
+            "warning": "#8F5300",
+            "danger": "#B0362B"
+          }
+        },
+        "hint": {
+          "fill": "#000000",
+          "ink": "#E9F0EF"
+        },
+        "switch": {
+          "on": {
+            "fill": "#A83C12",
+            "knob": "#FFFFFF"
+          },
+          "off": {
+            "fill": "#BBC1C1",
+            "knob": "#000000"
+          }
+        },
+        "position_handle": "#000000",
+        "skeleton": {
+          "from": "#D2D8D8",
+          "to": "#A4A9A9"
+        },
+        "shade": null,
+        "focus_glow": null,
+        "thumb_shade": {
+          "color": "#000000",
+          "percent": 35,
+          "down": 1
+        },
+        "tab_shine": null
+      }
+    }
+  ]
+}

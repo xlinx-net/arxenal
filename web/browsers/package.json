@@ -1,0 +1,23 @@
+{
+  "name": "@arxenal/web-browsers",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Arxenal for the web in the engines of Chrome, Firefox and Safari. Apart from the library, which gains no dependency by it.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "browsers": "PLAYWRIGHT_SKIP_BROWSER_GC=1 playwright install --only-shell chromium firefox webkit",
+    "typecheck": "tsc --noEmit",
+    "test": "pnpm chromium && pnpm firefox && pnpm webkit",
+    "chromium": "playwright test --project 'chromium-*'",
+    "firefox": "playwright test --project 'firefox-*'",
+    "webkit": "playwright test --project 'webkit-*'",
+    "compare": "node compare.ts",
+    "clean": "chmod -RN out/home; rm -rf out"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0"
+  }
+}

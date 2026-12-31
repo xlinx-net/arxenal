@@ -1,0 +1,55 @@
+{
+  "name": "pin",
+  "options": [
+    {
+      "component": "pin_pad",
+      "label": "Front door",
+      "tries": 3,
+      "on_done": true,
+      "on_locked": true
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 2,
+    "title": "Door",
+    "source": {
+      "kind": "app",
+      "id": "pin"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "front-door",
+        "kind": "action",
+        "context": "main",
+        "label": "Front door",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "stops": [
+      "front-door/1",
+      "front-door/2",
+      "front-door/3",
+      "front-door/4",
+      "front-door/5",
+      "front-door/6",
+      "front-door/7",
+      "front-door/8",
+      "front-door/9",
+      "front-door/10",
+      "front-door/11"
+    ]
+  }
+}

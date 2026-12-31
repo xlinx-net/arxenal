@@ -1,0 +1,735 @@
+{
+  "name": "parts",
+  "options": [
+    {
+      "component": "page",
+      "title": "Some of it",
+      "children": [
+        {
+          "component": "envelope",
+          "label": "Amp",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 10,
+              "level": 0.9
+            },
+            {
+              "id": "release",
+              "time": 300,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "attack",
+              "why": "Set by the patch"
+            },
+            {
+              "part": "release"
+            }
+          ]
+        },
+        {
+          "component": "xy_field",
+          "label": "Filter",
+          "targets": [
+            {
+              "label": "Cutoff",
+              "value": 40
+            },
+            {
+              "label": "Peak",
+              "value": 20
+            }
+          ],
+          "can_choose": false,
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "cutoff",
+              "why": "Follows the keys"
+            }
+          ]
+        },
+        {
+          "component": "pad",
+          "label": "Head",
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "y",
+              "why": "Locked"
+            }
+          ]
+        },
+        {
+          "component": "range_slider",
+          "label": "Band",
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "high",
+              "why": "Fixed"
+            }
+          ]
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Drums",
+          "on_level": true,
+          "on_pan": true,
+          "on_mute": true,
+          "on_solo": true,
+          "disabled_parts": [
+            {
+              "part": "level",
+              "why": "Automated"
+            },
+            {
+              "part": "solo"
+            }
+          ]
+        },
+        {
+          "component": "transport",
+          "on_previous": true,
+          "on_next": true,
+          "tempo": 120,
+          "on_tempo": true,
+          "disabled_parts": [
+            {
+              "part": "previous",
+              "why": "It is the first"
+            },
+            {
+              "part": "tempo",
+              "why": "Follows the clock"
+            }
+          ]
+        },
+        {
+          "component": "cell",
+          "label": "Echo",
+          "on_change": true,
+          "on_amount": true,
+          "disabled_parts": [
+            {
+              "part": "amount",
+              "why": "Not on this one"
+            }
+          ]
+        },
+        {
+          "component": "time_picker",
+          "label": "Alarm",
+          "hour": 7,
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "minute",
+              "why": "Whole hours only"
+            }
+          ]
+        },
+        {
+          "component": "weekdays",
+          "label": "Days",
+          "days": [
+            "monday"
+          ],
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "sunday",
+              "why": "Never on Sundays"
+            }
+          ]
+        },
+        {
+          "component": "channels",
+          "label": "Lamp",
+          "value": "#FF8800",
+          "alpha": true,
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "alpha",
+              "why": "It has none"
+            }
+          ]
+        },
+        {
+          "component": "color_picker",
+          "label": "Wall",
+          "hue": 30,
+          "on_change": true,
+          "disabled_parts": [
+            {
+              "part": "hue",
+              "why": "Warm only"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 58,
+    "title": "Some of it",
+    "source": {
+      "kind": "app",
+      "id": "parts"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "amp-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Attack",
+        "state": {
+          "value": 10,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 50,
+          "unit": "ms",
+          "says": "10 ms",
+          "enabled": false
+        }
+      },
+      {
+        "id": "amp-attack-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Attack, level",
+        "state": {
+          "value": 0.9,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "90%"
+        }
+      },
+      {
+        "id": "amp-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Release",
+        "state": {
+          "value": 300,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 124,
+          "unit": "ms",
+          "says": "300 ms",
+          "enabled": false
+        }
+      },
+      {
+        "id": "filter-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Cutoff",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "filter-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Peak",
+        "state": {
+          "value": 20,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "head-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Head, x",
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "head-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Head, y",
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "band-low",
+        "kind": "range",
+        "context": "main",
+        "label": "Band from",
+        "state": {
+          "value": 25,
+          "min": 0,
+          "max": 75,
+          "step": 1
+        }
+      },
+      {
+        "id": "band-high",
+        "kind": "range",
+        "context": "main",
+        "label": "Band to",
+        "state": {
+          "value": 75,
+          "min": 25,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "drums-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, pan",
+        "state": {
+          "value": 0,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "says": "C",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "drums-mute",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, mute",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "drums-solo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, solo",
+        "state": {
+          "on": false,
+          "enabled": false
+        }
+      },
+      {
+        "id": "drums-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, level",
+        "state": {
+          "value": 0,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 160,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ],
+          "enabled": false
+        }
+      },
+      {
+        "id": "player-previous",
+        "kind": "action",
+        "context": "main",
+        "label": "Previous",
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "player-next",
+        "kind": "action",
+        "context": "main",
+        "label": "Next",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Tempo",
+        "state": {
+          "value": 120,
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "unit": "bpm",
+          "enabled": false
+        }
+      },
+      {
+        "id": "echo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Echo",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "echo-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Echo, amount",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "enabled": false
+        }
+      },
+      {
+        "id": "alarm-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Alarm, hours",
+        "state": {
+          "value": 7,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "alarm-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Alarm, minutes",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 59,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "days-monday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Monday",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "days-tuesday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Tuesday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "days-wednesday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Wednesday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "days-thursday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Thursday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "days-friday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Friday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "days-saturday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Saturday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "days-sunday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Days, Sunday",
+        "state": {
+          "on": false,
+          "enabled": false
+        }
+      },
+      {
+        "id": "lamp-red",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, red",
+        "state": {
+          "value": 255,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "lamp-green",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, green",
+        "state": {
+          "value": 136,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "lamp-blue",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, blue",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "lamp-alpha",
+        "kind": "range",
+        "context": "main",
+        "label": "Lamp, alpha",
+        "state": {
+          "value": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "enabled": false
+        }
+      },
+      {
+        "id": "wall-hue",
+        "kind": "range",
+        "context": "main",
+        "label": "Wall, hue",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°",
+          "enabled": false
+        }
+      },
+      {
+        "id": "wall-light",
+        "kind": "range",
+        "context": "main",
+        "label": "Wall, lightness",
+        "state": {
+          "value": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      }
+    ]
+  },
+  "more": {
+    "amp-attack": {
+      "why": "Set by the patch",
+      "together": "amp",
+      "scale": "log"
+    },
+    "amp-attack-level": {
+      "together": "amp"
+    },
+    "amp-release": {
+      "together": "amp",
+      "scale": "log"
+    },
+    "filter-x": {
+      "why": "Follows the keys",
+      "together": "filter"
+    },
+    "filter-y": {
+      "together": "filter"
+    },
+    "head-y": {
+      "why": "Locked"
+    },
+    "band-high": {
+      "why": "Fixed"
+    },
+    "drums-pan": {
+      "together": "drums"
+    },
+    "drums-mute": {
+      "together": "drums"
+    },
+    "drums-solo": {
+      "together": "drums"
+    },
+    "drums-level": {
+      "why": "Automated",
+      "together": "drums",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "player-previous": {
+      "why": "It is the first",
+      "together": "player"
+    },
+    "player-play": {
+      "together": "player"
+    },
+    "player-next": {
+      "together": "player"
+    },
+    "player-tempo": {
+      "why": "Follows the clock",
+      "together": "player"
+    },
+    "echo": {
+      "together": "echo"
+    },
+    "echo-amount": {
+      "why": "Not on this one",
+      "together": "echo"
+    },
+    "alarm-minute": {
+      "why": "Whole hours only"
+    },
+    "days-sunday": {
+      "why": "Never on Sundays"
+    },
+    "lamp-alpha": {
+      "why": "It has none"
+    },
+    "wall-hue": {
+      "why": "Warm only"
+    }
+  },
+  "reads": {
+    "amp": "Amp: Attack 10 ms, 90%, Release 300 ms",
+    "drums": "Drums: 0 dB, pan C",
+    "echo": "Echo: off",
+    "filter": "Filter: Cutoff 40, Peak 20",
+    "player": "120 bpm"
+  },
+  "dial": {
+    "stops": [
+      "amp/1",
+      "filter/1",
+      "head/1",
+      "band/1",
+      "drums-pan/1",
+      "drums-mute/1",
+      "player/2",
+      "player/3",
+      "echo/1",
+      "alarm/1",
+      "days/1",
+      "days/2",
+      "days/3",
+      "days/4",
+      "days/5",
+      "days/6",
+      "lamp/1",
+      "lamp/2",
+      "lamp/3",
+      "wall/1"
+    ]
+  }
+}

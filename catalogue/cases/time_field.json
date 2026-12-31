@@ -1,0 +1,1099 @@
+{
+  "component": "time_field",
+  "valid": [
+    "00:00",
+    "06:45",
+    "23:59",
+    "6:45"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "24:00",
+      "why": "not_a_time"
+    },
+    {
+      "value": "12:60",
+      "why": "not_a_time"
+    },
+    {
+      "value": "6:5",
+      "why": "not_a_time"
+    },
+    {
+      "value": "0645",
+      "why": "not_a_time"
+    },
+    {
+      "value": "06.45",
+      "why": "not_a_time"
+    },
+    {
+      "value": "06:45:30",
+      "why": "not_a_time"
+    },
+    {
+      "value": "06:45 PM",
+      "why": "not_a_time"
+    },
+    {
+      "value": " 06:45",
+      "why": "not_a_time"
+    },
+    {
+      "value": "-1:00",
+      "why": "not_a_time"
+    },
+    {
+      "value": "noon",
+      "why": "not_a_time"
+    },
+    {
+      "value": "06:45:",
+      "why": "not_a_time"
+    },
+    {
+      "value": ":45",
+      "why": "not_a_time"
+    }
+  ],
+  "shown": [
+    {
+      "value": "6:45",
+      "shows": "06:45"
+    },
+    {
+      "value": "00:00",
+      "shows": "00:00"
+    }
+  ],
+  "dial": [
+    {
+      "start": "06:45",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "07:45"
+    },
+    {
+      "start": "23:59",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "00:59"
+    },
+    {
+      "start": "23:59",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "23:00"
+    },
+    {
+      "start": "00:00",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "23:59"
+    },
+    {
+      "start": "06:45",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 75
+        }
+      ],
+      "value": "06:00"
+    }
+  ],
+  "typing": [
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "0715"
+        }
+      ],
+      "value": "07:15",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "7:15"
+        }
+      ],
+      "value": "07:15",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "7.5"
+        }
+      ],
+      "value": "07:05",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "25"
+        }
+      ],
+      "value": "02:05",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "3"
+        }
+      ],
+      "value": "03:45",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 1,
+      "keys": [
+        {
+          "type": "61"
+        }
+      ],
+      "value": "06:06",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 1,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "06:00",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 1,
+      "keys": [
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "00:00",
+      "on": 0
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "12"
+        },
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "12:00",
+      "on": 1
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "paste": " 21:30\n"
+        }
+      ],
+      "value": "21:30",
+      "on": 0
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "21:30:15"
+        }
+      ],
+      "value": "06:45",
+      "on": 0,
+      "why": "not_a_time"
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "9:30 PM"
+        }
+      ],
+      "value": "06:45",
+      "on": 0,
+      "why": "not_a_time"
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "noon"
+        }
+      ],
+      "value": "06:45",
+      "on": 0,
+      "why": "not_a_time"
+    },
+    {
+      "start": "06:45",
+      "at": 0,
+      "keys": [
+        {
+          "type": "p"
+        }
+      ],
+      "value": "06:45",
+      "on": 0
+    },
+    {
+      "start": "06:45:30",
+      "at": 0,
+      "keys": [
+        {
+          "type": "071509"
+        }
+      ],
+      "value": "07:15:09",
+      "on": 2
+    },
+    {
+      "start": "06:45:30",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "07:15"
+        }
+      ],
+      "value": "06:45:30",
+      "on": 0,
+      "why": "not_a_time"
+    },
+    {
+      "start": "06:45:30",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "06:45:00",
+      "on": 2
+    }
+  ],
+  "holds": [
+    {
+      "before": "06:45",
+      "value": "07:15",
+      "has": "07:15"
+    },
+    {
+      "before": "06:45",
+      "value": "07:15:30",
+      "has": "07:15:30"
+    },
+    {
+      "before": "06:45",
+      "value": "24:00",
+      "has": "06:45"
+    },
+    {
+      "before": "06:45",
+      "value": "",
+      "has": "06:45"
+    },
+    {
+      "before": "06:45",
+      "value": "noon",
+      "has": "06:45"
+    }
+  ],
+  "asides": [
+    {
+      "value": "06:45",
+      "words": ""
+    },
+    {
+      "value": "06:45",
+      "on": 0,
+      "words": "Hours"
+    },
+    {
+      "value": "06:45",
+      "on": 1,
+      "words": "Minutes"
+    },
+    {
+      "value": "06:45:30",
+      "on": 2,
+      "words": "Seconds"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "step": 1
+      },
+      "valid": [
+        "00:00:00",
+        "06:45:30",
+        "23:59:59"
+      ],
+      "invalid": [
+        {
+          "value": "06:45",
+          "why": "not_a_time"
+        },
+        {
+          "value": "06:45:60",
+          "why": "not_a_time"
+        },
+        {
+          "value": "24:00:00",
+          "why": "not_a_time"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [
+        {
+          "value": "6:45:30",
+          "shows": "06:45:30"
+        }
+      ],
+      "dial": [
+        {
+          "start": "06:45:59",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "06:45:00"
+        },
+        {
+          "start": "23:59:59",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "00:00:59"
+        }
+      ],
+      "typing": [
+        {
+          "start": "06:45:30",
+          "at": 0,
+          "keys": [
+            {
+              "type": "071509"
+            }
+          ],
+          "value": "07:15:09",
+          "on": 2
+        },
+        {
+          "start": "06:45:30",
+          "at": 0,
+          "keys": [
+            {
+              "paste": "07:15"
+            }
+          ],
+          "value": "06:45:30",
+          "on": 0,
+          "why": "not_a_time"
+        }
+      ],
+      "holds": [
+        {
+          "before": "06:45:30",
+          "value": "07:15",
+          "has": "06:45:30"
+        },
+        {
+          "before": "06:45:30",
+          "value": "07:15:09",
+          "has": "07:15:09"
+        }
+      ]
+    },
+    {
+      "options": {
+        "step": 60
+      },
+      "valid": [],
+      "invalid": [],
+      "shown": [],
+      "dial": [],
+      "holds": [
+        {
+          "before": "06:45:30",
+          "value": "07:15",
+          "has": "07:15"
+        },
+        {
+          "before": "06:45:30",
+          "value": "07:15:09",
+          "has": "07:15:09"
+        }
+      ]
+    },
+    {
+      "options": {
+        "twelve": true
+      },
+      "valid": [
+        "00:00",
+        "12:00",
+        "18:45",
+        "6:45 PM",
+        "12:05am"
+      ],
+      "invalid": [
+        {
+          "value": "13:00 PM",
+          "why": "not_a_time"
+        },
+        {
+          "value": "0:30 AM",
+          "why": "not_a_time"
+        },
+        {
+          "value": "06:45:30",
+          "why": "not_a_time"
+        },
+        {
+          "value": "PM",
+          "why": "not_a_time"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [
+        {
+          "value": "6:45 PM",
+          "shows": "18:45"
+        },
+        {
+          "value": "12:05 am",
+          "shows": "00:05"
+        },
+        {
+          "value": "12:05 PM",
+          "shows": "12:05"
+        }
+      ],
+      "dial": [
+        {
+          "start": "11:45",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "12:45"
+        },
+        {
+          "start": "23:45",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "00:45"
+        },
+        {
+          "start": "06:45",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "18:45"
+        },
+        {
+          "start": "06:45",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            }
+          ],
+          "value": "06:45"
+        },
+        {
+          "start": "18:45",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "06:45"
+        }
+      ],
+      "typing": [
+        {
+          "start": "06:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "915p"
+            }
+          ],
+          "value": "21:15",
+          "on": 2
+        },
+        {
+          "start": "18:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "915"
+            }
+          ],
+          "value": "21:15",
+          "on": 2
+        },
+        {
+          "start": "18:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "a"
+            }
+          ],
+          "value": "06:45",
+          "on": 2
+        },
+        {
+          "start": "06:45",
+          "at": 1,
+          "keys": [
+            {
+              "type": "P"
+            }
+          ],
+          "value": "18:45",
+          "on": 2
+        },
+        {
+          "start": "18:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "12"
+            }
+          ],
+          "value": "12:45",
+          "on": 1
+        },
+        {
+          "start": "06:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "12"
+            }
+          ],
+          "value": "00:45",
+          "on": 1
+        },
+        {
+          "start": "06:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "13"
+            }
+          ],
+          "value": "01:03",
+          "on": 1
+        },
+        {
+          "start": "06:45",
+          "at": 0,
+          "keys": [
+            {
+              "type": "0915"
+            }
+          ],
+          "value": "09:15",
+          "on": 2
+        },
+        {
+          "start": "18:45",
+          "at": 0,
+          "keys": [
+            {
+              "backspace": 1
+            }
+          ],
+          "value": "12:45",
+          "on": 0
+        },
+        {
+          "start": "06:45",
+          "at": 0,
+          "keys": [
+            {
+              "paste": "9:30 PM"
+            }
+          ],
+          "value": "21:30",
+          "on": 0
+        }
+      ],
+      "asides": [
+        {
+          "value": "06:45",
+          "on": 0,
+          "options": {
+            "twelve": true
+          },
+          "words": "Hours"
+        },
+        {
+          "value": "06:45",
+          "on": 2,
+          "options": {
+            "twelve": true
+          },
+          "words": ""
+        }
+      ]
+    },
+    {
+      "options": {
+        "step": 1,
+        "twelve": true
+      },
+      "valid": [
+        "18:45:30",
+        "6:45:30 PM"
+      ],
+      "invalid": [
+        {
+          "value": "6:45 PM",
+          "why": "not_a_time"
+        }
+      ],
+      "shown": [
+        {
+          "value": "12:00:01 AM",
+          "shows": "00:00:01"
+        }
+      ],
+      "dial": [
+        {
+          "start": "18:45:30",
+          "steps": [
+            {
+              "turn": 3
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "06:45:30"
+        }
+      ],
+      "typing": [
+        {
+          "start": "06:45:30",
+          "at": 0,
+          "keys": [
+            {
+              "type": "91509p"
+            }
+          ],
+          "value": "21:15:09",
+          "on": 3
+        }
+      ]
+    },
+    {
+      "options": {
+        "first": "07:30",
+        "last": "22:00"
+      },
+      "valid": [
+        "07:30",
+        "22:00"
+      ],
+      "invalid": [
+        {
+          "value": "07:29",
+          "why": "too_early"
+        },
+        {
+          "value": "22:01",
+          "why": "too_late"
+        },
+        {
+          "value": "00:00",
+          "why": "too_early"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "07:30",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "07:29"
+        },
+        {
+          "start": "22:00",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "23:00"
+        }
+      ],
+      "holds": [
+        {
+          "before": "12:00",
+          "value": "06:00",
+          "has": "06:00",
+          "why": "too_early"
+        },
+        {
+          "before": "12:00",
+          "value": "23:00",
+          "has": "23:00",
+          "why": "too_late"
+        },
+        {
+          "before": "12:00",
+          "value": "22:00:01",
+          "has": "22:00:01",
+          "why": "too_late"
+        }
+      ]
+    },
+    {
+      "options": {
+        "first": "22:00",
+        "last": "06:00"
+      },
+      "valid": [],
+      "invalid": [
+        {
+          "value": "23:00",
+          "why": "too_late"
+        },
+        {
+          "value": "05:00",
+          "why": "too_early"
+        },
+        {
+          "value": "12:00",
+          "why": "too_early"
+        },
+        {
+          "value": "22:00",
+          "why": "too_late"
+        },
+        {
+          "value": "06:00",
+          "why": "too_early"
+        }
+      ],
+      "shown": [],
+      "dial": [],
+      "holds": [
+        {
+          "before": "23:00",
+          "value": "05:00",
+          "has": "05:00",
+          "why": "too_early"
+        },
+        {
+          "before": "23:00",
+          "value": "12:00",
+          "has": "12:00",
+          "why": "too_early"
+        }
+      ]
+    },
+    {
+      "options": {
+        "step": 1,
+        "last": "22:00"
+      },
+      "valid": [
+        "22:00:00"
+      ],
+      "invalid": [
+        {
+          "value": "22:00:01",
+          "why": "too_late"
+        },
+        {
+          "value": "22:00",
+          "why": "not_a_time"
+        }
+      ],
+      "shown": [],
+      "dial": []
+    },
+    {
+      "options": {
+        "allow_empty": true,
+        "first": "07:30"
+      },
+      "valid": [
+        "",
+        "07:30"
+      ],
+      "invalid": [
+        {
+          "value": "noon",
+          "why": "not_a_time"
+        },
+        {
+          "value": "07:00",
+          "why": "too_early"
+        }
+      ],
+      "shown": [
+        {
+          "value": "",
+          "shows": ""
+        }
+      ],
+      "dial": [
+        {
+          "start": "",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "08:30"
+        },
+        {
+          "start": "",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "07:29"
+        },
+        {
+          "start": "08:00",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            }
+          ],
+          "value": ""
+        }
+      ],
+      "typing": [
+        {
+          "start": "",
+          "at": 0,
+          "keys": [
+            {
+              "type": "9"
+            }
+          ],
+          "value": "09:30",
+          "on": 1
+        },
+        {
+          "start": "",
+          "at": 1,
+          "keys": [
+            {
+              "type": "5"
+            }
+          ],
+          "value": "07:05",
+          "on": 1
+        }
+      ],
+      "holds": [
+        {
+          "before": "08:00",
+          "value": "",
+          "has": ""
+        },
+        {
+          "before": "08:00",
+          "value": "noon",
+          "has": "08:00"
+        }
+      ],
+      "asides": [
+        {
+          "value": "",
+          "options": {
+            "allow_empty": true,
+            "first": "07:30"
+          },
+          "words": "None"
+        },
+        {
+          "value": "08:00",
+          "on": 2,
+          "options": {
+            "allow_empty": true,
+            "first": "07:30"
+          },
+          "words": "None"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "about": "lists",
+  "cases": [
+    {
+      "name": "one_for_each",
+      "why": "The same component for each thing of a list. A path without a slash at its beginning is in that thing. The list grows and shrinks with the data.",
+      "decided": [163],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": {"componentId": "row", "path": "/things"}},
+                {"id": "row", "component": "Card", "title": {"@path": "name"}, "children": ["count", "take"]},
+                {
+                  "id": "count",
+                  "component": "Text",
+                  "text": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${@index(offset: 1)}. ${/shop}: ${count}"}}
+                },
+                {"id": "take", "component": "Button", "label": "Take", "onPress": {"event": {"name": "take", "context": {"name": {"@path": "name"}, "at": {"@call": "@index"}}}}}
+              ],
+              "dataModel": {"shop": "Harbour", "things": [{"name": "Rope", "count": 2}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "row-1",
+                    "title": "Rope",
+                    "children": [{"component": "text", "text": "1. Harbour: 2"}, {"component": "button", "id": "take-1", "label": "Take", "on_press": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-1", "kind": "action", "label": "Take"}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things/1", "value": {"name": "Buoy", "count": 5}}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {
+                    "component": "card",
+                    "id": "row-1",
+                    "title": "Rope",
+                    "children": [{"component": "text", "text": "1. Harbour: 2"}, {"component": "button", "id": "take-1", "label": "Take", "on_press": true}]
+                  },
+                  {
+                    "component": "card",
+                    "id": "row-2",
+                    "title": "Buoy",
+                    "children": [{"component": "text", "text": "2. Harbour: 5"}, {"component": "button", "id": "take-2", "label": "Take", "on_press": true}]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-1", "kind": "action", "label": "Take"}, {"id": "take-2", "kind": "action", "label": "Take"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "take-2", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "take", "surfaceId": "main", "sourceComponentId": "take", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"name": "Buoy", "at": 1}}}
+            }
+          ]
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things", "value": []}}, "shows": {"main": [{"component": "page", "children": []}]}, "offers": {"main": []}},
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things", "value": null}}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things", "value": "none"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What root.children is bound to has to be a list."}}}]
+        }
+      ]
+    },
+    {
+      "name": "things_with_ids",
+      "why": "Where each thing has an id of its own and no two the same, the component is known by that. So what is meant for one is never done to another that came in its place.",
+      "decided": [163],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": {"componentId": "one", "path": "/todo"}},
+                {"id": "one", "component": "Row", "label": {"@path": "what"}, "trailing": "switch", "on": {"@path": "done"}}
+              ],
+              "dataModel": {"todo": [{"id": "x1", "what": "Water"}, {"id": "x2", "what": "Post"}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "row", "id": "one-x1", "label": "Water", "trailing": "switch", "on_change": true},
+                  {"component": "row", "id": "one-x2", "label": "Post", "trailing": "switch", "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-x1", "kind": "toggle", "label": "Water", "on": false}, {"id": "one-x2", "kind": "toggle", "label": "Post", "on": false}]}
+        },
+        {"do": {"on": "main", "remember_key": "k"}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/todo", "value": [{"id": "x2", "what": "Post"}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "row", "id": "one-x2", "label": "Post", "trailing": "switch", "on_change": true}]}]},
+          "offers": {"main": [{"id": "one-x2", "kind": "toggle", "label": "Post", "on": false}]}
+        },
+        {"do": {"on": "main", "operate": {"id": "one-x1", "op": "flip", "on": true, "key": "k"}}, "gives": "unknown_affordance"},
+        {
+          "do": {"on": "main", "operate": {"id": "one-x2", "op": "flip", "on": true, "key": "k"}},
+          "gives": "done",
+          "shows": {"main": [{"component": "page", "children": [{"component": "row", "id": "one-x2", "label": "Post", "trailing": "switch", "on": true, "on_change": true}]}]},
+          "offers": {"main": [{"id": "one-x2", "kind": "toggle", "label": "Post", "on": true}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/todo", "value": [{"id": "x2", "what": "Post"}, {"id": "x2", "what": "Twice"}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "row", "id": "one-1", "label": "Post", "trailing": "switch", "on_change": true},
+                  {"component": "row", "id": "one-2", "label": "Twice", "trailing": "switch", "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-1", "kind": "toggle", "label": "Post", "on": false}, {"id": "one-2", "kind": "toggle", "label": "Twice", "on": false}]}
+        }
+      ]
+    },
+    {
+      "name": "things_without_ids",
+      "why": "Without ids they have numbers, which stay with them: the one that is the same as before is the same thing, wherever it is by now. So a press that comes late never takes another. One that only changed keeps its number, and a number that is gone isn't given again.",
+      "decided": [163],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": {"componentId": "take", "path": "/things"}},
+                {"id": "take", "component": "Button", "label": {"@path": "name"}, "onPress": {"event": {"name": "take", "context": {"name": {"@path": "name"}}}}}
+              ],
+              "dataModel": {"things": [{"name": "Rope"}, {"name": "Buoy"}, {"name": "Oar"}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "take-1", "label": "Rope", "on_press": true},
+                  {"component": "button", "id": "take-2", "label": "Buoy", "on_press": true},
+                  {"component": "button", "id": "take-3", "label": "Oar", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-1", "kind": "action", "label": "Rope"}, {"id": "take-2", "kind": "action", "label": "Buoy"}, {"id": "take-3", "kind": "action", "label": "Oar"}]}
+        },
+        {"do": {"on": "main", "remember_key": "k"}},
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things", "value": [{"name": "Buoy"}, {"name": "Oar"}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "button", "id": "take-2", "label": "Buoy", "on_press": true}, {"component": "button", "id": "take-3", "label": "Oar", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-2", "kind": "action", "label": "Buoy"}, {"id": "take-3", "kind": "action", "label": "Oar"}]}
+        },
+        {"do": {"on": "main", "operate": {"id": "take-1", "op": "invoke", "key": "k"}}, "gives": "unknown_affordance"},
+        {
+          "do": {"on": "main", "operate": {"id": "take-2", "op": "invoke", "key": "k"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "take", "surfaceId": "main", "sourceComponentId": "take", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"name": "Buoy"}}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things/1/name", "value": "Long oar"}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "button", "id": "take-2", "label": "Buoy", "on_press": true}, {"component": "button", "id": "take-3", "label": "Long oar", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-2", "kind": "action", "label": "Buoy"}, {"id": "take-3", "kind": "action", "label": "Long oar"}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/things", "value": [{"name": "Net"}, {"name": "Buoy"}, {"name": "Long oar"}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "button", "id": "take-4", "label": "Net", "on_press": true},
+                  {"component": "button", "id": "take-2", "label": "Buoy", "on_press": true},
+                  {"component": "button", "id": "take-3", "label": "Long oar", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "take-4", "kind": "action", "label": "Net"}, {"id": "take-2", "kind": "action", "label": "Buoy"}, {"id": "take-3", "kind": "action", "label": "Long oar"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_list_in_a_list",
+      "why": "Each list has its own scope, and @index is that of the inner one.",
+      "decided": [163],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": {"componentId": "room", "path": "/rooms"}},
+                {"id": "room", "component": "Card", "title": {"@path": "name"}, "children": {"componentId": "lamp", "path": "lamps"}},
+                {
+                  "id": "lamp",
+                  "component": "Toggle",
+                  "label": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${name} ${@index()}"}},
+                  "on": {"@path": "on"}
+                }
+              ],
+              "dataModel": {"rooms": [{"name": "Hall", "lamps": [{"name": "Door", "on": true}]}, {"name": "Attic", "lamps": [{"name": "Desk"}, {"name": "Floor", "on": false}]}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "card", "id": "room-1", "title": "Hall", "children": [{"component": "toggle", "id": "lamp-1-1", "label": "Door 0", "on": true, "on_change": true}]},
+                  {
+                    "component": "card",
+                    "id": "room-2",
+                    "title": "Attic",
+                    "children": [
+                      {"component": "toggle", "id": "lamp-2-1", "label": "Desk 0", "on": null, "on_change": true},
+                      {"component": "toggle", "id": "lamp-2-2", "label": "Floor 1", "on": false, "on_change": true}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp-1-1", "kind": "toggle", "label": "Door 0", "on": true},
+              {"id": "lamp-2-1", "kind": "toggle", "label": "Desk 0", "on": null},
+              {"id": "lamp-2-2", "kind": "toggle", "label": "Floor 1", "on": false}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "lamp-2-1", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "card", "id": "room-1", "title": "Hall", "children": [{"component": "toggle", "id": "lamp-1-1", "label": "Door 0", "on": true, "on_change": true}]},
+                  {
+                    "component": "card",
+                    "id": "room-2",
+                    "title": "Attic",
+                    "children": [
+                      {"component": "toggle", "id": "lamp-2-1", "label": "Desk 0", "on": true, "on_change": true},
+                      {"component": "toggle", "id": "lamp-2-2", "label": "Floor 1", "on": false, "on_change": true}
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "lamp-1-1", "kind": "toggle", "label": "Door 0", "on": true},
+              {"id": "lamp-2-1", "kind": "toggle", "label": "Desk 0", "on": true},
+              {"id": "lamp-2-2", "kind": "toggle", "label": "Floor 1", "on": false}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "what_isnt_bound_in_a_list",
+      "why": "What a person changed and isn't in the data belongs to the thing by its id, and goes with it.",
+      "decided": [163],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": {"componentId": "one", "path": "/all"}}, {"id": "one", "component": "Checkbox", "label": {"@path": "name"}}],
+              "dataModel": {"all": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "checkbox", "id": "one-a", "label": "A", "on_change": true}, {"component": "checkbox", "id": "one-b", "label": "B", "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-a", "kind": "toggle", "label": "A", "on": false}, {"id": "one-b", "kind": "toggle", "label": "B", "on": false}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "one-b", "op": "flip", "on": true}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "checkbox", "id": "one-a", "label": "A", "on_change": true}, {"component": "checkbox", "id": "one-b", "label": "B", "on": true, "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-a", "kind": "toggle", "label": "A", "on": false}, {"id": "one-b", "kind": "toggle", "label": "B", "on": true}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/all", "value": [{"id": "b", "name": "B"}, {"id": "a", "name": "A"}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "checkbox", "id": "one-b", "label": "B", "on": true, "on_change": true}, {"component": "checkbox", "id": "one-a", "label": "A", "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-b", "kind": "toggle", "label": "B", "on": true}, {"id": "one-a", "kind": "toggle", "label": "A", "on": false}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/all", "value": [{"id": "a", "name": "A"}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "checkbox", "id": "one-a", "label": "A", "on_change": true}]}]},
+          "offers": {"main": [{"id": "one-a", "kind": "toggle", "label": "A", "on": false}]}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/all", "value": [{"id": "a", "name": "A"}, {"id": "b", "name": "B"}]}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "checkbox", "id": "one-a", "label": "A", "on_change": true}, {"component": "checkbox", "id": "one-b", "label": "B", "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "one-a", "kind": "toggle", "label": "A", "on": false}, {"id": "one-b", "kind": "toggle", "label": "B", "on": false}]}
+        }
+      ]
+    }
+  ]
+}

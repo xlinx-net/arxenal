@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "id": "harbour",
+  "name": "Harbour",
+  "shape": "bubble",
+  "font": {
+    "name": "Poppins"
+  },
+  "corners": {
+    "controls": 44,
+    "cards": 22
+  },
+  "line": 3,
+  "spacing": 100,
+  "dark": {
+    "page": "#0B1F2A",
+    "accent": "#FF9466"
+  },
+  "light": {
+    "page": "#E9F0EF",
+    "accent": "#A83C12"
+  }
+}

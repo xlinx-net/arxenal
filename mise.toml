@@ -1,0 +1,5 @@
+[tools]
+java = "temurin-21"
+
+[env]
+ANDROID_HOME = "/opt/homebrew/share/android-commandlinetools"

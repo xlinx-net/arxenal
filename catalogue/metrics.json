@@ -1,0 +1,830 @@
+{
+  "v": 18,
+  "generated_by": "lvgl/test/run.sh metrics",
+  "designed_for": 466,
+  "screens": [
+    {
+      "for": "what everything is designed for",
+      "width": 466,
+      "height": 466,
+      "round": true,
+      "scale": 1,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 48,
+        "medium": 64,
+        "large": 84
+      },
+      "icon": {
+        "small": 26,
+        "medium": 34,
+        "large": 46
+      },
+      "gap": 12,
+      "pad": 22,
+      "thumb": 36,
+      "column": 354,
+      "text": {
+        "small": 20,
+        "text": 26,
+        "title": 34,
+        "display": 64
+      }
+    },
+    {
+      "for": "a small round one",
+      "width": 240,
+      "height": 240,
+      "round": true,
+      "scale": 0.5150214,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 25,
+        "medium": 33,
+        "large": 43
+      },
+      "icon": {
+        "small": 13,
+        "medium": 18,
+        "large": 24
+      },
+      "gap": 6,
+      "pad": 11,
+      "thumb": 19,
+      "column": 182,
+      "text": {
+        "small": 10,
+        "text": 13,
+        "title": 18,
+        "display": 33
+      }
+    },
+    {
+      "for": "a watch",
+      "width": 198,
+      "height": 242,
+      "round": false,
+      "scale": 0.4248927,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 20,
+        "medium": 27,
+        "large": 36
+      },
+      "icon": {
+        "small": 11,
+        "medium": 14,
+        "large": 20
+      },
+      "gap": 5,
+      "pad": 9,
+      "thumb": 15,
+      "column": 180,
+      "text": {
+        "small": 8,
+        "text": 11,
+        "title": 14,
+        "display": 27
+      }
+    },
+    {
+      "for": "a panel",
+      "width": 320,
+      "height": 240,
+      "round": false,
+      "scale": 0.5150214,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 25,
+        "medium": 33,
+        "large": 43
+      },
+      "icon": {
+        "small": 13,
+        "medium": 18,
+        "large": 24
+      },
+      "gap": 6,
+      "pad": 11,
+      "thumb": 19,
+      "column": 298,
+      "text": {
+        "small": 10,
+        "text": 13,
+        "title": 18,
+        "display": 33
+      }
+    },
+    {
+      "for": "a larger panel",
+      "width": 800,
+      "height": 480,
+      "round": false,
+      "scale": 1.030043,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 49,
+        "medium": 66,
+        "large": 87
+      },
+      "icon": {
+        "small": 27,
+        "medium": 35,
+        "large": 47
+      },
+      "gap": 12,
+      "pad": 23,
+      "thumb": 37,
+      "column": 754,
+      "text": {
+        "small": 21,
+        "text": 27,
+        "title": 35,
+        "display": 66
+      }
+    },
+    {
+      "for": "a phone",
+      "width": 390,
+      "height": 844,
+      "round": false,
+      "scale": 0.8369099,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 40,
+        "medium": 54,
+        "large": 70
+      },
+      "icon": {
+        "small": 22,
+        "medium": 28,
+        "large": 38
+      },
+      "gap": 10,
+      "pad": 18,
+      "thumb": 30,
+      "column": 354,
+      "text": {
+        "small": 17,
+        "text": 22,
+        "title": 28,
+        "display": 54
+      }
+    },
+    {
+      "for": "an OLED",
+      "width": 128,
+      "height": 64,
+      "round": false,
+      "scale": 0.1373391,
+      "tiny": true,
+      "input": "dial_only",
+      "control": {
+        "small": 14,
+        "medium": 16,
+        "large": 22
+      },
+      "icon": {
+        "small": 9,
+        "medium": 11,
+        "large": 16
+      },
+      "gap": 3,
+      "pad": 4,
+      "thumb": 9,
+      "column": 120,
+      "text": {
+        "small": 8,
+        "text": 8,
+        "title": 8,
+        "display": 8
+      }
+    },
+    {
+      "for": "a smaller OLED",
+      "width": 64,
+      "height": 48,
+      "round": false,
+      "scale": 0.1030043,
+      "tiny": true,
+      "input": "dial_only",
+      "control": {
+        "small": 10,
+        "medium": 12,
+        "large": 18
+      },
+      "icon": {
+        "small": 9,
+        "medium": 11,
+        "large": 16
+      },
+      "gap": 3,
+      "pad": 4,
+      "thumb": 9,
+      "column": 56,
+      "text": {
+        "small": 8,
+        "text": 8,
+        "title": 8,
+        "display": 8
+      }
+    }
+  ],
+  "parts_of_pages": [
+    {
+      "for": "one control on a phone",
+      "width": 390,
+      "height": 80,
+      "round": false,
+      "scale": 0.8369099,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 40,
+        "medium": 54,
+        "large": 70
+      },
+      "icon": {
+        "small": 22,
+        "medium": 28,
+        "large": 38
+      },
+      "gap": 10,
+      "pad": 18,
+      "thumb": 30,
+      "column": 354,
+      "text": {
+        "small": 17,
+        "text": 22,
+        "title": 28,
+        "display": 54
+      },
+      "of": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "for": "beside others",
+      "width": 180,
+      "height": 240,
+      "round": false,
+      "scale": 0.8369099,
+      "tiny": false,
+      "input": "touch_and_dial",
+      "control": {
+        "small": 40,
+        "medium": 54,
+        "large": 70
+      },
+      "icon": {
+        "small": 22,
+        "medium": 28,
+        "large": 38
+      },
+      "gap": 10,
+      "pad": 18,
+      "thumb": 30,
+      "column": 144,
+      "text": {
+        "small": 17,
+        "text": 22,
+        "title": 28,
+        "display": 54
+      },
+      "of": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "for": "a part of an OLED is tiny, as that is",
+      "width": 128,
+      "height": 32,
+      "round": false,
+      "scale": 0.1373391,
+      "tiny": true,
+      "input": "dial_only",
+      "control": {
+        "small": 14,
+        "medium": 16,
+        "large": 22
+      },
+      "icon": {
+        "small": 9,
+        "medium": 11,
+        "large": 16
+      },
+      "gap": 3,
+      "pad": 4,
+      "thumb": 9,
+      "column": 120,
+      "text": {
+        "small": 8,
+        "text": 8,
+        "title": 8,
+        "display": 8
+      },
+      "of": {
+        "width": 128,
+        "height": 64
+      }
+    }
+  ],
+  "focus": {
+    "gap": 3,
+    "width": 3,
+    "width_held": 6
+  },
+  "words_gap": 14,
+  "rules": {
+    "scale": "the shorter side / designed_for",
+    "pixels": "at least 1 for what is there, rounded to the nearest",
+    "round_column": 0.76,
+    "column": "of a round screen that share of the shorter side; of another its width without pad at both sides, or without 8 pixels if it is tiny. Each size is rounded to whole pixels by itself, before anything is worked out from it: 390 wide has a pad of 18 and not of 18.4, so a column of 354 and not of 353.2",
+    "tiny_below": 128,
+    "tiny": "nothing follows scale: the numbers are in the key of the same name; the dial is all there is; one font for all text; nothing has a shadow or an edge",
+    "list_dimming": "rows beside the window are mixed with what is behind them: 115 percent less 70 times the share of the way from the middle to the edge, and never less than 62 or more than 100; with one bit 100. skins.json has the colours at 62 as farthest",
+    "wheel_dimming": "a row beside the middle of a wheel has the colour muted, mixed with what is behind it: 100 percent less 50 times the share of the way from the middle to the edge; with one bit 100. skins.json has it one row away where three show (next) and at the edge (farthest)",
+    "finger": "what takes a finger is at least as large as control.small of the screen, both ways: a part that is drawn smaller gets what is beside it as well, as far as that, and of two the nearer one. What another part has stays with that, so parts that touch each other are as large as they are drawn. Not on a tiny screen. A platform with a larger size of its own for a finger, such as 48 on Android and 44 on Apple's systems, takes that where there is room",
+    "row": "a value in small letters stands across from its name, both whole. Without room for both beside each other the value goes below the name, in as many lines as it needs, broken after one of `signs` where it has no spaces, the last one that fits, and anywhere if there is none. The name has two lines at most, and is cut only after those. What is said below a name comes after the value. The same for each row of key_values, whose names have one line",
+    "signs": ":./-,;",
+    "control": "a control is as high as control of the screen, times the skin's density in percent, and rounded down: 64 with a density of 106 is 67, and 54 with one of 90 is 48. So is how round its corners are: its height times control_round, by 200",
+    "none": "a field that may be empty has a place for that at the right end of its box, as wide as the eye of a secret_field and as high as the box: 48 on a screen of 466, 13 on a tiny one. It has a cross while there is something, and keeps its room while there isn't, so that nothing moves. Beside an eye it comes after that. A color_well has it at the end of its row, a date_picker as a row of that height below its wheels, and a calendar in the last five columns of its sixth week. These two have the word beside the cross, in small letters",
+    "part_of_page": "a stage that says so has the sizes of the screen that its page is on, which is the window where there are windows, however low it is itself, and only its own width and height; it isn't round. A column of it goes by its own width",
+    "color_ring": "of a colour picker that is so wide, by size: the ring is size / 11 wide and its middle size / 2 - 0.62 * size / 11 - 9.5 from the middle, as the handle is 0.62 of that wide to either side and has 8 and half a line of 3 around it while it is held. The arcs begin 28 further in than the ring ends and are 12 wide, and what is in the middle begins 40 further in than they end. Below 280 the 8, the 28 and the 40 are as much smaller as the size is, and the 12 isn't. Not on a tiny screen",
+    "field_rows": "a field has the largest letters with which its parts fit beside each other: title, then text, then small. One that may go into several rows takes a second, a third or a fourth one before it has small letters in one"
+  },
+  "tiny": {
+    "below": 128,
+    "row": {
+      "percent_of_the_shorter_side": 25,
+      "least": 12,
+      "most": 20,
+      "rounded": "down"
+    },
+    "control_is_row_and": {
+      "small": -2,
+      "medium": 0,
+      "large": 6
+    },
+    "icon": {
+      "small": 9,
+      "medium": 11,
+      "large": 16
+    },
+    "gap": 3,
+    "pad": 4,
+    "thumb": 9,
+    "beside_column": 4,
+    "words_gap": 4,
+    "track_width": 5,
+    "text": 8,
+    "capitals": 7,
+    "border": 1,
+    "focus": {
+      "gap": 1,
+      "width": 1,
+      "width_held": 1
+    }
+  },
+  "parts": {
+    "switch": {
+      "width": {
+        "pixels": 76,
+        "tiny": 17
+      },
+      "height": {
+        "pixels": 42,
+        "tiny": 9
+      }
+    },
+    "mark": {
+      "side": {
+        "pixels": 30,
+        "tiny": 9
+      }
+    },
+    "slider": {
+      "head": {
+        "pixels": 42,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      }
+    },
+    "fader": {
+      "length": {
+        "pixels": 240,
+        "tiny": 40
+      },
+      "cap_width": {
+        "pixels": 56,
+        "tiny": 11
+      },
+      "cap_height": {
+        "pixels": 28,
+        "tiny": 5
+      }
+    },
+    "cell": {
+      "side": {
+        "pixels": 84,
+        "tiny": 17
+      },
+      "in_a_grid": {
+        "pixels": 64,
+        "tiny": 9
+      },
+      "gap": {
+        "pixels": 8,
+        "tiny": 1
+      }
+    },
+    "rating": {
+      "star": {
+        "pixels": 56,
+        "tiny": 13
+      }
+    },
+    "field": {
+      "head": {
+        "pixels": 38,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      },
+      "row": {
+        "pixels": 42,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      },
+      "box_is_rows_and": {
+        "pixels": 14,
+        "tiny": 0
+      },
+      "pad": {
+        "pixels": 8,
+        "tiny": 0
+      },
+      "beside_a_part": {
+        "pixels": 4,
+        "tiny": 0
+      }
+    },
+    "form": {
+      "dot": {
+        "pixels": 10,
+        "tiny": 3
+      },
+      "now_line": {
+        "pixels": 30,
+        "tiny": 3,
+        "tiny_and_capitals": true
+      }
+    },
+    "tracks": {
+      "head": {
+        "pixels": 42,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      },
+      "row": {
+        "pixels": 52,
+        "tiny": 11
+      },
+      "height": {
+        "pixels": 26,
+        "tiny": 7
+      },
+      "side": {
+        "pixels": 12,
+        "tiny": 4
+      },
+      "handle_radius": {
+        "pixels": 13,
+        "tiny": 2
+      }
+    },
+    "swatches": {
+      "head": {
+        "pixels": 42,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      },
+      "side": {
+        "pixels": 48,
+        "tiny": 12
+      },
+      "gap": {
+        "pixels": 12,
+        "tiny": 2
+      }
+    },
+    "keyboard": {
+      "key_height": {
+        "pixels": 54,
+        "tiny": 10
+      },
+      "key_height_round": {
+        "pixels": 46,
+        "tiny": 10
+      },
+      "gap": {
+        "pixels": 5,
+        "tiny": 1
+      },
+      "width_at_most": {
+        "pixels": 640,
+        "tiny": 0
+      },
+      "width_round": {
+        "pixels": 392,
+        "tiny": 0
+      },
+      "typed_line": {
+        "pixels": 50,
+        "tiny": 13
+      },
+      "typed_head": {
+        "pixels": 28,
+        "tiny": 0
+      }
+    },
+    "keypad": {
+      "key": {
+        "pixels": 68,
+        "tiny": 11
+      },
+      "gap": {
+        "pixels": 10,
+        "tiny": 2
+      },
+      "head": {
+        "pixels": 66,
+        "tiny": 9
+      }
+    },
+    "calendar": {
+      "day_width": {
+        "pixels": 47,
+        "tiny": 17
+      },
+      "day_height": {
+        "pixels": 41,
+        "tiny": 9
+      },
+      "head": {
+        "pixels": 46,
+        "tiny": 9
+      },
+      "weekdays": {
+        "pixels": 28,
+        "tiny": 0
+      }
+    },
+    "chart": {
+      "picture": {
+        "pixels": 150,
+        "tiny": 26
+      }
+    },
+    "level_meter": {
+      "height": {
+        "pixels": 18,
+        "tiny": 5
+      }
+    },
+    "range_bar": {
+      "height": {
+        "pixels": 10,
+        "tiny": 3
+      },
+      "value": {
+        "pixels": 24,
+        "tiny": 7
+      }
+    },
+    "step_progress": {
+      "height": {
+        "pixels": 12,
+        "tiny": 4
+      },
+      "gap": {
+        "pixels": 6,
+        "tiny": 2
+      }
+    },
+    "lines": {
+      "pad": {
+        "pixels": 16,
+        "tiny": 2
+      }
+    },
+    "sensors": {
+      "face": {
+        "pixels": 240,
+        "tiny": 46
+      },
+      "vial_width": {
+        "pixels": 300,
+        "tiny": 60
+      },
+      "vial_height": {
+        "pixels": 60,
+        "tiny": 13
+      },
+      "zones": {
+        "pixels": 38,
+        "tiny": 9
+      },
+      "zones_line": {
+        "pixels": 12,
+        "tiny": 3
+      },
+      "zones_value": {
+        "pixels": 26,
+        "tiny": 7
+      },
+      "axis_row": {
+        "pixels": 40,
+        "tiny": 11
+      },
+      "battery": {
+        "pixels": 56,
+        "tiny": 11
+      },
+      "vessel": {
+        "pixels": 170,
+        "tiny": 40
+      },
+      "distance": {
+        "pixels": 46,
+        "tiny": 11
+      }
+    },
+    "shares": {
+      "ring": {
+        "pixels": 200,
+        "tiny": 46
+      },
+      "bar": {
+        "pixels": 30,
+        "tiny": 9
+      }
+    },
+    "status_dot": {
+      "dot": {
+        "pixels": 14,
+        "tiny": 5
+      }
+    },
+    "pad": {
+      "side": {
+        "pixels": 240,
+        "tiny": 44
+      }
+    },
+    "reorder_list": {
+      "row": {
+        "pixels": 54,
+        "tiny": 5,
+        "tiny_and_capitals": true
+      }
+    },
+    "bottom_bar": {
+      "height": {
+        "pixels": 76,
+        "tiny": 13
+      }
+    },
+    "drawer": {
+      "row": {
+        "pixels": 62,
+        "tiny": 14
+      }
+    },
+    "keys": {
+      "height": {
+        "pixels": 170,
+        "tiny": 34
+      }
+    },
+    "step_sequencer": {
+      "step_high": {
+        "pixels": 30,
+        "tiny": 7
+      }
+    },
+    "piano_roll": {
+      "height": {
+        "pixels": 230,
+        "tiny": 40
+      },
+      "lane": {
+        "pixels": 60,
+        "tiny": 11
+      },
+      "tools": {
+        "pixels": 48,
+        "tiny": 11
+      }
+    },
+    "note_lanes": {
+      "height": {
+        "pixels": 230,
+        "tiny": 40
+      }
+    },
+    "mpe_keys": {
+      "height": {
+        "pixels": 200,
+        "tiny": 38
+      }
+    },
+    "xy_field": {
+      "field": {
+        "pixels": 240,
+        "tiny": 44
+      }
+    },
+    "xyz_surface": {
+      "height": {
+        "pixels": 300,
+        "tiny": 50
+      }
+    },
+    "card": {
+      "width": {
+        "pixels": 110,
+        "tiny": 21
+      }
+    },
+    "clip_grid": {
+      "height": {
+        "pixels": 52,
+        "tiny": 11
+      }
+    },
+    "scale_chooser": {
+      "keys": {
+        "pixels": 44,
+        "tiny": 10
+      }
+    },
+    "mixer_strip": {
+      "width": {
+        "pixels": 96,
+        "tiny": 24
+      },
+      "switch": {
+        "pixels": 30,
+        "tiny": 9
+      },
+      "pan": {
+        "pixels": 84,
+        "tiny": 21
+      }
+    },
+    "stereo_meter": {
+      "bar": {
+        "pixels": 14,
+        "tiny": 4
+      }
+    },
+    "transport": {
+      "line": {
+        "pixels": 54,
+        "tiny": 4,
+        "tiny_and_capitals": true
+      }
+    },
+    "gradient": {
+      "height": {
+        "pixels": 26,
+        "tiny": 5
+      },
+      "handle_radius": {
+        "pixels": 17,
+        "tiny": 4
+      }
+    }
+  },
+  "dial": {
+    "turns_only": false,
+    "kinds": {
+      "knob": false,
+      "knob_without_a_switch": true,
+      "crown": true,
+      "bezel": true,
+      "crown_or_bezel": true,
+      "wheel_of_a_mouse": false,
+      "arrow_keys": false,
+      "none": false
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "ink",
+  "name": "Ink",
+  "shape": "ink",
+  "corners": {
+    "controls": 0,
+    "cards": 0
+  },
+  "line": 3,
+  "spacing": 96,
+  "dark": {
+    "page": "#000000",
+    "card": "#000000",
+    "raised": "#000000",
+    "text": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "danger": "#FFFFFF",
+    "good": "#FFFFFF",
+    "warning": "#FFFFFF",
+    "muted": "#FFFFFF",
+    "line": "#FFFFFF",
+    "focus": "#FFFFFF",
+    "on_accent": "#000000",
+    "on_danger": "#000000",
+    "on_good": "#000000",
+    "on_warning": "#000000"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "dialog_stays",
+  "options": [
+    {
+      "component": "page",
+      "title": "Behind",
+      "children": [
+        {
+          "component": "button",
+          "label": "Under",
+          "on_press": true
+        }
+      ]
+    },
+    {
+      "component": "dialog",
+      "title": "Terms",
+      "buttons": [
+        {
+          "label": "Back",
+          "on_press": true
+        },
+        {
+          "label": "Agree",
+          "on_press": true
+        }
+      ],
+      "can_leave": false
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 15,
+    "title": "Dialog",
+    "source": {
+      "kind": "app",
+      "id": "dialog_stays"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0"
+      },
+      {
+        "id": "dialog",
+        "key": "dialog#1",
+        "primary": "agree",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "back-2",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "agree",
+        "kind": "action",
+        "context": "dialog",
+        "label": "Agree",
+        "emphasis": "primary",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {},
+  "dial": {
+    "starts_at": "agree/1",
+    "held": false,
+    "stops": [
+      "back-2/1",
+      "agree/1"
+    ]
+  }
+}

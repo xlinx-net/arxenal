@@ -1,0 +1,499 @@
+{
+  "about": "actions",
+  "cases": [
+    {
+      "name": "with_its_context",
+      "why": "The context is worked out when it happens, after the change that caused it. What the component tells is in it as well, under the names of the catalog, and what the agent wrote under the same name counts.",
+      "decided": [164],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["name", "level", "both", "send"]},
+                {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/name"}, "onChange": {"event": {"name": "typed", "context": {"now": {"@path": "/name"}}}}},
+                {"id": "level", "component": "Slider", "label": "Level", "value": {"@path": "/level"}, "onChange": {"event": {"name": "level"}}},
+                {"id": "both", "component": "RangeSlider", "label": "Between", "low": 10, "high": 20, "onChange": {"event": {"name": "between", "context": {"low": "mine"}}}},
+                {
+                  "id": "send",
+                  "component": "Button",
+                  "label": "Send",
+                  "onPress": {
+                    "event": {
+                      "name": "send",
+                      "userMessage": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "Sent ${/name}"}},
+                      "context": {"form": "a", "all": [{"@path": "/name"}, {"level": {"@path": "/level"}, "@@path": "words"}], "none": {"@path": "/none"}}
+                    }
+                  }
+                }
+              ],
+              "dataModel": {"name": "Ada", "level": 1}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Ada", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 1, "on_change": true},
+                  {"component": "range_slider", "id": "both", "label": "Between", "low": 10, "high": 20, "on_change": true},
+                  {"component": "button", "id": "send", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "name", "kind": "action", "label": "Name: Ada"},
+              {"id": "level", "kind": "range", "label": "Level", "value": 1, "min": 0, "max": 100},
+              {"id": "both-low", "kind": "range", "label": "Between from", "value": 10, "min": 0, "max": 20},
+              {"id": "both-high", "kind": "range", "label": "Between to", "value": 20, "min": 10, "max": 100},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "name", "op": "invoke", "option": "Grace"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {"name": "typed", "surfaceId": "main", "sourceComponentId": "name", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"text": "Grace", "now": "Grace"}}
+              }
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Grace", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 1, "on_change": true},
+                  {"component": "range_slider", "id": "both", "label": "Between", "low": 10, "high": 20, "on_change": true},
+                  {"component": "button", "id": "send", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "name", "kind": "action", "label": "Name: Grace"},
+              {"id": "level", "kind": "range", "label": "Level", "value": 1, "min": 0, "max": 100},
+              {"id": "both-low", "kind": "range", "label": "Between from", "value": 10, "min": 0, "max": 20},
+              {"id": "both-high", "kind": "range", "label": "Between to", "value": 20, "min": 10, "max": 100},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "level", "op": "nudge", "delta": 1}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "level", "surfaceId": "main", "sourceComponentId": "level", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"value": 2}}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Grace", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 2, "on_change": true},
+                  {"component": "range_slider", "id": "both", "label": "Between", "low": 10, "high": 20, "on_change": true},
+                  {"component": "button", "id": "send", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "name", "kind": "action", "label": "Name: Grace"},
+              {"id": "level", "kind": "range", "label": "Level", "value": 2, "min": 0, "max": 100},
+              {"id": "both-low", "kind": "range", "label": "Between from", "value": 10, "min": 0, "max": 20},
+              {"id": "both-high", "kind": "range", "label": "Between to", "value": 20, "min": 10, "max": 100},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "both-low", "op": "set", "value": 12}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "between", "surfaceId": "main", "sourceComponentId": "both", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"low": "mine", "high": 20}}}
+            }
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "name", "label": "Name", "value": "Grace", "on_change": true},
+                  {"component": "slider", "id": "level", "label": "Level", "value": 2, "on_change": true},
+                  {"component": "range_slider", "id": "both", "label": "Between", "low": 12, "high": 20, "on_change": true},
+                  {"component": "button", "id": "send", "label": "Send", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "name", "kind": "action", "label": "Name: Grace"},
+              {"id": "level", "kind": "range", "label": "Level", "value": 2, "min": 0, "max": 100},
+              {"id": "both-low", "kind": "range", "label": "Between from", "value": 12, "min": 0, "max": 20},
+              {"id": "both-high", "kind": "range", "label": "Between to", "value": 20, "min": 12, "max": 100},
+              {"id": "send", "kind": "action", "label": "Send"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "send", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "send",
+                  "surfaceId": "main",
+                  "sourceComponentId": "send",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "userMessage": "Sent Grace",
+                  "context": {"form": "a", "all": ["Grace", {"level": 2, "@path": "words"}], "none": null}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "the_data_goes_along",
+      "why": "With sendDataModel an action takes the data of the surface along, beside the message. Nothing else does, as nobody did anything then.",
+      "decided": [165, 168],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "sendDataModel": true,
+              "components": [
+                {"id": "root", "component": "Page", "children": ["name", "send"]},
+                {"id": "name", "component": "TextField", "label": "Name", "value": {"@path": "/name"}},
+                {"id": "send", "component": "Button", "label": "Send", "onPress": {"event": {"name": "send"}}}
+              ],
+              "dataModel": {"name": "Ada"}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "name", "label": "Name", "value": "Ada", "on_change": true}, {"component": "button", "id": "send", "label": "Send", "on_press": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: Ada"}, {"id": "send", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "quiet",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["send"]}, {"id": "send", "component": "Button", "label": "Send", "onPress": {"event": {"name": "send"}}}],
+              "dataModel": {"own": 1}
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "name", "label": "Name", "value": "Ada", "on_change": true}, {"component": "button", "id": "send", "label": "Send", "on_press": true}]
+              }
+            ],
+            "quiet": [{"component": "page", "children": [{"component": "button", "id": "send", "label": "Send", "on_press": true}]}]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: Ada"}, {"id": "send", "kind": "action", "label": "Send"}], "quiet": [{"id": "send", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "name", "op": "invoke", "option": "Grace"}},
+          "gives": "done",
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text_field", "id": "name", "label": "Name", "value": "Grace", "on_change": true}, {"component": "button", "id": "send", "label": "Send", "on_press": true}]
+              }
+            ],
+            "quiet": [{"component": "page", "children": [{"component": "button", "id": "send", "label": "Send", "on_press": true}]}]
+          },
+          "offers": {"main": [{"id": "name", "kind": "action", "label": "Name: Grace"}, {"id": "send", "kind": "action", "label": "Send"}], "quiet": [{"id": "send", "kind": "action", "label": "Send"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "send", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "send", "surfaceId": "main", "sourceComponentId": "send", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"name": "Grace"}}}
+            }
+          ]
+        },
+        {
+          "do": {"on": "quiet", "operate": {"id": "send", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {"version": "1.0", "action": {"name": "send", "surfaceId": "quiet", "sourceComponentId": "send", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}},
+              "data_model": {"version": "1.0", "surfaces": {"main": {"name": "Grace"}}}
+            }
+          ]
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "x", "component": "Nothing"}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/component", "message": "The catalog has no component Nothing."}}}]
+        }
+      ]
+    },
+    {
+      "name": "what_cant_be_undone",
+      "why": "A confirm with the key of what somebody saw, as everywhere. An invoke doesn't do it.",
+      "decided": [164],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["erase"]},
+                {"id": "erase", "component": "HoldToConfirm", "label": "Erase", "tone": "danger", "onConfirm": {"event": {"name": "erase", "context": {"disk": {"@path": "/disk"}}}}}
+              ],
+              "dataModel": {"disk": "one"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "hold_to_confirm", "id": "erase", "label": "Erase", "tone": "danger", "on_confirm": true}]}]},
+          "offers": {"main": [{"id": "erase", "kind": "action", "label": "Erase", "confirm": "hold"}]}
+        },
+        {"do": {"on": "main", "remember_key": "k"}},
+        {"do": {"on": "main", "operate": {"id": "erase", "op": "invoke"}}, "gives": "unsupported"},
+        {"do": {"on": "main", "operate": {"id": "erase", "op": "confirm"}}, "gives": "bad_args"},
+        {
+          "do": {"on": "main", "operate": {"id": "erase", "op": "confirm", "key": "k"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "erase", "surfaceId": "main", "sourceComponentId": "erase", "timestamp": "2026-12-29T12:00:00.000Z", "context": {"disk": "one"}}}}]
+        }
+      ]
+    },
+    {
+      "name": "what_is_open_and_closes",
+      "why": "A component that lies over the rest is open while it is there. Once a person closed it, it is gone until the agent says it anew.",
+      "decided": [159, 164],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["go", "ask"]},
+                {"id": "go", "component": "Button", "label": "Go"},
+                {
+                  "id": "ask",
+                  "component": "Dialog",
+                  "title": "Really?",
+                  "text": "It is gone from everywhere.",
+                  "buttons": [{"label": "Keep"}, {"label": "Delete", "tone": "danger", "onPress": {"event": {"name": "delete"}}}],
+                  "onClosed": {"event": {"name": "closed"}}
+                }
+              ]
+            }
+          },
+          "shows": {
+            "main": [
+              {"component": "page", "children": [{"component": "button", "id": "go", "label": "Go"}]},
+              {
+                "component": "dialog",
+                "id": "ask",
+                "title": "Really?",
+                "text": "It is gone from everywhere.",
+                "buttons": [{"label": "Keep"}, {"label": "Delete", "tone": "danger", "on_press": true}],
+                "on_closed": true
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "keep", "kind": "action", "label": "Keep"}, {"id": "delete", "kind": "action", "label": "Delete"}, {"id": "back", "kind": "action", "label": "Back"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "delete", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {"message": {"version": "1.0", "action": {"name": "closed", "surfaceId": "main", "sourceComponentId": "ask", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}},
+            {"message": {"version": "1.0", "action": {"name": "delete", "surfaceId": "main", "sourceComponentId": "ask", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}
+          ],
+          "another_key": ["main"],
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Go"}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Go"}]}
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a", "value": 1}}},
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "ask", "component": "Dialog", "title": "Again?", "buttons": [{"label": "Yes"}]}]}},
+          "another_key": ["main"],
+          "shows": {
+            "main": [
+              {"component": "page", "children": [{"component": "button", "id": "go", "label": "Go"}]},
+              {"component": "dialog", "id": "ask", "title": "Again?", "buttons": [{"label": "Yes"}], "on_closed": true}
+            ]
+          },
+          "offers": {"main": [{"id": "yes", "kind": "action", "label": "Yes"}, {"id": "back", "kind": "action", "label": "Back"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "back", "op": "invoke"}},
+          "gives": "done",
+          "another_key": ["main"],
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "go", "label": "Go"}]}]},
+          "offers": {"main": [{"id": "go", "kind": "action", "label": "Go"}]}
+        }
+      ]
+    },
+    {
+      "name": "an_alert_that_was_closed",
+      "why": "The same for an alert.",
+      "decided": [159],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["low"]}, {"id": "low", "component": "Alert", "title": "Low battery", "canClose": true, "onClose": {"event": {"name": "seen"}}}]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "alert", "id": "low", "title": "Low battery", "can_close": true, "on_close": true}]}]},
+          "offers": {"main": [{"id": "low", "kind": "action", "label": "Close Low battery"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "low", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "action": {"name": "seen", "surfaceId": "main", "sourceComponentId": "low", "timestamp": "2026-12-29T12:00:00.000Z", "context": {}}}}],
+          "shows": {"main": [{"component": "page", "children": []}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "low", "component": "Alert", "title": "Empty", "canClose": true}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "alert", "id": "low", "title": "Empty", "can_close": true, "on_close": true}]}]},
+          "offers": {"main": [{"id": "low", "kind": "action", "label": "Close Empty"}]}
+        }
+      ]
+    },
+    {
+      "name": "nobody_did_it",
+      "why": "The end of a countdown is no action, as nobody did anything. An agent has a clock of its own.",
+      "decided": [164],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["tea"]},
+                {"id": "tea", "component": "Countdown", "label": "Tea", "length": 60000, "at": 0, "onDone": {"event": {"name": "done", "context": {"typed": {"@path": "/name"}}}}}
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "countdown", "label": "Tea", "length": 60000, "at": 0}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "an_address",
+      "why": "Opened by the app, only for a person, and only http and https. Without an app that does it nothing is opened.",
+      "decided": [164, 169],
+      "app": {"opens_links": true},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b"]},
+                {
+                  "id": "a",
+                  "component": "Button",
+                  "label": "Open",
+                  "onPress": {"functionCall": {"@call": "openUrl", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"url": {"@path": "/to"}}}}
+                },
+                {
+                  "id": "b",
+                  "component": "Button",
+                  "label": "Bad",
+                  "onPress": {"functionCall": {"@call": "openUrl", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"url": "javascript:alert(1)"}}}
+                }
+              ],
+              "dataModel": {"to": "https://example.com/?a=1"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "a", "label": "Open", "on_press": true}, {"component": "button", "id": "b", "label": "Bad", "on_press": true}]}]},
+          "offers": {"main": [{"id": "a", "kind": "action", "label": "Open"}, {"id": "b", "kind": "action", "label": "Bad"}]}
+        },
+        {"do": {"on": "main", "operate": {"id": "a", "op": "invoke"}}, "gives": "done", "opened": ["https://example.com/?a=1"]},
+        {
+          "do": {"on": "main", "operate": {"id": "b", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXECUTION_ERROR", "surfaceId": "main", "message": "b: This app doesn't open that address."}}}]
+        },
+        {"send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/to", "value": "file:///etc/hosts"}}},
+        {
+          "do": {"on": "main", "operate": {"id": "a", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXECUTION_ERROR", "surfaceId": "main", "message": "a: This app doesn't open that address."}}}]
+        }
+      ]
+    },
+    {
+      "name": "an_app_that_opens_nothing",
+      "why": "The same button in an app that didn't say how.",
+      "decided": [164, 169],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a"]},
+                {
+                  "id": "a",
+                  "component": "Button",
+                  "label": "Open",
+                  "onPress": {"functionCall": {"@call": "openUrl", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"url": "https://example.com/"}}}
+                }
+              ]
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "button", "id": "a", "label": "Open", "on_press": true}]}]},
+          "offers": {"main": [{"id": "a", "kind": "action", "label": "Open"}]}
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "a", "op": "invoke"}},
+          "gives": "done",
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXECUTION_ERROR", "surfaceId": "main", "message": "a: This app doesn't open that address."}}}]
+        }
+      ]
+    }
+  ]
+}

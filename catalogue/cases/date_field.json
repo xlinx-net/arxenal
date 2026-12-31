@@ -1,0 +1,852 @@
+{
+  "component": "date_field",
+  "valid": [
+    "2026-12-28",
+    "2024-02-29",
+    "28.12.2026",
+    "5/1/2027",
+    "28 12 2026",
+    "28-12-2026",
+    "0001-01-01",
+    "9999-12-31"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "2026-02-29",
+      "why": "not_a_date"
+    },
+    {
+      "value": "2026-13-01",
+      "why": "not_a_date"
+    },
+    {
+      "value": "2026-12-00",
+      "why": "not_a_date"
+    },
+    {
+      "value": "2026-12",
+      "why": "not_a_date"
+    },
+    {
+      "value": "26-12-28",
+      "why": "not_a_date"
+    },
+    {
+      "value": "28.12.26",
+      "why": "not_a_date"
+    },
+    {
+      "value": "28.12-2026",
+      "why": "not_a_date"
+    },
+    {
+      "value": "2026-12-28T10:00",
+      "why": "not_a_date"
+    },
+    {
+      "value": " 2026-12-28",
+      "why": "not_a_date"
+    },
+    {
+      "value": "28 December 2026",
+      "why": "not_a_date"
+    },
+    {
+      "value": "20261228",
+      "why": "not_a_date"
+    },
+    {
+      "value": "0000-01-01",
+      "why": "not_a_date"
+    }
+  ],
+  "shown": [
+    {
+      "value": "28.12.2026",
+      "shows": "2026-12-28"
+    },
+    {
+      "value": "5/1/2027",
+      "shows": "2027-01-05"
+    },
+    {
+      "value": "2026-3-4",
+      "shows": "2026-03-04"
+    }
+  ],
+  "dial": [
+    {
+      "start": "2026-01-31",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "2026-02-28"
+    },
+    {
+      "start": "2026-01-31",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 2
+        }
+      ],
+      "value": "2026-03-31"
+    },
+    {
+      "start": "2024-02-29",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "2025-02-28"
+    },
+    {
+      "start": "2024-02-29",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 4
+        }
+      ],
+      "value": "2028-02-29"
+    },
+    {
+      "start": "2026-02-28",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "2026-02-01"
+    },
+    {
+      "start": "2026-02-28",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -28
+        }
+      ],
+      "value": "2026-02-28"
+    },
+    {
+      "start": "2026-12-28",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "2026-01-28"
+    },
+    {
+      "start": "9999-12-31",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "0001-12-31"
+    },
+    {
+      "start": "2026-01-31",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "2026-03-01"
+    }
+  ],
+  "typing": [
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "31122027"
+        }
+      ],
+      "value": "2027-12-31",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "5.1.2027"
+        }
+      ],
+      "value": "2027-01-05",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "45"
+        }
+      ],
+      "value": "2026-05-04",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "05"
+        }
+      ],
+      "value": "2026-02-05",
+      "on": 1
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "00"
+        }
+      ],
+      "value": "2026-02-10",
+      "on": 1
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "type": "13"
+        }
+      ],
+      "value": "2026-01-10",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 2,
+      "keys": [
+        {
+          "type": "202"
+        }
+      ],
+      "value": "2026-02-10",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 2,
+      "keys": [
+        {
+          "type": "2028"
+        }
+      ],
+      "value": "2028-02-10",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "type": "1x2"
+        }
+      ],
+      "value": "2026-02-01",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 0,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "2026-02-01",
+      "on": 0
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "type": "12"
+        },
+        {
+          "backspace": 3
+        }
+      ],
+      "value": "2026-01-10",
+      "on": 1
+    },
+    {
+      "start": "2026-02-10",
+      "at": 2,
+      "keys": [
+        {
+          "backspace": 1
+        }
+      ],
+      "value": "2026-02-10",
+      "on": 2
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "2026-12-28"
+        }
+      ],
+      "value": "2026-12-28",
+      "on": 1
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "paste": " 28.12.2026\n"
+        }
+      ],
+      "value": "2026-12-28",
+      "on": 1
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "2026-02-30"
+        }
+      ],
+      "value": "2026-02-10",
+      "on": 1,
+      "why": "not_a_date"
+    },
+    {
+      "start": "2026-02-10",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "tomorrow"
+        }
+      ],
+      "value": "2026-02-10",
+      "on": 1,
+      "why": "not_a_date"
+    }
+  ],
+  "holds": [
+    {
+      "before": "2026-02-10",
+      "value": "2026-12-28",
+      "has": "2026-12-28"
+    },
+    {
+      "before": "2026-02-10",
+      "value": "2026-02-30",
+      "has": "2026-02-10"
+    },
+    {
+      "before": "2026-02-10",
+      "value": "",
+      "has": "2026-02-10"
+    }
+  ],
+  "asides": [
+    {
+      "value": "2026-12-28",
+      "words": "Monday"
+    },
+    {
+      "value": "2000-02-29",
+      "words": "Tuesday"
+    },
+    {
+      "value": "2027-01-02",
+      "words": "Saturday"
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "order": "month_day_year"
+      },
+      "valid": [
+        "2026-12-28",
+        "12/28/2026",
+        "5/1/2027"
+      ],
+      "invalid": [
+        {
+          "value": "28.12.2026",
+          "why": "not_a_date"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [
+        {
+          "value": "5/1/2027",
+          "shows": "2027-05-01"
+        }
+      ],
+      "dial": [
+        {
+          "start": "2026-01-31",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2026-02-28"
+        },
+        {
+          "start": "2026-01-31",
+          "steps": [
+            {
+              "turn": 1
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2026-01-01"
+        }
+      ],
+      "typing": [
+        {
+          "start": "2026-02-10",
+          "at": 0,
+          "keys": [
+            {
+              "type": "12312027"
+            }
+          ],
+          "value": "2027-12-31",
+          "on": 2
+        }
+      ]
+    },
+    {
+      "options": {
+        "order": "year_month_day"
+      },
+      "valid": [
+        "2026-12-28",
+        "2026.12.28"
+      ],
+      "invalid": [
+        {
+          "value": "28.12.2026",
+          "why": "not_a_date"
+        }
+      ],
+      "shown": [
+        {
+          "value": "2026.12.28",
+          "shows": "2026-12-28"
+        }
+      ],
+      "dial": [
+        {
+          "start": "2026-01-31",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2027-01-31"
+        }
+      ],
+      "typing": [
+        {
+          "start": "2026-02-10",
+          "at": 0,
+          "keys": [
+            {
+              "type": "20271231"
+            }
+          ],
+          "value": "2027-12-31",
+          "on": 2
+        },
+        {
+          "start": "2026-02-10",
+          "at": 0,
+          "keys": [
+            {
+              "type": "2027-1-5"
+            }
+          ],
+          "value": "2027-01-05",
+          "on": 2
+        }
+      ]
+    },
+    {
+      "options": {
+        "first": "2026-03-10",
+        "last": "2027-02-20"
+      },
+      "valid": [
+        "2026-03-10",
+        "2027-02-20"
+      ],
+      "invalid": [
+        {
+          "value": "2026-03-09",
+          "why": "too_early"
+        },
+        {
+          "value": "2027-02-21",
+          "why": "too_late"
+        },
+        {
+          "value": "2028-01-01",
+          "why": "too_late"
+        },
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [
+        {
+          "start": "2026-03-10",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "2026-03-09"
+        },
+        {
+          "start": "2026-12-28",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2027-12-28"
+        },
+        {
+          "start": "2026-12-28",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": 2
+            }
+          ],
+          "value": "2026-12-28"
+        }
+      ],
+      "holds": [
+        {
+          "before": "2026-12-28",
+          "value": "2026-01-01",
+          "has": "2026-01-01",
+          "why": "too_early"
+        },
+        {
+          "before": "2026-12-28",
+          "value": "2030-01-01",
+          "has": "2030-01-01",
+          "why": "too_late"
+        }
+      ]
+    },
+    {
+      "options": {
+        "allow_empty": true,
+        "today": "2026-12-28"
+      },
+      "valid": [
+        "",
+        "2026-12-28"
+      ],
+      "invalid": [
+        {
+          "value": "nothing",
+          "why": "not_a_date"
+        }
+      ],
+      "shown": [
+        {
+          "value": "",
+          "shows": ""
+        }
+      ],
+      "dial": [
+        {
+          "start": "",
+          "steps": [
+            {
+              "press": true
+            },
+            {
+              "turn": 1
+            }
+          ],
+          "value": "2026-12-29"
+        },
+        {
+          "start": "",
+          "steps": [
+            {
+              "turn": 2
+            },
+            {
+              "press": true
+            },
+            {
+              "turn": -1
+            }
+          ],
+          "value": "2025-12-28"
+        }
+      ],
+      "typing": [
+        {
+          "start": "",
+          "at": 0,
+          "keys": [
+            {
+              "type": "5"
+            }
+          ],
+          "value": "2026-12-05",
+          "on": 1
+        },
+        {
+          "start": "",
+          "at": 2,
+          "keys": [
+            {
+              "type": "20"
+            }
+          ],
+          "value": "",
+          "on": 2
+        },
+        {
+          "start": "2026-02-10",
+          "at": 0,
+          "keys": [
+            {
+              "paste": "nothing"
+            }
+          ],
+          "value": "2026-02-10",
+          "on": 0,
+          "why": "not_a_date"
+        }
+      ],
+      "holds": [
+        {
+          "before": "2026-02-10",
+          "value": "",
+          "has": ""
+        },
+        {
+          "before": "2026-02-10",
+          "value": "2026-02-30",
+          "has": "2026-02-10"
+        }
+      ],
+      "asides": [
+        {
+          "value": "",
+          "options": {
+            "allow_empty": true,
+            "today": "2026-12-28"
+          },
+          "words": "None"
+        }
+      ]
+    },
+    {
+      "options": {
+        "week": true
+      },
+      "valid": [
+        "2026-12-28"
+      ],
+      "invalid": [
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [],
+      "asides": [
+        {
+          "value": "2026-12-28",
+          "options": {
+            "week": true
+          },
+          "words": "Monday, week 53"
+        },
+        {
+          "value": "2027-01-03",
+          "options": {
+            "week": true
+          },
+          "words": "Sunday, week 53"
+        },
+        {
+          "value": "2027-01-04",
+          "options": {
+            "week": true
+          },
+          "words": "Monday, week 1"
+        }
+      ]
+    },
+    {
+      "options": {
+        "week": true,
+        "first_weekday": 0
+      },
+      "valid": [
+        "2026-12-28"
+      ],
+      "invalid": [
+        {
+          "value": "",
+          "why": "required"
+        }
+      ],
+      "shown": [],
+      "dial": [],
+      "asides": [
+        {
+          "value": "2026-12-26",
+          "options": {
+            "week": true,
+            "first_weekday": 0
+          },
+          "words": "Saturday, week 52"
+        },
+        {
+          "value": "2026-12-27",
+          "options": {
+            "week": true,
+            "first_weekday": 0
+          },
+          "words": "Sunday, week 1"
+        }
+      ]
+    }
+  ]
+}

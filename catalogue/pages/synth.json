@@ -1,0 +1,1599 @@
+{
+  "name": "synth",
+  "options": [
+    {
+      "component": "page",
+      "title": "Synth",
+      "children": [
+        {
+          "component": "transport",
+          "id": "song",
+          "playing": true,
+          "on_play": true,
+          "on_stop": true,
+          "loop": true,
+          "on_record": true,
+          "on_loop": true,
+          "on_metronome": true,
+          "tempo": 112,
+          "on_tempo": true,
+          "at": 0,
+          "position": 4440,
+          "loop_from": 0,
+          "loop_to": 7680,
+          "on_loop_ends": true
+        },
+        {
+          "component": "section",
+          "label": "Oscillators"
+        },
+        {
+          "component": "card",
+          "title": "Osc 1",
+          "children": [
+            {
+              "component": "waveform",
+              "id": "osc-1-wave",
+              "shape": "saw",
+              "height": 70
+            },
+            {
+              "component": "dial",
+              "label": "Shape",
+              "id": "osc-1-shape",
+              "value": 2,
+              "max": 3,
+              "size": 130,
+              "endless": true,
+              "fill": "none",
+              "on_change": true,
+              "marks": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3
+                }
+              ],
+              "says": [
+                {
+                  "value": 0,
+                  "text": "Sine"
+                },
+                {
+                  "value": 1,
+                  "text": "Triangle"
+                },
+                {
+                  "value": 2,
+                  "text": "Saw"
+                },
+                {
+                  "value": 3,
+                  "text": "Square"
+                }
+              ]
+            },
+            {
+              "component": "slider",
+              "label": "Tune",
+              "id": "osc-1-tune",
+              "min": -24,
+              "max": 24,
+              "unit": "st",
+              "on_change": true,
+              "marks": [
+                {
+                  "value": -12
+                },
+                {
+                  "value": 0,
+                  "word": "0"
+                },
+                {
+                  "value": 12
+                }
+              ],
+              "default_value": 0
+            }
+          ]
+        },
+        {
+          "component": "card",
+          "title": "Osc 2",
+          "children": [
+            {
+              "component": "waveform",
+              "id": "osc-2-wave",
+              "shape": "square",
+              "height": 70
+            },
+            {
+              "component": "dial",
+              "label": "Shape",
+              "id": "osc-2-shape",
+              "value": 3,
+              "max": 3,
+              "size": 130,
+              "endless": true,
+              "fill": "none",
+              "on_change": true,
+              "marks": [
+                {
+                  "value": 0
+                },
+                {
+                  "value": 1
+                },
+                {
+                  "value": 2
+                },
+                {
+                  "value": 3
+                }
+              ],
+              "says": [
+                {
+                  "value": 0,
+                  "text": "Sine"
+                },
+                {
+                  "value": 1,
+                  "text": "Triangle"
+                },
+                {
+                  "value": 2,
+                  "text": "Saw"
+                },
+                {
+                  "value": 3,
+                  "text": "Square"
+                }
+              ]
+            },
+            {
+              "component": "slider",
+              "label": "Tune",
+              "id": "osc-2-tune",
+              "value": -12,
+              "min": -24,
+              "max": 24,
+              "unit": "st",
+              "on_change": true,
+              "marks": [
+                {
+                  "value": -12
+                },
+                {
+                  "value": 0,
+                  "word": "0"
+                },
+                {
+                  "value": 12
+                }
+              ],
+              "default_value": 0
+            }
+          ]
+        },
+        {
+          "component": "section",
+          "label": "Filter"
+        },
+        {
+          "component": "slider",
+          "label": "Cutoff",
+          "value": 1200,
+          "min": 20,
+          "max": 20000,
+          "unit": "Hz",
+          "on_change": true,
+          "marks": [
+            {
+              "value": 100,
+              "word": "100"
+            },
+            {
+              "value": 1000,
+              "word": "1k"
+            },
+            {
+              "value": 10000,
+              "word": "10k"
+            }
+          ],
+          "scale": "log",
+          "default_value": 1000
+        },
+        {
+          "component": "slider",
+          "label": "Resonance",
+          "value": 30,
+          "unit": "%",
+          "on_change": true,
+          "default_value": 0
+        },
+        {
+          "component": "envelope",
+          "label": "Filter envelope",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 5,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 400
+            },
+            {
+              "id": "sustain",
+              "level": 0.3
+            },
+            {
+              "id": "release",
+              "time": 600,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "envelope",
+          "label": "Loudness",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 12,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 250
+            },
+            {
+              "id": "sustain",
+              "level": 0.8
+            },
+            {
+              "id": "release",
+              "time": 350,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "tone": "success",
+          "on_change": true
+        },
+        {
+          "component": "section",
+          "label": "LFO"
+        },
+        {
+          "component": "waveform",
+          "label": "LFO",
+          "shape": "triangle",
+          "turns": 2,
+          "playhead": 30,
+          "height": 80
+        },
+        {
+          "component": "slider",
+          "label": "Rate",
+          "value": 2,
+          "min": 0.1,
+          "max": 20,
+          "step": 0.1,
+          "unit": "Hz",
+          "on_change": true,
+          "scale": "log"
+        },
+        {
+          "component": "cell_grid",
+          "label": "Matrix",
+          "rows": [
+            {
+              "label": "LFO"
+            },
+            {
+              "label": "Env"
+            },
+            {
+              "label": "Wheel"
+            }
+          ],
+          "columns": [
+            {
+              "label": "Pitch"
+            },
+            {
+              "label": "Cut"
+            },
+            {
+              "label": "Pan"
+            }
+          ],
+          "cells": [
+            {
+              "row": "lfo",
+              "column": "pitch",
+              "on": true,
+              "amount": 0.1
+            },
+            {
+              "row": "env",
+              "column": "cut",
+              "on": true,
+              "amount": 0.7
+            },
+            {
+              "row": "wheel",
+              "column": "cut",
+              "amount": -0.4
+            }
+          ],
+          "two_sided": true,
+          "on_change": true,
+          "on_amount": true
+        },
+        {
+          "component": "section",
+          "label": "Mixer"
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Osc 1",
+          "id": "mix-1",
+          "level": -6,
+          "pan": -15,
+          "left": -14,
+          "right": -18,
+          "on_level": true,
+          "on_pan": true,
+          "on_mute": true,
+          "on_solo": true
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Osc 2",
+          "id": "mix-2",
+          "level": -12,
+          "pan": 15,
+          "left": -24,
+          "right": -20,
+          "on_level": true,
+          "on_pan": true,
+          "on_mute": true,
+          "on_solo": true
+        },
+        {
+          "component": "stereo_meter",
+          "label": "Out",
+          "left": -9,
+          "right": -11,
+          "peak_left": -4,
+          "peak_right": -6,
+          "correlation": 0.8,
+          "on_clear": true
+        },
+        {
+          "component": "section",
+          "label": "Playing"
+        },
+        {
+          "component": "scale_chooser",
+          "label": "Scale",
+          "root": 9,
+          "mode": "minor",
+          "on_change": true
+        },
+        {
+          "component": "fader",
+          "label": "Bend",
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "unit": "st",
+          "length": 140,
+          "fill": "zero",
+          "sprung": true,
+          "on_change": true,
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        },
+        {
+          "component": "keys",
+          "label": "Keys",
+          "held": [
+            57,
+            60,
+            64
+          ],
+          "highlight": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            11
+          ],
+          "on_note": true,
+          "on_octave": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 80,
+    "title": "Synth",
+    "source": {
+      "kind": "app",
+      "id": "synth"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "song-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "song-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "song-stop",
+        "kind": "action",
+        "context": "main",
+        "label": "Stop",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "song-record",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Record",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "song-loop",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Loop",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "song-metronome",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Metronome",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "song-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Tempo",
+        "state": {
+          "value": 112,
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "unit": "bpm"
+        }
+      },
+      {
+        "id": "song-loop-from",
+        "kind": "range",
+        "context": "main",
+        "label": "Loop from",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 491520,
+          "step": 480,
+          "says": "1.1"
+        }
+      },
+      {
+        "id": "song-loop-to",
+        "kind": "range",
+        "context": "main",
+        "label": "Loop to",
+        "state": {
+          "value": 7680,
+          "min": 0,
+          "max": 491520,
+          "step": 480,
+          "says": "5.1"
+        }
+      },
+      {
+        "id": "osc-1-shape",
+        "kind": "range",
+        "context": "main",
+        "label": "Shape",
+        "state": {
+          "value": 2,
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "says": "Saw",
+          "marks": [
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            },
+            {
+              "value": 2
+            },
+            {
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "osc-1-tune",
+        "kind": "range",
+        "context": "main",
+        "label": "Tune",
+        "state": {
+          "value": 0,
+          "min": -24,
+          "max": 24,
+          "step": 1,
+          "default": 0,
+          "unit": "st",
+          "marks": [
+            {
+              "value": -12
+            },
+            {
+              "value": 0,
+              "word": "0"
+            },
+            {
+              "value": 12
+            }
+          ]
+        }
+      },
+      {
+        "id": "osc-2-shape",
+        "kind": "range",
+        "context": "main",
+        "label": "Shape",
+        "state": {
+          "value": 3,
+          "min": 0,
+          "max": 3,
+          "step": 1,
+          "says": "Square",
+          "marks": [
+            {
+              "value": 0
+            },
+            {
+              "value": 1
+            },
+            {
+              "value": 2
+            },
+            {
+              "value": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "osc-2-tune",
+        "kind": "range",
+        "context": "main",
+        "label": "Tune",
+        "state": {
+          "value": -12,
+          "min": -24,
+          "max": 24,
+          "step": 1,
+          "default": 0,
+          "unit": "st",
+          "marks": [
+            {
+              "value": -12
+            },
+            {
+              "value": 0,
+              "word": "0"
+            },
+            {
+              "value": 12
+            }
+          ]
+        }
+      },
+      {
+        "id": "cutoff",
+        "kind": "range",
+        "context": "main",
+        "label": "Cutoff",
+        "state": {
+          "value": 1200,
+          "min": 20,
+          "max": 20000,
+          "steps": 200,
+          "at": 119,
+          "default": 1000,
+          "default_at": 113,
+          "unit": "Hz",
+          "marks": [
+            {
+              "value": 100,
+              "at": 47,
+              "word": "100"
+            },
+            {
+              "value": 1000,
+              "at": 113,
+              "word": "1k"
+            },
+            {
+              "value": 10000,
+              "at": 180,
+              "word": "10k"
+            }
+          ]
+        }
+      },
+      {
+        "id": "resonance",
+        "kind": "range",
+        "context": "main",
+        "label": "Resonance",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 0,
+          "unit": "%"
+        }
+      },
+      {
+        "id": "filter-envelope-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter envelope, Attack",
+        "state": {
+          "value": 5,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 35,
+          "unit": "ms",
+          "says": "5.0 ms"
+        }
+      },
+      {
+        "id": "filter-envelope-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter envelope, Decay",
+        "state": {
+          "value": 400,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 130,
+          "unit": "ms",
+          "says": "400 ms"
+        }
+      },
+      {
+        "id": "filter-envelope-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter envelope, Sustain",
+        "state": {
+          "value": 0.3,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "30%"
+        }
+      },
+      {
+        "id": "filter-envelope-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter envelope, Release",
+        "state": {
+          "value": 600,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 139,
+          "unit": "ms",
+          "says": "600 ms"
+        }
+      },
+      {
+        "id": "loudness-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Loudness, Attack",
+        "state": {
+          "value": 12,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 54,
+          "unit": "ms",
+          "says": "12 ms"
+        }
+      },
+      {
+        "id": "loudness-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Loudness, Decay",
+        "state": {
+          "value": 250,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 120,
+          "unit": "ms",
+          "says": "250 ms"
+        }
+      },
+      {
+        "id": "loudness-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Loudness, Sustain",
+        "state": {
+          "value": 0.8,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "80%"
+        }
+      },
+      {
+        "id": "loudness-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Loudness, Release",
+        "state": {
+          "value": 350,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 127,
+          "unit": "ms",
+          "says": "350 ms"
+        }
+      },
+      {
+        "id": "rate",
+        "kind": "range",
+        "context": "main",
+        "label": "Rate",
+        "state": {
+          "value": 2,
+          "min": 0.1,
+          "max": 20,
+          "steps": 200,
+          "at": 113,
+          "unit": "Hz"
+        }
+      },
+      {
+        "id": "matrix-lfo-pitch",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, Pitch",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "matrix-lfo-pitch-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, Pitch, amount",
+        "state": {
+          "value": 0.1,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-lfo-cut",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, Cut",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-lfo-cut-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, Cut, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-lfo-pan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "LFO, Pan",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-lfo-pan-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "LFO, Pan, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-env-pitch",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Env, Pitch",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-env-pitch-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Env, Pitch, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-env-cut",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Env, Cut",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "matrix-env-cut-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Env, Cut, amount",
+        "state": {
+          "value": 0.7,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-env-pan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Env, Pan",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-env-pan-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Env, Pan, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-wheel-pitch",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Wheel, Pitch",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-wheel-pitch-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Wheel, Pitch, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-wheel-cut",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Wheel, Cut",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-wheel-cut-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Wheel, Cut, amount",
+        "state": {
+          "value": -0.4,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "matrix-wheel-pan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Wheel, Pan",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "matrix-wheel-pan-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Wheel, Pan, amount",
+        "state": {
+          "value": 0,
+          "min": -1,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "mix-1-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Osc 1, pan",
+        "state": {
+          "value": -15,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "says": "15L",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "mix-1-mute",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Osc 1, mute",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "mix-1-solo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Osc 1, solo",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "mix-1-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Osc 1, level",
+        "state": {
+          "value": -6,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 130,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ]
+        }
+      },
+      {
+        "id": "mix-2-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Osc 2, pan",
+        "state": {
+          "value": 15,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "says": "15R",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "mix-2-mute",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Osc 2, mute",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "mix-2-solo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Osc 2, solo",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "mix-2-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Osc 2, level",
+        "state": {
+          "value": -12,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 103,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ]
+        }
+      },
+      {
+        "id": "out-clear",
+        "kind": "action",
+        "context": "main",
+        "label": "Out, clear",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "scale",
+        "kind": "action",
+        "context": "main",
+        "label": "Scale: A minor",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "scale-root",
+        "kind": "choice",
+        "context": "main",
+        "label": "Scale, root",
+        "state": {
+          "options": [
+            {
+              "id": "c",
+              "label": "C"
+            },
+            {
+              "id": "c-sharp",
+              "label": "C#"
+            },
+            {
+              "id": "d",
+              "label": "D"
+            },
+            {
+              "id": "d-sharp",
+              "label": "D#"
+            },
+            {
+              "id": "e",
+              "label": "E"
+            },
+            {
+              "id": "f",
+              "label": "F"
+            },
+            {
+              "id": "f-sharp",
+              "label": "F#"
+            },
+            {
+              "id": "g",
+              "label": "G"
+            },
+            {
+              "id": "g-sharp",
+              "label": "G#"
+            },
+            {
+              "id": "a",
+              "label": "A"
+            },
+            {
+              "id": "a-sharp",
+              "label": "A#"
+            },
+            {
+              "id": "b",
+              "label": "B"
+            }
+          ],
+          "selected": "a"
+        }
+      },
+      {
+        "id": "scale-mode",
+        "kind": "choice",
+        "context": "main",
+        "label": "Scale, mode",
+        "state": {
+          "options": [
+            {
+              "id": "major",
+              "label": "Major"
+            },
+            {
+              "id": "minor",
+              "label": "Minor"
+            },
+            {
+              "id": "dorian",
+              "label": "Dorian"
+            },
+            {
+              "id": "phrygian",
+              "label": "Phrygian"
+            },
+            {
+              "id": "lydian",
+              "label": "Lydian"
+            },
+            {
+              "id": "mixolydian",
+              "label": "Mixolydian"
+            },
+            {
+              "id": "locrian",
+              "label": "Locrian"
+            },
+            {
+              "id": "harmonic-minor",
+              "label": "Harmonic minor"
+            },
+            {
+              "id": "melodic-minor",
+              "label": "Melodic minor"
+            },
+            {
+              "id": "major-pentatonic",
+              "label": "Major pentatonic"
+            },
+            {
+              "id": "minor-pentatonic",
+              "label": "Minor pentatonic"
+            },
+            {
+              "id": "blues",
+              "label": "Blues"
+            },
+            {
+              "id": "whole-tone",
+              "label": "Whole tone"
+            },
+            {
+              "id": "chromatic",
+              "label": "Chromatic"
+            }
+          ],
+          "selected": "minor"
+        }
+      },
+      {
+        "id": "bend",
+        "kind": "range",
+        "context": "main",
+        "label": "Bend",
+        "passing": true,
+        "state": {
+          "value": 0,
+          "min": -2,
+          "max": 2,
+          "step": 0.01,
+          "default": 0,
+          "unit": "st",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "keys-octave",
+        "kind": "range",
+        "context": "main",
+        "label": "Keys, octave",
+        "state": {
+          "value": 0,
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "default": 0,
+          "says": "C2 - C4"
+        }
+      }
+    ]
+  },
+  "more": {
+    "song-play": {
+      "together": "song"
+    },
+    "song-stop": {
+      "together": "song"
+    },
+    "song-record": {
+      "together": "song"
+    },
+    "song-loop": {
+      "together": "song"
+    },
+    "song-metronome": {
+      "together": "song"
+    },
+    "song-tempo": {
+      "together": "song"
+    },
+    "song-loop-from": {
+      "together": "song"
+    },
+    "song-loop-to": {
+      "together": "song"
+    },
+    "cutoff": {
+      "scale": "log"
+    },
+    "filter-envelope-attack": {
+      "together": "filter-envelope",
+      "scale": "log"
+    },
+    "filter-envelope-decay": {
+      "together": "filter-envelope",
+      "scale": "log"
+    },
+    "filter-envelope-sustain": {
+      "together": "filter-envelope"
+    },
+    "filter-envelope-release": {
+      "together": "filter-envelope",
+      "scale": "log"
+    },
+    "loudness-attack": {
+      "together": "loudness",
+      "scale": "log"
+    },
+    "loudness-decay": {
+      "together": "loudness",
+      "scale": "log"
+    },
+    "loudness-sustain": {
+      "together": "loudness"
+    },
+    "loudness-release": {
+      "together": "loudness",
+      "scale": "log"
+    },
+    "rate": {
+      "scale": "log"
+    },
+    "matrix-lfo-pitch": {
+      "together": "matrix"
+    },
+    "matrix-lfo-pitch-amount": {
+      "together": "matrix"
+    },
+    "matrix-lfo-cut": {
+      "together": "matrix"
+    },
+    "matrix-lfo-cut-amount": {
+      "together": "matrix"
+    },
+    "matrix-lfo-pan": {
+      "together": "matrix"
+    },
+    "matrix-lfo-pan-amount": {
+      "together": "matrix"
+    },
+    "matrix-env-pitch": {
+      "together": "matrix"
+    },
+    "matrix-env-pitch-amount": {
+      "together": "matrix"
+    },
+    "matrix-env-cut": {
+      "together": "matrix"
+    },
+    "matrix-env-cut-amount": {
+      "together": "matrix"
+    },
+    "matrix-env-pan": {
+      "together": "matrix"
+    },
+    "matrix-env-pan-amount": {
+      "together": "matrix"
+    },
+    "matrix-wheel-pitch": {
+      "together": "matrix"
+    },
+    "matrix-wheel-pitch-amount": {
+      "together": "matrix"
+    },
+    "matrix-wheel-cut": {
+      "together": "matrix"
+    },
+    "matrix-wheel-cut-amount": {
+      "together": "matrix"
+    },
+    "matrix-wheel-pan": {
+      "together": "matrix"
+    },
+    "matrix-wheel-pan-amount": {
+      "together": "matrix"
+    },
+    "mix-1-pan": {
+      "together": "mix-1"
+    },
+    "mix-1-mute": {
+      "together": "mix-1"
+    },
+    "mix-1-solo": {
+      "together": "mix-1"
+    },
+    "mix-1-level": {
+      "together": "mix-1",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "mix-2-pan": {
+      "together": "mix-2"
+    },
+    "mix-2-mute": {
+      "together": "mix-2"
+    },
+    "mix-2-solo": {
+      "together": "mix-2"
+    },
+    "mix-2-level": {
+      "together": "mix-2",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "scale": {
+      "together": "scale"
+    },
+    "scale-root": {
+      "together": "scale"
+    },
+    "scale-mode": {
+      "together": "scale"
+    },
+    "bend": {
+      "sprung": true
+    },
+    "keys-octave": {
+      "together": "keys"
+    }
+  },
+  "reads": {
+    "filter-envelope": "Filter envelope: Attack 5.0 ms, Decay 400 ms, Sustain 30%, Release 600 ms",
+    "keys": "Keys: C2 - C4, held A2, C3, E3",
+    "lfo": "LFO: triangle",
+    "loudness": "Loudness: Attack 12 ms, Decay 250 ms, Sustain 80%, Release 350 ms",
+    "matrix": "Matrix: LFO, Pitch: on, 10%, Env, Cut: on, 70%, Wheel, Cut: off, -40% kept",
+    "mix-1": "Osc 1: -6 dB, pan 15L",
+    "mix-2": "Osc 2: -12 dB, pan 15R",
+    "osc-1-wave": "Waveform: saw",
+    "osc-2-wave": "Waveform: square",
+    "out": "Out: left -9 dB, peak -4 dB, right -11 dB, peak -6 dB, correlation 0.8",
+    "scale": "Scale: A Minor, A, B, C, D, E, F, G",
+    "song": "Position 3.2.120, 0:04, 112 bpm, Loop 1.1 - 5.1"
+  },
+  "dial": {
+    "stops": [
+      "song/1",
+      "song/2",
+      "song/3",
+      "song/4",
+      "song/5",
+      "song/6",
+      "song/7",
+      "song/8",
+      "song/9",
+      "osc-1-shape/1",
+      "osc-1-tune/1",
+      "osc-2-shape/1",
+      "osc-2-tune/1",
+      "cutoff/1",
+      "resonance/1",
+      "filter-envelope/1",
+      "filter-envelope/2",
+      "filter-envelope/3",
+      "filter-envelope/4",
+      "loudness/1",
+      "loudness/2",
+      "loudness/3",
+      "loudness/4",
+      "rate/1",
+      "matrix/1",
+      "matrix/2",
+      "matrix/3",
+      "matrix/4",
+      "matrix/5",
+      "matrix/6",
+      "matrix/7",
+      "matrix/8",
+      "matrix/9",
+      "mix-1-pan/1",
+      "mix-1-mute/1",
+      "mix-1-solo/1",
+      "mix-1-level/1",
+      "mix-2-pan/1",
+      "mix-2-mute/1",
+      "mix-2-solo/1",
+      "mix-2-level/1",
+      "out/1",
+      "scale-root/1",
+      "scale-mode/1",
+      "bend/1",
+      "keys/1",
+      "keys/2",
+      "keys/3",
+      "keys/4",
+      "keys/5",
+      "keys/6",
+      "keys/7",
+      "keys/8",
+      "keys/9",
+      "keys/10",
+      "keys/11",
+      "keys/12",
+      "keys/13",
+      "keys/14",
+      "keys/15",
+      "keys/16",
+      "keys/17",
+      "keys/18",
+      "keys/19",
+      "keys/20",
+      "keys/21",
+      "keys/22",
+      "keys/23",
+      "keys/24",
+      "keys/25",
+      "keys/26"
+    ]
+  }
+}

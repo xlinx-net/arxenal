@@ -1,0 +1,928 @@
+{
+  "name": "picked_or_none",
+  "options": [
+    {
+      "component": "page",
+      "title": "Trip",
+      "children": [
+        {
+          "component": "color_well",
+          "label": "Flag",
+          "value": "#3d9bff",
+          "allow_empty": true,
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "color_well",
+          "label": "Light",
+          "value": "",
+          "allow_empty": true,
+          "on_change": true
+        },
+        {
+          "component": "date_picker",
+          "label": "Leaves",
+          "value": "2027-03-31",
+          "allow_empty": true,
+          "first": "2027-01-01",
+          "last": "2028-12-31",
+          "today": "2027-01-05",
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "date_picker",
+          "label": "Comes back",
+          "allow_empty": true,
+          "first": "2027-01-01",
+          "last": "2028-12-31",
+          "today": "2027-01-05",
+          "on_change": true
+        },
+        {
+          "component": "calendar",
+          "label": "Booked",
+          "date": "2027-03-04",
+          "allow_empty": true,
+          "first": "2027-03-03",
+          "last": "2027-04-20",
+          "marked": [
+            "2027-03-02",
+            "2027-03-09"
+          ],
+          "on_change": true,
+          "on_done": true
+        },
+        {
+          "component": "calendar",
+          "label": "Paid",
+          "date": "",
+          "allow_empty": true,
+          "today": "2027-02-05",
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Every",
+          "value": 5400,
+          "step": 300,
+          "on_change": true
+        },
+        {
+          "component": "duration_field",
+          "label": "Pause",
+          "value": 47,
+          "step": 15,
+          "on_change": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 47,
+    "title": "Trip",
+    "source": {
+      "kind": "app",
+      "id": "picked_or_none"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "flag",
+        "kind": "action",
+        "context": "main",
+        "label": "Flag: #3d9bff",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "light",
+        "kind": "action",
+        "context": "main",
+        "label": "Light: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "leaves",
+        "kind": "action",
+        "context": "main",
+        "label": "Leaves: 2027-03-31",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "leaves-day",
+        "kind": "choice",
+        "context": "main",
+        "label": "Leaves, day",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            },
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "8",
+              "label": "8"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": "10",
+              "label": "10"
+            },
+            {
+              "id": "11",
+              "label": "11"
+            },
+            {
+              "id": "12",
+              "label": "12"
+            },
+            {
+              "id": "13",
+              "label": "13"
+            },
+            {
+              "id": "14",
+              "label": "14"
+            },
+            {
+              "id": "15",
+              "label": "15"
+            },
+            {
+              "id": "16",
+              "label": "16"
+            },
+            {
+              "id": "17",
+              "label": "17"
+            },
+            {
+              "id": "18",
+              "label": "18"
+            },
+            {
+              "id": "19",
+              "label": "19"
+            },
+            {
+              "id": "20",
+              "label": "20"
+            },
+            {
+              "id": "21",
+              "label": "21"
+            },
+            {
+              "id": "22",
+              "label": "22"
+            },
+            {
+              "id": "23",
+              "label": "23"
+            },
+            {
+              "id": "24",
+              "label": "24"
+            },
+            {
+              "id": "25",
+              "label": "25"
+            },
+            {
+              "id": "26",
+              "label": "26"
+            },
+            {
+              "id": "27",
+              "label": "27"
+            },
+            {
+              "id": "28",
+              "label": "28"
+            },
+            {
+              "id": "29",
+              "label": "29"
+            },
+            {
+              "id": "30",
+              "label": "30"
+            },
+            {
+              "id": "31",
+              "label": "31"
+            }
+          ],
+          "selected": "31"
+        }
+      },
+      {
+        "id": "leaves-month",
+        "kind": "choice",
+        "context": "main",
+        "label": "Leaves, month",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "January"
+            },
+            {
+              "id": "2",
+              "label": "February"
+            },
+            {
+              "id": "3",
+              "label": "March"
+            },
+            {
+              "id": "4",
+              "label": "April"
+            },
+            {
+              "id": "5",
+              "label": "May"
+            },
+            {
+              "id": "6",
+              "label": "June"
+            },
+            {
+              "id": "7",
+              "label": "July"
+            },
+            {
+              "id": "8",
+              "label": "August"
+            },
+            {
+              "id": "9",
+              "label": "September"
+            },
+            {
+              "id": "10",
+              "label": "October"
+            },
+            {
+              "id": "11",
+              "label": "November"
+            },
+            {
+              "id": "12",
+              "label": "December"
+            }
+          ],
+          "selected": "3"
+        }
+      },
+      {
+        "id": "leaves-year",
+        "kind": "choice",
+        "context": "main",
+        "label": "Leaves, year",
+        "state": {
+          "options": [
+            {
+              "id": "2027",
+              "label": "2027"
+            },
+            {
+              "id": "2028",
+              "label": "2028"
+            }
+          ],
+          "selected": "2027"
+        }
+      },
+      {
+        "id": "comes-back",
+        "kind": "action",
+        "context": "main",
+        "label": "Comes back: not set",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "comes-back-day",
+        "kind": "choice",
+        "context": "main",
+        "label": "Comes back, day",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "1"
+            },
+            {
+              "id": "2",
+              "label": "2"
+            },
+            {
+              "id": "3",
+              "label": "3"
+            },
+            {
+              "id": "4",
+              "label": "4"
+            },
+            {
+              "id": "5",
+              "label": "5"
+            },
+            {
+              "id": "6",
+              "label": "6"
+            },
+            {
+              "id": "7",
+              "label": "7"
+            },
+            {
+              "id": "8",
+              "label": "8"
+            },
+            {
+              "id": "9",
+              "label": "9"
+            },
+            {
+              "id": "10",
+              "label": "10"
+            },
+            {
+              "id": "11",
+              "label": "11"
+            },
+            {
+              "id": "12",
+              "label": "12"
+            },
+            {
+              "id": "13",
+              "label": "13"
+            },
+            {
+              "id": "14",
+              "label": "14"
+            },
+            {
+              "id": "15",
+              "label": "15"
+            },
+            {
+              "id": "16",
+              "label": "16"
+            },
+            {
+              "id": "17",
+              "label": "17"
+            },
+            {
+              "id": "18",
+              "label": "18"
+            },
+            {
+              "id": "19",
+              "label": "19"
+            },
+            {
+              "id": "20",
+              "label": "20"
+            },
+            {
+              "id": "21",
+              "label": "21"
+            },
+            {
+              "id": "22",
+              "label": "22"
+            },
+            {
+              "id": "23",
+              "label": "23"
+            },
+            {
+              "id": "24",
+              "label": "24"
+            },
+            {
+              "id": "25",
+              "label": "25"
+            },
+            {
+              "id": "26",
+              "label": "26"
+            },
+            {
+              "id": "27",
+              "label": "27"
+            },
+            {
+              "id": "28",
+              "label": "28"
+            },
+            {
+              "id": "29",
+              "label": "29"
+            },
+            {
+              "id": "30",
+              "label": "30"
+            },
+            {
+              "id": "31",
+              "label": "31"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "comes-back-month",
+        "kind": "choice",
+        "context": "main",
+        "label": "Comes back, month",
+        "state": {
+          "options": [
+            {
+              "id": "1",
+              "label": "January"
+            },
+            {
+              "id": "2",
+              "label": "February"
+            },
+            {
+              "id": "3",
+              "label": "March"
+            },
+            {
+              "id": "4",
+              "label": "April"
+            },
+            {
+              "id": "5",
+              "label": "May"
+            },
+            {
+              "id": "6",
+              "label": "June"
+            },
+            {
+              "id": "7",
+              "label": "July"
+            },
+            {
+              "id": "8",
+              "label": "August"
+            },
+            {
+              "id": "9",
+              "label": "September"
+            },
+            {
+              "id": "10",
+              "label": "October"
+            },
+            {
+              "id": "11",
+              "label": "November"
+            },
+            {
+              "id": "12",
+              "label": "December"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "comes-back-year",
+        "kind": "choice",
+        "context": "main",
+        "label": "Comes back, year",
+        "state": {
+          "options": [
+            {
+              "id": "2027",
+              "label": "2027"
+            },
+            {
+              "id": "2028",
+              "label": "2028"
+            }
+          ],
+          "selected": null
+        }
+      },
+      {
+        "id": "booked",
+        "kind": "list",
+        "context": "main",
+        "label": "Booked",
+        "state": {
+          "items": [
+            {
+              "id": "2027-03-03",
+              "label": "3 March"
+            },
+            {
+              "id": "2027-03-04",
+              "label": "4 March"
+            },
+            {
+              "id": "2027-03-05",
+              "label": "5 March"
+            },
+            {
+              "id": "2027-03-06",
+              "label": "6 March"
+            },
+            {
+              "id": "2027-03-07",
+              "label": "7 March"
+            },
+            {
+              "id": "2027-03-08",
+              "label": "8 March"
+            },
+            {
+              "id": "2027-03-09",
+              "label": "9 March"
+            },
+            {
+              "id": "2027-03-10",
+              "label": "10 March"
+            },
+            {
+              "id": "2027-03-11",
+              "label": "11 March"
+            },
+            {
+              "id": "2027-03-12",
+              "label": "12 March"
+            },
+            {
+              "id": "2027-03-13",
+              "label": "13 March"
+            },
+            {
+              "id": "2027-03-14",
+              "label": "14 March"
+            },
+            {
+              "id": "2027-03-15",
+              "label": "15 March"
+            },
+            {
+              "id": "2027-03-16",
+              "label": "16 March"
+            },
+            {
+              "id": "2027-03-17",
+              "label": "17 March"
+            },
+            {
+              "id": "2027-03-18",
+              "label": "18 March"
+            },
+            {
+              "id": "2027-03-19",
+              "label": "19 March"
+            },
+            {
+              "id": "2027-03-20",
+              "label": "20 March"
+            },
+            {
+              "id": "2027-03-21",
+              "label": "21 March"
+            },
+            {
+              "id": "2027-03-22",
+              "label": "22 March"
+            },
+            {
+              "id": "2027-03-23",
+              "label": "23 March"
+            },
+            {
+              "id": "2027-03-24",
+              "label": "24 March"
+            },
+            {
+              "id": "2027-03-25",
+              "label": "25 March"
+            },
+            {
+              "id": "2027-03-26",
+              "label": "26 March"
+            },
+            {
+              "id": "2027-03-27",
+              "label": "27 March"
+            },
+            {
+              "id": "2027-03-28",
+              "label": "28 March"
+            },
+            {
+              "id": "2027-03-29",
+              "label": "29 March"
+            },
+            {
+              "id": "2027-03-30",
+              "label": "30 March"
+            },
+            {
+              "id": "2027-03-31",
+              "label": "31 March"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": 1,
+          "total": 29,
+          "more": false
+        }
+      },
+      {
+        "id": "paid",
+        "kind": "list",
+        "context": "main",
+        "label": "Paid: not set",
+        "state": {
+          "items": [
+            {
+              "id": "2027-02-01",
+              "label": "1 February"
+            },
+            {
+              "id": "2027-02-02",
+              "label": "2 February"
+            },
+            {
+              "id": "2027-02-03",
+              "label": "3 February"
+            },
+            {
+              "id": "2027-02-04",
+              "label": "4 February"
+            },
+            {
+              "id": "2027-02-05",
+              "label": "5 February"
+            },
+            {
+              "id": "2027-02-06",
+              "label": "6 February"
+            },
+            {
+              "id": "2027-02-07",
+              "label": "7 February"
+            },
+            {
+              "id": "2027-02-08",
+              "label": "8 February"
+            },
+            {
+              "id": "2027-02-09",
+              "label": "9 February"
+            },
+            {
+              "id": "2027-02-10",
+              "label": "10 February"
+            },
+            {
+              "id": "2027-02-11",
+              "label": "11 February"
+            },
+            {
+              "id": "2027-02-12",
+              "label": "12 February"
+            },
+            {
+              "id": "2027-02-13",
+              "label": "13 February"
+            },
+            {
+              "id": "2027-02-14",
+              "label": "14 February"
+            },
+            {
+              "id": "2027-02-15",
+              "label": "15 February"
+            },
+            {
+              "id": "2027-02-16",
+              "label": "16 February"
+            },
+            {
+              "id": "2027-02-17",
+              "label": "17 February"
+            },
+            {
+              "id": "2027-02-18",
+              "label": "18 February"
+            },
+            {
+              "id": "2027-02-19",
+              "label": "19 February"
+            },
+            {
+              "id": "2027-02-20",
+              "label": "20 February"
+            },
+            {
+              "id": "2027-02-21",
+              "label": "21 February"
+            },
+            {
+              "id": "2027-02-22",
+              "label": "22 February"
+            },
+            {
+              "id": "2027-02-23",
+              "label": "23 February"
+            },
+            {
+              "id": "2027-02-24",
+              "label": "24 February"
+            },
+            {
+              "id": "2027-02-25",
+              "label": "25 February"
+            },
+            {
+              "id": "2027-02-26",
+              "label": "26 February"
+            },
+            {
+              "id": "2027-02-27",
+              "label": "27 February"
+            },
+            {
+              "id": "2027-02-28",
+              "label": "28 February"
+            }
+          ],
+          "items_start": 0,
+          "focused_index": null,
+          "total": 28,
+          "more": false
+        }
+      },
+      {
+        "id": "every",
+        "kind": "action",
+        "context": "main",
+        "label": "Every: 1:30",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "every-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Every, hours",
+        "state": {
+          "value": 1,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "every-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Every, minutes",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 55,
+          "step": 5
+        }
+      },
+      {
+        "id": "pause",
+        "kind": "action",
+        "context": "main",
+        "label": "Pause: 0:00:47",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "pause-hours",
+        "kind": "range",
+        "context": "main",
+        "label": "Pause, hours",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "pause-minutes",
+        "kind": "range",
+        "context": "main",
+        "label": "Pause, minutes",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "pause-seconds",
+        "kind": "range",
+        "context": "main",
+        "label": "Pause, seconds",
+        "state": {
+          "value": 47,
+          "min": 0,
+          "max": 47,
+          "step": 15
+        }
+      }
+    ]
+  },
+  "more": {
+    "booked": {
+      "chosen": [
+        "2027-03-04"
+      ]
+    },
+    "pause": {
+      "why_not": "between_steps"
+    }
+  },
+  "dial": {
+    "stops": [
+      "flag/1",
+      "flag/2",
+      "light/1",
+      "leaves-day/1",
+      "leaves-month/1",
+      "leaves-year/1",
+      "leaves-none/1",
+      "comes-back-day/1",
+      "comes-back-month/1",
+      "comes-back-year/1",
+      "booked/1",
+      "booked-none/1",
+      "paid/1",
+      "every/1",
+      "every/2",
+      "pause/1",
+      "pause/2",
+      "pause/3"
+    ]
+  }
+}

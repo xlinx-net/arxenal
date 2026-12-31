@@ -1,0 +1,766 @@
+{
+  "name": "part_names",
+  "options": [
+    {
+      "component": "page",
+      "title": "Klang",
+      "children": [
+        {
+          "component": "envelope",
+          "label": "Amp",
+          "stages": [
+            {
+              "id": "attack",
+              "time": 10,
+              "level": 1,
+              "fixed": true
+            },
+            {
+              "id": "decay",
+              "time": 200
+            },
+            {
+              "id": "sustain",
+              "level": 0.7
+            },
+            {
+              "id": "release",
+              "time": 300,
+              "level": 0,
+              "fixed": true
+            }
+          ],
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "attack",
+              "name": "Anschlag"
+            },
+            {
+              "part": "decay",
+              "name": "Abfall"
+            },
+            {
+              "part": "sustain"
+            }
+          ]
+        },
+        {
+          "component": "xy_field",
+          "label": "Filter",
+          "targets": [
+            {
+              "label": "Cutoff",
+              "value": 40
+            },
+            {
+              "label": "Peak",
+              "value": 20
+            }
+          ],
+          "can_choose": false,
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "cutoff",
+              "name": "Grenze"
+            }
+          ]
+        },
+        {
+          "component": "pad",
+          "label": "Kopf",
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "x",
+              "name": "quer"
+            },
+            {
+              "part": "y",
+              "name": "hoch"
+            }
+          ]
+        },
+        {
+          "component": "range_slider",
+          "label": "Band",
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "low",
+              "name": "unten"
+            },
+            {
+              "part": "high",
+              "name": "oben"
+            }
+          ]
+        },
+        {
+          "component": "mixer_strip",
+          "label": "Drums",
+          "on_level": true,
+          "on_pan": true,
+          "on_mute": true,
+          "on_solo": true,
+          "part_names": [
+            {
+              "part": "level",
+              "name": "Pegel"
+            },
+            {
+              "part": "mute",
+              "name": "Stumm",
+              "letter": "M"
+            }
+          ]
+        },
+        {
+          "component": "transport",
+          "on_previous": true,
+          "on_loop": true,
+          "tempo": 120,
+          "on_tempo": true,
+          "part_names": [
+            {
+              "part": "tempo",
+              "name": "Schnelligkeit"
+            },
+            {
+              "part": "loop",
+              "name": "Schleife"
+            }
+          ]
+        },
+        {
+          "component": "cell",
+          "label": "Echo",
+          "on_change": true,
+          "on_amount": true,
+          "part_names": [
+            {
+              "part": "on",
+              "name": "an"
+            },
+            {
+              "part": "amount",
+              "name": "Menge"
+            }
+          ]
+        },
+        {
+          "component": "time_picker",
+          "label": "Wecker",
+          "hour": 6,
+          "minute": 45,
+          "second": 30,
+          "on_change": true,
+          "on_time": true,
+          "part_names": [
+            {
+              "part": "hour",
+              "name": "Stunde"
+            },
+            {
+              "part": "second",
+              "name": "Sekunde"
+            }
+          ]
+        },
+        {
+          "component": "weekdays",
+          "label": "Tage",
+          "days": [
+            "monday"
+          ],
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "monday",
+              "name": "Montag"
+            },
+            {
+              "part": "tuesday",
+              "name": "Dienstag"
+            }
+          ]
+        },
+        {
+          "component": "channels",
+          "label": "Lampe",
+          "value": "#FF8800",
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "green",
+              "name": "Grün",
+              "letter": "G"
+            }
+          ]
+        },
+        {
+          "component": "color_picker",
+          "label": "Wand",
+          "hue": 30,
+          "on_change": true,
+          "part_names": [
+            {
+              "part": "hue",
+              "name": "Farbton"
+            },
+            {
+              "part": "light",
+              "name": "Helligkeit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 45,
+    "title": "Klang",
+    "source": {
+      "kind": "app",
+      "id": "part_names"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "primary": "player-play",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "amp-attack",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Anschlag",
+        "state": {
+          "value": 10,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 50,
+          "unit": "ms",
+          "says": "10 ms"
+        }
+      },
+      {
+        "id": "amp-decay",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Abfall",
+        "state": {
+          "value": 200,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 115,
+          "unit": "ms",
+          "says": "200 ms"
+        }
+      },
+      {
+        "id": "amp-sustain",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Sustain",
+        "state": {
+          "value": 0.7,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "says": "70%"
+        }
+      },
+      {
+        "id": "amp-release",
+        "kind": "range",
+        "context": "main",
+        "label": "Amp, Release",
+        "state": {
+          "value": 300,
+          "min": 1,
+          "max": 10000,
+          "steps": 200,
+          "at": 124,
+          "unit": "ms",
+          "says": "300 ms"
+        }
+      },
+      {
+        "id": "filter-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Grenze",
+        "state": {
+          "value": 40,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "filter-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Filter, Peak",
+        "state": {
+          "value": 20,
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "kopf-x",
+        "kind": "range",
+        "context": "main",
+        "label": "Kopf, quer",
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "kopf-y",
+        "kind": "range",
+        "context": "main",
+        "label": "Kopf, hoch",
+        "state": {
+          "value": 0,
+          "min": -100,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "band-low",
+        "kind": "range",
+        "context": "main",
+        "label": "Band, unten",
+        "state": {
+          "value": 25,
+          "min": 0,
+          "max": 75,
+          "step": 1
+        }
+      },
+      {
+        "id": "band-high",
+        "kind": "range",
+        "context": "main",
+        "label": "Band, oben",
+        "state": {
+          "value": 75,
+          "min": 25,
+          "max": 100,
+          "step": 1
+        }
+      },
+      {
+        "id": "drums-pan",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, pan",
+        "state": {
+          "value": 0,
+          "min": -50,
+          "max": 50,
+          "step": 1,
+          "default": 0,
+          "says": "C",
+          "marks": [
+            {
+              "value": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "drums-mute",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, Stumm",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "drums-solo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Drums, solo",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "drums-level",
+        "kind": "range",
+        "context": "main",
+        "label": "Drums, Pegel",
+        "state": {
+          "value": 0,
+          "min": -60,
+          "max": 6,
+          "steps": 200,
+          "at": 160,
+          "default": 0,
+          "default_at": 160,
+          "unit": "dB",
+          "marks": [
+            {
+              "value": 0,
+              "at": 160
+            }
+          ]
+        }
+      },
+      {
+        "id": "player-previous",
+        "kind": "action",
+        "context": "main",
+        "label": "Previous",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "player-play",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Play",
+        "emphasis": "primary",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "player-loop",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Schleife",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "player-tempo",
+        "kind": "range",
+        "context": "main",
+        "label": "Schnelligkeit",
+        "state": {
+          "value": 120,
+          "min": 20,
+          "max": 300,
+          "step": 1,
+          "unit": "bpm"
+        }
+      },
+      {
+        "id": "echo",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Echo, an",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "echo-amount",
+        "kind": "range",
+        "context": "main",
+        "label": "Echo, Menge",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      },
+      {
+        "id": "wecker-hour",
+        "kind": "range",
+        "context": "main",
+        "label": "Wecker, Stunde",
+        "state": {
+          "value": 6,
+          "min": 0,
+          "max": 23,
+          "step": 1
+        }
+      },
+      {
+        "id": "wecker-minute",
+        "kind": "range",
+        "context": "main",
+        "label": "Wecker, minutes",
+        "state": {
+          "value": 45,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "wecker-second",
+        "kind": "range",
+        "context": "main",
+        "label": "Wecker, Sekunde",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 59,
+          "step": 1
+        }
+      },
+      {
+        "id": "tage-monday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Montag",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "tage-tuesday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Dienstag",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "tage-wednesday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Wednesday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "tage-thursday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Thursday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "tage-friday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Friday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "tage-saturday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Saturday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "tage-sunday",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Tage, Sunday",
+        "state": {
+          "on": false
+        }
+      },
+      {
+        "id": "lampe-red",
+        "kind": "range",
+        "context": "main",
+        "label": "Lampe, red",
+        "state": {
+          "value": 255,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "lampe-green",
+        "kind": "range",
+        "context": "main",
+        "label": "Lampe, Grün",
+        "state": {
+          "value": 136,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "lampe-blue",
+        "kind": "range",
+        "context": "main",
+        "label": "Lampe, blue",
+        "state": {
+          "value": 0,
+          "min": 0,
+          "max": 255,
+          "step": 1
+        }
+      },
+      {
+        "id": "wand-hue",
+        "kind": "range",
+        "context": "main",
+        "label": "Wand, Farbton",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 359,
+          "step": 1,
+          "unit": "°"
+        }
+      },
+      {
+        "id": "wand-light",
+        "kind": "range",
+        "context": "main",
+        "label": "Wand, Helligkeit",
+        "state": {
+          "value": 50,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        }
+      }
+    ]
+  },
+  "more": {
+    "amp-attack": {
+      "together": "amp",
+      "scale": "log"
+    },
+    "amp-decay": {
+      "together": "amp",
+      "scale": "log"
+    },
+    "amp-sustain": {
+      "together": "amp"
+    },
+    "amp-release": {
+      "together": "amp",
+      "scale": "log"
+    },
+    "filter-x": {
+      "together": "filter"
+    },
+    "filter-y": {
+      "together": "filter"
+    },
+    "drums-pan": {
+      "together": "drums"
+    },
+    "drums-mute": {
+      "together": "drums"
+    },
+    "drums-solo": {
+      "together": "drums"
+    },
+    "drums-level": {
+      "together": "drums",
+      "scale": [
+        {
+          "at": 0,
+          "value": -60
+        },
+        {
+          "at": 0.2,
+          "value": -30
+        },
+        {
+          "at": 0.55,
+          "value": -10
+        },
+        {
+          "at": 0.8,
+          "value": 0
+        },
+        {
+          "at": 1,
+          "value": 6
+        }
+      ]
+    },
+    "player-previous": {
+      "together": "player"
+    },
+    "player-play": {
+      "together": "player"
+    },
+    "player-loop": {
+      "together": "player"
+    },
+    "player-tempo": {
+      "together": "player"
+    },
+    "echo": {
+      "together": "echo"
+    },
+    "echo-amount": {
+      "together": "echo"
+    }
+  },
+  "reads": {
+    "amp": "Amp: Anschlag 10 ms, Abfall 200 ms, Sustain 70%, Release 300 ms",
+    "drums": "Drums: 0 dB, pan C",
+    "echo": "Echo: off",
+    "filter": "Filter: Grenze 40, Peak 20",
+    "player": "120 bpm"
+  },
+  "dial": {
+    "stops": [
+      "amp/1",
+      "amp/2",
+      "amp/3",
+      "amp/4",
+      "filter/1",
+      "kopf/1",
+      "band/1",
+      "drums-pan/1",
+      "drums-mute/1",
+      "drums-solo/1",
+      "drums-level/1",
+      "player/1",
+      "player/2",
+      "player/3",
+      "player/4",
+      "echo/1",
+      "wecker/1",
+      "tage/1",
+      "tage/2",
+      "tage/3",
+      "tage/4",
+      "tage/5",
+      "tage/6",
+      "tage/7",
+      "lampe/1",
+      "lampe/2",
+      "lampe/3",
+      "wand/1"
+    ]
+  }
+}

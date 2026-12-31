@@ -1,0 +1,54 @@
+# The gallery as an app. ArxenalGallery.xcodeproj is made from this: xcodegen --spec Example/project.yml
+name: ArxenalGallery
+options:
+  bundleIdPrefix: net.arxenal.gallery
+  deploymentTarget: { iOS: "18.0", watchOS: "11.0" }
+  createIntermediateGroups: true
+packages:
+  Arxenal: { path: ../.. }
+settings:
+  SWIFT_VERSION: "6.0"
+  GENERATE_INFOPLIST_FILE: YES
+  CODE_SIGN_STYLE: Automatic
+  MARKETING_VERSION: "1.0"
+  CURRENT_PROJECT_VERSION: "1"
+targets:
+  Gallery:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies: [{ package: Arxenal }, { package: Arxenal, product: ArxenalA2UI }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: net.arxenal.gallery
+      INFOPLIST_KEY_CFBundleDisplayName: Arxenal
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+      TARGETED_DEVICE_FAMILY: "1,2"
+  WatchGallery:
+    type: application
+    platform: watchOS
+    sources: [App]
+    dependencies: [{ package: Arxenal }, { package: Arxenal, product: ArxenalA2UI }]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: net.arxenal.gallery.watch
+      INFOPLIST_KEY_CFBundleDisplayName: Arxenal
+      INFOPLIST_KEY_WKApplication: YES
+      INFOPLIST_KEY_WKWatchOnly: YES
+  PhoneTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PhoneTests, Shared]
+    dependencies: [{ target: Gallery }, { package: Arxenal }]
+  WatchTests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [WatchTests, Shared]
+    dependencies: [{ target: WatchGallery }, { package: Arxenal }]
+schemes:
+  Gallery:
+    build: { targets: { Gallery: all } }
+    test: { targets: [PhoneTests] }
+  WatchGallery:
+    build: { targets: { WatchGallery: all } }
+    test: { targets: [WatchTests] }

@@ -1,0 +1,292 @@
+{
+  "component": "gradient_field",
+  "valid": [
+    "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+    "#fff, #000",
+    "#fff,#888,#000",
+    "fff 10%, 000 20.5%",
+    "#111 50%, #222 50%",
+    "#000, #111, #222, #333, #444, #555, #666, #777"
+  ],
+  "invalid": [
+    {
+      "value": "",
+      "why": "required"
+    },
+    {
+      "value": "#fff",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 0%, red 100%",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 0%, #000",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 60%, #000 40%",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 0%, #000 101%",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 0, #000 1",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff 0%, #000 100%,",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#fff80 0%, #000 100%",
+      "why": "not_a_gradient"
+    },
+    {
+      "value": "#ffff 0%, #0008 100%",
+      "why": "no_alpha_here"
+    },
+    {
+      "value": "#000, #111, #222, #333, #444, #555, #666, #777, #888",
+      "why": "not_a_gradient"
+    }
+  ],
+  "shown": [
+    {
+      "value": "#fff, #000",
+      "shows": "#ffffff 0%, #000000 100%"
+    },
+    {
+      "value": "#fff,#888,#000",
+      "shows": "#ffffff 0%, #888888 50%, #000000 100%"
+    },
+    {
+      "value": "fff 10%, 000 20.55%",
+      "shows": "#ffffff 10%, #000000 20.5%"
+    }
+  ],
+  "dial": [
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 7
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 57%, #0000ff 100%"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 90
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 100%, #0000ff 100%"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 51
+        }
+      ],
+      "value": "#ff0000 50%, #00ff00 50%, #0000ff 100%"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "steps": [
+        {
+          "turn": 3
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#ff0000 0%, #808000 25%, #00ff00 50%, #0000ff 100%"
+    },
+    {
+      "start": "#fff 0%, #000 100%",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 5
+        }
+      ],
+      "value": "#ffffff 0%, #808080 55%, #000000 100%"
+    },
+    {
+      "start": "#fff 0%, #888 12.5%, #000 100%",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "#ffffff 0%, #888888 13%, #000000 100%"
+    },
+    {
+      "start": "#fff 0%, #888 12.5%, #000 100%",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        },
+        {
+          "turn": -1
+        }
+      ],
+      "value": "#ffffff 0%, #888888 12%, #000000 100%"
+    }
+  ],
+  "typing": [
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "#fff 0%, #000 100%"
+        }
+      ],
+      "value": "#ffffff 0%, #000000 100%",
+      "on": 0
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "at": 1,
+      "keys": [
+        {
+          "paste": "#fff"
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "on": 1,
+      "why": "not_a_gradient"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "at": 0,
+      "keys": [
+        {
+          "paste": "#ffff 0%, #0008 100%"
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "on": 0,
+      "why": "no_alpha_here"
+    },
+    {
+      "start": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "at": 0,
+      "keys": [
+        {
+          "type": "f"
+        }
+      ],
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "on": 0
+    }
+  ],
+  "holds": [
+    {
+      "before": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "value": "#fff, #000",
+      "has": "#ffffff 0%, #000000 100%"
+    },
+    {
+      "before": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "value": "",
+      "has": "#ff0000 0%, #00ff00 50%, #0000ff 100%"
+    },
+    {
+      "before": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "value": "nothing",
+      "has": "#ff0000 0%, #00ff00 50%, #0000ff 100%"
+    }
+  ],
+  "asides": [
+    {
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "words": ""
+    },
+    {
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "on": 1,
+      "words": "50%"
+    },
+    {
+      "value": "#ff0000 0%, #00ff00 50%, #0000ff 100%",
+      "on": 3,
+      "words": ""
+    }
+  ],
+  "with": [
+    {
+      "options": {
+        "alpha": true
+      },
+      "valid": [
+        "#ffff 0%, #0008 100%",
+        "#fff, #000"
+      ],
+      "invalid": [
+        {
+          "value": "#ff 0%, #000 100%",
+          "why": "not_a_gradient"
+        }
+      ],
+      "shown": [
+        {
+          "value": "#ffff, #0008",
+          "shows": "#ffffffff 0%, #00000088 100%"
+        }
+      ],
+      "dial": []
+    }
+  ]
+}

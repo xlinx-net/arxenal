@@ -1,0 +1,248 @@
+{
+  "name": "nobody_knows",
+  "options": [
+    {
+      "component": "page",
+      "title": "Boiler",
+      "children": [
+        {
+          "component": "slider",
+          "label": "Heat",
+          "value": null,
+          "min": 5,
+          "max": 30,
+          "step": 0.5,
+          "unit": "°",
+          "on_change": true,
+          "default_value": 20,
+          "must_reach": true
+        },
+        {
+          "component": "number",
+          "label": "Cups",
+          "value": null,
+          "on_change": true
+        },
+        {
+          "component": "stepper",
+          "label": "Way",
+          "value": null,
+          "units": [
+            {
+              "label": "km"
+            },
+            {
+              "label": "mi",
+              "factor": 1.609344
+            }
+          ],
+          "on_change": true
+        },
+        {
+          "component": "toggle",
+          "label": "Pump",
+          "on": null,
+          "on_change": true,
+          "reset_to": false
+        },
+        {
+          "component": "toggle",
+          "label": "Light",
+          "on": null,
+          "on_change": true,
+          "disabled": true,
+          "why_disabled": "No power"
+        },
+        {
+          "component": "fader",
+          "label": "Oven",
+          "value": 180,
+          "max": 250,
+          "unit": "°",
+          "takes_hold": "scaled",
+          "on_change": true,
+          "scale": "even",
+          "steps": 50,
+          "must_reach": true
+        },
+        {
+          "component": "card",
+          "title": "Cellar",
+          "disabled": true,
+          "why_disabled": "Locked",
+          "children": [
+            {
+              "component": "toggle",
+              "label": "Lamp",
+              "on_change": true
+            },
+            {
+              "component": "reading",
+              "label": "Water",
+              "value": 3,
+              "unit": "cm"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 24,
+    "title": "Boiler",
+    "source": {
+      "kind": "app",
+      "id": "nobody_knows"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "heat",
+        "kind": "range",
+        "context": "main",
+        "label": "Heat",
+        "state": {
+          "value": null,
+          "min": 5,
+          "max": 30,
+          "step": 0.5,
+          "default": 20,
+          "unit": "°",
+          "takes_hold": "pickup"
+        }
+      },
+      {
+        "id": "cups",
+        "kind": "range",
+        "context": "main",
+        "label": "Cups",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      {
+        "id": "way",
+        "kind": "range",
+        "context": "main",
+        "label": "Way",
+        "state": {
+          "value": null,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "km"
+        }
+      },
+      {
+        "id": "way-unit",
+        "kind": "choice",
+        "context": "main",
+        "label": "Way, unit",
+        "state": {
+          "options": [
+            {
+              "id": "km",
+              "label": "km"
+            },
+            {
+              "id": "mi",
+              "label": "mi"
+            }
+          ],
+          "selected": "km"
+        }
+      },
+      {
+        "id": "pump",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Pump",
+        "state": {
+          "default": false
+        }
+      },
+      {
+        "id": "light",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Light",
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "id": "oven",
+        "kind": "range",
+        "context": "main",
+        "label": "Oven",
+        "state": {
+          "value": 180,
+          "min": 0,
+          "max": 250,
+          "steps": 50,
+          "at": 36,
+          "unit": "°",
+          "takes_hold": "pickup"
+        }
+      },
+      {
+        "id": "lamp",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Lamp",
+        "state": {
+          "on": false,
+          "enabled": false
+        }
+      },
+      {
+        "id": "water",
+        "kind": "reading",
+        "context": "main",
+        "label": "Water",
+        "state": {
+          "value": 3,
+          "unit": "cm"
+        }
+      }
+    ]
+  },
+  "more": {
+    "light": {
+      "why": "No power"
+    },
+    "oven": {
+      "scale": "even"
+    },
+    "lamp": {
+      "why": "Locked"
+    }
+  },
+  "reads": {
+    "cups": "Cups: not known",
+    "heat": "Heat: not known",
+    "light": "Light: not known",
+    "pump": "Pump: not known",
+    "water": "Water: 3 cm",
+    "way": "Way: not known"
+  },
+  "dial": {
+    "stops": [
+      "heat/1",
+      "cups/1",
+      "way/1",
+      "pump/1",
+      "oven/1"
+    ]
+  }
+}

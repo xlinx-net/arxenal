@@ -1,0 +1,94 @@
+{
+  "component": "alpha_slider",
+  "valid": [
+    "0",
+    "40",
+    "40%",
+    "100%"
+  ],
+  "invalid": [
+    {
+      "value": "%",
+      "why": "not_a_percentage"
+    },
+    {
+      "value": "101",
+      "why": "not_a_percentage"
+    },
+    {
+      "value": "-1",
+      "why": "not_a_percentage"
+    },
+    {
+      "value": "1.5",
+      "why": "not_a_percentage"
+    },
+    {
+      "value": "4 0",
+      "why": "not_a_percentage"
+    },
+    {
+      "value": "x",
+      "why": "not_a_percentage"
+    }
+  ],
+  "shown": [
+    {
+      "value": "40",
+      "shows": "40%"
+    }
+  ],
+  "dial": [
+    {
+      "start": "40",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 3
+        }
+      ],
+      "value": "46"
+    },
+    {
+      "start": "40",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": -30
+        }
+      ],
+      "value": "0"
+    },
+    {
+      "start": "99",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        }
+      ],
+      "value": "100"
+    },
+    {
+      "start": "7",
+      "steps": [
+        {
+          "press": true
+        },
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "9"
+    }
+  ]
+}

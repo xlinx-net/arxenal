@@ -1,0 +1,790 @@
+{
+  "about": "limits",
+  "cases": [
+    {
+      "name": "too_many_components",
+      "why": "Those that are one too many aren't taken, and are told once for a message. Those that are there can still change.",
+      "decided": [171],
+      "app": {"limits": {"components": 3}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["t0", "t1", "t2", "t3"]},
+                {"id": "t0", "component": "Text", "text": "0"},
+                {"id": "t1", "component": "Text", "text": "1"},
+                {"id": "t2", "component": "Text", "text": "2"},
+                {"id": "t3", "component": "Text", "text": "3"}
+              ]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "path": "/components/3", "message": "A surface can't have more than 3 components."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "0"}, {"component": "text", "text": "1"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateComponents": {"surfaceId": "main", "components": [{"id": "t0", "component": "Text", "text": "New"}, {"id": "t9", "component": "Text", "text": "?"}]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "path": "/components/1", "message": "A surface can't have more than 3 components."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "New"}, {"component": "text", "text": "1"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "too_many_shown",
+      "why": "A short list of components can make a long page. The first are shown.",
+      "decided": [171],
+      "app": {"limits": {"drawn": 4}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": {"componentId": "t", "path": "/all"}}, {"id": "t", "component": "Text", "text": {"@path": "name"}}],
+              "dataModel": {"all": [{"name": "0"}, {"name": "1"}, {"name": "2"}, {"name": "3"}, {"name": "4"}, {"name": "5"}]}
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "message": "Not more than 4 components are shown."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "0"}, {"component": "text", "text": "1"}, {"component": "text", "text": "2"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/all", "value": [{"name": "a"}]}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "a"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "too_deep",
+      "why": "What is deeper isn't shown, and what is above it is.",
+      "decided": [171],
+      "app": {"limits": {"depth": 3}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a"]},
+                {"id": "a", "component": "Card", "title": "2", "children": ["b"]},
+                {"id": "b", "component": "Card", "title": "3", "children": ["d"]},
+                {"id": "d", "component": "Text", "text": "4"}
+              ]
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "RECURSION_LIMIT_EXCEEDED", "surfaceId": "main", "message": "d is deeper than 3, and isn't shown."}}}],
+          "shows": {"main": [{"component": "page", "children": [{"component": "card", "id": "a", "title": "2", "children": [{"component": "card", "id": "b", "title": "3", "children": []}]}]}]},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "too_long",
+      "why": "A text is cut and says so, and the data keeps all of it. A list is cut to its first.",
+      "decided": [171],
+      "app": {"limits": {"text": 12, "items": 2}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b"]},
+                {"id": "a", "component": "Text", "text": {"@path": "/long"}},
+                {"id": "b", "component": "Select", "label": "Which", "choices": [{"label": "A"}, {"label": "B"}, {"label": "C"}]}
+              ],
+              "dataModel": {"long": "Good morning, everybody"}
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "message": "Only the first 12 letters of a.text are shown."}}},
+            {"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "message": "Not more than 2 of b.choices are shown."}}}
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [{"component": "text", "text": "Good morning…"}, {"component": "select", "id": "b", "label": "Which", "choices": [{"label": "A"}, {"label": "B"}], "on_change": true}]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "b", "kind": "action", "label": "Which: A"}, {"id": "b-options", "kind": "list", "label": "Which", "chosen": ["a"], "items": ["a", "b"], "focused": null}]}
+        }
+      ]
+    },
+    {
+      "name": "too_much_data",
+      "why": "Data that is too much isn't taken, and what was there stays.",
+      "decided": [171],
+      "app": {"limits": {"values": 6}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [{"id": "root", "component": "Page", "children": ["a"]}, {"id": "a", "component": "Text", "text": {"@path": "/a"}}],
+              "dataModel": {"a": "one"}
+            }
+          },
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "one"}]}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/list", "value": [1, 2, 3, 4, 5, 6]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "message": "The data can't have more than 6 values."}}}]
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a", "value": "two"}},
+          "shows": {"main": [{"component": "page", "children": [{"component": "text", "text": "two"}]}]}
+        }
+      ]
+    },
+    {
+      "name": "a_message_too_large",
+      "why": "It isn't looked at any further.",
+      "decided": [171],
+      "app": {"limits": {"message_depth": 6, "message_values": 30}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {"surfaceId": "main", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json", "components": [{"id": "root", "component": "Page", "children": []}]}
+          },
+          "shows": {"main": [{"component": "page", "children": []}]},
+          "offers": {"main": []}
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a", "value": [[[[[1]]]]]}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "RECURSION_LIMIT_EXCEEDED", "surfaceId": "main", "message": "This is deeper than 6."}}}]
+        },
+        {
+          "send": {
+            "version": "1.0",
+            "updateDataModel": {"surfaceId": "main", "path": "/a", "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]}
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "main", "message": "A message can't have more than 30 values."}}}]
+        }
+      ]
+    },
+    {
+      "name": "too_many_surfaces",
+      "why": "Deleting one makes room.",
+      "decided": [171],
+      "app": {"limits": {"surfaces": 1}},
+      "steps": [
+        {"send": {"version": "1.0", "createSurface": {"surfaceId": "a", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json"}}, "shows": {"a": []}, "offers": {"a": []}},
+        {
+          "send": {"version": "1.0", "createSurface": {"surfaceId": "b", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "LIMIT_EXCEEDED", "surfaceId": "b", "message": "There can't be more than 1 surfaces."}}}]
+        },
+        {"send": {"version": "1.0", "deleteSurface": {"surfaceId": "a"}}, "shows": {}, "offers": {}},
+        {"send": {"version": "1.0", "createSurface": {"surfaceId": "b", "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json"}}, "shows": {"b": []}, "offers": {"b": []}}
+      ]
+    },
+    {
+      "name": "too_many_faults",
+      "why": "The first of them are told.",
+      "decided": [171],
+      "app": {"limits": {"errors": 2}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "x0", "component": "Nothing"},
+                {"id": "x1", "component": "Nothing"},
+                {"id": "x2", "component": "Nothing"},
+                {"id": "x3", "component": "Nothing"},
+                {"id": "x4", "component": "Nothing"}
+              ]
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/0/component", "message": "The catalog has no component Nothing."}}},
+            {"message": {"version": "1.0", "error": {"code": "VALIDATION_FAILED", "surfaceId": "main", "path": "/components/1/component", "message": "The catalog has no component Nothing."}}}
+          ],
+          "shows": {"main": []},
+          "offers": {"main": []}
+        }
+      ]
+    },
+    {
+      "name": "a_pattern_that_takes_too_long",
+      "why": "It can't be read, and the others are looked for all the same.",
+      "decided": [170, 171],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "y"]},
+                {
+                  "id": "x",
+                  "component": "TextField",
+                  "label": "X",
+                  "value": {"@path": "/x"},
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {"@call": "formatString", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "${/long}"}},
+                          "pattern": "(?:a?){2499}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "y",
+                  "component": "TextField",
+                  "label": "Y",
+                  "value": "b",
+                  "@checks": [
+                    {
+                      "condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": "b", "pattern": "b"}}
+                    }
+                  ]
+                }
+              ],
+              "dataModel": {
+                "long": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              }
+            }
+          },
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "x.@checks: The pattern can't be read."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "on_change": true, "validate": {"valid": false, "why": "The pattern can't be read."}},
+                  {"component": "text_field", "id": "y", "label": "Y", "value": "b", "on_change": true, "validate": {"valid": true}}
+                ]
+              }
+            ]
+          },
+          "offers": {"main": [{"id": "x", "kind": "action", "label": "X: not set", "why_not": "not_valid"}, {"id": "y", "kind": "action", "label": "Y: b"}]}
+        }
+      ]
+    },
+    {
+      "name": "a_press_has_as_much_of_its_own",
+      "why": "What a person does has all that may be done for patterns, and so has the drawing that comes after it: a page shows the same after a press as after a message, and a press finds the same whatever was drawn before. Each of these patterns takes about 400,000, so four of a drawing and two of the press together are more than the 2 million that one of the two has.",
+      "decided": [209, 251, 252],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["one", "two", "three", "four", "go"]},
+                {
+                  "id": "one",
+                  "component": "TextField",
+                  "label": "One",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {
+                            "@call": "formatString",
+                            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                            "args": {"value": "${/long}"}
+                          },
+                          "pattern": "a{0,133}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "two",
+                  "component": "TextField",
+                  "label": "Two",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {
+                            "@call": "formatString",
+                            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                            "args": {"value": "${/long}"}
+                          },
+                          "pattern": "a{0,133}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "three",
+                  "component": "TextField",
+                  "label": "Three",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {
+                            "@call": "formatString",
+                            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                            "args": {"value": "${/long}"}
+                          },
+                          "pattern": "a{0,133}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "four",
+                  "component": "TextField",
+                  "label": "Four",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {
+                          "value": {
+                            "@call": "formatString",
+                            "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                            "args": {"value": "${/long}"}
+                          },
+                          "pattern": "a{0,133}b"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "go",
+                  "component": "Button",
+                  "label": "Go",
+                  "onPress": {
+                    "event": {
+                      "name": "is",
+                      "context": {
+                        "one": {
+                          "@call": "regex",
+                          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                          "args": {
+                            "value": {
+                              "@call": "formatString",
+                              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                              "args": {"value": "${/long}"}
+                            },
+                            "pattern": "a{0,133}b"
+                          }
+                        },
+                        "two": {
+                          "@call": "regex",
+                          "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                          "args": {
+                            "value": {
+                              "@call": "formatString",
+                              "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                              "args": {"value": "${/long}"}
+                            },
+                            "pattern": "a{0,133}b"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataModel": {
+                "long": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"
+              }
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "one", "label": "One", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "two", "label": "Two", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "three", "label": "Three", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "four", "label": "Four", "on_change": true, "validate": {"valid": true}},
+                  {"component": "button", "id": "go", "label": "Go", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "one", "kind": "action", "label": "One: not set"},
+              {"id": "two", "kind": "action", "label": "Two: not set"},
+              {"id": "three", "kind": "action", "label": "Three: not set"},
+              {"id": "four", "kind": "action", "label": "Four: not set"},
+              {"id": "go", "kind": "action", "label": "Go"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "is",
+                  "surfaceId": "main",
+                  "sourceComponentId": "go",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "context": {"one": {"valid": true}, "two": {"valid": true}}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a_press_and_other_patterns_than_the_drawing",
+      "why": "The same where no pattern is like another, so that who keeps what was found once has to look for each. All eight find something, at the end of a long text: four of them in a drawing, which has room for them, and four in the press. Together they are too much, also for who asks only once whether a letter is in a class that comes again.",
+      "decided": [209, 251, 252],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["one", "two", "three", "four", "go"]},
+                {
+                  "id": "one",
+                  "component": "TextField",
+                  "label": "One",
+                  "@checks": [
+                    {
+                      "condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}b"}}
+                    }
+                  ]
+                },
+                {
+                  "id": "two",
+                  "component": "TextField",
+                  "label": "Two",
+                  "@checks": [
+                    {
+                      "condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}c"}}
+                    }
+                  ]
+                },
+                {
+                  "id": "three",
+                  "component": "TextField",
+                  "label": "Three",
+                  "@checks": [
+                    {
+                      "condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}d"}}
+                    }
+                  ]
+                },
+                {
+                  "id": "four",
+                  "component": "TextField",
+                  "label": "Four",
+                  "@checks": [
+                    {
+                      "condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}e"}}
+                    }
+                  ]
+                },
+                {
+                  "id": "go",
+                  "component": "Button",
+                  "label": "Go",
+                  "onPress": {
+                    "event": {
+                      "name": "is",
+                      "context": {
+                        "five": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}f"}},
+                        "six": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}g"}},
+                        "seven": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}h"}},
+                        "eight": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/long"}, "pattern": "a{0,133}i"}}
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataModel": {
+                "long": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabcdefghi"
+              }
+            }
+          },
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "one", "label": "One", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "two", "label": "Two", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "three", "label": "Three", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "four", "label": "Four", "on_change": true, "validate": {"valid": true}},
+                  {"component": "button", "id": "go", "label": "Go", "on_press": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "one", "kind": "action", "label": "One: not set"},
+              {"id": "two", "kind": "action", "label": "Two: not set"},
+              {"id": "three", "kind": "action", "label": "Three: not set"},
+              {"id": "four", "kind": "action", "label": "Four: not set"},
+              {"id": "go", "kind": "action", "label": "Go"}
+            ]
+          }
+        },
+        {
+          "do": {"on": "main", "operate": {"id": "go", "op": "invoke"}},
+          "gives": "done",
+          "sends": [
+            {
+              "message": {
+                "version": "1.0",
+                "action": {
+                  "name": "is",
+                  "surfaceId": "main",
+                  "sourceComponentId": "go",
+                  "timestamp": "2026-12-29T12:00:00.000Z",
+                  "context": {"five": {"valid": true}, "six": {"valid": true}, "seven": {"valid": true}, "eight": {"valid": true}}
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "faults_that_nobody_hears_of",
+      "why": "At most so many errors for one message. Those beyond that are never told, also not when there is room later: the agent knows of the others, and says all of it anew.",
+      "decided": [166, 171],
+      "app": {"limits": {"errors": 2}},
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["a", "b", "c"]},
+                {"id": "a", "component": "Slider", "label": "A", "value": {"@path": "/a"}},
+                {"id": "b", "component": "Slider", "label": "B", "value": {"@path": "/b"}},
+                {"id": "c", "component": "Slider", "label": "C", "value": {"@path": "/c"}}
+              ],
+              "dataModel": {"a": "x", "b": "x", "c": "x"}
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What a.value is bound to has to be a number."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What b.value is bound to has to be a number."}}}
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "a", "label": "A", "value": null, "on_change": true},
+                  {"component": "slider", "id": "b", "label": "B", "value": null, "on_change": true},
+                  {"component": "slider", "id": "c", "label": "C", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "range", "label": "A", "value": null, "min": 0, "max": 100},
+              {"id": "b", "kind": "range", "label": "B", "value": null, "min": 0, "max": 100},
+              {"id": "c", "kind": "range", "label": "C", "value": null, "min": 0, "max": 100}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a", "value": 1}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "a", "label": "A", "value": 1, "on_change": true},
+                  {"component": "slider", "id": "b", "label": "B", "value": null, "on_change": true},
+                  {"component": "slider", "id": "c", "label": "C", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "range", "label": "A", "value": 1, "min": 0, "max": 100},
+              {"id": "b", "kind": "range", "label": "B", "value": null, "min": 0, "max": 100},
+              {"id": "c", "kind": "range", "label": "C", "value": null, "min": 0, "max": 100}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/b", "value": 1}},
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "a", "label": "A", "value": 1, "on_change": true},
+                  {"component": "slider", "id": "b", "label": "B", "value": 1, "on_change": true},
+                  {"component": "slider", "id": "c", "label": "C", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "range", "label": "A", "value": 1, "min": 0, "max": 100},
+              {"id": "b", "kind": "range", "label": "B", "value": 1, "min": 0, "max": 100},
+              {"id": "c", "kind": "range", "label": "C", "value": null, "min": 0, "max": 100}
+            ]
+          }
+        },
+        {
+          "send": {"version": "1.0", "updateDataModel": {"surfaceId": "main", "path": "/a", "value": "y"}},
+          "sends": [{"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "What a.value is bound to has to be a number."}}}],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "slider", "id": "a", "label": "A", "value": null, "on_change": true},
+                  {"component": "slider", "id": "b", "label": "B", "value": 1, "on_change": true},
+                  {"component": "slider", "id": "c", "label": "C", "value": null, "on_change": true}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "a", "kind": "range", "label": "A", "value": null, "min": 0, "max": 100},
+              {"id": "b", "kind": "range", "label": "B", "value": 1, "min": 0, "max": 100},
+              {"id": "c", "kind": "range", "label": "C", "value": null, "min": 0, "max": 100}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a_pattern_that_takes_all_there_is",
+      "why": "How much a pattern takes is counted alike everywhere, to the last one. The first takes 1000000, which is all that there is for one, and is found. The second takes one more, and is `bad_pattern`. Two patterns that go that far take the 2000000 of a drawing, one that goes beyond no more than its own million, so nothing is left for the third.",
+      "decided": [209, 252, 263],
+      "steps": [
+        {
+          "send": {
+            "version": "1.0",
+            "createSurface": {
+              "surfaceId": "main",
+              "catalogId": "https://arxenal.net/a2ui/arxenal.catalog.json",
+              "components": [
+                {"id": "root", "component": "Page", "children": ["x", "y", "z"]},
+                {
+                  "id": "x",
+                  "component": "TextField",
+                  "label": "X",
+                  "value": "",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {"value": {"@path": "/x"}, "pattern": "(?=[a-f\\d]\\w*)[a-f\\d]{0,197}(?:x|[xyz])"}
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "y",
+                  "component": "TextField",
+                  "label": "Y",
+                  "value": "",
+                  "@checks": [
+                    {
+                      "condition": {
+                        "@call": "regex",
+                        "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+                        "args": {"value": {"@path": "/y"}, "pattern": "(?=[\\w-]\\w*)[\\w.-]{0,197}(?:x|[^a-y])|^q{724}"}
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "z",
+                  "component": "TextField",
+                  "label": "Z",
+                  "value": "",
+                  "@checks": [{"condition": {"@call": "regex", "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json", "args": {"value": {"@path": "/z"}, "pattern": "b"}}}]
+                }
+              ],
+              "dataModel": {
+                "x": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz",
+                "y": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz",
+                "z": "b"
+              }
+            }
+          },
+          "sends": [
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "y.@checks: The pattern can't be read."}}},
+            {"message": {"version": "1.0", "error": {"code": "EXPRESSION_ERROR", "surfaceId": "main", "message": "z.@checks: The pattern can't be read."}}}
+          ],
+          "shows": {
+            "main": [
+              {
+                "component": "page",
+                "children": [
+                  {"component": "text_field", "id": "x", "label": "X", "value": "", "on_change": true, "validate": {"valid": true}},
+                  {"component": "text_field", "id": "y", "label": "Y", "value": "", "on_change": true, "validate": {"valid": false, "why": "The pattern can't be read."}},
+                  {"component": "text_field", "id": "z", "label": "Z", "value": "", "on_change": true, "validate": {"valid": true}}
+                ]
+              }
+            ]
+          },
+          "offers": {
+            "main": [
+              {"id": "x", "kind": "action", "label": "X: not set"},
+              {"id": "y", "kind": "action", "label": "Y: not set", "why_not": "not_valid"},
+              {"id": "z", "kind": "action", "label": "Z: not set"}
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

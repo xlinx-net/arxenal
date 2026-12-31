@@ -1,0 +1,247 @@
+{
+  "name": "air",
+  "options": [
+    {
+      "component": "page",
+      "title": "Air",
+      "children": [
+        {
+          "component": "thermometer",
+          "label": "Outside",
+          "value": 31.5,
+          "feels": 38.2,
+          "age": 200
+        },
+        {
+          "component": "thermometer",
+          "label": "Freezer",
+          "value": -11,
+          "unit": "f",
+          "step": 1,
+          "zones": [
+            {
+              "from": -40,
+              "to": -15,
+              "word": "good",
+              "tone": "success"
+            },
+            {
+              "from": -15,
+              "to": 20,
+              "word": "Too warm",
+              "tone": "danger"
+            }
+          ]
+        },
+        {
+          "component": "thermometer",
+          "label": "Attic",
+          "age": 90000
+        },
+        {
+          "component": "thermometer",
+          "label": "Cellar",
+          "value": 19.96,
+          "unit": "f",
+          "zones": [
+            {
+              "from": -40,
+              "to": 20,
+              "word": "good",
+              "tone": "success"
+            },
+            {
+              "from": 20,
+              "to": 60,
+              "word": "Too warm for the wine",
+              "tone": "warning"
+            }
+          ],
+          "feels": 19
+        },
+        {
+          "component": "hygrometer",
+          "label": "Bathroom",
+          "value": 72.4,
+          "temperature": 21
+        },
+        {
+          "component": "barometer",
+          "label": "Pressure",
+          "value": 1018,
+          "samples": [
+            {
+              "at": 0,
+              "value": 1015.8
+            },
+            {
+              "at": 5400,
+              "value": 1016.9
+            },
+            {
+              "at": 10800,
+              "value": 1018
+            }
+          ],
+          "size": 200
+        },
+        {
+          "component": "barometer",
+          "value": 990.2,
+          "unit": "inhg",
+          "samples": [
+            {
+              "at": 0,
+              "value": 995
+            },
+            {
+              "at": 3600,
+              "value": 990
+            }
+          ],
+          "size": 160
+        },
+        {
+          "component": "barometer",
+          "label": "Harbour",
+          "value": 1000.1,
+          "unit": "inhg",
+          "samples": [
+            {
+              "at": 0,
+              "value": 1000
+            },
+            {
+              "at": 10800,
+              "value": 1000.1
+            }
+          ],
+          "size": 160
+        },
+        {
+          "component": "altimeter",
+          "label": "Height",
+          "pressure": 954.6,
+          "reference": 1021,
+          "on_reference": true
+        },
+        {
+          "component": "altimeter",
+          "pressure": 954.6,
+          "unit": "ft",
+          "reference_unit": "inhg"
+        },
+        {
+          "component": "air_quality",
+          "value": 1240,
+          "on_calibrate": true
+        },
+        {
+          "component": "air_quality",
+          "kind": "voc",
+          "label": "Kitchen"
+        },
+        {
+          "component": "air_quality",
+          "kind": "particles",
+          "value": 15.4
+        },
+        {
+          "component": "light_level",
+          "label": "Desk",
+          "value": 420
+        },
+        {
+          "component": "light_level",
+          "kind": "uv",
+          "value": 7.5
+        },
+        {
+          "component": "wind",
+          "label": "Pier",
+          "speed": 9.2,
+          "from": 240,
+          "gust": 14.1,
+          "unit": "kn",
+          "points": 16,
+          "size": 200
+        },
+        {
+          "component": "wind",
+          "from": 10,
+          "size": 120
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 40,
+    "title": "Air",
+    "source": {
+      "kind": "app",
+      "id": "air"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "height-reference",
+        "kind": "range",
+        "context": "main",
+        "label": "At sea level",
+        "state": {
+          "value": 1021,
+          "min": 870,
+          "max": 1085,
+          "step": 1,
+          "unit": "hPa"
+        }
+      },
+      {
+        "id": "air-quality-calibrate",
+        "kind": "action",
+        "context": "main",
+        "label": "Calibrate",
+        "state": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "more": {
+    "air-quality-calibrate": {
+      "confirm": "hold"
+    }
+  },
+  "reads": {
+    "air-quality": "CO2: 1240 ppm, fair",
+    "air-quality-2": "PM2.5: 15 µg/m³, good",
+    "altimeter": "1641 ft, 29.92 inHg at sea level",
+    "attic": "Attic: not known, 1 day ago",
+    "barometer": "29.24 inHg",
+    "bathroom": "Bathroom: 72%, humid, dew point 15.8°C",
+    "cellar": "Cellar: 67.9°F, good, feels like 66.2°F",
+    "desk": "Desk: 420 lx, normal indoors",
+    "freezer": "Freezer: 12°F, Too warm",
+    "harbour": "Harbour: 29.53 inHg, rising slowly, 0.003 inHg in 3 hours",
+    "height": "Height: 564 m, 1021 hPa at sea level",
+    "kitchen": "Kitchen: not known",
+    "light-level": "UV index: 8, very high",
+    "outside": "Outside: 31.5°C, feels like 38.2°C, 3 minutes ago",
+    "pier": "Pier: 18 kn, fresh breeze, from the west-southwest, gusts 27 kn",
+    "pressure": "Pressure: 1018 hPa, rising, 2.2 hPa in 3 hours",
+    "wind": "not known, from the north"
+  },
+  "dial": {
+    "stops": [
+      "height-reference/1",
+      "air-quality-calibrate/1"
+    ]
+  }
+}

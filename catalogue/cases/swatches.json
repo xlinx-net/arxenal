@@ -1,0 +1,141 @@
+{
+  "component": "swatches",
+  "options": {
+    "colors": [
+      {
+        "color": "#ff6f73"
+      },
+      {
+        "color": "#fc3"
+      },
+      {
+        "color": "#ffcc33"
+      },
+      {
+        "color": "no"
+      },
+      {
+        "color": "#3d9bff80"
+      }
+    ],
+    "remember": 2
+  },
+  "valid": [
+    "",
+    "#ff6f73",
+    "FFCC33",
+    "#fc3",
+    "#3d9bff80"
+  ],
+  "invalid": [
+    {
+      "value": "no",
+      "why": "not_a_color"
+    },
+    {
+      "value": "#000000",
+      "why": "not_there"
+    },
+    {
+      "value": "#3d9bff",
+      "why": "not_there"
+    }
+  ],
+  "shown": [
+    {
+      "value": "#fc3",
+      "shows": "#ffcc33"
+    }
+  ],
+  "dial": [
+    {
+      "start": "",
+      "steps": [
+        {
+          "press": true
+        }
+      ],
+      "value": "#ff6f73"
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "turn": 1
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#ffcc33"
+    },
+    {
+      "start": "#fc3",
+      "steps": [
+        {
+          "turn": 2
+        },
+        {
+          "press": true
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": "#3d9bff80"
+    },
+    {
+      "start": "",
+      "steps": [
+        {
+          "turn": 9
+        },
+        {
+          "press": true
+        }
+      ],
+      "value": ""
+    }
+  ],
+  "says": [
+    {
+      "use": "#112233",
+      "value": "#112233",
+      "remembered": [
+        "#112233"
+      ]
+    },
+    {
+      "use": "#445566",
+      "value": "#445566",
+      "remembered": [
+        "#445566",
+        "#112233"
+      ]
+    },
+    {
+      "use": "#fc3",
+      "value": "#ffcc33",
+      "remembered": [
+        "#445566",
+        "#112233"
+      ]
+    },
+    {
+      "use": "#778899",
+      "value": "#778899",
+      "remembered": [
+        "#778899",
+        "#445566"
+      ]
+    },
+    {
+      "use": "#112233",
+      "value": "#112233",
+      "remembered": [
+        "#112233",
+        "#778899"
+      ]
+    }
+  ]
+}

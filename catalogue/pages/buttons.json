@@ -1,0 +1,186 @@
+{
+  "name": "buttons",
+  "options": [
+    {
+      "component": "page",
+      "title": "Buttons",
+      "children": [
+        {
+          "component": "button",
+          "label": "Start",
+          "icon": "play",
+          "variant": "outline",
+          "tone": "success",
+          "size": "large",
+          "on_press": true
+        },
+        {
+          "component": "button",
+          "label": "Saving",
+          "on_press": true,
+          "loading": true
+        },
+        {
+          "component": "button",
+          "label": "Scan",
+          "on_press": true,
+          "disabled": true,
+          "why_disabled": "The lid is open"
+        },
+        {
+          "component": "button",
+          "label": "Back",
+          "variant": "ghost",
+          "on_press": true
+        },
+        {
+          "component": "button",
+          "label": "Not here",
+          "on_press": true,
+          "hidden": true
+        },
+        {
+          "component": "icon_button",
+          "icon": "heart",
+          "label": "Like",
+          "on_press": true
+        },
+        {
+          "component": "chip",
+          "label": "Vegan",
+          "icon": "check",
+          "on": true,
+          "on_change": true
+        },
+        {
+          "component": "slider",
+          "label": "Volume",
+          "value": 30,
+          "icon": "speaker",
+          "on_change": true,
+          "disabled": true,
+          "why_disabled": "Muted"
+        },
+        {
+          "component": "toggle",
+          "id": "pump",
+          "shows_label": false,
+          "on_change": true,
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "affordances": {
+    "v": 1,
+    "seq": 28,
+    "title": "Buttons",
+    "source": {
+      "kind": "app",
+      "id": "buttons"
+    },
+    "contexts": [
+      {
+        "id": "main",
+        "key": "main#0",
+        "focused": null
+      }
+    ],
+    "affordances": [
+      {
+        "id": "start",
+        "kind": "action",
+        "context": "main",
+        "label": "Start",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "saving",
+        "kind": "action",
+        "context": "main",
+        "label": "Saving",
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "id": "scan",
+        "kind": "action",
+        "context": "main",
+        "label": "Scan",
+        "state": {
+          "enabled": false
+        }
+      },
+      {
+        "id": "back-2",
+        "kind": "action",
+        "context": "main",
+        "label": "Back",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "like",
+        "kind": "action",
+        "context": "main",
+        "label": "Like",
+        "state": {
+          "enabled": true
+        }
+      },
+      {
+        "id": "vegan",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Vegan",
+        "state": {
+          "on": true
+        }
+      },
+      {
+        "id": "volume",
+        "kind": "range",
+        "context": "main",
+        "label": "Volume",
+        "state": {
+          "value": 30,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "enabled": false
+        }
+      },
+      {
+        "id": "pump",
+        "kind": "toggle",
+        "context": "main",
+        "label": "Switch",
+        "state": {
+          "on": false,
+          "enabled": false
+        }
+      }
+    ]
+  },
+  "more": {
+    "scan": {
+      "why": "The lid is open"
+    },
+    "volume": {
+      "why": "Muted"
+    }
+  },
+  "dial": {
+    "stops": [
+      "start/1",
+      "saving/1",
+      "back-2/1",
+      "like/1",
+      "vegan/1"
+    ]
+  }
+}
