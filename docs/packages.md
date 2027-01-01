@@ -25,7 +25,7 @@ It needs React 19. In `package.json` a caret stays within the middle number belo
 
 <!-- x-release-please-start-version -->
 ```json
-"@xlinx/arxenal": "^0.19.0"
+"@xlinx/arxenal": "^0.19.1"
 ```
 <!-- x-release-please-end -->
 
@@ -44,7 +44,7 @@ In Xcode: "Add Package Dependencies…", and the address of this repository. In 
 <!-- x-release-please-start-version -->
 ```swift
 dependencies: [
-    .package(url: "https://github.com/xlinx-net/arxenal", from: "0.19.0")
+    .package(url: "https://github.com/xlinx-net/arxenal", from: "0.19.1")
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -66,9 +66,9 @@ It is a source package without dependencies. SwiftPM fetches the whole repositor
 <!-- x-release-please-start-version -->
 ```kotlin
 dependencies {
-    implementation("net.xlinx:arxenal-a2ui:0.19.0") // What an agent says in A2UI
-    implementation("net.xlinx:arxenal:0.19.0")      // The components, for Compose
-    implementation("net.xlinx:arxenal-math:0.19.0") // The arithmetic, without Android
+    implementation("net.xlinx:arxenal-a2ui:0.19.1") // What an agent says in A2UI
+    implementation("net.xlinx:arxenal:0.19.1")      // The components, for Compose
+    implementation("net.xlinx:arxenal-math:0.19.1") // The arithmetic, without Android
 }
 ```
 <!-- x-release-please-end -->
