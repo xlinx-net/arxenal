@@ -127,7 +127,7 @@ void Pad::paint(Painter &p)
     Look look = control_look(t, bit ? Variant::Outline : Variant::Soft, Tone::Neutral, static_cast<uint8_t>(state() & DISABLED), behind());
     look.deep = false;
     p.box(box, stop_radius(0), look);
-    const uint32_t ground = look.filled ? look.fill : behind(), line = bit ? 0xFFFFFF : readable(colors.outline, ground, 1.5f);
+    const uint32_t ground = look.filled ? look.fill : behind(), line = bit ? 0xFFFFFF : faint_line(t, ground, 1.5f);
     const int inset = tiny ? 5 : t.px(20), thick = LV_MAX(1, tiny ? 1 : t.px(2));
     const Box in = box.inset(inset);
     const int x = puck().x, y = puck().y;

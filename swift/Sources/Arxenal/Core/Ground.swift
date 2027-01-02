@@ -269,7 +269,7 @@ public struct Ground: Hashable, Sendable {
         one.isStronger = true
         one.muted = text
         one.noFurther = muted
-        for path in [\Ground.outlineFaint, \.outlineFaintest, \.dividingLine, \.pickerLine, \.cellOff.line, \.keys.line] { one[keyPath: path] = outline }
+        for path in [\Ground.outlineFaint, \.outlineFaintest, \.dividingLine, \.pickerLine, \.cellOff.line] { one[keyPath: path] = outline }
         for path in [\Ground.card.line, \.window.line, \.art.line, \.knob.line, \.wheel.window.line] { one[keyPath: path] = outline }
         return one
     }

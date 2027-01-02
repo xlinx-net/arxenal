@@ -47,7 +47,7 @@ void Distance::paint_picture(Painter &p, Box box)
     const Theme &t = theme();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int cy = box.cy(), eye = tiny ? 4 : t.px(14), high = tiny ? 9 : t.px(38), line = tiny ? 1 : t.px(3);
-    const uint32_t edge = bit ? 0xFFFFFF : readable(t.colors().outline, behind(), 2), color = color_of(is_near() ? Tone::Warning : Tone::Primary);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2), color = color_of(is_near() ? Tone::Warning : Tone::Primary);
     // The sensor at the left, and what it sees up to its end at the right
     p.rect({box.x, cy - high / 2, eye, high}, tiny ? 0 : t.px(4), edge);
     const int left = box.x + eye + (tiny ? 2 : t.px(6)), wide = box.right() - left - line;
@@ -105,7 +105,7 @@ void Presence::paint_body(Painter &p, Box box)
     if (there) {
         p.disc(cx, cx, size / 2 - 1, fill);
     } else {
-        p.circle(cx, cx, size / 2 - 1, tiny ? 1 : t.px(3), bit ? 0xFFFFFF : readable(colors.outline, behind(), 2));
+        p.circle(cx, cx, size / 2 - 1, tiny ? 1 : t.px(3), bit ? 0xFFFFFF : faint_line(t, behind(), 2));
     }
     p.icon(icons::person, cx, cx, tiny ? 11 : t.icon(Size::Medium), there ? readable(bit ? 0 : colors.background.color, fill) : muted());
     const std::string note = !_options.there || _options.since.empty() ? std::string() : word("since", {{"time", _options.since}}), first = label().empty() ? sentence(state()) : label(), second = sentence(label().empty() ? note : joined({state(), note}));
@@ -178,7 +178,7 @@ void Tank::paint_body(Painter &p, Box box)
     marks = LV_MIN(marks, box.w / 3);
     const Box can = {0, 0, wide, high};
     const int radius = LV_MIN(t.card_radius(), high / 5);
-    const uint32_t edge = bit ? 0xFFFFFF : readable(t.colors().outline, behind(), 2), color = color_of(zone() ? zone()->tone : _options.tone);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2), color = color_of(zone() ? zone()->tone : _options.tone);
     p.frame(can, radius, edge, line);
     const Box in = can.inset(2 * line);
     const auto y = [&](float percent) { return in.bottom() - to_whole(LV_CLAMP(0.0f, percent / 100, 1.0f) * static_cast<float>(in.h)); };

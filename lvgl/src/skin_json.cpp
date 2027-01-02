@@ -101,7 +101,7 @@ static void add_derived(Json &all, const Skin &skin)
             all.close('}');
         }
         all.add("outline", colour_text(readable(colors.outline, ground, 3)));
-        all.add("outline_faint", colour_text(readable(colors.outline, ground, 2))), all.add("outline_faintest", colour_text(readable(colors.outline, ground, 1.5f)));
+        all.add("outline_faint", colour_text(faint_line(theme, ground, 2))), all.add("outline_faintest", colour_text(faint_line(theme, ground, 1.5f)));
         all.add("dividing_line", colour_text(dividing_line(theme, ground))), all.add("picker_line", colour_text(picker_line(theme, ground)));
         all.add("focus", colour_text(readable(colors.focus, ground, 3)));
         all.key("held_fill");
@@ -339,7 +339,7 @@ std::string to_json(const std::string &id, const Skin &skin)
 {
     Json all;
     // Names every member, so that this doesn't compile when a skin gets another one
-    const auto &[name, colors, surface, track, thumb, states, control_round, card_radius, stroke, track_width, density, capitals, motion] = skin;
+    const auto &[name, colors, surface, track, thumb, states, control_round, card_radius, stroke, track_width, density, capitals, motion, strong] = skin;      // strong is for who asked for it, and in no file
     const auto &[background, on_it, raised, primary, success, warning, danger, muted, outline, focus] = colors;
     const auto &[mark, held_fills, pressed_mix, disabled_opa] = states;
     const auto &[quick, normal, slow, springy] = motion;

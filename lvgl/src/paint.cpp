@@ -80,6 +80,9 @@ Look control_look(const Theme &theme, Variant variant, Tone tone, uint8_t state,
         look.fill = mix(look.filled ? look.fill : behind, look.ink, skin.states.pressed_mix);
         look.filled = true;
     }
+    if (skin.strong && look.filled && (variant != Variant::Solid || neutral)) {
+        look.border = stroke, look.line = faint_line(theme, behind, 3);
+    }
     return look;
 }
 
@@ -103,6 +106,9 @@ Look card_look(const Theme &theme, uint32_t behind)
     default:
         look.border = static_cast<uint8_t>(theme.metrics.tiny ? 1 : theme.stroke());
         break;
+    }
+    if (theme.skin.strong) {
+        look.border = static_cast<uint8_t>(theme.metrics.tiny ? 1 : theme.stroke()), look.line = faint_line(theme, behind, 3);
     }
     return look;
 }
@@ -245,8 +251,16 @@ Look switch_look(const Theme &theme, bool on)
     return look;
 }
 
+uint32_t faint_line(const Theme &theme, uint32_t behind, float at_least)
+{
+    return readable(theme.colors().outline, behind, theme.skin.strong ? 3 : at_least);
+}
+
 uint32_t dividing_line(const Theme &theme, uint32_t behind)
 {
+    if (theme.skin.strong) {
+        return faint_line(theme, behind, 3);
+    }
     return mix(behind, theme.colors().outline, theme.skin.one_bit() ? 100 : 60);
 }
 
@@ -337,7 +351,7 @@ Look knob_look(const Theme &theme, uint32_t behind)
     look.filled = true;
     look.border = 1;
     look.fill = theme.skin.one_bit() ? 0 : has_lines(theme) ? behind : colors.raised.color == behind ? mix(behind, colors.background.on, 10) : colors.raised.color;
-    look.line = theme.skin.one_bit() ? 0xFFFFFF : has_lines(theme) ? readable(colors.outline, behind, 2) : mix(look.fill, colors.background.on, 14);
+    look.line = theme.skin.one_bit() ? 0xFFFFFF : has_lines(theme) ? faint_line(theme, behind, 2) : mix(look.fill, colors.background.on, 14);
     look.ink = theme.skin.one_bit() ? 0xFFFFFF : readable(colors.background.on, look.fill);
     return look;
 }
@@ -352,7 +366,7 @@ CellColors cell_colors(const Theme &theme, uint32_t color, bool on, float amount
     const uint32_t empty = has_lines(theme) ? behind : colors.raised.color == behind ? mix(behind, colors.background.on, 10) : colors.raised.color;
     if (!on) {
         const uint32_t bar = readable(colors.muted, empty, 3);
-        return {empty, readable(colors.outline, behind, 1.5f), bar, mix(empty, bar, 25), readable(colors.muted, empty)};
+        return {empty, faint_line(theme, behind, 1.5f), bar, mix(empty, bar, 25), readable(colors.muted, empty)};
     }
     const uint32_t fill = mix(empty, color, 40 + to_whole(LV_CLAMP(0.0f, amount, 1.0f) * 60)), ink = readable(colors.background.on, fill);
     return {fill, readable(color, behind, 3), ink, mix(fill, ink, 30), ink};
@@ -383,7 +397,7 @@ CardColors card_colors(const Theme &theme, uint32_t behind)
     const Colors &colors = theme.colors();
     const KeyColors keys = key_colors(theme, behind);
     const uint32_t face = mix(keys.white, 0xFFFFFF, 55), back = readable(colors.primary.color, face, 3);
-    return {face, contrast(face, behind) < 1.5f ? readable(colors.outline, behind, 2) : mix(face, keys.black, 30), readable(keys.black, face, 7), readable(colors.danger.color, face, 4.5f), back, mix(back, face, 38), readable(colors.outline, behind, 2)};
+    return {face, contrast(face, behind) < 1.5f ? faint_line(theme, behind, 2) : mix(face, keys.black, 30), readable(keys.black, face, 7), readable(colors.danger.color, face, 4.5f), back, mix(back, face, 38), faint_line(theme, behind, 2)};
 }
 
 uint32_t learning_color(const Theme &theme, uint32_t behind)
@@ -398,7 +412,7 @@ uint32_t no_further(uint32_t ink, const Theme &theme, uint32_t ground)
 
 uint32_t picker_line(const Theme &theme, uint32_t behind)
 {
-    return mix(behind, theme.colors().outline, 70);
+    return theme.skin.strong ? faint_line(theme, behind, 3) : mix(behind, theme.colors().outline, 70);
 }
 
 Shade shade_of(const Skin &skin)

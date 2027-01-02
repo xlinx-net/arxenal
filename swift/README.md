@@ -702,6 +702,9 @@ let skins = try Skin.all(json: text)                                // harbour_d
 stage.skin = try Skin(json: text, id: "harbour_dark")
 ```
 
+**The system wins** (330). `StageView(skins: skins) { … }` uses the first that is as dark or as light as the system, or else the first, and another one once that changes. Text grows with Dynamic Type, and with Increase Contrast lines are stronger and no text is faint, in any skin. The accent is always the
+skin's, and not that of the app or the system. `skins.fit(dark:)` and `skin.isDark` say the same for a `Stage` of your own.
+
 All that is drawn with is looked for when the file is loaded. One that was made with an `arxenal-skin` from before the ninth round lacks colours and is refused, with the id of the skin and what it lacks (`FactoryError.skin`): make it again.
 
 A round screen is `StageView(shape: .round)`. A stage of less than 128 points on its short side has the tiny layout: lines

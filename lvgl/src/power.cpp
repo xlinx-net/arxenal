@@ -65,7 +65,7 @@ void Battery::paint_picture(Painter &p, Box box)
     const int line = tiny ? 1 : t.px(4), high = box.h - (tiny ? 2 : t.px(8)), pole = tiny ? 2 : t.px(8), y = box.y + (box.h - high) / 2;
     const Box can = {box.x, y, box.w - pole - (tiny ? 1 : t.px(3)), high};
     const int radius = LV_MIN(t.control_radius(high), tiny ? 2 : t.px(16));
-    const uint32_t edge = bit ? 0xFFFFFF : readable(t.colors().outline, behind(), 2);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2);
     p.frame(can, radius, edge, line);
     p.rect({box.right() - pole, box.cy() - high / 5, pole, high * 2 / 5}, tiny ? 0 : t.px(3), edge);
     const Box in = can.inset(2 * line);

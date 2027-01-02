@@ -40,7 +40,7 @@ export { SkinStage, type SkinStageProps, Stage, type StageProps, useStage } from
 export type { ClosedProps } from "./react/Overlay.tsx";
 export type { By, Clock as StageClock, Moment as InputMoment, StageCore } from "./core/stage.ts";
 export type { About, CommonProps, Icon, IconName, Stroke, Width } from "./core/types.ts";
-export { type Anywhere, type Ground, type Look, type Metrics, type Role, type Skin, skinProperties } from "./core/theme.ts";
+export { type Anywhere, type Ground, type Look, type Metrics, type Role, type Skin, isDark, skinFor, skinProperties } from "./core/theme.ts";
 export { loadSkins } from "./core/load.ts";
 export { isWrong, type Reason, type ReasonId, type ReasonWords, wordsOf } from "./core/reasons.ts";
 export { reasonWords } from "./generated/reasons.ts";

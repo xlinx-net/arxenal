@@ -47,7 +47,7 @@ void Thermometer::paint_picture(Painter &p, Box box)
     const Theme &t = theme();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int bulb = (box.h - 2) / 2, high = tiny ? 5 : t.px(18), cy = box.cy(), left = box.x + bulb, line = tiny ? 1 : t.px(3);
-    const uint32_t edge = bit ? 0xFFFFFF : readable(t.colors().outline, behind(), 2), color = color_of(zone() ? zone()->tone : _options.tone);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2), color = color_of(zone() ? zone()->tone : _options.tone);
     // The glass, around the bulb and the tube, and then what is in it
     p.disc(left, cy, bulb, edge);
     p.rect({left, cy - high / 2, box.right() - left, high}, high / 2, edge);
@@ -189,7 +189,7 @@ void Barometer::paint_face(Painter &p, Box box)
     const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int radius = box.w / 2 - 1, cx = box.cx(), cy = box.cy(), line = tiny ? 1 : t.px(3);
-    const uint32_t edge = bit ? 0xFFFFFF : readable(colors.outline, behind(), 2);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2);
     p.circle(cx, cy, radius, line, edge);
     const auto angle = [&](float value) { return ARC_START + ARC_SWEEP * series::share_of(value, _options.min, _options.max); };
     const int marks = tiny ? 5 : 20;
@@ -499,10 +499,9 @@ std::string Wind::caption() const
 void Wind::paint_face(Painter &p, Box box)
 {
     const Theme &t = theme();
-    const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int radius = box.w / 2 - 1, cx = box.cx(), cy = box.cy();
-    const uint32_t edge = bit ? 0xFFFFFF : readable(colors.outline, behind(), 2);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2);
     const Face &letters = tiny || box.w < t.px(180) ? t.fonts.small : t.fonts.text;
     const int ring = radius - (tiny ? 4 : letters.cap / 2);
     // The letters stand in the ring, which has a gap for each

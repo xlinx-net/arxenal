@@ -1,6 +1,7 @@
 package net.arxenal
 
 import android.animation.ValueAnimator
+import android.app.UiModeManager
 import android.content.ClipboardManager
 import android.content.pm.PackageManager
 import android.database.ContentObserver
@@ -17,6 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box as Frame
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.absolutePadding
@@ -29,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -90,6 +93,7 @@ import androidx.compose.ui.unit.dp
  * @param stage what to use from code: its dial, its registry, and what it shows over the screen.
  * @param page which page this is, if it isn't an [ArxPage]: see [Stage.page].
  * @param skin how everything looks.
+ * @param skins several of them in place of [skin], such as the dark and the light form that [Skin.allFrom] gives: the first that is as dark or as light as the system is used, or else the first.
  * @param round the screen is a circle. What the device says if left out.
  * @param input touch, or a dial only.
  * @param dial what is turned here, if the app knows it. It goes before [dialTurnsOnly]. [DialKind.None] is for a phone that nothing is connected to: then no mark shows after a finger, and
@@ -128,8 +132,11 @@ public fun ArxStage(
     takesFocus: Boolean = true,
     dial: DialKind? = null,
     partOfPage: Boolean = false,
+    skins: List<Skin> = listOf(skin),
     content: @Composable () -> Unit,
 ) {
+    val skin = if (skins.size > 1) skins.fit(isSystemInDarkTheme()) else skins.firstOrNull() ?: skin
+    val moreContrast = wantsMoreContrast()
     val scope = rememberCoroutineScope()
     remember(stage, skin) {
         stage.skin = skin
@@ -216,9 +223,9 @@ public fun ArxStage(
         val used = if (dial == DialKind.None) Input.TouchAndDial else input
         val metrics = if (partOfPage) {
             val screen = LocalWindowInfo.current.containerSize
-            Metrics(maxWidth, maxHeight, false, used, animate, page = with(LocalDensity.current) { DpSize(screen.width.toDp(), screen.height.toDp()) })
+            Metrics(maxWidth, maxHeight, false, used, animate, page = with(LocalDensity.current) { DpSize(screen.width.toDp(), screen.height.toDp()) }, moreContrast = moreContrast)
         } else {
-            Metrics(maxWidth, maxHeight, round, used, animate, insetTop, insetBottom, insetLeft, insetRight)
+            Metrics(maxWidth, maxHeight, round, used, animate, insetTop, insetBottom, insetLeft, insetRight, moreContrast = moreContrast)
         }
         remember(stage, metrics) {
             stage.metrics = metrics
@@ -298,6 +305,24 @@ private fun animatorsOn(): Boolean {
     }
     return on
 }
+
+// Whether a person asked the system for more contrast, which it can be asked since Android 14. It may change while this is on the screen.
+@Composable
+private fun wantsMoreContrast(): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
+    val context = LocalContext.current
+    val system = remember(context) { context.getSystemService(UiModeManager::class.java) } ?: return false
+    var contrast by remember(system) { mutableFloatStateOf(system.contrast) }
+    DisposableEffect(system) {
+        val watch = UiModeManager.ContrastChangeListener { contrast = it }
+        system.addContrastChangeListener(context.mainExecutor, watch)
+        onDispose { system.removeContrastChangeListener(watch) }
+    }
+    return asksForMore(contrast)
+}
+
+// From -1 to 1, where 0 is the usual. The settings of Android have 0.5 for medium and 1 for high
+internal fun asksForMore(contrast: Float): Boolean = contrast >= 0.5f
 
 // The system's gesture for back, where it no longer comes as a key
 @Composable

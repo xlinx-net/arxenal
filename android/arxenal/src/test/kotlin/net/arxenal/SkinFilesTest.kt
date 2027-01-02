@@ -1,5 +1,7 @@
 package net.arxenal
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -35,6 +37,42 @@ class SkinFilesTest {
             assertEquals(one.text("name"), wanted, given.map { it.id })
             assertEquals(one.text("name"), file.records("skins").filter { it.text("id") in wanted }.map(Skin::from), given)
         }
+    }
+
+    // What a system decides about a skin: cases/system.json, which all platforms read
+    @Test
+    fun theSystemSaysWhichForm() {
+        for (one in Catalogue.read("cases/system.json").records("form")) {
+            val all = Skin.allFrom(Catalogue.read(one.text("file")).toString())
+            val given = one.getValue("skins").jsonArray.map { id -> all.first { it.id == id.jsonPrimitive.content } }
+            assertEquals(one.text("name"), listOf(one.text("dark"), one.text("light")), listOf(given.fit(true).id, given.fit(false).id))
+        }
+    }
+
+    @Test
+    fun moreContrastIsAsInTheCatalogue() {
+        val places = mapOf<String, (Ground) -> Color>(
+            "text" to { it.text }, "muted" to { it.muted }, "outline" to { it.outline }, "outline_faint" to { it.outlineFaint }, "outline_faintest" to { it.outlineFaintest },
+            "dividing_line" to { it.dividingLine }, "picker_line" to { it.pickerLine }, "cell.off.line" to { it.pads.off.line },
+        )
+        val boxes = mapOf<String, (Ground) -> Look>("card" to { it.card }, "controls.soft.neutral.normal" to { it.control(Variant.Soft, Tone.Neutral).normal })
+        val more = Catalogue.read("cases/system.json").getValue("more_contrast").jsonObject
+        fun theme(skin: Skin, more: Boolean) = PlainFace(20f).let { Theme(skin, Metrics(466.dp, 466.dp, moreContrast = more), it, it, it, it) }
+        for (skin in Skins.all) {
+            val plain = theme(skin, false)
+            val asked = theme(skin, true)
+            for (ground in skin.grounds) {
+                assertEquals(skin.on(ground.color), plain.on(ground.color))
+                val was = plain.on(ground.color)
+                val strong = asked.on(ground.color)
+                for ((path, same) in more.getValue("as").jsonObject) assertEquals("${skin.id}: $path", places.getValue(same.jsonPrimitive.content)(was), places.getValue(path)(strong))
+                for (path in more.getValue("lined").jsonArray.map { it.jsonPrimitive.content }) {
+                    val box = boxes.getValue(path)(strong)
+                    assertTrue("${skin.id}: $path", box.fill == Color.Unspecified || box.line == was.outline)
+                }
+            }
+        }
+        assertEquals(listOf(false, false, true, true), listOf(-1f, 0f, 0.5f, 1f).map(::asksForMore))
     }
 
     @Test

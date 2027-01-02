@@ -25,6 +25,38 @@ import Testing
         }
     }
 
+    /// What a system decides about a skin: cases/system.json, which all platforms read.
+    @Test func theSystemSaysWhichForm() throws {
+        for one in try #require(Catalogue.read("../catalogue/cases/system.json")["form"]?.list) {
+            let all = try Skin.all(json: try text(["skins": .array(try skins(one["file"]))]))
+            let given = one["skins"]?.list?.compactMap { id in all.first { $0.id == id.text } } ?? []
+            #expect(given.count == one["skins"]?.list?.count)
+            #expect(given.fit(dark: true)?.id == one["dark"]?.text && given.fit(dark: false)?.id == one["light"]?.text, "\(one["name"]?.text ?? "")")
+        }
+    }
+
+    @Test func moreContrastIsAsInTheCatalogue() throws {
+        let places: [String: KeyPath<Ground, ArxRGB>] = [
+            "text": \.text, "muted": \.muted, "outline": \.outline, "outline_faint": \.outlineFaint, "outline_faintest": \.outlineFaintest, "dividing_line": \.dividingLine, "picker_line": \.pickerLine,
+            "cell.off.line": \.cellOff.line,
+        ]
+        let more = try #require(Catalogue.read("../catalogue/cases/system.json")["more_contrast"])
+        guard case .object(let same) = more["as"] else { Issue.record("no colours"); return }
+        for skin in Skin.all {
+            for ground in skin.grounds {
+                let strong = ground.stronger
+                for (path, other) in same { #expect(strong[keyPath: try #require(places[path])] == ground[keyPath: try #require(places[other.text ?? ""])], "\(skin.id): \(path)") }
+                let boxes = ["card": strong.card, "controls.soft.neutral.normal": strong.control(.soft, .neutral)]
+                for path in try #require(more["lined"]?.list).compactMap(\.text) {
+                    let box = try #require(boxes[path])
+                    #expect(box.fill == nil || box.line == ground.outline, "\(skin.id): \(path)")
+                }
+                // The line between two white keys is on them, and not on the ground
+                #expect(strong.keys.line == ground.keys.line)
+            }
+        }
+    }
+
     @Test func whatIsWrongIsSaid() throws {
         let cases = try cases(), all = try skins(cases["file"]), at = Int(try #require(cases["changed"]?.number))
         for one in try #require(cases["refused"]?.list) {

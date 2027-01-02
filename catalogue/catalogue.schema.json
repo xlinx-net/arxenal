@@ -6965,7 +6965,8 @@
             "arx::fits",
             "shown_as",
             "arx::none",
-            "skin_files"
+            "skin_files",
+            "system"
           ]
         }
       },
@@ -7281,8 +7282,115 @@
           "then": {
             "$ref": "#/$defs/about_skin_files"
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "about": {
+                "const": "system"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/about_system"
+          }
         }
       ]
+    },
+    "about_system": {
+      "type": "object",
+      "description": "cases/system.json: what a system decides about a skin: whether it is dark, and whether its lines are stronger. By hand.",
+      "properties": {
+        "about": {
+          "const": "system"
+        },
+        "form": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Which of several skins is used where the system is dark, and where it is light.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "says": {
+                "type": "string",
+                "pattern": "\\.$",
+                "description": "What it is about, in words."
+              },
+              "file": {
+                "type": "string",
+                "description": "From this directory on."
+              },
+              "skins": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "The ids of those that the app gives, in this order."
+              },
+              "dark": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The id of the one that is used in the dark."
+              },
+              "light": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The same in the light."
+              }
+            },
+            "required": [
+              "name",
+              "says",
+              "file",
+              "skins",
+              "dark",
+              "light"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "more_contrast": {
+          "type": "object",
+          "description": "What is another colour for who asked the system for more contrast. All are paths in a ground of `derived`.",
+          "properties": {
+            "as": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "This colour is the same as that one."
+            },
+            "lined": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "If this has a `fill`, it has a `line` as well, which is `outline`."
+            }
+          },
+          "required": [
+            "as",
+            "lined"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "about",
+        "form",
+        "more_contrast"
+      ],
+      "additionalProperties": false
     },
     "about_stage": {
       "type": "object",

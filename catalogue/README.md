@@ -16,6 +16,7 @@ This is the eighteenth round. [CHANGES.md](CHANGES.md) says what is new, in the 
 | `cases/stage.json` | The rules of the stage as sequences: what is done, and how it is after that | `run.sh stage` |
 | `cases/shown_as.json` | What an app asked for, what a device draws, and what that is told. And what comes of what somebody enters | By hand |
 | `cases/skin_files.json` | What comes of a file of skins that an app reads while it runs: which are read, and what is refused, by the skin and the place in it | By hand |
+| `cases/system.json` | What a system decides about a skin: whether it is the dark or the light one, and which colours are stronger for who asked for more contrast | By hand |
 | `cases/cards.json` | Which playing cards there are, a shuffle that is the same for the same seed, and where the signs lie | `run.sh card_cases` |
 | `cases/ids.json` | How ids come about | `run.sh ids` |
 | `cases/reasons.json` | Why a value won't do: ids, and words to translate | `run.sh reasons` |
@@ -145,6 +146,22 @@ Each also takes one skin by itself, an item of `skins` without the file around i
 **The same file gives the same on each, or is refused by each** (329): `cases/skin_files.json`. What is read has exactly the colours and numbers of the file. What is refused is refused when it is loaded, with the id of the skin, or its number in the file if it has none, and the place that is wrong, such as `derived.surface.cards`. Nothing is guessed and nothing is mended:
 a colour is `#` and six digits, a number is whole, from 0 to 100 if it is a percentage, to 65535 for what moves and to 255 for all others, and a word is one that `catalogue.schema.json` has. That goes for what can be left out as well, if it is there. A file without any skin is refused, and so is a seed, except by LVGL, which makes the skins of it.
 **Who derives the colours itself, as LVGL does, doesn't look at what the file says of them:** the cases with `derived` come out there as if nothing had been changed.
+
+**The system wins over the skin, but for the accent** (330): `cases/system.json`.
+
+| | Who says it | What comes of it |
+| --- | --- | --- |
+| Dark or light | The system | Of the skins that an app gives a stage, the first of that form is used, or else the first of all. A skin is dark if white reads better than black on its page. A skin that is given alone stays |
+| The size of text | The system | All text grows by it, in any skin |
+| More contrast | The system | `more_contrast.as`: what is written faintly has the colour of text, and each faint line is as strong as one that has to be seen. What is in `lined` gets a line if it was only filled. A platform may do so for more boxes |
+| The accent | The skin | A phone's own accent colour changes nothing |
+
+| | Several skins | More contrast |
+| --- | --- | --- |
+| LVGL | `mine.for_dark(dark)`: a chip has no system to ask, so the app says it, and gives the fonts | The app says it: `stage->set_skin(stronger(skin))` |
+| Web | `<Stage skin={loadSkins(file)}>` | By itself (`prefers-contrast`) |
+| Swift | `StageView(skins: try Skin.all(json: text))` | By itself (Increase Contrast) |
+| Android | `ArxStage(skins = Skin.allFrom(text))` | By itself since Android 14, from medium contrast on |
 
 **A file that an older `arxenal-skin` made** (139) can lack what a later round needs, such as `cards` in `derived`. LVGL derives that itself and reads any. A platform that reads `derived` looks for all that it needs when it loads the file, and not when it draws: it refuses with the id of the skin, what is missing, and that `arxenal-skin` makes the file again.
 

@@ -1068,7 +1068,7 @@ void PianoRoll::paint(Painter &p)
     for (int beat = static_cast<int>(std::ceil(_options.view - 0.001f)); static_cast<float>(beat) <= _options.view + shown() + 0.001f; beat++) {
         const bool bar = beat % _options.bar == 0;
         if (bar || !tiny) {
-            p.rect({line_x(static_cast<float>(beat)), box.y, bar && !tiny ? LV_MAX(1, t.px(2)) : 1, box.h}, 0, bar && !bit ? readable(t.colors().outline, behind(), 2) : line);
+            p.rect({line_x(static_cast<float>(beat)), box.y, bar && !tiny ? LV_MAX(1, t.px(2)) : 1, box.h}, 0, bar && !bit ? faint_line(t, behind(), 2) : line);
         }
     }
     if (_options.loop_from && _options.loop_to && *_options.loop_to > *_options.loop_from) {        // Above the notes, with a line down at each end

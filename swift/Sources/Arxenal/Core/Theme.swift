@@ -114,8 +114,8 @@ public struct Skin: Hashable, Sendable, Identifiable {
 
     /// Only black and white, without motion.
     public var oneBit: Bool { surface == .ink }
-    /// Whether it is dark on light.
-    var isLight: Bool { colors.background.color.contrast(with: 0) > 10 }
+    /// Whether its page is dark: white reads better on it than black.
+    public var isDark: Bool { colors.background.color.contrast(with: 0xFFFFFF) >= colors.background.color.contrast(with: 0) }
 
     /// The colours on this ground, or on the background if it isn't one of its grounds.
     func ground(_ color: ArxRGB) -> Ground { grounds.first { $0.color == color } ?? grounds.first ?? Ground() }
@@ -330,4 +330,9 @@ struct Theme: Hashable, Sendable {
     var moves: Bool { metrics.animate && skin.motion.normal > 0 }
 
     static let standard = Theme(skin: .graphite, metrics: Metrics(size: CGSize(width: 390, height: 700)))
+}
+
+extension Sequence where Element == Skin {
+    /// The first that is as dark or as light as the system, or else the first.
+    public func fit(dark: Bool) -> Skin? { first { $0.isDark == dark } ?? first { _ in true } }
 }

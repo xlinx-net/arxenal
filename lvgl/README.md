@@ -195,6 +195,9 @@ const LoadedSkins mine = load_skins(text);       // A seed, or what arxenal-skin
 if (mine) { stage->set_skin(mine.for_dark(true)->skin()); }
 ```
 
+Light or dark, and more contrast, are for the system to say on the other platforms. A chip has none, so your app says it, such as by a switch in its settings: `mine.for_dark(at_night)`, and
+`stage->set_skin(stronger(skin))` for stronger lines and no faint text. Both can change at any time. How large text is, is up to the fonts that you give.
+
 `desktop/skin` has `arxenal-skin`, which makes skins for the kit on all platforms and says what can't be read:
 [its README](desktop/skin/README.md).
 

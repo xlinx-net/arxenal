@@ -135,6 +135,49 @@ static JsonValue with(const JsonValue &from, const std::string &path, const Json
     return all;
 }
 
+// What a system decides about a skin, as on all platforms
+static void as_the_system_is()
+{
+    about = "system.json";
+    const JsonValue cases = read_json(file("cases/system.json")).value;
+    for (const JsonValue &one : cases.find("form")->items) {
+        about = one.find("name")->text;
+        const LoadedSkins all = load_skins(file(one.find("file")->text));
+        LoadedSkins given;
+        for (const JsonValue &id : one.find("skins")->items) {
+            for (const NamedSkin &skin : all.all) {
+                if (skin.id() == id.text) {
+                    given.all.push_back(skin);
+                }
+            }
+        }
+        CHECK(given.all.size() == one.find("skins")->items.size());
+        CHECK(given.for_dark(true)->id() == one.find("dark")->text && given.for_dark(false)->id() == one.find("light")->text);
+    }
+    const auto at = [](const JsonValue &from, std::string path) {
+        const JsonValue *here = &from;
+        for (size_t dot = 0; here && dot != std::string::npos; path = dot == std::string::npos ? "" : path.substr(dot + 1)) {
+            dot = path.find('.');
+            here = here->find(path.substr(0, dot));
+        }
+        return here ? here->text : std::string();
+    };
+    const JsonValue &more = *cases.find("more_contrast");
+    for (const NamedSkin &skin : load_skins(file("skins.json")).all) {
+        about = skin.id();
+        const JsonValue before = read_json(plain(to_json(skin.id(), skin.skin()))).value, after = read_json(plain(to_json(skin.id(), stronger(skin.skin())))).value;
+        for (const auto &[name, ground] : after.find("derived")->members) {
+            const JsonValue &was = *before.find("derived")->find(name);
+            for (const auto &[path, same] : more.find("as")->members) {
+                CHECK(!at(ground, path).empty() && at(ground, path) == at(was, same.text));
+            }
+            for (const JsonValue &box : more.find("lined")->items) {
+                CHECK(at(ground, box.text + ".fill").empty() || at(ground, box.text + ".line") == at(was, "outline"));
+            }
+        }
+    }
+}
+
 // What comes of a file that is read while an app runs, as on all platforms
 static void files_of_skins()
 {
@@ -445,6 +488,7 @@ int main(int count, char **arguments)
     json();
     seeds_give_the_skins();
     files_of_skins();
+    as_the_system_is();
     what_a_seed_leaves_out();
     what_cant_be_read();
     tokens();

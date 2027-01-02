@@ -454,6 +454,25 @@ public data class Ground(
 ) {
     /** How a control on it is drawn. */
     public fun control(variant: Variant, tone: Tone): Looks = controls[variant.ordinal * Tone.entries.size + tone.ordinal]
+
+    // For who asked the system for more contrast: cases/system.json of the catalogue
+    internal fun stronger(): Ground {
+        fun lined(look: Look) = if (look.fill == Color.Unspecified) look else look.copy(line = outline)
+        return copy(
+            muted = text,
+            noFurther = muted,
+            outlineFaint = outline,
+            outlineFaintest = outline,
+            dividingLine = outline,
+            pickerLine = outline,
+            card = lined(card),
+            pads = pads.copy(off = pads.off.copy(line = outline)),
+            controls = controls.mapIndexed { i, one ->
+                val solid = i / Tone.entries.size == Variant.Solid.ordinal
+                if (solid && i % Tone.entries.size != Tone.Neutral.ordinal) one else Looks(lined(one.normal), lined(one.pressed), lined(one.disabled))
+            },
+        )
+    }
 }
 
 /**
@@ -506,6 +525,9 @@ public data class Skin(
         }
     }
 
+    /** Whether its page is dark: white reads better on it than black. */
+    public val isDark: Boolean get() = contrast(Color.White, colors.background.color) >= contrast(Color.Black, colors.background.color)
+
     // What is behind something is always one of them
     internal fun on(behind: Color): Ground = grounds.find { it.color == behind } ?: grounds.first()
 
@@ -522,6 +544,9 @@ public data class Skin(
         public fun from(data: JsonObject): Skin = readSkin(data)
     }
 }
+
+/** Of several skins, such as the dark and the light form of one, the first that is as dark or as light as the system, or else the first. */
+public fun List<Skin>.fit(dark: Boolean): Skin = find { it.isDark == dark } ?: first()
 
 /** How large a control is. */
 public enum class Size { Small, Medium, Large }
@@ -625,6 +650,8 @@ public data class Metrics(
      * screen then, and only the width and the height above are the stage's own. Null: it is a screen by itself.
      */
     val page: DpSize? = null,
+    /** The person asked the system for more contrast: what is written faintly is as strong as the rest, each line is as strong as one that has to be seen, and what was only filled has one. */
+    val moreContrast: Boolean = false,
 ) {
     internal val wide: Float = width.value
     internal val high: Float = height.value
@@ -740,7 +767,10 @@ internal class Theme(val skin: Skin, val metrics: Metrics, val small: Face, val 
         Tone.Neutral -> colors.raised
     }
 
-    fun on(behind: Color): Ground = skin.on(behind)
+    // Made once, as everything that is drawn asks for one
+    private val strong: Map<Color, Ground> by lazy { skin.grounds.associate { it.color to it.stronger() } }
+
+    fun on(behind: Color): Ground = skin.on(behind).let { if (metrics.moreContrast) strong[it.color] ?: it else it }
 
     // What is said beside a label or below a control, in the colour for what matters less
     val nowLine: Float get() = high(Sizes.formNowLine, small.cap * 1.9f)

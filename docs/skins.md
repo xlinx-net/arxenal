@@ -1,6 +1,6 @@
 # Skins of one's own
 
-Written on 2026-12-28, and brought up to date on 2027-01-01. **All six points are built**: `lvgl/desktop/skin` has the tool, also as WebAssembly, and `catalogue/README.md` how to use it and how each platform loads a skin file while it runs. What is open is at the end.
+Written on 2026-12-28, and brought up to date on 2027-01-02. **All six points are built**: `lvgl/desktop/skin` has the tool, also as WebAssembly, and `catalogue/README.md` how to use it and how each platform loads a skin file while it runs. What is open is at the end.
 
 What came out otherwise than below: the tool is called `arxenal-skin`. The shapes are six and not four: filled, paper, hairline, bubble, ink and console. A line may be faint if a seed says that it only decorates, as in five of the six skins.
 
@@ -32,12 +32,14 @@ the file as `derived`. No platform has those rules any more.
 - **Bring a font by itself.** A font has a licence and each platform bundles it its own way; LVGL needs it as a file or
    built in. A seed names a font; the app brings it. The tool says so when the named one isn't there.
 
-## To decide
+## Who wins: the skin or the system
 
-- **Who wins: the skin or the system?** Dark mode, larger text, more contrast, a phone's own accent colour. Proposed: the
-  system chooses between a skin's light and dark form and scales its text; more contrast picks the stronger of the
-  derived lines; the accent stays the skin's unless the seed says "follow the system".
-  Nothing of it is built. Swift already has stronger lines where the system asks for more contrast.
-- **Whether CI builds the WebAssembly too.** Until then `lvgl/test/test_wasm.mjs` is run by hand.
+**The system, but for the accent** (330). It chooses between a skin's dark and light form, says how large text is, and with more contrast the stronger of the derived lines are used. A phone's own accent colour changes nothing, and a seed has no word for it. `catalogue/README.md` has what each platform does, and
+`catalogue/cases/system.json` holds them to it. On LVGL the app has to say it, as there is no system to ask.
+
+CI builds the WebAssembly and holds it to the tool for the desktop, if something in `lvgl/` or the workflow changed.
+
+## Open
+
 - **Token names:** the default ones are a guess. They were tried with one published export of 337 tokens, which has both forms in one
   file, and with the format's own test suite. What an export with one file for each mode looks like is known only from what others write.

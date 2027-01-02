@@ -89,8 +89,8 @@ import "@xlinx/arxenal/base.css"; // Not styles.css, which has the colours of al
 
 | A page with one button, without React | JavaScript | Zipped | CSS | Zipped |
 |---|---|---|---|---|
-| `Stage` and `styles.css` | 237 kB | 50 kB | 437 kB | 65 kB |
-| `SkinStage`, one skin and `base.css` | 106 kB | 35 kB | 267 kB | 42 kB |
+| `Stage` and `styles.css` | 238 kB | 51 kB | 437 kB | 65 kB |
+| `SkinStage`, one skin and `base.css` | 107 kB | 35 kB | 267 kB | 42 kB |
 
 Components that you don't import aren't in it. `pnpm weigh` measures that, and `test/weight.test.ts` fails when it grows.
 
@@ -770,9 +770,12 @@ form of the seed, so take one out of `skins`:
 import harbour from "./harbour.json"; // arxenal-skin make harbour.seed.json -o out/
 import { loadSkins } from "@xlinx/arxenal";
 
-const [dark, light] = loadSkins(harbour); // harbour_dark and harbour_light. A seed with one form gives one
-<Stage skin={dark}>...</Stage>
+const mine = loadSkins(harbour); // harbour_dark and harbour_light. A seed with one form gives one
+<Stage skin={mine}>...</Stage> // As dark or as light as the system. skin={mine[0]} is always the dark one
 ```
+
+**The system wins** (330). Of several skins a stage takes the first that is as dark or as light as the system (`prefers-color-scheme`), or else the first, and another one once that changes: `skin={["paper", "graphite"]}` does it with the kit's own. Who asked for more contrast (`prefers-contrast`) gets
+stronger lines and no faint text, in any skin. The accent is always the skin's. `skinFor(skins, dark)` and `isDark(skin)` say the same outside of a stage. A server knows neither, so what it draws is light and has the usual lines until the page runs.
 
 **`loadSkins()` looks at all that the kit draws with**, and throws an error that names the skin and what is wrong with it, such as `skin 2, harbour_light: no derived.surface.cards` or `colors.muted can't be "blue"`. It also takes one skin by itself. A file that an older `arxenal-skin` made can lack what a later
 round needs. `harbour.skins[0]` without it works as well, until something is drawn that isn't there.

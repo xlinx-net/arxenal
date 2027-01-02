@@ -69,6 +69,7 @@ struct Skin {
     uint8_t density;            // Percent. Below 100 is tighter
     bool capitals;              // Small labels in capitals
     Motion motion;
+    bool strong = false;        // For who wants more contrast: stronger() makes such a one
 
     bool one_bit() const { return surface == Surface::Ink; }
 };
@@ -80,6 +81,10 @@ Skin hairline();            // Neutral lines, no fills, square corners
 Skin bubble();              // Round, bright and springy
 Skin ink();                 // One bit: high contrast, no motion. For small OLEDs and electronic paper too
 Skin console();             // Amber segments that glow
+
+// The same for who asks for more contrast: what is written faintly is as strong as the rest, faint lines are as strong as those that have to be seen, and a card or a button that was only filled has a
+// line around it. Nobody can ask a chip what its system says, so the app does: stage->set_skin(stronger(mine))
+Skin stronger(const Skin &skin);
 
 struct Skins {
     static constexpr int COUNT = 6;

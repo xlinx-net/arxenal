@@ -1,5 +1,10 @@
 # Changes
 
+## The system wins over the skin (2027-01-02)
+
+By rule 330 of `../docs/catalogue-round-2.md`. `StageView(skins:)` uses the first that is as dark or as light as the system. `skins.fit(dark:)` and `skin.isDark` are new. A skin of your own whose page is neither dark nor light can count as light now, where it was dark to the system's own controls. With more contrast the line between the keys of a piano stays as it is:
+it got weaker by it, and wasn't there at all in `ink`.
+
 ## A file of skins is looked at more closely (2027-01-01)
 
 By rule 329 of `../docs/catalogue-round-2.md`, as on all platforms. `Skin.all(json:)`, `Skin(json:id:)` and `Skin(from:)` also refuse a number that is below 0 or too large, a word where true or false has to be, an id or a name that isn't a text, a colour that can be left out but is none, and a file whose `skins` are empty. What `arxenal-skin` writes is read as before.

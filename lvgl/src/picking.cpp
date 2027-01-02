@@ -1178,7 +1178,7 @@ void Stepper::paint(Painter &p)
             p.box(place, t.control_radius(high), look);
             ink = look.ink;
         } else if (_options.units.size() > 1 && !tiny) {        // It can be changed
-            p.frame(place, t.control_radius(high), readable(colors.outline, ground, 1.5f), LV_MAX(1, t.px(2)));
+            p.frame(place, t.control_radius(high), faint_line(t, ground, 1.5f), LV_MAX(1, t.px(2)));
         }
         p.text(t.body(), unit_now().label, place, Align::Center, ink);
     }

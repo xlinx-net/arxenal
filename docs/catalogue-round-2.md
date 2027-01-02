@@ -965,6 +965,10 @@ On all four platforms at once, without a round: no component and no file of befo
 329. **The same file of skins gives the same on each platform, or is refused by each,** with the id of the skin and the place that is wrong. `cases/skin_files.json` has what is read and what is refused, and each platform's tests read it. Before, the web took any value that was there, Swift read a word for yes as no and let a colour pass that can be left out,
      Android and Swift took any whole number, all but LVGL took a file without a skin in it, and web and Android didn't take one skin by itself. Who derives the colours itself doesn't look at `derived`, and so doesn't refuse for it. LVGL no longer reads a short colour such as `#fff` in such a file; in a seed it does.
 
+330. **The system wins over the skin, but for the accent.** Decided by the owner of the kit on 2027-01-02. Of several skins that an app gives a stage, the first that is as dark or as light as the system is used, or else the first. The size of text is the system's. Who asked for more contrast gets the stronger
+     of the derived lines, text in place of muted text, and a line around a card and a soft button that were only filled. The accent stays the skin's, and a seed has no word for anything else. `cases/system.json` has it, and each platform's tests read it. LVGL has no system to ask: there the app says it, with `for_dark()` and `stronger()`.
+     A skin is dark if white reads better than black on its page; Swift took one between the two for dark before. And Swift no longer changes the line between the keys of a piano for more contrast: it lies on white keys, and got weaker by it, in `ink` as far as not being there.
+
 ### What the other platforms take over for round eighteen
 
 `catalogue/next/CHANGES.md` has the order and the cases. In short:

@@ -1,5 +1,10 @@
 # Changes to the public API
 
+## 2027-01-02, the system wins over the skin
+
+By rule 330 of `../docs/catalogue-round-2.md`. `ArxStage` has `skins`, and uses the first that is as dark or as light as the system. `List<Skin>.fit()`, `Skin.isDark` and `Metrics.moreContrast` are new. **Who asked Android 14 or later for more contrast sees another picture in any skin**: stronger lines, no faint text, and a line around
+cards and soft buttons. Nothing else changes for an app that gives one skin.
+
 ## 2027-01-01, a file of skins is looked at more closely
 
 By rule 329 of `../docs/catalogue-round-2.md`, as on all platforms. `Skin.allFrom()` takes one skin by itself, too. It and `Skin.from()` also refuse a number that is below 0 or too large, and lists with too few colours, and `allFrom()` a file whose `skins` are empty. What `arxenal-skin` writes is read as before.

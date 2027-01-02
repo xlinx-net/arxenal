@@ -1,0 +1,56 @@
+{
+  "about": "system",
+  "form": [
+    {
+      "name": "dark_is_first",
+      "says": "What arxenal-skin makes of a seed with both forms: each is used where the system asks for it.",
+      "file": "seeds/examples/harbour.skin.json",
+      "skins": ["harbour_dark", "harbour_light"],
+      "dark": "harbour_dark",
+      "light": "harbour_light"
+    },
+    {
+      "name": "light_is_first",
+      "says": "It goes by the page of each skin, and not by their order or their names.",
+      "file": "seeds/examples/harbour.skin.json",
+      "skins": ["harbour_light", "harbour_dark"],
+      "dark": "harbour_dark",
+      "light": "harbour_light"
+    },
+    {
+      "name": "only_one",
+      "says": "A skin with one form has that in both.",
+      "file": "seeds/examples/harbour.skin.json",
+      "skins": ["harbour_light"],
+      "dark": "harbour_light",
+      "light": "harbour_light"
+    },
+    {
+      "name": "none_of_that_form",
+      "says": "Without one of that form it is the first.",
+      "file": "skins.json",
+      "skins": ["bubble", "graphite"],
+      "dark": "bubble",
+      "light": "bubble"
+    },
+    {
+      "name": "first_of_that_form",
+      "says": "Of several with that form it is the first.",
+      "file": "skins.json",
+      "skins": ["graphite", "paper", "console"],
+      "dark": "graphite",
+      "light": "paper"
+    }
+  ],
+  "more_contrast": {
+    "as": {
+      "muted": "text",
+      "outline_faint": "outline",
+      "outline_faintest": "outline",
+      "dividing_line": "outline",
+      "picker_line": "outline",
+      "cell.off.line": "outline"
+    },
+    "lined": ["card", "controls.soft.neutral.normal"]
+  }
+}

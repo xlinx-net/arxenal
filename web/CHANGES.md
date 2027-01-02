@@ -1,5 +1,10 @@
 # Changes
 
+## The system wins over the skin, 2027-01-02
+
+By rule 330 of `../docs/catalogue-round-2.md`. `skin` of `Stage` and `SkinStage` also takes a list, such as what `loadSkins()` gives: the first that is as dark or as light as the system is used. `skinFor()` and `isDark()` are new. **Who asked the system for more contrast sees another picture in any
+skin**: stronger lines, no faint text, and a line around cards and soft buttons. Nothing else changes for an app that gives one skin.
+
 ## A file of skins is looked at more closely, 2027-01-01
 
 By rule 329 of `../docs/catalogue-round-2.md`, as on all platforms. `loadSkins()` also throws for what is there and makes no sense: a colour that isn't `#` and six digits, a number that isn't whole or is too large, a word that the kit doesn't know, and a file without any skin. It gave these to the page before. It

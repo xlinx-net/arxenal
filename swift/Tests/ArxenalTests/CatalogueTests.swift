@@ -421,7 +421,7 @@ func camel(_ name: String) -> String {
     /// One that `arxenal-skin` made from a seed, for dark and for light, and something drawn with both.
     @Test func aMadeSkinCanBeLoaded() async throws {
         let text = try #require(try String(data: Catalogue.data("../catalogue/seeds/examples/harbour.skin.json"), encoding: .utf8)), skins = try Skin.all(json: text)
-        #expect(skins.map(\.id) == ["harbour_dark", "harbour_light"] && skins.allSatisfy { $0.hardToRead == nil && $0.grounds.count == 3 } && skins[1].isLight && !skins[0].isLight)
+        #expect(skins.map(\.id) == ["harbour_dark", "harbour_light"] && skins.allSatisfy { $0.hardToRead == nil && $0.grounds.count == 3 } && !skins[1].isDark && skins[0].isDark)
         for skin in skins {
             #expect(try Skin(json: text, id: skin.id) == skin)
             for ground in skin.grounds {

@@ -275,6 +275,13 @@ uint32_t readable(uint32_t color, uint32_t behind, float at_least)
     return end;
 }
 
+Skin stronger(const Skin &skin)
+{
+    Skin one = skin;
+    one.colors.muted = one.colors.background.on, one.strong = true;
+    return one;
+}
+
 const char *hard_to_read(const Skin &skin)
 {
     const Colors &c = skin.colors;

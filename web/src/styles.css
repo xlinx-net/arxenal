@@ -1881,6 +1881,13 @@
   margin-bottom: calc(6 * var(--arx-u));
   box-shadow: 0 calc(6 * var(--arx-u)) 0 var(--arx-b-card-edge);
 }
+/* For who wants more contrast: what was only filled has a line around it */
+.arx-stage[data-arx-contrast="more"] .arx-card {
+  border: var(--arx-line) solid var(--arx-b-outline);
+}
+.arx-stage[data-arx-contrast="more"] .arx-look[data-arx-variant="soft"] {
+  border-width: var(--arx-line);
+}
 .arx-card-press {
   position: absolute;
   inset: 0;

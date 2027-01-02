@@ -12,6 +12,7 @@ import {
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -24,11 +25,14 @@ import { type Clock, realClock, type Scope, StageCore } from "../core/stage.ts";
 import type { Arrow } from "../core/control.ts";
 import { isElement, tabbableIn } from "../core/dom.ts";
 import type { DocumentGroup, DocumentOptions } from "../core/semantics.ts";
-import { columnOf, metricsOf, type Skin, skinProperties, tinyRow } from "../core/theme.ts";
+import { columnOf, metricsOf, type Skin, skinFor, skinProperties, stronger, tinyRow } from "../core/theme.ts";
 
 export interface StageProps {
-  /** One of the kit's six skins, or your own. */
-  skin?: SkinId | Skin;
+  /**
+   * One of the kit's six skins, or your own. Of several, such as all that `loadSkins()` gives, it is the first that is as dark or as light as the system, and another one once that changes. Without one
+   * of that form it is the first of all. Who asked the system for more contrast gets stronger lines in any skin.
+   */
+  skin?: SkinId | Skin | readonly (SkinId | Skin)[];
   /** Pixels. Left out, it is as wide as what it is in, and as high as what is in it. */
   width?: number;
   height?: number;
@@ -116,14 +120,29 @@ const isArx = (element: Element): boolean => /(^|\s)arx-/.test(element.getAttrib
 const typesText = (element: HTMLElement) =>
   (element.isContentEditable || element.matches("textarea, select, input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=button])"));
 
+const isServer = () => false;
+/** Whether the system says so, such as that it is dark. It may say something else later. A server knows nothing of it. */
+function useAsked(what: string): boolean {
+  const follow = useCallback((changed: () => void) => {
+    const query = window.matchMedia?.(what);
+    query?.addEventListener("change", changed);
+    return () => query?.removeEventListener("change", changed);
+  }, [what]);
+  return useSyncExternalStore(follow, () => window.matchMedia?.(what).matches ?? false, isServer);
+}
+
 /** One screen of components: its skin, its dial, and what is on it. */
 export function Stage({ skin = "graphite", ...props }: StageProps): ReactNode {
-  return <SkinStage {...props} skin={typeof skin === "string" ? skins[skin] : skin} styled={typeof skin === "string"} />;
+  const dark = useAsked("(prefers-color-scheme: dark)");
+  const all = (Array.isArray(skin) ? skin : [skin]) as readonly (SkinId | Skin)[];
+  const own = all.map((one) => (typeof one === "string" ? skins[one] : one));
+  const one = skinFor(own, dark) ?? skins.graphite;
+  return <SkinStage {...props} skin={one} styled={typeof all[own.indexOf(one)] !== "object"} />;
 }
 
 export interface SkinStageProps extends Omit<StageProps, "skin"> {
-  /** The skin itself, such as `paper` from `@xlinx/arxenal/skins/paper`. */
-  skin: Skin;
+  /** The skin itself, such as `paper` from `@xlinx/arxenal/skins/paper`, or several: one for the dark and one for the light. */
+  skin: Skin | readonly Skin[];
   /** Its colours are in a stylesheet of the page, as those of the kit are in `styles.css`, or in `skins/paper.css`. Left out, the stage brings them along. */
   styled?: boolean;
 }
@@ -131,12 +150,17 @@ export interface SkinStageProps extends Omit<StageProps, "skin"> {
  * The same for a page that only ships the one skin that it uses: `Stage` knows all six by their names, so they are all in it. With `base.css` in place of
  * `styles.css` the page has the styles of none but that one.
  */
-export function SkinStage({ styled = false, ...props }: SkinStageProps): ReactNode {
-  const { skin, width, height, page, app, title, groups, boot, keys = true, wholePage = false, dial, partOfPage = false, reasons, words, language = "en", clock = realClock, children, ref } = props;
+export function SkinStage({ styled: isStyled = false, ...props }: SkinStageProps): ReactNode {
+  const dark = useAsked("(prefers-color-scheme: dark)");
+  const more = useAsked("(prefers-contrast: more)");
+  const given = ("id" in props.skin ? props.skin : skinFor(props.skin, dark)) as Skin;
+  const skin = useMemo(() => (more ? stronger(given) : given), [given, more]);
+  const styled = isStyled && !more; // No stylesheet has the stronger ones
+  const { width, height, page, app, title, groups, boot, keys = true, wholePage = false, dial, partOfPage = false, reasons, words, language = "en", clock = realClock, children, ref } = props;
   const noDial = dial === "none";
   const dialTurnsOnly = !noDial && (props.dialTurnsOnly ?? (dial ? dialKinds[dial] : turnsOnly));
   const [measured, setMeasured] = useState(360);
-  const [still, setStill] = useState(false);
+  const still = useAsked("(prefers-reduced-motion: reduce)");
   const [text, setText] = useState(1);
   const [layer, setLayer] = useState<HTMLElement | null>(null);
   const [screen, setScreen] = useState<number | null>(null);
@@ -187,17 +211,6 @@ export function SkinStage({ styled = false, ...props }: SkinStageProps): ReactNo
   }));
   useLayoutEffect(() => stage.drawing(() => stage.settleDom()), [stage, version]);
   useLayoutEffect(() => stage.settleOwed());
-
-  useEffect(() => {
-    const query = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    if (!query) {
-      return;
-    }
-    const follow = () => setStill(query.matches);
-    follow();
-    query.addEventListener("change", follow);
-    return () => query.removeEventListener("change", follow);
-  }, []);
 
   useEffect(() => {
     // How large a person wants text. Not by rem, as many pages set that for themselves, and only this is the browser's own
@@ -339,6 +352,7 @@ export function SkinStage({ styled = false, ...props }: SkinStageProps): ReactNo
           ref={root}
           className="arx-stage"
           data-arx-skin={skin.id}
+          data-arx-contrast={more ? "more" : undefined}
           data-arx-ground="background"
           data-arx-tone="primary"
           data-arx-surface={skin.surface}

@@ -188,7 +188,7 @@ void paint_swatch(Painter &p, Box box, int radius, uint32_t rgba, uint32_t behin
     const float share = static_cast<float>(colour::alpha_of(rgba)) / 255;
     if (!t.skin.one_bit()) {
         paint_over_chequers(p, box, radius, rgb, share, share);
-        p.frame(box, radius, readable(t.colors().outline, behind, 2), LV_MAX(1, t.px(2)));
+        p.frame(box, radius, faint_line(t, behind, 2), LV_MAX(1, t.px(2)));
         return;
     }
     const bool tiny = t.metrics.tiny;
