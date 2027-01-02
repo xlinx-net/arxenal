@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/xlinx-net/arxenal/compare/v0.19.1...v0.20.0) (2027-01-02)
+
+
+### Features
+
+* skin files at run time, the system wins over the skin, and a seventh skin ([#7](https://github.com/xlinx-net/arxenal/issues/7)) ([ad467d5](https://github.com/xlinx-net/arxenal/commit/ad467d5e949e68a98263ad0efcc6d29fc2f57e63))
+
 ## [0.19.1](https://github.com/xlinx-net/arxenal/compare/v0.19.0...v0.19.1) (2027-01-01)
 
 
