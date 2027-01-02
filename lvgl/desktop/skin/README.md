@@ -16,12 +16,16 @@ It has no rules of its own: `skin_of()` and `hard_to_see()` are in `../../seed.h
 
 ## As WebAssembly
 
-**Never built.** There was no Emscripten on the machine where this was written. `wasm.cpp` is compiled and tested as C++ by `run.sh`, but
-neither the build below nor the page's side was tried. With Emscripten's SDK active:
+`run.sh` compiles and tests `wasm.cpp` as C++ only, and CI doesn't build it. It was built with Emscripten 7.0.5 and run in Node, and not in
+a browser yet. With Emscripten installed (`brew install emscripten`, or its SDK active):
 
 ```sh
 emcmake cmake -S . -B build-wasm -G Ninja && cmake --build build-wasm       # arxenal-skin.mjs and arxenal-skin.wasm
+node ../../test/test_wasm.mjs build-wasm/arxenal-skin.mjs build/arxenal-skin ../../../catalogue
 ```
+
+The last line holds it to the tool for this computer: the same seeds give the same skins, with all that is derived, and the same words about
+what can't be read. Run it after a change of `../../src/seed.cpp`, `theme.cpp` or `skin_json.cpp`.
 
 ```js
 import load from "./arxenal-skin.mjs";
@@ -30,4 +34,5 @@ const made = JSON.parse(arx.ccall("arxenal_skin_make", "string", ["string", "num
 // { file: as arxenal-skin make writes it, or null, wrong: [what isn't a seed], unread: [which colours are too weak] }
 ```
 
-LVGL is linked with it, as the kit's colours are in the same files as its drawing. How large that gets is unknown.
+LVGL is linked with it, as the kit's colours are in the same files as its drawing, and nearly all of it is left out again: the two files have
+152 kB, and 54 kB zipped. A skin with two forms takes about 3 ms in Node.
