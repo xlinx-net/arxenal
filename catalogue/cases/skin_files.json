@@ -12,7 +12,7 @@
     },
     {
       "name": "of_the_kit",
-      "says": "The kit's own six, read while the app runs, are the same as those that are built in.",
+      "says": "The kit's own, read while the app runs, are the same as those that are built in.",
       "file": "skins.json",
       "skins": [
         "graphite",
@@ -20,7 +20,8 @@
         "hairline",
         "bubble",
         "ink",
-        "console"
+        "console",
+        "xlinx"
       ]
     },
     {

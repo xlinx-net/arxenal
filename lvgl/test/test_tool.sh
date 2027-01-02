@@ -21,7 +21,7 @@ gives() {
 }
 says() { grep -qF -- "$1" "$out/said" || { cat "$out/said" >&2; wrong "it didn't say: $1"; }; }
 
-for id in graphite paper hairline bubble ink console; do
+for id in graphite paper hairline bubble ink console xlinx; do
     gives 0 check "$seeds/$id.json"
     gives 0 make "$seeds/$id.json" -o "$out/skins"
     # The skin has to be in skins.json, line by line, with all that is derived

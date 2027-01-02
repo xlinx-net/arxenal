@@ -1,5 +1,9 @@
 # Changes
 
+## A seventh skin, `xlinx`, 2027-01-02
+
+By rule 331 of `../docs/catalogue-round-2.md`. Blue on dark slate with thin borders, and dark only: `skin="xlinx"`, or `@xlinx/arxenal/skins/xlinx`. `skinIds` has it last. A page with `Stage` is 26 kB larger by it, 3 kB zipped, and one with `SkinStage` isn't.
+
 ## The system wins over the skin, 2027-01-02
 
 By rule 330 of `../docs/catalogue-round-2.md`. `skin` of `Stage` and `SkinStage` also takes a list, such as what `loadSkins()` gives: the first that is as dark or as light as the system is used. `skinFor()` and `isDark()` are new. **Who asked the system for more contrast sees another picture in any

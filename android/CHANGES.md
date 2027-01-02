@@ -1,5 +1,9 @@
 # Changes to the public API
 
+## 2027-01-02, a seventh skin, `Skins.xlinx`
+
+By rule 331 of `../docs/catalogue-round-2.md`. Blue on dark slate with thin borders, and dark only. `Skins.all` has it last.
+
 ## 2027-01-02, the system wins over the skin
 
 By rule 330 of `../docs/catalogue-round-2.md`. `ArxStage` has `skins`, and uses the first that is as dark or as light as the system. `List<Skin>.fit()`, `Skin.isDark` and `Metrics.moreContrast` are new. **Who asked Android 14 or later for more contrast sees another picture in any skin**: stronger lines, no faint text, and a line around

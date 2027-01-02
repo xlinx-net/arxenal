@@ -61,7 +61,7 @@ Constants<SeedNumberName> seed_numbers()
 // A shape is what one of the kit's skins has besides its colours, so none of it is written down again
 static const std::vector<std::string> &shapes()
 {
-    static const std::vector<std::string> all = {"filled", "paper", "hairline", "bubble", "ink", "console"};       // In the order of Skins::at()
+    static const std::vector<std::string> all = {"filled", "paper", "hairline", "bubble", "ink", "console"};       // In the order of Skins::at(), which has skins without a shape of their own after these
     return all;
 }
 
@@ -423,8 +423,8 @@ Seed seed_of(const std::string &id, const Skin &skin, bool everything)
     Seed seed;
     seed.id = id;
     seed.name = skin.name;
-    for (int i = 0; i < Skins::COUNT; i++) {
-        seed.shape = Skins::at(i).surface == skin.surface ? shapes()[static_cast<size_t>(i)] : seed.shape;
+    for (size_t i = 0; i < shapes().size(); i++) {              // Not of all skins: a later one can have the shape of another
+        seed.shape = Skins::at(static_cast<int>(i)).surface == skin.surface ? shapes()[i] : seed.shape;
     }
     const Skin shape = shape_of(seed);
     const Colors &c = skin.colors;

@@ -69,7 +69,7 @@ static void json()
     CHECK(!read_json(std::string(100000, '[')).error.empty());
 }
 
-// The six skins of the kit, of their seeds: exactly what skins.json has, with all that is derived
+// The skins of the kit, of their seeds: exactly what skins.json has, with all that is derived
 static void seeds_give_the_skins()
 {
     const JsonValue skins = read_json(file("skins.json")).value;
@@ -99,7 +99,7 @@ static void seeds_give_the_skins()
     }
     about = "loading";
     const LoadedSkins all = load_skins(file("skins.json"));
-    CHECK(all.all.size() == 6 && std::string(all.for_dark(false)->skin().name) == "Paper");
+    CHECK(all.all.size() == static_cast<size_t>(Skins::COUNT) && std::string(all.for_dark(false)->skin().name) == "Paper");
     const LoadedSkins mine = load_skins(file("seeds/examples/harbour.json"));
     CHECK(mine.all.size() == 2 && mine.all[0].id() == "harbour_dark" && mine.for_dark(false)->id() == "harbour_light" && !hard_to_read(mine.all[0].skin()) && !hard_to_read(mine.all[1].skin()));
     CHECK(!load_skins("{\"skins\": []}") && !load_skins("{\"skins\": [{}]}") && load_skins("{\"skins\": [{}]}").error.find("colors.background.color") != std::string::npos);
@@ -357,7 +357,7 @@ static std::string again(const std::string &seed)
 
 static void tokens()
 {
-    for (const char *name : {"graphite", "paper", "hairline", "bubble", "ink", "console", "examples/harbour", "examples/variables.seed"}) {
+    for (const char *name : {"graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx", "examples/harbour", "examples/variables.seed"}) {
         about = std::string("there and back: ") + name;
         const std::string seed = file(std::string("seeds/") + name + ".json");
         CHECK(again(seed) == seed);
@@ -398,6 +398,10 @@ static void tokens()
     CHECK(has(modes.notes, "References are spelled otherwise") && has(modes.notes, "dark.accent is @color.background.brand.default [dark], by its name. That is a guess"));
 
     const auto of = [](const std::string &tokens, const std::string &names = "") { return seed_from_tokens(tokens, names); };
+    // The names of a stylesheet: the logo has a colour of its own there, and the page is the body
+    const auto named = [](const char *name, const char *hex) { return "\"" + std::string(name) + "\": {\"$type\": \"color\", \"$value\": \"" + hex + "\"}"; };
+    const SeedFromTokens sheet = of("{" + named("brand", "#ff4f1f") + ", " + named("primary", "#3d9eff") + ", " + named("bg-body", "#151a20") + ", " + named("secondary", "#2b3542") + ", " + named("bg-elevated", "#222932") + "}");
+    CHECK(sheet.wrong.empty() && has(sheet.notes, "accent is primary,") && has(sheet.notes, "page is bg-body,") && has(sheet.notes, "raised is bg-elevated,"));
     const std::string page = R"("page":{"$type":"color","$value":{"colorSpace":"srgb","components":[0,0,0]}},)";
     const auto accent = [&](const std::string &token) {
         const SeedFromTokens one = of("{" + page + "\"accent\":" + token + "}");

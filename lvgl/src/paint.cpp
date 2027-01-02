@@ -417,7 +417,9 @@ uint32_t picker_line(const Theme &theme, uint32_t behind)
 
 Shade shade_of(const Skin &skin)
 {
-    return skin.surface == Surface::Paper ? Shade{0x3A2F1C, 20, 10, 3, false} : skin.surface == Surface::Glow ? Shade{0, 50, 14, 0, true} : Shade{};
+    const uint32_t page = skin.colors.background.color;
+    const bool dark = contrast(page, 0xFFFFFF) >= contrast(page, 0);         // There the brown would shine
+    return skin.surface == Surface::Paper ? Shade{dark ? 0 : 0x3A2F1Cu, dark ? 35 : 20, 10, 3, false} : skin.surface == Surface::Glow ? Shade{0, 50, 14, 0, true} : Shade{};
 }
 
 Glow glow_of(const Skin &skin, bool held)

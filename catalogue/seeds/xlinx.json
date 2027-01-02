@@ -1,0 +1,29 @@
+{
+  "v": 1,
+  "id": "xlinx",
+  "name": "xlinx",
+  "shape": "paper",
+  "corners": {
+    "controls": 41,
+    "cards": 17
+  },
+  "line": 2,
+  "spacing": 100,
+  "dark": {
+    "page": "#151A20",
+    "card": "#1A2027",
+    "raised": "#222932",
+    "text": "#E6EBF1",
+    "accent": "#3D9EFF",
+    "danger": "#F2556B",
+    "good": "#3FBF7F",
+    "warning": "#F0B54A",
+    "muted": "#8A95A5",
+    "line": "#36404C",
+    "focus": "#3D9EFF",
+    "on_accent": "#0C0F13"
+  },
+  "details": {
+    "quiet_line": true
+  }
+}

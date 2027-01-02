@@ -45,7 +45,7 @@ const same = (name, seed, force) => {
   return made;
 };
 
-const seeds = ["graphite", "paper", "hairline", "bubble", "ink", "console", "examples/harbour", "examples/variables.seed"];
+const seeds = ["graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx", "examples/harbour", "examples/variables.seed"];
 for (const name of seeds) {
   check(same(name, text(`${name}.json`)).file?.skins.length > 0, `${name} makes a skin`);
 }

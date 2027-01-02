@@ -1,7 +1,7 @@
 # Arxenal for SwiftUI
 
 The components of [the catalogue](../catalogue/README.md) for iPhone, iPad, Mac, Apple Watch and Vision Pro: all 157 of
-them, in six skins, usable with a finger, a dial, a keyboard or by another program. Swift 6, no dependencies.
+them, in seven skins, usable with a finger, a dial, a keyboard or by another program. Swift 6, no dependencies.
 Needs iOS 18, macOS 15, watchOS 11 or visionOS 2.
 
 The package is this repository: its one `Package.swift` is at the root, as SwiftPM looks for it there when it fetches a package by its Git
@@ -691,7 +691,7 @@ A2UISurfaceView(stages, "main")                     // One surface, wherever you
 
 ## Skins and screens
 
-`.graphite`, `.paper`, `.hairline`, `.bubble`, `.ink` and `.console`. Setting `stage.skin` changes everything and keeps all
+`.graphite`, `.paper`, `.hairline`, `.bubble`, `.ink`, `.console` and `.xlinx`. Setting `stage.skin` changes everything and keeps all
 state. `skin.hardToRead` names the first pair of colours that is hard to read.
 
 For one of your own, write a [seed](../catalogue/README.md): a page, an accent and whatever else matters to you. `arxenal-skin make` works out every colour on every ground from it, and

@@ -8,7 +8,7 @@ dial, and the mouse is a finger.
 | Arrows | Turn the dial: right and down go on, left and up go back |
 | Return | Presses it |
 | Escape | Goes back: lets go of a value, closes what is open, or leaves the page |
-| S | The next of the six skins, and of those in the file after `--skin` |
+| S | The next of the seven skins, and of those in the file after `--skin` |
 | R | Switches between a round screen of 466 x 466 and a rectangular one of 800 x 480. The page starts again |
 
 There is a page for each group of components. Those that need a screen to themselves, such as a dialog, open from the end of it.

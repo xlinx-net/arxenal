@@ -715,7 +715,7 @@ What the dial takes hold of says so with `takesHold()`, and gets `turn()`. What 
 
 ## Skins
 
-`Skins.all` has the six of the catalogue: Graphite, Paper, Hairline, Bubble, Ink and Console. To make one, copy one:
+`Skins.all` has the seven of the catalogue: Graphite, Paper, Hairline, Bubble, Ink, Console and xlinx. To make one, copy one:
 `Skins.graphite.copy(name = "Mine", cardRadius = 8)`. `hardToRead(skin)` says which of its colours can't be read on
 which. The kit doesn't work out colours: `Skin.grounds` has the readable ones for each ground, and `Skin.anywhere` those that
 are the same on everything, so a skin with other colours has to bring its own.

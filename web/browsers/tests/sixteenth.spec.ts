@@ -31,7 +31,7 @@ test("the parts of a segmented control are as wide as each other, and what is li
   }
 });
 
-const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console"] as const;
+const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx"] as const;
 for (const page_ of ["rows", "addresses", "dates"]) {
   for (const px of [466, 240]) {
     test(`${page_} of full length are whole on a round screen of ${px}, in every skin`, async ({ page, open, place }) => {

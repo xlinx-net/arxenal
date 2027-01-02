@@ -29,7 +29,7 @@ import { columnOf, metricsOf, type Skin, skinFor, skinProperties, stronger, tiny
 
 export interface StageProps {
   /**
-   * One of the kit's six skins, or your own. Of several, such as all that `loadSkins()` gives, it is the first that is as dark or as light as the system, and another one once that changes. Without one
+   * One of the kit's skins, or your own. Of several, such as all that `loadSkins()` gives, it is the first that is as dark or as light as the system, and another one once that changes. Without one
    * of that form it is the first of all. Who asked the system for more contrast gets stronger lines in any skin.
    */
   skin?: SkinId | Skin | readonly (SkinId | Skin)[];
@@ -147,7 +147,7 @@ export interface SkinStageProps extends Omit<StageProps, "skin"> {
   styled?: boolean;
 }
 /**
- * The same for a page that only ships the one skin that it uses: `Stage` knows all six by their names, so they are all in it. With `base.css` in place of
+ * The same for a page that only ships the one skin that it uses: `Stage` knows all of them by their names, so they are all in it. With `base.css` in place of
  * `styles.css` the page has the styles of none but that one.
  */
 export function SkinStage({ styled: isStyled = false, ...props }: SkinStageProps): ReactNode {

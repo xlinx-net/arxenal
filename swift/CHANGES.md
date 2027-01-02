@@ -1,5 +1,9 @@
 # Changes
 
+## A seventh skin, `.xlinx` (2027-01-02)
+
+By rule 331 of `../docs/catalogue-round-2.md`. Blue on dark slate with thin borders, and dark only. `Skin.all` has it last.
+
 ## The system wins over the skin (2027-01-02)
 
 By rule 330 of `../docs/catalogue-round-2.md`. `StageView(skins:)` uses the first that is as dark or as light as the system. `skins.fit(dark:)` and `skin.isDark` are new. A skin of your own whose page is neither dark nor light can count as light now, where it was dark to the system's own controls. With more contrast the line between the keys of a piano stays as it is:

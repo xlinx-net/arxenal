@@ -621,7 +621,7 @@ export const skins: Record<SkinId, Skin> = { ${skins.map(({ id }) => id).join(",
 type Shape = number | string | readonly string[] | { [names: string]: Shape };
 /** These can be left out where nothing is drawn: the optional ones of the types in core/theme.ts. All others have to be there. */
 const mayLack = /^(derived\.\w+\.(card|art|wheel|list\.window|avatar\.\w+|alert\.\w+|controls\.\w+\.\w+\.\w+)\.(fill|line|edge)|anywhere\.(toast\.line|switch\.\w+\.(fill|line)))$/;
-/** All that a word can be, as the kit may know more than its six skins use. */
+/** All that a word can be, as the kit may know more than its skins use. */
 const skinSchema = (read("catalogue.schema.json") as { $defs: { skin: { properties: Record<"surface" | "track" | "thumb", { enum: string[] }> & { states: { properties: { focus: { enum: string[] } } } } } } }).$defs.skin.properties;
 const choices: Record<string, readonly string[]> = { surface: skinSchema.surface.enum, track: skinSchema.track.enum, thumb: skinSchema.thumb.enum, "states.focus": skinSchema.states.properties.focus.enum };
 function leafOf(some: readonly unknown[], path: string, none: boolean): Shape {

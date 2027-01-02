@@ -9,7 +9,7 @@ This is the eighteenth round. [CHANGES.md](CHANGES.md) says what is new, in the 
 | --- | --- | --- |
 | `components.json` | Every component: options, what it is to others, how the dial uses it, its operations, the parts of a field, methods | By hand, but for `operations`, `parts`, `shows`, `looks` and most of `dial`: `run.sh components` puts them in, and compares the options with the C++ headers |
 | `shown_as.json` | Which component can stand for one control of xlinx, or for several that are one thing, and which of its options are looks. A small table for an engine. See "Shown as" | `uv run tools/shown_as.py`, from `components.json`. `run.sh components` does it, too |
-| `skins.json` | The six skins, in `derived` every colour that the kit makes of theirs by what is behind, and in `anywhere` those that are the same on everything | `run.sh skins` |
+| `skins.json` | The seven skins, in `derived` every colour that the kit makes of theirs by what is behind, and in `anywhere` those that are the same on everything | `run.sh skins` |
 | `icons.json` | The icons as strokes on a grid of 24 | `run.sh icons` |
 | `metrics.json` | Sizes for a few screens, the rules behind them, that for tiny screens as numbers, and the parts of components | `run.sh metrics` |
 | `pages/` | Whole pages as options, the document each must give, and where the dial goes on them | `run.sh pages` |
@@ -35,7 +35,7 @@ This is the eighteenth round. [CHANGES.md](CHANGES.md) says what is new, in the 
 | `a2ui/README.md`, `a2ui/renderer.json`, `a2ui/cases/` | What a renderer of A2UI does on every platform: the rules, the tables it goes by, and the cases. See "Surfaces of an agent" | By hand. What comes of a case is written by the web's test, and read by a person |
 | `catalogue.schema.json` | What all these files may contain, and what each field means | By hand |
 | `skin.seed.schema.json` | What a seed may contain: a skin as a person writes it. See below | By hand |
-| `seeds/` | The six skins as seeds, and `examples/`: `harbour.json` is a seed, `harbour.skin.json` the skin that comes of it, for tests that load one. `variables.*` and `modes.*` are design tokens and what comes of them | By hand, but for what `examples/` has from `arxenal-skin`: `run.sh example`. `run.sh` checks all of it |
+| `seeds/` | The seven skins as seeds, and `examples/`: `harbour.json` is a seed, `harbour.skin.json` the skin that comes of it, for tests that load one. `variables.*` and `modes.*` are design tokens and what comes of them | By hand, but for what `examples/` has from `arxenal-skin`: `run.sh example`. `run.sh` checks all of it |
 | `NOTES.md` | What is good to know, and what is open | By hand |
 | `FORM.md` | A proposal for a form. Nothing of it is built | By hand |
 
@@ -126,10 +126,10 @@ arxenal-skin to-tokens mine.json -o mine.tokens.json
 
 - **What it makes** has the form of `skins.json`, with one skin for each form of the seed: `harbour_dark` and `harbour_light`, or `harbour` if there is only one. What that form has no place for, the font and which skin is for dark, is in
   `harbour.about.json`. A font isn't in either: the app brings it.
-- **What a seed leaves out** follows from its page, its accent and its `shape`. `skin.seed.schema.json` says how. The six in `seeds/` give exactly what `skins.json` has.
+- **What a seed leaves out** follows from its page, its accent and its `shape`. `skin.seed.schema.json` says how. The seven in `seeds/` give exactly what `skins.json` has.
 - **It refuses what can't be read**, on the page, a card and what is raised, in both forms. 4.5 need text, and what is written on the accent, danger, good and warning. 3 need muted text, the focus mark, the line, and the four colours that
   controls are filled with, as that is their edge. It names the pair, what it measured, and the nearest colour of the same hue that would do. `--force` writes it all the same, and `generated_by` in the file then says what is too weak.
-- **`quiet_line`** in `details` says that the line only decorates. Then it isn't refused. Five of the six skins have it: their lines measure from 1.3 to 3. Where a line is all there is, such as around a checkbox, the kit makes it stronger by itself
+- **`quiet_line`** in `details` says that the line only decorates. Then it isn't refused. Six of the seven skins have it: their lines measure from 1.3 to 3. Where a line is all there is, such as around a checkbox, the kit makes it stronger by itself
   (`outline` in `derived`). Around an outlined neutral button it stays faint.
 
 How a platform loads one while it runs:
@@ -185,11 +185,11 @@ with a note, and never written.
 
 | In a seed | Names |
 | --- | --- |
-| `page` | page, background, bg, background primary, canvas |
+| `page` | page, background, bg, background primary, canvas, body |
 | `card` | card, surface, background secondary |
 | `raised` | raised, elevated, background tertiary, secondary |
 | `text`, `muted` | text, foreground, on background; text secondary, text muted, muted foreground |
-| `accent` | accent, brand, primary, interactive |
+| `accent` | accent, primary, interactive, brand. Where there is a brand and a primary, the brand is taken for the logo's |
 | `danger`, `good`, `warning` | danger, error, destructive, critical; success, positive; warning, caution |
 | `line`, `focus` | border, outline, divider; focus ring, ring, border focus |
 | `on_accent` and the like | on primary, text on accent, primary foreground |

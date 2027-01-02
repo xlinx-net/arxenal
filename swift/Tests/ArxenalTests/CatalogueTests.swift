@@ -405,7 +405,7 @@ func camel(_ name: String) -> String {
         for (skin, data) in zip(Skin.all, try Catalogue.skins()) {
             #expect(try Skin(json: text, id: skin.id) == skin && Skin(json: json(data)) == skin, "\(skin.name)")
         }
-        #expect(throws: FactoryError.wrong("skins", expected: "one of: graphite, paper, hairline, bubble, ink, console")) { try Skin(json: text) }
+        #expect(throws: FactoryError.wrong("skins", expected: "one of: graphite, paper, hairline, bubble, ink, console, xlinx")) { try Skin(json: text) }
         #expect(throws: (any Error).self) { try Skin(json: text, id: "harbour") }
         #expect(throws: (any Error).self) { try Skin(json: "{") }
         // A seed isn't a skin yet, and one without its colours would only be white

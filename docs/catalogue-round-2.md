@@ -969,6 +969,10 @@ On all four platforms at once, without a round: no component and no file of befo
      of the derived lines, text in place of muted text, and a line around a card and a soft button that were only filled. The accent stays the skin's, and a seed has no word for anything else. `cases/system.json` has it, and each platform's tests read it. LVGL has no system to ask: there the app says it, with `for_dark()` and `stronger()`.
      A skin is dark if white reads better than black on its page; Swift took one between the two for dark before. And Swift no longer changes the line between the keys of a piano for more contrast: it lies on white keys, and got weaker by it, in `ink` as far as not being there.
 
+331. **`xlinx` is the seventh skin.** The colours of xlinx's own pages and its Mac app: blue on dark slate, with thin borders. It is dark only, as those are. Its boxes, tracks and motion are those of Paper, so there is no new shape, and no other skin changes. A box of the shape `paper` on a dark page throws a black shade
+     now: the brown one of Paper was lighter than such a page. The pictures of the kit stay those of the first six.
+332. **Of tokens called `brand` and `primary`, `primary` is the accent,** as the brand is the logo's there. `body` is a page, and `bg-elevated` what is raised. Found with the names of a real stylesheet.
+
 ### What the other platforms take over for round eighteen
 
 `catalogue/next/CHANGES.md` has the order and the cases. In short:

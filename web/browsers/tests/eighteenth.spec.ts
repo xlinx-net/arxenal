@@ -3,7 +3,7 @@ import { look } from "./eyes.ts";
 import { boxOf } from "./finger.ts";
 import { expect, still, tab, test } from "./stage.ts";
 
-const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console"] as const;
+const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx"] as const;
 const name = "pickers that may be empty";
 
 test("each picker is whole with a value, with none and with what nobody knows, and nothing moves from one to the next", async ({ page, open, place }) => {

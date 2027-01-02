@@ -27,7 +27,7 @@ static void turn(int steps) { stage->turn(steps); }     // The dial
 static bool back() { return stage->back(); }
 ```
 
-The pictures show the skins Graphite, Paper, Hairline, Bubble, Ink and Console. `./test/run.sh pictures` draws them.
+The pictures show the skins Graphite, Paper, Hairline, Bubble, Ink and Console, and not xlinx, which draws its boxes as Paper does. `./test/run.sh pictures` draws them.
 
 ## How it works
 
