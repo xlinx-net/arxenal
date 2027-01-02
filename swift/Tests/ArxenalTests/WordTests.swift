@@ -71,7 +71,7 @@ import Testing
                               "some of ", "an object", "a text", "a number", "a whole number", "true or false", "a day such as", "a colour such as", "a list", "objects with the name", "the data of",
                               "The skin ", "make its file again"],
             "Reason.swift": ["ArxReasons"], "ArxWords.swift": ["ArxWords"],       // Tables of the app
-            "Ground.swift": ["one of: ", "a colour such as", "a whole number", "a name that the kit knows"],
+            "Ground.swift": ["one of: ", "a colour such as", "a whole number", "a name that the kit knows", "true or false", "ten colours", "a list with a skin in it"],
             "Theme.swift": ["background's text on", "muted on "],            // For the tests of a skin
             "Net.swift": ["Telnet", "Syslog", "DNS over TLS", "Home Assistant", "MQTT over TLS", "Printer"],
             "Typing.swift": ["SecretFieldOptions(label", "UnseenFieldOptions(label", "not set", "not known"]                       // What a debugger shows

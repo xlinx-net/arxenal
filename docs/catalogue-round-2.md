@@ -958,6 +958,21 @@ What the ports of the seventeenth round asked of the original, none and what nob
 327. **The table says where a component would show something else than the field has:** `begins_with_one` of the three pickers, which isn't for a field that has nothing yet, and not for a value beyond its limits; `without_first` and `without_last` of a `date_picker`; `more` beside the steps that were always there, with its own `since`; `only_if`; and `ends`, as `first` and `last` of a range of dates are dates.
 328. **Every component whose value has a type says when a person is done** (274, 275): a prefix, a mask, bytes, a range of dates, a note and a scale have `on_done` now. The kit's own key for it says it for bytes. **What is only half typed is given to nobody.** A mask and a year are seen while they are typed, and until they are whole the field has the value from before. Enter told of that one. Now it says `incomplete`, and the part stays held.
 
+## Decided after the eighteenth round, 2027-01-01
+
+On all four platforms at once, without a round: no component and no file of before is another.
+
+329. **The same file of skins gives the same on each platform, or is refused by each,** with the id of the skin and the place that is wrong. `cases/skin_files.json` has what is read and what is refused, and each platform's tests read it. Before, the web took any value that was there, Swift read a word for yes as no and let a colour pass that can be left out,
+     Android and Swift took any whole number, all but LVGL took a file without a skin in it, and web and Android didn't take one skin by itself. Who derives the colours itself doesn't look at `derived`, and so doesn't refuse for it. LVGL no longer reads a short colour such as `#fff` in such a file; in a seed it does.
+
+330. **The system wins over the skin, but for the accent.** Decided by the owner of the kit on 2027-01-02. Of several skins that an app gives a stage, the first that is as dark or as light as the system is used, or else the first. The size of text is the system's. Who asked for more contrast gets the stronger
+     of the derived lines, text in place of muted text, and a line around a card and a soft button that were only filled. The accent stays the skin's, and a seed has no word for anything else. `cases/system.json` has it, and each platform's tests read it. LVGL has no system to ask: there the app says it, with `for_dark()` and `stronger()`.
+     A skin is dark if white reads better than black on its page; Swift took one between the two for dark before. And Swift no longer changes the line between the keys of a piano for more contrast: it lies on white keys, and got weaker by it, in `ink` as far as not being there.
+
+331. **`xlinx` is the seventh skin.** The colours of xlinx's own pages and its Mac app: blue on dark slate, with thin borders. It is dark only, as those are. Its boxes, tracks and motion are those of Paper, so there is no new shape, and no other skin changes. A box of the shape `paper` on a dark page throws a black shade
+     now: the brown one of Paper was lighter than such a page. The pictures of the kit stay those of the first six.
+332. **Of tokens called `brand` and `primary`, `primary` is the accent,** as the brand is the logo's there. `body` is a page, and `bg-elevated` what is raised. Found with the names of a real stylesheet.
+
 ### What the other platforms take over for round eighteen
 
 `catalogue/next/CHANGES.md` has the order and the cases. In short:

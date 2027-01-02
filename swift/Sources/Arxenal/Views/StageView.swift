@@ -12,6 +12,7 @@ import SwiftUI
 public struct StageView<Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.scenePhase) private var phase
     @ScaledMetric(relativeTo: .body) private var scaled = 100.0
@@ -29,7 +30,8 @@ public struct StageView<Content: View>: View {
     #endif
 
     private let given: Stage?
-    private let skin: Skin?
+    /// The first that is as dark or as light as the system is used.
+    private let skins: [Skin]
     private let shape: ScreenShape
     private let input: ArxInput
     private let scale: Double?
@@ -57,7 +59,7 @@ public struct StageView<Content: View>: View {
     ) {
         given = stage
         _own = State(initialValue: stage)
-        skin = nil
+        skins = []
         dial = nil
         dialTurnsOnly = nil
         keyboard = nil
@@ -89,9 +91,22 @@ public struct StageView<Content: View>: View {
         skin: Skin = .graphite, shape: ScreenShape = .rectangle, input: ArxInput = .touchAndDial, scale: Double? = nil, page: String? = nil, partOfPage: Bool = false,
         dial: DialKind? = nil, dialTurnsOnly: Bool? = nil, keyboard: KeyboardUse? = nil, @ViewBuilder content: () -> Content
     ) {
+        self.init(
+            skins: [skin], shape: shape, input: input, scale: scale, page: page, partOfPage: partOfPage, dial: dial, dialTurnsOnly: dialTurnsOnly, keyboard: keyboard, content: content)
+    }
+
+    /// Makes a stage of its own that is as dark or as light as the system, and changes along with it.
+    ///
+    ///     StageView(skins: try Skin.all(json: text)) { … }
+    ///
+    /// - Parameter skins: Such as the dark and the light form of one. It is the first that is as dark or as light as the system, or else the first of all. All others are as for a stage with one skin.
+    public init(
+        skins: [Skin], shape: ScreenShape = .rectangle, input: ArxInput = .touchAndDial, scale: Double? = nil, page: String? = nil, partOfPage: Bool = false,
+        dial: DialKind? = nil, dialTurnsOnly: Bool? = nil, keyboard: KeyboardUse? = nil, @ViewBuilder content: () -> Content
+    ) {
         given = nil
-        _own = State(initialValue: Stage(skin: skin))
-        self.skin = skin
+        _own = State(initialValue: Stage(skin: skins.first ?? .graphite))
+        self.skins = skins
         self.dial = dial
         self.dialTurnsOnly = dialTurnsOnly
         self.keyboard = keyboard
@@ -125,7 +140,7 @@ public struct StageView<Content: View>: View {
         .background { Color.clear.ignoresSafeArea(.keyboard).onGeometryChange(for: CGSize.self) { $0.size } action: { withoutKeys = $0 } }
         .background { if partOfPage { WindowReader { window = $0 } } }
         .background { if shape == .rectangle, !partOfPage { stage.skin.colors.background.color.color.ignoresSafeArea() } }
-        .environment(\.colorScheme, stage.skin.isLight ? .light : .dark)
+        .environment(\.colorScheme, stage.skin.isDark ? .dark : .light)
         .environment(\.layoutDirection, .leftToRight)       // On every platform and in every language: only words follow their script
         .environment(stage)
         .onChange(of: phase) { if phase != .active { stage.interruptAll() } }        // What is held isn't seen any more
@@ -145,7 +160,7 @@ public struct StageView<Content: View>: View {
             crownStep = step
         }
         #endif
-        .onChange(of: skin) { if let skin { own.skin = skin } }
+        .onChange(of: skins.fit(dark: scheme == .dark), initial: true) { _, now in if let now, own.skin != now { own.skin = now } }
         .onChange(of: page, initial: true) { if let page { stage.page = page } }
         .onChange(of: dial, initial: true) { if let dial { stage.dial = dial } }
         .onChange(of: dialTurnsOnly, initial: true) { if let dialTurnsOnly { stage.dialTurnsOnly = dialTurnsOnly } }

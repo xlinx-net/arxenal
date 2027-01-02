@@ -2,8 +2,8 @@
 import { describe, expect, it } from "vitest";
 import { pages, weigh } from "../scripts/weigh.ts";
 
-/** Without React, as it is sent before anything zips it, and a little over what it was at the fifteenth round: 233 and 102 kB, as every component can have parts that are off, that somebody else marks or that the app has names for, and knows when somebody comes and goes. The words, icons and skins are of all components. */
-const most = { "one button": 234_600, "one button and one skin": 103_900 };
+/** Without React, as it is sent before anything zips it, and a little over what it was at the fifteenth round: 233 and 102 kB, as every component can have parts that are off, that somebody else marks or that the app has names for, and knows when somebody comes and goes. 1 kB more since a stage is as dark as the system and has stronger lines where that asks for more contrast, and 25 kB for the seventh skin where all are there. The words, icons and skins are of all components. */
+const most = { "one button": 262_500, "one button and one skin": 105_700 };
 /** Words that only the code of others has. */
 const foreign = ["arx-waveform", "arx-piano", "arx-envelope", "arx-day", "arx-radial", "arx-gradient", "arx-keypad"];
 

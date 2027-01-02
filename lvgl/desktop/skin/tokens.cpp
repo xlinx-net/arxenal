@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <deque>
 #include <map>
 #include <utility>
 #include "../../src/json_reader.hpp"
@@ -139,6 +141,24 @@ static bool to_rgb(const std::string &space, Vec v, uint32_t &rgb, bool &clipped
     return true;
 }
 
+// "Color/onSurface_2" as "color on surface 2"
+static std::string plain_words(const std::string &name)
+{
+    std::string words;
+    char before = 0;
+    for (const char letter : name) {
+        const bool capital = letter >= 'A' && letter <= 'Z', small = letter >= 'a' && letter <= 'z', digit = letter >= '0' && letter <= '9';
+        if (((!capital && !small && !digit) || (capital && before >= 'a' && before <= 'z')) && !words.empty() && words.back() != ' ') {
+            words += ' ';
+        }
+        if (capital || small || digit) {
+            words += capital ? static_cast<char>(letter - 'A' + 'a') : letter;
+        }
+        before = letter;
+    }
+    return words;
+}
+
 // --- A file of tokens ---------------------------------------------------------------------------------------------
 
 struct Token {
@@ -146,7 +166,10 @@ struct Token {
     const JsonValue *node;
     std::string type;                   // Its own, or that of a group around it
     bool own_type;
+    std::string form = {};              // "dark" or "light", if it is the value that its token has in such a mode
 };
+
+static std::string in_form(const std::string &path, const std::string &form) { return path + " [" + form + "]"; }
 
 class TokenFile {
 public:
@@ -160,6 +183,9 @@ public:
         }
         if (!file.value.is(Is::Object)) {
             return fail("A file of tokens is an object");
+        }
+        if (file.value.find("resolutionOrder") && file.value.find("version")) {
+            return fail("This is a resolver: it says which files of tokens go together, and has none itself. Give one of those");
         }
         _raw = file.value;
         _all = expanded(_raw, "", {});
@@ -316,7 +342,29 @@ private:
                 }
             }
             const JsonValue *kind = node.find("$type");
-            _tokens.push_back({where, &node, kind && kind->is(Is::Text) ? kind->text : here, kind != nullptr});
+            const Token one = {where, &node, kind && kind->is(Is::Text) ? kind->text : here, kind != nullptr};
+            _tokens.push_back(one);
+            add_modes(one);
+        }
+    }
+
+    // The format has no modes. What writes one file for all of them puts them into an extension: "$extensions": { "<whose>": { "modes": { "Dark": value } } }.
+    // Each that is dark or light by its name is a token besides
+    void add_modes(const Token &of)
+    {
+        const JsonValue *extensions = of.node->find("$extensions");
+        for (const auto &whose : extensions ? extensions->members : JsonValue().members) {
+            const JsonValue *modes = whose.second.find("modes");
+            for (const auto &[name, value] : modes ? modes->members : JsonValue().members) {
+                const std::string words = " " + plain_words(name) + " ";
+                const bool dark = words.find(" dark ") != std::string::npos, light = words.find(" light ") != std::string::npos;
+                const std::string form = dark ? "dark" : "light";
+                if (dark == light || token(in_form(of.path, form))) {
+                    continue;
+                }
+                _modes.push_back(JsonValue::object().add("$value", value));
+                _tokens.push_back({in_form(of.path, form), &_modes.back(), of.type, of.own_type, form});
+            }
         }
     }
 
@@ -324,6 +372,36 @@ private:
     {
         const auto at = std::find_if(_tokens.begin(), _tokens.end(), [&](const Token &one) { return one.path == path; });
         return at == _tokens.end() ? nullptr : &*at;
+    }
+
+    // What a reference means. Some tools write it with the names that people see, and the tokens with others: {Gray.900} for gray.900, {Scale 10} for scale-10
+    std::string meant(const std::string &path)
+    {
+        if (token(path)) {
+            return path;
+        }
+        const Token *found = nullptr;
+        for (const Token &one : _tokens) {
+            if (one.form.empty() && one.path.size() == path.size() && same_path(one.path, path)) {
+                if (found) {
+                    return path;        // Two could be meant, so neither is
+                }
+                found = &one;
+            }
+        }
+        if (!found) {
+            return path;
+        }
+        if (!std::exchange(_told, true)) {
+            notes.push_back("References are spelled otherwise than the tokens, such as " + path + " for " + found->path + ". Capitals, spaces, - and _ were read as the same");
+        }
+        return found->path;
+    }
+
+    static bool same_path(const std::string &a, const std::string &b)
+    {
+        const auto as = [](char one) { return one == ' ' || one == '-' || one == '_' ? '-' : one >= 'A' && one <= 'Z' ? static_cast<char>(one - 'A' + 'a') : one; };
+        return std::equal(a.begin(), a.end(), b.begin(), b.end(), [&](char x, char y) { return as(x) == as(y); });
     }
 
     bool get(const std::string &path, JsonValue &value, std::string &type, Path stack)
@@ -350,7 +428,9 @@ private:
                 return fail(path + ": \"" + given->text + "\" isn't a reference. Write {group.token}");
             }
             refers = true;
-            if (!get(joined(way, "."), value, of_target, stack)) {
+            const std::string target = meant(joined(way, "."));
+            const bool in_mode = !one->form.empty() && token(in_form(target, one->form));
+            if (!get(in_mode ? in_form(target, one->form) : target, value, of_target, stack)) {
                 return false;
             }
         } else {
@@ -434,8 +514,9 @@ private:
 
     JsonValue _raw, _all;
     std::vector<Token> _tokens;
+    std::deque<JsonValue> _modes;       // What the tokens of a mode point to, so it stays where it is
     Path _circles;
-    bool _quiet = false;
+    bool _quiet = false, _told = false;
 };
 
 // --- Values that a seed can use -----------------------------------------------------------------------------------
@@ -542,28 +623,29 @@ struct Guess {
 static const std::vector<Guess> &guesses()
 {
     static const std::vector<Guess> all = {
-        {"page", {"page", "background page", "bg page", "surface page", "background", "bg", "background primary", "bg primary", "canvas", "background canvas", "background app", "background base"}},
+        {"page", {"page", "background page", "bg page", "surface page", "background", "bg", "background primary", "bg primary", "canvas", "background canvas", "background app", "background base", "body", "background body", "bg body"}},
         {"card", {"card", "background card", "bg card", "surface card", "surface", "background surface", "bg surface", "background secondary", "bg secondary", "surface primary", "surface container"}},
-        {"raised", {"raised", "background raised", "surface raised", "elevated", "background elevated", "surface elevated", "background tertiary", "bg tertiary", "surface secondary", "surface container high", "secondary"}},
+        {"raised", {"raised", "background raised", "bg raised", "surface raised", "elevated", "background elevated", "bg elevated", "surface elevated", "background tertiary", "bg tertiary", "surface secondary", "surface container high", "secondary"}},
         {"text", {"text", "text primary", "foreground", "fg", "foreground primary", "content primary", "on background", "on surface"}},
-        {"accent", {"accent", "brand", "primary", "brand primary", "accent primary", "action primary", "background brand", "interactive", "interactive primary"}},
+        // Where there is a brand and a primary, the brand is the logo's and the primary what can be done
+        {"accent", {"accent", "primary", "brand primary", "accent primary", "action primary", "background brand", "interactive", "interactive primary", "brand"}},
         {"danger", {"danger", "error", "destructive", "critical", "negative", "status error", "status danger", "feedback error", "feedback danger", "background danger"}},
-        {"good", {"good", "success", "positive", "status success", "feedback success", "background success"}},
+        {"good", {"good", "success", "positive", "status success", "feedback success", "background success", "background positive"}},
         {"warning", {"warning", "caution", "attention", "status warning", "feedback warning", "background warning"}},
         {"muted", {"text secondary", "text muted", "text subtle", "muted foreground", "foreground muted", "fg muted", "foreground secondary", "content secondary", "on surface variant", "muted"}},
         {"line", {"line", "border", "border primary", "outline", "divider", "stroke", "border subtle"}},
         {"focus", {"focus", "focus ring", "border focus", "ring", "outline focus"}},
-        {"on_accent", {"on accent", "on primary", "on brand", "text on accent", "text on primary", "text on brand", "primary foreground", "accent foreground"}},
-        {"on_danger", {"on danger", "on error", "text on danger", "text on error", "destructive foreground"}},
-        {"on_good", {"on good", "on success", "text on success", "success foreground"}},
-        {"on_warning", {"on warning", "text on warning", "warning foreground"}},
+        {"on_accent", {"on accent", "on primary", "on brand", "text on accent", "text on primary", "text on brand", "text brand on brand", "primary foreground", "accent foreground"}},
+        {"on_danger", {"on danger", "on error", "text on danger", "text on error", "text danger on danger", "destructive foreground"}},
+        {"on_good", {"on good", "on success", "text on success", "text positive on positive", "text success on success", "success foreground"}},
+        {"on_warning", {"on warning", "text on warning", "text warning on warning", "warning foreground"}},
         {"corners.cards", {"radius card", "corner radius card", "border radius card", "radius large", "radius lg", "radius", "corner radius", "border radius"}},
         {"corners.controls", {"radius control", "radius button", "corner radius button", "border radius button", "radius full"}},
         {"line", {"border width", "stroke width", "width border", "line width"}},
-        {"font.name", {"font family", "font family body", "font family sans", "font body", "font sans", "typeface", "typeface primary"}},
-        {"font.small", {"font size small", "font size sm", "font size caption"}},
-        {"font.text", {"font size", "font size body", "font size medium", "font size md", "font size text"}},
-        {"font.title", {"font size title", "font size heading", "font size large", "font size lg"}},
+        {"font.name", {"font family", "font family body", "font family sans", "font body", "font sans", "typeface", "typeface primary", "typography body font family"}},
+        {"font.small", {"font size small", "font size sm", "font size caption", "typography body size small"}},
+        {"font.text", {"font size", "font size body", "font size medium", "font size md", "font size text", "typography body size medium"}},
+        {"font.title", {"font size title", "font size heading", "font size large", "font size lg", "typography heading size base"}},
         {"font.display", {"font size display"}},
     };
     return all;
@@ -572,21 +654,10 @@ static const std::vector<Guess> &guesses()
 // "Color/Background/Default" in a mode is "background", and the mode
 static std::string said(const std::string &path, std::string &form)
 {
+    form.clear();
     static const std::vector<std::string> nothing = {"color", "colors", "colour", "colours", "semantic", "default", "theme", "themes", "tokens", "token", "base", "root", "sys", "ui", "mode", "alias", "aliases", "variables"};
-    std::vector<std::string> words(1);
-    char before = 0;
-    for (const char letter : path) {
-        const bool capital = letter >= 'A' && letter <= 'Z', small = letter >= 'a' && letter <= 'z', digit = letter >= '0' && letter <= '9';
-        if ((!capital && !small && !digit) || (capital && before >= 'a' && before <= 'z')) {
-            words.emplace_back();
-        }
-        if (capital || small || digit) {
-            words.back() += capital ? static_cast<char>(letter - 'A' + 'a') : letter;
-        }
-        before = letter;
-    }
     std::vector<std::string> left;
-    for (const std::string &word : words) {
+    for (const std::string &word : split(plain_words(path), ' ')) {
         if (word == "dark" || word == "light") {
             form = word;
         } else if (!word.empty() && std::find(nothing.begin(), nothing.end(), word) == nothing.end()) {
@@ -756,6 +827,12 @@ private:
             return;
         }
         take(token, name, false);
+        // One that has a value for each form is both
+        for (const Token &one : _file.tokens()) {
+            if (color && form.empty() && !one.form.empty() && one.path == in_form(token, one.form)) {
+                take(one.path, one.form + "." + name, false);
+            }
+        }
     }
 
     void guess()
@@ -780,6 +857,9 @@ private:
                     }
                     found[form] = token.path;
                 }
+            }
+            if (found.count("dark") && found.count("light")) {
+                found.erase("");            // It is one of the two
             }
             for (const auto &[form, path] : found) {
                 const bool width = one.seed == std::string("line") && std::string(one.names.front()) != "line";
@@ -841,8 +921,10 @@ private:
         } else if (guessed) {
             _file.notes.push_back(name + " is " + token + ", by its name. That is a guess");
         }
-        if (why.empty() && !note.empty()) {
-            _file.notes.push_back(token + " " + note);
+        // Who writes one as older drafts had it writes all like that
+        const bool older = note.find("older drafts") != std::string::npos;
+        if (why.empty() && !note.empty() && !(older && std::exchange(_older, true))) {
+            _file.notes.push_back(token + " " + note + (older ? ". So may be others" : ""));
         }
     }
 
@@ -878,6 +960,7 @@ private:
 
     TokenFile _file;
     JsonValue _seed, _forms = JsonValue::object();
+    bool _older = false;
 };
 
 SeedFromTokens seed_from_tokens(const std::string &tokens, const std::string &map)

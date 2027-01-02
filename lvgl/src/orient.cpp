@@ -74,7 +74,7 @@ void Level::paint_face(Painter &p, Box box)
     const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int line = tiny ? 1 : t.px(3), high = _options.two_axes ? box.w : box.h, cx = box.cx(), cy = box.cy();
-    const uint32_t strong = is_level() ? color_of(Tone::Success) : bit ? 0xFFFFFF : readable(colors.primary.color, behind(), 3), edge = bit ? 0xFFFFFF : readable(colors.outline, behind(), 2), fill = level_fill(t, is_level() ? Tone::Success : Tone::Primary, behind());
+    const uint32_t strong = is_level() ? color_of(Tone::Success) : bit ? 0xFFFFFF : readable(colors.primary.color, behind(), 3), edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2), fill = level_fill(t, is_level() ? Tone::Success : Tone::Primary, behind());
     const int bubble = _options.two_axes ? LV_MAX(3, high * 11 / 100) : high / 2 - 2 * line, mark = bubble + 2 * line;
     const float range = _options.range > 0 ? _options.range : 10;
     if (_options.two_axes) {
@@ -156,10 +156,9 @@ std::string Attitude::caption() const
 void Attitude::paint_face(Painter &p, Box box)
 {
     const Theme &t = theme();
-    const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     const int radius = box.w / 2 - 1, cx = box.cx(), cy = box.cy(), line = tiny ? 1 : t.px(3);
-    const uint32_t edge = bit ? 0xFFFFFF : readable(colors.outline, behind(), 2);
+    const uint32_t edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2);
     if (!known()) {
         p.circle(cx, cy, radius, line, edge);
         p.line(cx - radius / 2, cy, cx + radius / 2, cy, line, edge);
@@ -279,7 +278,7 @@ void Compass::paint_face(Painter &p, Box box)
     const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit(), known = _at.known();
     const int radius = box.w / 2 - 1, cx = box.cx(), cy = box.cy();
-    const uint32_t strong = bit ? 0xFFFFFF : readable(colors.primary.color, behind(), 3), edge = bit ? 0xFFFFFF : readable(colors.outline, behind(), 2), north = bit ? 0xFFFFFF : readable(colors.danger.color, behind());
+    const uint32_t strong = bit ? 0xFFFFFF : readable(colors.primary.color, behind(), 3), edge = bit ? 0xFFFFFF : faint_line(t, behind(), 2), north = bit ? 0xFFFFFF : readable(colors.danger.color, behind());
     // Up is where it points, or north. Without a heading nothing says where north is
     const float zero = known && !_options.fixed ? -_at.now() : 0;
     p.circle(cx, cy, radius, tiny ? 1 : t.px(3), edge);

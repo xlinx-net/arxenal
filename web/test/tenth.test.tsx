@@ -221,7 +221,7 @@ describe("what was left open", () => {
 describe("a file of skins", () => {
   const read = (path: string) => JSON.parse(readFileSync(join(folder, path), "utf8")) as { skins: Skin[] };
   it("gives its skins, those of the kit and those that arxenal-skin made", () => {
-    expect(loadSkins(read("skins.json"))).toHaveLength(6);
+    expect(loadSkins(read("skins.json"))).toHaveLength(7);
     expect(loadSkins(read("seeds/examples/harbour.skin.json")).map(({ id }) => id)).toEqual(["harbour_dark", "harbour_light"]);
   });
   it("is refused with the id of the skin and what that lacks", () => {

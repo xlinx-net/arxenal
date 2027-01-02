@@ -6,7 +6,8 @@ import { hairline } from "./skins/hairline.ts";
 import { bubble } from "./skins/bubble.ts";
 import { ink } from "./skins/ink.ts";
 import { console } from "./skins/console.ts";
+import { xlinx } from "./skins/xlinx.ts";
 
-export const skinIds = ["graphite", "paper", "hairline", "bubble", "ink", "console"] as const;
+export const skinIds = ["graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx"] as const;
 export type SkinId = (typeof skinIds)[number];
-export const skins: Record<SkinId, Skin> = { graphite, paper, hairline, bubble, ink, console };
+export const skins: Record<SkinId, Skin> = { graphite, paper, hairline, bubble, ink, console, xlinx };

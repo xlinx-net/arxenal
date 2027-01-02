@@ -584,7 +584,7 @@ void ReadFirst::paint(Painter &p)
         const int wide = tiny ? 1 : t.px(4), high = card.bottom() - pad - top, part = LV_MAX(tiny ? 3 : t.px(16), high * _rows / all);
         const int x = card.right() - (tiny ? 3 : t.px(12));
         const int line = t.skin.one_bit() ? 1 : wide;           // It has only one colour, so the part is wider
-        p.rect({x + (wide - line) / 2, top, line, high}, line / 2, readable(colors.outline, look.fill, 1.5f));
+        p.rect({x + (wide - line) / 2, top, line, high}, line / 2, faint_line(t, look.fill, 1.5f));
         p.rect({x, top + (high - part) * _from / LV_MAX(1, all - _rows), wide, part}, wide / 2, readable(colors.primary.color, look.fill, 3));
     }
     const Box place = stop_box(1);

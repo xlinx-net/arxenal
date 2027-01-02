@@ -1,6 +1,7 @@
 // How everything looks, as numbers and colours. What the kit makes of a skin's colours, so that they can be read on each other, is in the
 // catalogue (`derived`), so nothing here works that out.
 import { sizes } from "../generated/metrics.ts";
+import { contrast } from "./cells.ts";
 
 export interface Role {
   color: string;
@@ -144,6 +145,39 @@ export interface Skin {
 
 export const tones = ["primary", "neutral", "success", "warning", "danger"] as const;
 const grounds = ["background", "surface", "raised"] as const;
+
+/** Whether its page is dark: white reads better on it than black. */
+export const isDark = (skin: Skin): boolean => contrast("#FFFFFF", skin.colors.background.color) >= contrast("#000000", skin.colors.background.color);
+/** Of several skins the first that is as dark or as light as the system, or else the first. */
+export const skinFor = (skins: readonly Skin[], dark: boolean): Skin | undefined => skins.find((one) => isDark(one) === dark) ?? skins[0];
+
+/** For who asked the system for more contrast: cases/system.json. What is written faintly is as strong as the rest, each line is as strong as one that has to be seen, and what was only filled has one. */
+export function stronger(skin: Skin): Skin {
+  const derived = Object.fromEntries(
+    grounds.map((name) => {
+      const on = skin.derived[name];
+      const line = on.outline;
+      const lined = <T extends { fill?: string | null }>(box: T): T => (box.fill ? { ...box, line } : box);
+      const soft = Object.fromEntries(tones.map((tone) => {
+        const { normal, pressed, ...rest } = on.controls.soft[tone];
+        return [tone, { ...rest, normal: lined(normal), pressed: lined(pressed) }];
+      }));
+      return [name, {
+        ...on,
+        muted: on.text,
+        no_further: on.muted,
+        outline_faint: line,
+        outline_faintest: line,
+        dividing_line: line,
+        picker_line: line,
+        card: lined(on.card),
+        cell: { ...on.cell, off: { ...on.cell.off, line } },
+        controls: { ...on.controls, soft },
+      }];
+    }),
+  ) as Skin["derived"];
+  return { ...skin, derived };
+}
 
 const NONE = "transparent";
 /** Only so much of a colour, over whatever is there. */

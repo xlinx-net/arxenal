@@ -263,7 +263,9 @@ class CatalogueTest {
     fun skinsHaveTheValuesOfTheCatalogue() {
         val skins = Catalogue.read("skins.json").records("skins")
         assertEquals(skins.map { it.text("id") }, Skins.all.map { it.id })
-        for ((wanted, skin) in skins.zip(Skins.all)) {
+        // And those of a file that an app reads while it runs
+        val made = Catalogue.read("seeds/examples/harbour.skin.json")
+        for ((wanted, skin) in (skins + made.records("skins")).zip(Skins.all + Skin.allFrom(made.toString()))) {
             val id = skin.id
             val primary = wanted.getValue("colors").jsonObject.getValue("primary").jsonObject.text("color")
             assertEquals(primary, hex(skin.colors.primary.color))

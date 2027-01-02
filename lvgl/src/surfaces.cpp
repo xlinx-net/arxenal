@@ -220,7 +220,7 @@ void NoteLanes::paint(Painter &p)
         if (y < box.y) {
             break;
         }
-        p.rect({box.x, LV_MIN(y, box.bottom() - 1), box.w, 1}, 0, bit ? 0xFFFFFF : readable(t.colors().outline, ground, 2));
+        p.rect({box.x, LV_MIN(y, box.bottom() - 1), box.w, 1}, 0, bit ? 0xFFFFFF : faint_line(t, ground, 2));
     }
     for (const bool black : {false, true}) {
         for (size_t i = 0; i < _options.notes.size(); i++) {
@@ -941,7 +941,7 @@ void XyField::paint(Painter &p)
     Look look = control_look(t, bit ? Variant::Outline : Variant::Soft, Tone::Neutral, static_cast<uint8_t>(state() & DISABLED), behind());
     look.deep = false;
     p.box(box, stop_radius(0), look);
-    const uint32_t ground = look.filled ? look.fill : behind(), line = bit ? 0xFFFFFF : readable(colors.outline, ground, 1.5f), color = bit ? 0xFFFFFF : readable(tone_color(t, _options.tone), ground, 3);
+    const uint32_t ground = look.filled ? look.fill : behind(), line = bit ? 0xFFFFFF : faint_line(t, ground, 1.5f), color = bit ? 0xFFFFFF : readable(tone_color(t, _options.tone), ground, 3);
     const int thick = LV_MAX(1, tiny ? 1 : t.px(2));
     const lv_point_t at = puck();
     // The marks of each: across the field, with their words at the edge

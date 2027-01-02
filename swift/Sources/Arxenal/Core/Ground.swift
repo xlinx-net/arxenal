@@ -269,7 +269,7 @@ public struct Ground: Hashable, Sendable {
         one.isStronger = true
         one.muted = text
         one.noFurther = muted
-        for path in [\Ground.outlineFaint, \.outlineFaintest, \.dividingLine, \.pickerLine, \.cellOff.line, \.keys.line] { one[keyPath: path] = outline }
+        for path in [\Ground.outlineFaint, \.outlineFaintest, \.dividingLine, \.pickerLine, \.cellOff.line] { one[keyPath: path] = outline }
         for path in [\Ground.card.line, \.window.line, \.art.line, \.knob.line, \.wheel.window.line] { one[keyPath: path] = outline }
         return one
     }
@@ -499,8 +499,9 @@ extension Skin {
 
     /// Every skin of such a file. If one of them won't do, such as one that an earlier `arxenal-skin` made, the error says which, and what it lacks: ``FactoryError/skin(_:_:)``.
     public static func all(json: String) throws -> [Skin] {
-        let file = try ArxValue(json: Data(json.utf8))
-        return try (file["skins"]?.list ?? [file]).enumerated().map { try Skin(from: $1, number: $0 + 1) }
+        let file = try ArxValue(json: Data(json.utf8)), skins = file["skins"]?.list ?? [file]
+        guard !skins.isEmpty else { throw FactoryError.wrong("skins", expected: "a list with a skin in it") }
+        return try skins.enumerated().map { try Skin(from: $1, number: $0 + 1) }
     }
 
     /// Reads a skin that the catalogue's exporter wrote: one of the `skins` in a file such as `catalogue/skins.json`. ``init(json:id:)`` takes the file.
@@ -527,17 +528,34 @@ extension Skin {
             return color
         }
         func role(_ name: String) throws -> Role { Role(color: try color("colors.\(name).color"), on: try color("colors.\(name).on")) }
-        func number(_ path: String) throws -> Int {
-            guard let number = try value(path).number.flatMap({ Int(exactly: $0) }) else { throw FactoryError.wrong(path, expected: "a whole number") }
+        func number(_ path: String, most: Int = 255) throws -> Int {
+            guard let number = try value(path).number.flatMap({ Int(exactly: $0) }), 0...most ~= number else { throw FactoryError.wrong(path, expected: "a whole number from 0 to \(most)") }
             return number
         }
-        func flag(_ path: String) throws -> Bool { try value(path) == true }
+        func percent(_ path: String) throws -> Int { try number(path, most: 100) }
+        func flag(_ path: String) throws -> Bool {
+            guard case .bool(let `is`) = try value(path) else { throw FactoryError.wrong(path, expected: "true or false") }
+            return `is`
+        }
+        func text(_ path: String) throws -> String {
+            guard let text = try value(path).text else { throw FactoryError.wrong(path, expected: "a text") }
+            return text
+        }
         func choice<T: RawRepresentable>(_ path: String) throws -> T where T.RawValue == String {
             guard let one = try value(path).text.flatMap({ T(rawValue: $0) }) else { throw FactoryError.wrong(path, expected: "a name that the kit knows") }
             return one
         }
-        id = try value("id").text ?? ""
-        name = try value("name").text ?? ""
+        /// Also what can be left out has to be a colour if it is there. In what is derived all but a null is one.
+        func colored(_ value: ArxValue, _ path: String) throws {
+            switch value {
+            case .object(let all): for (name, one) in all.sorted(by: { $0.key < $1.key }) { try colored(one, path + "." + name) }
+            case .array(let all): for (place, one) in all.enumerated() { try colored(one, "\(path).\(place)") }
+            case .null: break
+            default: if value.text.flatMap({ ArxRGB($0) }) == nil { throw FactoryError.wrong(path, expected: "a colour such as #3D9BFF") }
+            }
+        }
+        id = try text("id")
+        name = try text("name")
         colors = Colors(
             background: try role("background"), surface: try role("surface"), raised: try role("raised"), primary: try role("primary"), success: try role("success"),
             warning: try role("warning"), danger: try role("danger"), muted: try color("colors.muted"), outline: try color("colors.outline"), focus: try color("colors.focus"),
@@ -554,7 +572,9 @@ extension Skin {
             throw FactoryError.wrong(path, expected: "a colour such as #3D9BFF")
         }
         grounds = try ["background", "surface", "raised"].map { name in
-            for part in ["ground", "row_pressed", "lightly_pressed", "card_pressed", "level_fill", "shares"] { _ = try value("derived.\(name).\(part)") }      // Those that have something in their place
+            for part in ["ground", "row_pressed", "lightly_pressed", "card_pressed", "level_fill.primary", "level_fill.success", "shares", "held_fill", "near_area", "cell.off.fill"] { _ = try value("derived.\(name).\(part)") }      // Those that have something in their place
+            guard let shares = try value("derived.\(name).shares").list, shares.count >= 10 else { throw FactoryError.wrong("derived.\(name).shares", expected: "ten colours") }
+            try colored(try value("derived." + name), "derived." + name)
             let lacks = Lacks(), ground = Ground(try value("derived." + name).colors(), lacks: lacks)
             try check(lacks, in: "derived." + name)
             return ground
@@ -562,27 +582,29 @@ extension Skin {
         let others = Lacks()
         let shade = try value("anywhere.shade"), glow = try value("anywhere.focus_glow"), under = try value("anywhere.thumb_shade"), shine = try value("anywhere.tab_shine")
         _ = try color("anywhere.scrim.color")
-        anywhere = Anywhere(try value("anywhere").colors(), lacks: others, scrimPercent: try number("anywhere.scrim.percent"), shade: shade == .null ? nil : Shade(
-            color: shade["color"]?.text.flatMap { ArxRGB($0) }, percent: try number("anywhere.shade.percent"), width: try number("anywhere.shade.width"), down: try number("anywhere.shade.down")
+        for part in ["toast", "hint", "switch"] { try colored(try value("anywhere." + part), "anywhere." + part) }
+        if shade != .null, shade["color"]?.text != "fill" { _ = try color("anywhere.shade.color") }
+        anywhere = Anywhere(try value("anywhere").colors(), lacks: others, scrimPercent: try percent("anywhere.scrim.percent"), shade: shade == .null ? nil : Shade(
+            color: shade["color"]?.text.flatMap { ArxRGB($0) }, percent: try percent("anywhere.shade.percent"), width: try number("anywhere.shade.width"), down: try number("anywhere.shade.down")
         ), focusGlow: glow == .null ? nil : FocusGlow(
-            color: try color("anywhere.focus_glow.color"), percent: try number("anywhere.focus_glow.percent"), width: try number("anywhere.focus_glow.width"),
-            line: try number("anywhere.focus_glow.line"), percentHeld: try number("anywhere.focus_glow.percent_held"), widthHeld: try number("anywhere.focus_glow.width_held"),
+            color: try color("anywhere.focus_glow.color"), percent: try percent("anywhere.focus_glow.percent"), width: try number("anywhere.focus_glow.width"),
+            line: try number("anywhere.focus_glow.line"), percentHeld: try percent("anywhere.focus_glow.percent_held"), widthHeld: try number("anywhere.focus_glow.width_held"),
             lineHeld: try number("anywhere.focus_glow.line_held")
         ), thumbShade: under == .null ? nil : ThumbShade(
-            color: try color("anywhere.thumb_shade.color"), percent: try number("anywhere.thumb_shade.percent"), down: try number("anywhere.thumb_shade.down")
-        ), tabShine: shine == .null ? nil : TabShine(percent: try number("anywhere.tab_shine.percent"), height: try number("anywhere.tab_shine.height")))
+            color: try color("anywhere.thumb_shade.color"), percent: try percent("anywhere.thumb_shade.percent"), down: try number("anywhere.thumb_shade.down")
+        ), tabShine: shine == .null ? nil : TabShine(percent: try percent("anywhere.tab_shine.percent"), height: try number("anywhere.tab_shine.height")))
         try check(others, in: "anywhere")
         surface = try choice("surface")
         track = try choice("track")
         thumb = try choice("thumb")
-        states = States(focus: try choice("states.focus"), heldFills: try flag("states.held_fills"), pressedMix: try number("states.pressed_mix"), disabledOpa: try number("states.disabled_opa"))
-        controlRound = try number("control_round")
+        states = States(focus: try choice("states.focus"), heldFills: try flag("states.held_fills"), pressedMix: try percent("states.pressed_mix"), disabledOpa: try percent("states.disabled_opa"))
+        controlRound = try percent("control_round")
         cardRadius = try number("card_radius")
         stroke = try number("stroke")
         trackWidth = try number("track_width")
         density = try number("density")
         capitals = try flag("capitals")
-        motion = Motion(quick: try number("motion.quick"), normal: try number("motion.normal"), slow: try number("motion.slow"), springy: try flag("motion.springy"))
+        motion = Motion(quick: try number("motion.quick", most: 65535), normal: try number("motion.normal", most: 65535), slow: try number("motion.slow", most: 65535), springy: try flag("motion.springy"))
     }
 }
 

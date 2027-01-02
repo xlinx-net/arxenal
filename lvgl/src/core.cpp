@@ -2224,7 +2224,7 @@ void Page::paint(Painter &p)
         look.deep = false;
         p.box({0, 0, bounds().w, bounds().h + theme().px(60)}, theme().px(34), look);
         const int y = theme().px(14) - lv_obj_get_scroll_y(obj()), w = theme().px(56);
-        p.rect({(bounds().w - w) / 2, y, w, theme().px(5)}, theme().control_radius(theme().px(5)), readable(theme().colors().outline, look.fill, 2));
+        p.rect({(bounds().w - w) / 2, y, w, theme().px(5)}, theme().control_radius(theme().px(5)), faint_line(theme(), look.fill, 2));
     }
     if (!_options.title.empty()) {
         const int y = title_middle(theme()) - lv_obj_get_scroll_y(obj());

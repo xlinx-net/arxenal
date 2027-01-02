@@ -1,0 +1,285 @@
+{
+  "about": "skin_files",
+  "read": [
+    {
+      "name": "made_by_the_tool",
+      "says": "What arxenal-skin makes of a seed with a dark and a light form.",
+      "file": "seeds/examples/harbour.skin.json",
+      "skins": [
+        "harbour_dark",
+        "harbour_light"
+      ]
+    },
+    {
+      "name": "of_the_kit",
+      "says": "The kit's own, read while the app runs, are the same as those that are built in.",
+      "file": "skins.json",
+      "skins": [
+        "graphite",
+        "paper",
+        "hairline",
+        "bubble",
+        "ink",
+        "console",
+        "xlinx"
+      ]
+    },
+    {
+      "name": "one_by_itself",
+      "says": "One item of `skins` without the file around it.",
+      "file": "seeds/examples/harbour.skin.json",
+      "only": 1,
+      "skins": [
+        "harbour_light"
+      ]
+    }
+  ],
+  "file": "seeds/examples/harbour.skin.json",
+  "changed": 1,
+  "refused": [
+    {
+      "name": "made_before_the_cards",
+      "says": "An older arxenal-skin made it, before a later round needed more.",
+      "at": "derived.surface.cards",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.surface.cards"
+      },
+      "derived": true
+    },
+    {
+      "name": "a_whole_ground",
+      "says": "What is missing as a whole is said once.",
+      "at": "derived.raised",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.raised"
+      },
+      "derived": true
+    },
+    {
+      "name": "a_colour_deep_inside",
+      "says": "However deep it is.",
+      "at": "derived.background.controls.soft.danger.disabled.ink",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.background.controls.soft.danger.disabled.ink"
+      },
+      "derived": true
+    },
+    {
+      "name": "what_may_be_none_is_said",
+      "says": "No fill under what is held is null, and not left out.",
+      "at": "derived.surface.held_fill",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.surface.held_fill"
+      },
+      "derived": true
+    },
+    {
+      "name": "no_colour",
+      "says": "A word is no colour.",
+      "at": "derived.background.muted",
+      "value": "blue",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.background.muted"
+      },
+      "derived": true
+    },
+    {
+      "name": "no_colour_where_none_is_needed",
+      "says": "A line that can be left out has to be a colour if it is there.",
+      "at": "derived.background.card.line",
+      "value": "thick",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.background.card.line"
+      },
+      "derived": true
+    },
+    {
+      "name": "too_few_colours",
+      "says": "One for each tenth of the way, so eleven.",
+      "at": "derived.raised.wheel.fading",
+      "value": [
+        "#000000",
+        "#FFFFFF"
+      ],
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "derived.raised.wheel.fading"
+      },
+      "derived": true
+    },
+    {
+      "name": "no_hint",
+      "says": "What is the same on every ground.",
+      "at": "anywhere.hint",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "anywhere.hint"
+      },
+      "derived": true
+    },
+    {
+      "name": "a_share_over_all",
+      "says": "No more than 100 percent.",
+      "at": "anywhere.scrim.percent",
+      "value": 101,
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "anywhere.scrim.percent"
+      },
+      "derived": true
+    },
+    {
+      "name": "no_empty_track",
+      "says": "It stands beside `derived`, and is made as well.",
+      "at": "track_empty",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "track_empty"
+      },
+      "derived": true
+    },
+    {
+      "name": "no_stroke",
+      "says": "A number that a person chose.",
+      "at": "stroke",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "stroke"
+      }
+    },
+    {
+      "name": "a_number_as_text",
+      "says": "Nothing is guessed.",
+      "at": "stroke",
+      "value": "2",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "stroke"
+      }
+    },
+    {
+      "name": "half_a_pixel",
+      "says": "Sizes are whole.",
+      "at": "card_radius",
+      "value": 2.5,
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "card_radius"
+      }
+    },
+    {
+      "name": "less_than_nothing",
+      "says": "Nor are they below 0.",
+      "at": "card_radius",
+      "value": -1,
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "card_radius"
+      }
+    },
+    {
+      "name": "rounder_than_round",
+      "says": "100 percent is a full pill.",
+      "at": "control_round",
+      "value": 101,
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "control_round"
+      }
+    },
+    {
+      "name": "yes_as_text",
+      "says": "True or false, and not a word for it.",
+      "at": "capitals",
+      "value": "yes",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "capitals"
+      }
+    },
+    {
+      "name": "a_surface_that_no_kit_has",
+      "says": "A skin chooses among the shapes that there are.",
+      "at": "surface",
+      "value": "velvet",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "surface"
+      }
+    },
+    {
+      "name": "a_mark_that_no_kit_has",
+      "says": "The same for the mark of the focus.",
+      "at": "states.focus",
+      "value": "arrow",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "states.focus"
+      }
+    },
+    {
+      "name": "no_accent",
+      "says": "One of its own colours.",
+      "at": "colors.primary.color",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "colors.primary.color"
+      }
+    },
+    {
+      "name": "a_short_colour",
+      "says": "A seed may say #fff. A skin has six digits.",
+      "at": "colors.muted",
+      "value": "#fff",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "colors.muted"
+      }
+    },
+    {
+      "name": "seen_through",
+      "says": "A colour that can be seen through is none.",
+      "at": "colors.outline",
+      "value": "#11223380",
+      "refused": {
+        "skin": "harbour_light",
+        "wrong": "colors.outline"
+      }
+    },
+    {
+      "name": "without_an_id",
+      "says": "Then it is named by its place in the file, from 1 on.",
+      "at": "id",
+      "refused": {
+        "skin": "2",
+        "wrong": "id"
+      }
+    },
+    {
+      "name": "an_id_that_is_a_number",
+      "says": "The same.",
+      "at": "id",
+      "value": 5,
+      "refused": {
+        "skin": "2",
+        "wrong": "id"
+      }
+    }
+  ],
+  "no_skins": [
+    "",
+    "{",
+    "[]",
+    "1",
+    "{}",
+    "{\"skins\": []}",
+    "{\"skins\": 1}",
+    "{\"skins\": [1]}"
+  ]
+}

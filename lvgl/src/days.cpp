@@ -56,7 +56,6 @@ Extent ClockFace::face(int width) const
 void ClockFace::paint_face(Painter &p, Box box)
 {
     const Theme &t = theme();
-    const Colors &colors = t.colors();
     const bool tiny = t.metrics.tiny, bit = t.skin.one_bit();
     if (_options.digits) {
         const std::string all = says();
@@ -65,13 +64,13 @@ void ClockFace::paint_face(Painter &p, Box box)
         return;
     }
     const int radius = box.w / 2 - 1, cx = box.cx(), cy = box.cy();
-    p.circle(cx, cy, radius, tiny ? 1 : t.px(3), bit ? 0xFFFFFF : readable(colors.outline, behind(), 2));
+    p.circle(cx, cy, radius, tiny ? 1 : t.px(3), bit ? 0xFFFFFF : faint_line(t, behind(), 2));
     const int out = radius - (tiny ? 2 : t.px(8));
     for (int i = 0; i < 60; i += tiny ? 15 : box.w < t.px(150) ? 5 : 1) {
         const float a = static_cast<float>(i) * 6;
         const bool hour = i % 5 == 0;
         const int in = out - (tiny ? 2 : t.px(i % 15 == 0 ? 18 : hour ? 12 : 5));
-        p.line(circle_x(cx, static_cast<float>(out), a), circle_y(cy, static_cast<float>(out), a), circle_x(cx, static_cast<float>(in), a), circle_y(cy, static_cast<float>(in), a), tiny ? 1 : t.px(hour ? 4 : 2), hour ? muted() : bit ? 0xFFFFFF : readable(colors.outline, behind(), 2), false);
+        p.line(circle_x(cx, static_cast<float>(out), a), circle_y(cy, static_cast<float>(out), a), circle_x(cx, static_cast<float>(in), a), circle_y(cy, static_cast<float>(in), a), tiny ? 1 : t.px(hour ? 4 : 2), hour ? muted() : bit ? 0xFFFFFF : faint_line(t, behind(), 2), false);
     }
     if (!_known) {
         return;

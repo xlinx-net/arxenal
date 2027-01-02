@@ -1,0 +1,33 @@
+{
+  "v": 1,
+  "id": "mine",
+  "name": "Mine",
+  "shape": "filled",
+  "font": {
+    "name": "Poppins",
+    "small": 14,
+    "text": 18
+  },
+  "dark": {
+    "page": "#0B1E25",
+    "card": "#122B33",
+    "raised": "#1B3A44",
+    "text": "#FFFFFF",
+    "accent": "#FF9D80",
+    "good": "#7FD1A0",
+    "muted": "#C3D4D7",
+    "line": "#C3D4D7",
+    "on_accent": "#0B1E25"
+  },
+  "light": {
+    "page": "#EEF4F5",
+    "card": "#FFFFFF",
+    "raised": "#DBE7E9",
+    "text": "#0B1E25",
+    "accent": "#A13A1B",
+    "good": "#1F6B3F",
+    "muted": "#5D7278",
+    "line": "#5D7278",
+    "on_accent": "#FFFFFF"
+  }
+}

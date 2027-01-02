@@ -1439,7 +1439,7 @@ void Gauge::paint(Painter &p)
     const float span = LV_MAX(_options.max - _options.min, 0.0001f);
     const auto angle = [&](float value) { return ARC_START + ARC_SWEEP * LV_CLAMP(0.0f, (value - _options.min) / span, 1.0f); };
     if (_options.bands.empty() || t.skin.one_bit()) {
-        p.arc(cx, cy, radius, t.skin.one_bit() ? LV_MAX(1, width / 3) : width, ARC_START, ARC_START + ARC_SWEEP, readable(colors.outline, behind(), 2), false);
+        p.arc(cx, cy, radius, t.skin.one_bit() ? LV_MAX(1, width / 3) : width, ARC_START, ARC_START + ARC_SWEEP, faint_line(t, behind(), 2), false);
     }
     float from = _options.min;
     for (const Band &band : _options.bands) {

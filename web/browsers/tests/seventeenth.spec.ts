@@ -3,7 +3,7 @@ import { look } from "./eyes.ts";
 import { boxOf } from "./finger.ts";
 import { expect, still, tab, test } from "./stage.ts";
 
-const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console"] as const;
+const skins = ["graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx"] as const;
 const pages = ["fields that may be empty", "fields with none", "fields that nobody knows"];
 for (const name of pages) {
   test(`${name} are whole, on every screen and in every skin`, async ({ page, open, place }) => {

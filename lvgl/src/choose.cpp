@@ -207,7 +207,7 @@ void paint_dots(Painter &p, Box box, int count, float at, uint32_t behind)
     for (int i = 0; i < shown; i++) {
         const float near = LV_MAX(0.0f, 1 - fabsf(at - first - static_cast<float>(i)));
         const int wide = size + to_whole(near * static_cast<float>(more));
-        const uint32_t color = t.skin.one_bit() ? 0xFFFFFF : mix(readable(t.colors().outline, behind, 2), readable(t.colors().primary.color, behind, 3), static_cast<int>(near * 100));
+        const uint32_t color = t.skin.one_bit() ? 0xFFFFFF : mix(faint_line(t, behind, 2), readable(t.colors().primary.color, behind, 3), static_cast<int>(near * 100));
         const Box dot = {left, box.cy() - size / 2, wide, size};
         if (t.skin.one_bit() && near < 0.5f) {
             p.frame(dot, 0, color, LV_MAX(1, t.px(2)));

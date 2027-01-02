@@ -69,7 +69,7 @@ static void json()
     CHECK(!read_json(std::string(100000, '[')).error.empty());
 }
 
-// The six skins of the kit, of their seeds: exactly what skins.json has, with all that is derived
+// The skins of the kit, of their seeds: exactly what skins.json has, with all that is derived
 static void seeds_give_the_skins()
 {
     const JsonValue skins = read_json(file("skins.json")).value;
@@ -99,7 +99,7 @@ static void seeds_give_the_skins()
     }
     about = "loading";
     const LoadedSkins all = load_skins(file("skins.json"));
-    CHECK(all.all.size() == 6 && std::string(all.for_dark(false)->skin().name) == "Paper");
+    CHECK(all.all.size() == static_cast<size_t>(Skins::COUNT) && std::string(all.for_dark(false)->skin().name) == "Paper");
     const LoadedSkins mine = load_skins(file("seeds/examples/harbour.json"));
     CHECK(mine.all.size() == 2 && mine.all[0].id() == "harbour_dark" && mine.for_dark(false)->id() == "harbour_light" && !hard_to_read(mine.all[0].skin()) && !hard_to_read(mine.all[1].skin()));
     CHECK(!load_skins("{\"skins\": []}") && !load_skins("{\"skins\": [{}]}") && load_skins("{\"skins\": [{}]}").error.find("colors.background.color") != std::string::npos);
@@ -115,6 +115,115 @@ static void seeds_give_the_skins()
         CHECK(error.find("skin 2, " + id + ": ") == 0 && error.find("colors.muted is missing") != std::string::npos);
     }
     CHECK(!load_skins("nothing") && !load_skins("nothing").for_dark(true));
+}
+
+// A copy without what is at that place, or with something else there
+static JsonValue with(const JsonValue &from, const std::string &path, const JsonValue *instead)
+{
+    const size_t dot = path.find('.');
+    const std::string name = path.substr(0, dot);
+    JsonValue all = JsonValue::object();
+    for (const auto &[key, value] : from.members) {
+        if (key != name) {
+            all.add(key, value);
+        } else if (dot != std::string::npos) {
+            all.add(key, with(value, path.substr(dot + 1), instead));
+        } else if (instead) {
+            all.add(key, *instead);
+        }
+    }
+    return all;
+}
+
+// What a system decides about a skin, as on all platforms
+static void as_the_system_is()
+{
+    about = "system.json";
+    const JsonValue cases = read_json(file("cases/system.json")).value;
+    for (const JsonValue &one : cases.find("form")->items) {
+        about = one.find("name")->text;
+        const LoadedSkins all = load_skins(file(one.find("file")->text));
+        LoadedSkins given;
+        for (const JsonValue &id : one.find("skins")->items) {
+            for (const NamedSkin &skin : all.all) {
+                if (skin.id() == id.text) {
+                    given.all.push_back(skin);
+                }
+            }
+        }
+        CHECK(given.all.size() == one.find("skins")->items.size());
+        CHECK(given.for_dark(true)->id() == one.find("dark")->text && given.for_dark(false)->id() == one.find("light")->text);
+    }
+    const auto at = [](const JsonValue &from, std::string path) {
+        const JsonValue *here = &from;
+        for (size_t dot = 0; here && dot != std::string::npos; path = dot == std::string::npos ? "" : path.substr(dot + 1)) {
+            dot = path.find('.');
+            here = here->find(path.substr(0, dot));
+        }
+        return here ? here->text : std::string();
+    };
+    const JsonValue &more = *cases.find("more_contrast");
+    for (const NamedSkin &skin : load_skins(file("skins.json")).all) {
+        about = skin.id();
+        const JsonValue before = read_json(plain(to_json(skin.id(), skin.skin()))).value, after = read_json(plain(to_json(skin.id(), stronger(skin.skin())))).value;
+        for (const auto &[name, ground] : after.find("derived")->members) {
+            const JsonValue &was = *before.find("derived")->find(name);
+            for (const auto &[path, same] : more.find("as")->members) {
+                CHECK(!at(ground, path).empty() && at(ground, path) == at(was, same.text));
+            }
+            for (const JsonValue &box : more.find("lined")->items) {
+                CHECK(at(ground, box.text + ".fill").empty() || at(ground, box.text + ".line") == at(was, "outline"));
+            }
+        }
+    }
+}
+
+// What comes of a file that is read while an app runs, as on all platforms
+static void files_of_skins()
+{
+    about = "skin_files.json";
+    const JsonValue cases = read_json(file("cases/skin_files.json")).value;
+    const auto skins_in = [](const LoadedSkins &from) {
+        std::vector<std::string> out;
+        for (const NamedSkin &one : from.all) {
+            out.push_back(plain(to_json(one.id(), one.skin())));
+        }
+        return out;
+    };
+    for (const JsonValue &one : cases.find("read")->items) {
+        about = one.find("name")->text;
+        const std::string text = file(one.find("file")->text);
+        const JsonValue all = read_json(text).value, *only = one.find("only");
+        const LoadedSkins given = load_skins(only ? write_json(all.find("skins")->items[static_cast<size_t>(only->number)]) : text);
+        const std::vector<JsonValue> &ids = one.find("skins")->items;
+        CHECK(given.all.size() == ids.size());
+        for (size_t i = 0; i < ids.size() && i < given.all.size(); i++) {
+            CHECK(given.all[i].id() == ids[i].text);
+            for (const JsonValue &wanted : all.find("skins")->items) {
+                CHECK(wanted.find("id")->text != ids[i].text || skins_in(given)[i] == write_json(wanted));      // With all that is derived
+            }
+        }
+    }
+    JsonValue all = read_json(file(cases.find("file")->text)).value;
+    const std::vector<std::string> before = skins_in(load_skins(write_json(all)));
+    const size_t at = static_cast<size_t>(cases.find("changed")->number);
+    for (const JsonValue &one : cases.find("refused")->items) {
+        about = one.find("name")->text;
+        JsonValue changed = JsonValue::object(), skins = JsonValue::list();
+        skins.items = all.find("skins")->items;
+        skins.items[at] = with(skins.items[at], one.find("at")->text, one.find("value"));
+        changed.add("skins", skins);
+        const LoadedSkins given = load_skins(write_json(changed));
+        if (one.find("derived")) {
+            CHECK(given && skins_in(given) == before);          // The kit makes it again, so it doesn't look
+        } else {
+            CHECK(!given && has({given.error}, one.find("refused")->find("wrong")->text) && has({given.error}, one.find("refused")->find("skin")->text));
+        }
+    }
+    about = "no skins";
+    for (const JsonValue &text : cases.find("no_skins")->items) {
+        CHECK(!load_skins(text.text) && !load_skins(text.text).error.empty());
+    }
 }
 
 static void what_a_seed_leaves_out()
@@ -248,7 +357,7 @@ static std::string again(const std::string &seed)
 
 static void tokens()
 {
-    for (const char *name : {"graphite", "paper", "hairline", "bubble", "ink", "console", "examples/harbour", "examples/variables.seed"}) {
+    for (const char *name : {"graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx", "examples/harbour", "examples/variables.seed"}) {
         about = std::string("there and back: ") + name;
         const std::string seed = file(std::string("seeds/") + name + ".json");
         CHECK(again(seed) == seed);
@@ -283,7 +392,16 @@ static void tokens()
     const SeedFromTokens alone = seed_from_tokens(given, "");
     CHECK(alone.wrong.empty() && has(alone.notes, "No token can say the id"));
 
+    // One file for a dark and a light mode, as a tool exports it: without a map, and with references that are spelled otherwise
+    const SeedFromTokens modes = seed_from_tokens(file("seeds/examples/modes.tokens.json"), "");
+    CHECK(modes.wrong.empty() && modes.seed == file("seeds/examples/modes.seed.json") && hard_to_see(read_seed(modes.seed).seed).empty());
+    CHECK(has(modes.notes, "References are spelled otherwise") && has(modes.notes, "dark.accent is @color.background.brand.default [dark], by its name. That is a guess"));
+
     const auto of = [](const std::string &tokens, const std::string &names = "") { return seed_from_tokens(tokens, names); };
+    // The names of a stylesheet: the logo has a colour of its own there, and the page is the body
+    const auto named = [](const char *name, const char *hex) { return "\"" + std::string(name) + "\": {\"$type\": \"color\", \"$value\": \"" + hex + "\"}"; };
+    const SeedFromTokens sheet = of("{" + named("brand", "#ff4f1f") + ", " + named("primary", "#3d9eff") + ", " + named("bg-body", "#151a20") + ", " + named("secondary", "#2b3542") + ", " + named("bg-elevated", "#222932") + "}");
+    CHECK(sheet.wrong.empty() && has(sheet.notes, "accent is primary,") && has(sheet.notes, "page is bg-body,") && has(sheet.notes, "raised is bg-elevated,"));
     const std::string page = R"("page":{"$type":"color","$value":{"colorSpace":"srgb","components":[0,0,0]}},)";
     const auto accent = [&](const std::string &token) {
         const SeedFromTokens one = of("{" + page + "\"accent\":" + token + "}");
@@ -317,6 +435,11 @@ static void tokens()
     const SeedFromTokens both = of(R"({"$type":"color","dark":{"bg":{"$value":"#000"},"text":{"$value":"#eee"}},"light":{"bg":{"$value":"#fff"}},"primary":{"$value":"#777777"}})");
     CHECK(both.wrong.empty() && read_seed(both.seed).seed.dark->accent == 0x777777u && read_seed(both.seed).seed.light->accent == 0x777777u && read_seed(both.seed).seed.dark->text == 0xEEEEEEu && !read_seed(both.seed).seed.light->text);
 
+    // A map names the token, and each mode of it goes to its form
+    const auto moded = [](const char *light, const char *dark) { return std::string(R"({"$type":"color","$value":")") + light + R"(","$extensions":{"any":{"modes":{"light":")" + light + R"(","Very dark":")" + dark + R"(","High contrast":"#123456"}}}})"; };
+    const SeedRead mapped = read_seed(of("{\"a\":" + moded("#fff", "#000") + ",\"b\":" + moded("#111", "#eee") + "}", R"({"a":"page","b":"accent"})").seed);
+    CHECK(mapped.wrong.empty() && mapped.seed.dark->page == 0u && mapped.seed.dark->accent == 0xEEEEEEu && mapped.seed.light->page == 0xFFFFFFu && mapped.seed.light->accent == 0x111111u);
+
     about = "wrong tokens";
     const std::tuple<const char *, const char *, const char *> wrong[] = {
         {"{", "", "aren't JSON"},
@@ -337,6 +460,8 @@ static void tokens()
         {R"({"a":{"$type":"color","$value":"#fff"}})", R"({"b":"page"})", "b isn't a token of this file"},
         {R"({"a":{"$type":"color","$value":"#fff"}})", R"({"a":"page"})", "No token was recognised as light.accent"},
         {R"({"a":{"$type":"color","$value":"#fff"}})", "[]", "The map isn't"},
+        {R"({"accent":{"$type":"color","$value":"{Sea Green}"},"sea-green":{"$value":"#fff"},"sea_green":{"$value":"#000"}})", "", "accent refers to Sea Green, which isn't a token"},     // Which of the two?
+        {R"({"version":"2025.10","sets":{},"resolutionOrder":[]})", "", "This is a resolver"},
     };
     for (const auto &[file_text, names, words] : wrong) {
         const SeedFromTokens one = of(file_text, names);
@@ -366,6 +491,8 @@ int main(int count, char **arguments)
     catalogue = arguments[1];
     json();
     seeds_give_the_skins();
+    files_of_skins();
+    as_the_system_is();
     what_a_seed_leaves_out();
     what_cant_be_read();
     tokens();

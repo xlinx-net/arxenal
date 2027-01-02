@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "A seed",
-  "description": "A skin of one's own, as a person writes it. `arxenal-skin make` makes the whole skin of it: README.md of the catalogue. The six in seeds/ give exactly what skins.json has.",
+  "description": "A skin of one's own, as a person writes it. `arxenal-skin make` makes the whole skin of it: README.md of the catalogue. The seven in seeds/ give exactly what skins.json has.",
   "type": "object",
   "properties": {
     "$schema": {

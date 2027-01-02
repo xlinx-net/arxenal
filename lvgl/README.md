@@ -27,7 +27,7 @@ static void turn(int steps) { stage->turn(steps); }     // The dial
 static bool back() { return stage->back(); }
 ```
 
-The pictures show the skins Graphite, Paper, Hairline, Bubble, Ink and Console. `./test/run.sh pictures` draws them.
+The pictures show the skins Graphite, Paper, Hairline, Bubble, Ink and Console, and not xlinx, which draws its boxes as Paper does. `./test/run.sh pictures` draws them.
 
 ## How it works
 
@@ -194,6 +194,9 @@ Or write a few lines of JSON, and let the kit work out the rest, at run time too
 const LoadedSkins mine = load_skins(text);       // A seed, or what arxenal-skin made of one. It has the skin's name, so keep it
 if (mine) { stage->set_skin(mine.for_dark(true)->skin()); }
 ```
+
+Light or dark, and more contrast, are for the system to say on the other platforms. A chip has none, so your app says it, such as by a switch in its settings: `mine.for_dark(at_night)`, and
+`stage->set_skin(stronger(skin))` for stronger lines and no faint text. Both can change at any time. How large text is, is up to the fonts that you give.
 
 `desktop/skin` has `arxenal-skin`, which makes skins for the kit on all platforms and says what can't be read:
 [its README](desktop/skin/README.md).

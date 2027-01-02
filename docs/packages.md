@@ -34,7 +34,7 @@ It needs React 19. In `package.json` a caret stays within the middle number belo
 | `@xlinx/arxenal` | The components |
 | `@xlinx/arxenal/a2ui` | What an agent says in A2UI, drawn with them |
 | `@xlinx/arxenal/net`, `/colour`, `/letters`, `/dates`, `/sensors`, `/scales`, `/music`, `/decks`, `/qr` | The arithmetic only, without React and the DOM |
-| `@xlinx/arxenal/styles.css` | The styles, with all six skins |
+| `@xlinx/arxenal/styles.css` | The styles, with all seven skins |
 | `@xlinx/arxenal/base.css` | The styles without skins, for one from `@xlinx/arxenal/skins/<name>` or `@xlinx/arxenal/skins/<name>.css` |
 
 ## Swift

@@ -754,7 +754,7 @@ void Timeline::paint(Painter &p)
         const Moment &moment = _moments[i];
         const int high = moment_height(t, moment), cy = top + t.body().cap / 2;
         if (i + 1 < _moments.size()) {
-            p.rect({x - stroke / 2, cy + dot + t.px(4), stroke, high - 2 * dot - 2 * t.px(4)}, 0, readable(colors.outline, behind(), 1.5f));
+            p.rect({x - stroke / 2, cy + dot + t.px(4), stroke, high - 2 * dot - 2 * t.px(4)}, 0, faint_line(t, behind(), 1.5f));
         }
         const uint32_t color = readable(t.tone(moment.tone).color, behind(), 3);
         if (moment.done) {
@@ -814,7 +814,7 @@ void Steps::paint(Painter &p)
         const int radius = t.control_radius(size);
         const bool done = i < _now, here = i == _now;
         if (i + 1 < count) {
-            p.rect({box.right() + gap, size / 2 - stroke / 2, each - size - 2 * gap, stroke}, 0, done ? readable(colors.primary.color, under, 3) : readable(colors.outline, under, 1.5f));
+            p.rect({box.right() + gap, size / 2 - stroke / 2, each - size - 2 * gap, stroke}, 0, done ? readable(colors.primary.color, under, 3) : faint_line(t, under, 1.5f));
         }
         if (done || here) {
             p.rect(box, radius, colors.primary.color);

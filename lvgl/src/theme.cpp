@@ -120,6 +120,25 @@ Skin console()
     return s;
 }
 
+Skin xlinx()
+{
+    Skin s = {};
+    s.name = "xlinx";
+    s.colors = {{0x151A20, 0xE6EBF1}, {0x1A2027, 0xE6EBF1}, {0x222932, 0xE6EBF1}, {0x3D9EFF, 0x0C0F13}, {0x3FBF7F, 0x000000},
+                {0xF0B54A, 0x000000}, {0xF2556B, 0x000000}, 0x8A95A5, 0x36404C, 0x3D9EFF};
+    s.surface = Surface::Paper;
+    s.track = Track::Solid;
+    s.thumb = Thumb::Ring;
+    s.states = {FocusMark::Ring, true, 10, 45};
+    s.control_round = 41;
+    s.card_radius = 17;
+    s.stroke = 2;
+    s.track_width = 8;
+    s.density = 100;
+    s.motion = {140, 220, 260, false};
+    return s;
+}
+
 Skin Skins::at(int index)
 {
     switch (index) {
@@ -128,13 +147,14 @@ Skin Skins::at(int index)
     case 3: return bubble();
     case 4: return ink();
     case 5: return console();
+    case 6: return xlinx();
     default: return graphite();
     }
 }
 
 const char *Skins::id(int index)
 {
-    static const char *const ids[] = {"graphite", "paper", "hairline", "bubble", "ink", "console"};
+    static const char *const ids[] = {"graphite", "paper", "hairline", "bubble", "ink", "console", "xlinx"};
     static_assert(sizeof(ids) / sizeof(ids[0]) == COUNT);
     return ids[index >= 0 && index < COUNT ? index : 0];
 }
@@ -273,6 +293,13 @@ uint32_t readable(uint32_t color, uint32_t behind, float at_least)
         }
     }
     return end;
+}
+
+Skin stronger(const Skin &skin)
+{
+    Skin one = skin;
+    one.colors.muted = one.colors.background.on, one.strong = true;
+    return one;
 }
 
 const char *hard_to_read(const Skin &skin)

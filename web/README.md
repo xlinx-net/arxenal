@@ -1,6 +1,6 @@
 # Arxenal for the web
 
-The kit's 157 components for React 19: one stylesheet, six skins, and one way to use all of them with a dial, a keyboard, a
+The kit's 157 components for React 19: one stylesheet, seven skins, and one way to use all of them with a dial, a keyboard, a
 finger or from another program. What a component is called and what it takes, its sizes, icons and colours, and everything that it
 says itself come from `../catalogue`.
 
@@ -78,19 +78,19 @@ tell({ arxenal: catalogueVersion, items: mostItems.card_hand });
 
 ## What a page ships
 
-`Stage` knows all six skins by name, so they are all in a page that has one. If you use one skin, `SkinStage` leaves out the others:
+`Stage` knows all seven skins by name, so they are all in a page that has one. If you use one skin, `SkinStage` leaves out the others:
 
 ```tsx
 import { Button, SkinStage } from "@xlinx/arxenal";
 import { paper } from "@xlinx/arxenal/skins/paper";
-import "@xlinx/arxenal/base.css"; // Not styles.css, which has the colours of all six. The stage brings those of its skin, or import skins/paper.css and say `styled`
+import "@xlinx/arxenal/base.css"; // Not styles.css, which has the colours of all seven. The stage brings those of its skin, or import skins/paper.css and say `styled`
 <SkinStage skin={paper}><Button label="Save" /></SkinStage>
 ```
 
 | A page with one button, without React | JavaScript | Zipped | CSS | Zipped |
 |---|---|---|---|---|
-| `Stage` and `styles.css` | 237 kB | 50 kB | 437 kB | 65 kB |
-| `SkinStage`, one skin and `base.css` | 106 kB | 35 kB | 267 kB | 42 kB |
+| `Stage` and `styles.css` | 264 kB | 54 kB | 465 kB | 69 kB |
+| `SkinStage`, one skin and `base.css` | 107 kB | 35 kB | 267 kB | 42 kB |
 
 Components that you don't import aren't in it. `pnpm weigh` measures that, and `test/weight.test.ts` fails when it grows.
 
@@ -770,14 +770,17 @@ form of the seed, so take one out of `skins`:
 import harbour from "./harbour.json"; // arxenal-skin make harbour.seed.json -o out/
 import { loadSkins } from "@xlinx/arxenal";
 
-const [dark, light] = loadSkins(harbour); // harbour_dark and harbour_light. A seed with one form gives one
-<Stage skin={dark}>...</Stage>
+const mine = loadSkins(harbour); // harbour_dark and harbour_light. A seed with one form gives one
+<Stage skin={mine}>...</Stage> // As dark or as light as the system. skin={mine[0]} is always the dark one
 ```
 
-**`loadSkins()` looks for all that the kit draws with**, and throws an error that names the skin and what it lacks, such as `skin 2, harbour_light: no derived.surface.cards`: a file that an older `arxenal-skin` made can lack what a later
+**The system wins** (330). Of several skins a stage takes the first that is as dark or as light as the system (`prefers-color-scheme`), or else the first, and another one once that changes: `skin={["paper", "graphite"]}` does it with the kit's own. Who asked for more contrast (`prefers-contrast`) gets
+stronger lines and no faint text, in any skin. The accent is always the skin's. `skinFor(skins, dark)` and `isDark(skin)` say the same outside of a stage. A server knows neither, so what it draws is light and has the usual lines until the page runs.
+
+**`loadSkins()` looks at all that the kit draws with**, and throws an error that names the skin and what is wrong with it, such as `skin 2, harbour_light: no derived.surface.cards` or `colors.muted can't be "blue"`. It also takes one skin by itself. A file that an older `arxenal-skin` made can lack what a later
 round needs. `harbour.skins[0]` without it works as well, until something is drawn that isn't there.
 
-For other shapes only, change one of the six: `{ ...skins.paper, id: "mine", control_round: 40 }`. A skin with other `colors` needs its own `derived` and
+For other shapes only, change one of the seven: `{ ...skins.paper, id: "mine", control_round: 40 }`. A skin with other `colors` needs its own `derived` and
 `anywhere`, which are all that is made of them: nothing here mixes a colour. The font is that of `--arx-font`, which neither the kit nor a skin
 brings: `:root { --arx-font: Poppins, sans-serif }`.
 

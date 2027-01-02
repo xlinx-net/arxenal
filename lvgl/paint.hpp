@@ -59,6 +59,7 @@ Look hint_look(const Theme &theme);
 Look switch_look(const Theme &theme, bool on);                      // Its track, and as ink what moves on it
 uint32_t alert_text(const Theme &theme, const Look &look);          // Below its title
 uint32_t tone_color(const Theme &theme, Tone tone);                 // That of marks: neutral is what matters less
+uint32_t faint_line(const Theme &theme, uint32_t behind, float at_least);   // One that is seen, but matters less. As strong as any in a skin with more contrast
 uint32_t dividing_line(const Theme &theme, uint32_t behind);        // Between rows, and under tabs
 uint32_t lightly_pressed(const Theme &theme, uint32_t behind);      // One of several in a row of its own
 uint32_t row_pressed(const Theme &theme, uint32_t behind);

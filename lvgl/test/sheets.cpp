@@ -265,6 +265,9 @@ static void synth_panel(lv_obj_t *root, Stage &stage)
     stage.focus(held.get(), 1, true);
 }
 
+// Six fill a sheet. xlinx, the seventh, draws its boxes as Paper does, in other colours
+static constexpr int PICTURED = 6;
+
 int main(int count, char **arguments)
 {
     const std::string out = arguments[2], only = count > 3 ? arguments[3] : "";
@@ -274,7 +277,7 @@ int main(int count, char **arguments)
         if (!only.empty() && only != specimen.name) {
             continue;
         }
-        for (int i = 0; i < Skins::COUNT; i++) {
+        for (int i = 0; i < PICTURED; i++) {
             lv_obj_t *screen = lv_obj_create(nullptr);
             lv_screen_load(screen);
             const Ref<Stage> stage = Stage::create(screen, {Skins::at(i), Metrics::of(466, 466, true), fonts, {}});
@@ -290,7 +293,7 @@ int main(int count, char **arguments)
     }
     if (only.empty() || only == "synth") {
         sim::start(1096, 900, nullptr);
-        for (int i = 0; i < Skins::COUNT; i++) {
+        for (int i = 0; i < PICTURED; i++) {
             lv_obj_t *old = lv_screen_active(), *screen = lv_obj_create(nullptr);
             lv_screen_load(screen);
             lv_obj_delete(old);
@@ -304,7 +307,7 @@ int main(int count, char **arguments)
     }
     if (only.empty() || only == "deck") {               // Every card there is
         sim::start(966, 400, nullptr);
-        for (int i = 0; i < Skins::COUNT; i++) {
+        for (int i = 0; i < PICTURED; i++) {
             lv_obj_t *old = lv_screen_active(), *screen = lv_obj_create(nullptr);
             lv_screen_load(screen);
             lv_obj_delete(old);

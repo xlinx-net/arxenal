@@ -93,3 +93,43 @@ jobs:
       # LVGL itself is fetched by CMake, at the commit that lvgl/cmake/lvgl.cmake names
       - name: Test
         run: ARXENAL_BUILD="$RUNNER_TEMP/arxenal-lvgl-test" ./lvgl/test/run.sh
+
+  wasm:
+    name: Skin tool as WebAssembly
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # With the commit before, to see what changed: that of main for a pull request, and the last one on main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      # A step and not a filter of the workflow, which would leave out all other checks as well
+      - name: See whether the original changed
+        id: changed
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- lvgl .github/workflows/ci.yaml; then
+            echo "Nothing in lvgl/ or the workflow changed, so nothing is built"
+          else
+            echo "original=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install Emscripten
+        if: steps.changed.outputs.original
+        run: |
+          git init --quiet "$RUNNER_TEMP/emsdk"
+          cd "$RUNNER_TEMP/emsdk"
+          git fetch --quiet --depth 1 https://github.com/emscripten-core/emsdk 5ae2b4675db7bf3f066f9b2c74f6e45837e2c0dd # 7.0.5
+          git checkout --quiet FETCH_HEAD
+          ./emsdk install 7.0.5
+          ./emsdk activate 7.0.5
+      - name: Build it for this computer and as WebAssembly
+        if: steps.changed.outputs.original
+        run: |
+          cmake -S lvgl/desktop/skin -B "$RUNNER_TEMP/tool"
+          cmake --build "$RUNNER_TEMP/tool" --target arxenal-skin --parallel
+          . "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          emcmake cmake -S lvgl/desktop/skin -B "$RUNNER_TEMP/wasm"
+          cmake --build "$RUNNER_TEMP/wasm" --target arxenal-skin --parallel
+      - name: Compare what the two make
+        if: steps.changed.outputs.original
+        run: node lvgl/test/test_wasm.mjs "$RUNNER_TEMP/wasm/arxenal-skin.mjs" "$RUNNER_TEMP/tool/arxenal-skin" catalogue

@@ -715,7 +715,7 @@ What the dial takes hold of says so with `takesHold()`, and gets `turn()`. What 
 
 ## Skins
 
-`Skins.all` has the six of the catalogue: Graphite, Paper, Hairline, Bubble, Ink and Console. To make one, copy one:
+`Skins.all` has the seven of the catalogue: Graphite, Paper, Hairline, Bubble, Ink, Console and xlinx. To make one, copy one:
 `Skins.graphite.copy(name = "Mine", cardRadius = 8)`. `hardToRead(skin)` says which of its colours can't be read on
 which. The kit doesn't work out colours: `Skin.grounds` has the readable ones for each ground, and `Skin.anywhere` those that
 are the same on everything, so a skin with other colours has to bring its own.
@@ -725,8 +725,11 @@ says how. The app reads that while it runs:
 
 ```kotlin
 val mine = Skin.allFrom(assets.open("harbour.json").bufferedReader().readText()) // harbour_dark and harbour_light
-ArxStage(skin = mine.first { it.id == if (isSystemInDarkTheme()) "harbour_dark" else "harbour_light" }) { }
+ArxStage(skins = mine) { } // As dark or as light as the system
 ```
+
+**The system wins** (330). Of several `skins` the first that is as dark or as light as the system is used, or else the first, and another one once that changes. Text grows with the size that a person set. Since Android 14 the system can be asked for more contrast: from medium on lines are stronger and no text is
+faint, in any skin. The accent is always the skin's, and no colour of the wallpaper. `mine.fit(dark)` and `skin.isDark` say the same elsewhere.
 
 `Skin.from()` reads one of them. Both throw an `IllegalArgumentException` that says which skin it is about and what is missing or makes no sense, when the file is read and not when something is drawn. They
 read what the tool made, not the seed that a person writes.
