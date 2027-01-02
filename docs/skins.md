@@ -1,6 +1,6 @@
 # Skins of one's own
 
-Written on 2026-12-28. Points 1, 2, 4 and 5 are built: `lvgl/desktop/skin` has the tool, `catalogue/README.md` how to use it. Of 3 there is the code and a build target, never built, as there was no Emscripten. Of 6 Android is missing.
+Written on 2026-12-28, and brought up to date on 2027-01-01. **All six points are built**: `lvgl/desktop/skin` has the tool, also as WebAssembly, and `catalogue/README.md` how to use it and how each platform loads a skin file while it runs. What is open is at the end.
 
 What came out otherwise than below: the tool is called `arxenal-skin`. The shapes are six and not four: filled, paper, hairline, bubble, ink and console. A line may be faint if a seed says that it only decorates, as in five of the six skins.
 
@@ -23,8 +23,8 @@ the file as `derived`. No platform has those rules any more.
 5. **W3C design tokens, in and out.** The Design Tokens Community Group's format (`$value`, `$type`, groups, aliases), which
    Figma's variables and other tools write. In: a token file and a small map from token names to the seed's names become
    a seed. Out: a skin as tokens, so that a design tool has what the code has.
-6. **Each platform loads a skin file at run time,** not only the six. Swift and Android can by their reports; web and
-   LVGL to be checked.
+6. **Each platform loads a skin file at run time,** not only the six. All four do: `load_skins()`, `loadSkins()`, `Skin.all(json:)`
+   and `Skin.allFrom()`. `catalogue/cases/skin_files.json` holds them to the same result, and to refusing the same.
 
 ## What a skin can't do
 
@@ -37,4 +37,7 @@ the file as `derived`. No platform has those rules any more.
 - **Who wins: the skin or the system?** Dark mode, larger text, more contrast, a phone's own accent colour. Proposed: the
   system chooses between a skin's light and dark form and scales its text; more contrast picks the stronger of the
   derived lines; the accent stays the skin's unless the seed says "follow the system".
-- **Token names:** the default ones are a guess, and were never tried with a real export.
+  Nothing of it is built. Swift already has stronger lines where the system asks for more contrast.
+- **Whether CI builds the WebAssembly too.** Until then `lvgl/test/test_wasm.mjs` is run by hand.
+- **Token names:** the default ones are a guess. They were tried with one published export of 337 tokens, which has both forms in one
+  file, and with the format's own test suite. What an export with one file for each mode looks like is known only from what others write.
