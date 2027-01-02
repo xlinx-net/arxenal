@@ -6964,7 +6964,8 @@
             "arx::decks",
             "arx::fits",
             "shown_as",
-            "arx::none"
+            "arx::none",
+            "skin_files"
           ]
         }
       },
@@ -7267,6 +7268,18 @@
           },
           "then": {
             "$ref": "#/$defs/about_none"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "about": {
+                "const": "skin_files"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/about_skin_files"
           }
         }
       ]
@@ -12575,6 +12588,141 @@
       "required": [
         "about",
         "fields"
+      ],
+      "additionalProperties": false
+    },
+    "about_skin_files": {
+      "type": "object",
+      "description": "cases/skin_files.json: what comes of a file of skins that is read while an app runs. By hand.",
+      "properties": {
+        "about": {
+          "const": "skin_files"
+        },
+        "read": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Files that are read. Each skin has exactly the colours and numbers that the file says.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "says": {
+                "type": "string",
+                "pattern": "\\.$",
+                "description": "What it is about, in words."
+              },
+              "file": {
+                "type": "string",
+                "description": "From this directory on."
+              },
+              "only": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Only this item of its `skins`, without the file around it."
+              },
+              "skins": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                },
+                "minItems": 1,
+                "description": "The ids of what is read, in this order."
+              }
+            },
+            "required": [
+              "name",
+              "says",
+              "file",
+              "skins"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "file": {
+          "type": "string",
+          "description": "The file that `refused` changes, one thing at a time."
+        },
+        "changed": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Which item of its `skins` is changed."
+        },
+        "refused": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "says": {
+                "type": "string",
+                "pattern": "\\.$",
+                "description": "What it is about, in words."
+              },
+              "at": {
+                "type": "string",
+                "pattern": "^[a-z_]+(\\.[a-z_]+)*$",
+                "description": "The place in that skin."
+              },
+              "value": {
+                "description": "What is there instead. Left out: it is taken away."
+              },
+              "refused": {
+                "type": "object",
+                "description": "The error has both in its words.",
+                "properties": {
+                  "skin": {
+                    "type": "string",
+                    "description": "Its id, or its number in the file if it has none."
+                  },
+                  "wrong": {
+                    "type": "string",
+                    "pattern": "^[a-z_]+(\\.[a-z_]+)*$",
+                    "description": "The place that is wrong."
+                  }
+                },
+                "required": [
+                  "skin",
+                  "wrong"
+                ],
+                "additionalProperties": false
+              },
+              "derived": {
+                "const": true,
+                "description": "It is something that the kit makes of the others. Who makes it itself, as LVGL does, doesn't look at it and reads the skin as if nothing had been changed."
+              }
+            },
+            "required": [
+              "name",
+              "says",
+              "at",
+              "refused"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "no_skins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Texts that are refused as a whole."
+        }
+      },
+      "required": [
+        "about",
+        "read",
+        "file",
+        "changed",
+        "refused",
+        "no_skins"
       ],
       "additionalProperties": false
     }

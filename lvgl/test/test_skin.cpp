@@ -117,6 +117,72 @@ static void seeds_give_the_skins()
     CHECK(!load_skins("nothing") && !load_skins("nothing").for_dark(true));
 }
 
+// A copy without what is at that place, or with something else there
+static JsonValue with(const JsonValue &from, const std::string &path, const JsonValue *instead)
+{
+    const size_t dot = path.find('.');
+    const std::string name = path.substr(0, dot);
+    JsonValue all = JsonValue::object();
+    for (const auto &[key, value] : from.members) {
+        if (key != name) {
+            all.add(key, value);
+        } else if (dot != std::string::npos) {
+            all.add(key, with(value, path.substr(dot + 1), instead));
+        } else if (instead) {
+            all.add(key, *instead);
+        }
+    }
+    return all;
+}
+
+// What comes of a file that is read while an app runs, as on all platforms
+static void files_of_skins()
+{
+    about = "skin_files.json";
+    const JsonValue cases = read_json(file("cases/skin_files.json")).value;
+    const auto skins_in = [](const LoadedSkins &from) {
+        std::vector<std::string> out;
+        for (const NamedSkin &one : from.all) {
+            out.push_back(plain(to_json(one.id(), one.skin())));
+        }
+        return out;
+    };
+    for (const JsonValue &one : cases.find("read")->items) {
+        about = one.find("name")->text;
+        const std::string text = file(one.find("file")->text);
+        const JsonValue all = read_json(text).value, *only = one.find("only");
+        const LoadedSkins given = load_skins(only ? write_json(all.find("skins")->items[static_cast<size_t>(only->number)]) : text);
+        const std::vector<JsonValue> &ids = one.find("skins")->items;
+        CHECK(given.all.size() == ids.size());
+        for (size_t i = 0; i < ids.size() && i < given.all.size(); i++) {
+            CHECK(given.all[i].id() == ids[i].text);
+            for (const JsonValue &wanted : all.find("skins")->items) {
+                CHECK(wanted.find("id")->text != ids[i].text || skins_in(given)[i] == write_json(wanted));      // With all that is derived
+            }
+        }
+    }
+    JsonValue all = read_json(file(cases.find("file")->text)).value;
+    const std::vector<std::string> before = skins_in(load_skins(write_json(all)));
+    const size_t at = static_cast<size_t>(cases.find("changed")->number);
+    for (const JsonValue &one : cases.find("refused")->items) {
+        about = one.find("name")->text;
+        JsonValue changed = JsonValue::object(), skins = JsonValue::list();
+        skins.items = all.find("skins")->items;
+        skins.items[at] = with(skins.items[at], one.find("at")->text, one.find("value"));
+        changed.add("skins", skins);
+        const LoadedSkins given = load_skins(write_json(changed));
+        if (one.find("derived")) {
+            CHECK(given && skins_in(given) == before);          // The kit makes it again, so it doesn't look
+        } else {
+            CHECK(!given && has({given.error}, one.find("refused")->find("wrong")->text) && has({given.error}, one.find("refused")->find("skin")->text));
+        }
+    }
+    about = "no skins";
+    for (const JsonValue &text : cases.find("no_skins")->items) {
+        CHECK(!load_skins(text.text) && !load_skins(text.text).error.empty());
+    }
+}
+
 static void what_a_seed_leaves_out()
 {
     about = "defaults";
@@ -366,6 +432,7 @@ int main(int count, char **arguments)
     catalogue = arguments[1];
     json();
     seeds_give_the_skins();
+    files_of_skins();
     what_a_seed_leaves_out();
     what_cant_be_read();
     tokens();

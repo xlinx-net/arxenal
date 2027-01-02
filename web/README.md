@@ -774,7 +774,7 @@ const [dark, light] = loadSkins(harbour); // harbour_dark and harbour_light. A s
 <Stage skin={dark}>...</Stage>
 ```
 
-**`loadSkins()` looks for all that the kit draws with**, and throws an error that names the skin and what it lacks, such as `skin 2, harbour_light: no derived.surface.cards`: a file that an older `arxenal-skin` made can lack what a later
+**`loadSkins()` looks at all that the kit draws with**, and throws an error that names the skin and what is wrong with it, such as `skin 2, harbour_light: no derived.surface.cards` or `colors.muted can't be "blue"`. It also takes one skin by itself. A file that an older `arxenal-skin` made can lack what a later
 round needs. `harbour.skins[0]` without it works as well, until something is drawn that isn't there.
 
 For other shapes only, change one of the six: `{ ...skins.paper, id: "mine", control_round: 40 }`. A skin with other `colors` needs its own `derived` and

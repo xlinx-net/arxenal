@@ -614,7 +614,7 @@ private:
     {
         const JsonValue *value = get(path, Text::Text);
         uint32_t rgba = 0;
-        if (value && (!colour::parse(value->text, rgba) || colour::alpha_of(rgba) != 255)) {
+        if (value && (value->text.size() != 7 || !colour::parse(value->text, rgba))) {        // A seed may be shorter. This a program wrote
             wrong(path + " is \"" + value->text + "\", which isn't a colour such as #3D9BFF");
         }
         return colour::rgb_of(rgba);

@@ -1,5 +1,9 @@
 # Changes to the public API
 
+## 2027-01-01, a file of skins is looked at more closely
+
+By rule 329 of `../docs/catalogue-round-2.md`, as on all platforms. `Skin.allFrom()` takes one skin by itself, too. It and `Skin.from()` also refuse a number that is below 0 or too large, and lists with too few colours, and `allFrom()` a file whose `skins` are empty. What `arxenal-skin` writes is read as before.
+
 ## 2026-12-31, the packages are in the group `net.xlinx`
 
 They are `net.xlinx:arxenal`, `net.xlinx:arxenal-a2ui` and `net.xlinx:arxenal-math`, and were in `net.arxenal`. They go to Maven Central, and have the version of the repository. In the code nothing has another name: it is still `import net.arxenal.ArxSlider`.

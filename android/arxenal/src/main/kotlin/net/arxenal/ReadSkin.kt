@@ -16,6 +16,13 @@ import kotlinx.serialization.json.intOrNull
 
 private val COLOR = Regex("#[0-9A-Fa-f]{6}")
 
+// From none to all, and for the parts of a whole
+private const val TENTHS = 11
+private const val SHARES = 10
+
+// In milliseconds
+private const val MOST_TIME = 65535
+
 // One record of the file, which knows where it is so that it can say what is wrong
 private class Part(private val data: JsonObject, private val path: String) {
     private fun wrong(name: String): Nothing {
@@ -36,7 +43,10 @@ private class Part(private val data: JsonObject, private val path: String) {
 
     fun text(name: String): String = one(name).takeIf { it.isString }?.content ?: wrong(name)
 
-    fun whole(name: String): Int = one(name).takeIf { !it.isString }?.intOrNull ?: wrong(name)
+    // Most are pixels or percent of something. None is below 0
+    fun whole(name: String, most: Int = 255): Int = one(name).takeIf { !it.isString }?.intOrNull?.takeIf { it in 0..most } ?: wrong(name)
+
+    fun percent(name: String): Int = whole(name, 100)
 
     fun flag(name: String): Boolean = one(name).takeIf { !it.isString }?.booleanOrNull ?: wrong(name)
 
@@ -45,9 +55,9 @@ private class Part(private val data: JsonObject, private val path: String) {
         return if (COLOR.matches(text)) text.drop(1).toInt(16).color else wrong(name)
     }
 
-    fun colors(name: String): List<Color> = (find(name) as? JsonArray ?: wrong(name)).map { one ->
+    fun colors(name: String, atLeast: Int): List<Color> = (find(name) as? JsonArray ?: wrong(name)).map { one ->
         (one as? JsonPrimitive)?.content?.takeIf(COLOR::matches)?.drop(1)?.toInt(16)?.color ?: wrong(name)
-    }.ifEmpty { wrong(name) }
+    }.also { if (it.size < atLeast) wrong(name) }
 
     // One made with an older arxenal-skin doesn't say it at all, which isn't the same as that there is none
     private fun <T : Any> perhaps(name: String, read: Part.() -> T): T? = if (data[name] == JsonNull) null else part(name).read()
@@ -94,7 +104,7 @@ private class Part(private val data: JsonObject, private val path: String) {
             card = part("card").look(),
             cardPressed = color("card_pressed"),
             list = ListLooks(list.part("window").look("text"), list.part("window").inks(), beside.inks(), beside.part("farthest").inks()),
-            wheel = WheelLook(wheel.look(), wheel.color("next"), wheel.color("farthest"), wheel.colors("fading")),
+            wheel = WheelLook(wheel.look(), wheel.color("next"), wheel.color("farthest"), wheel.colors("fading", TENTHS)),
             alerts = forTones("alert") { AlertLook(look("icon"), color("title"), color("text"), color("close")) },
             avatars = forTones("avatar") { look() },
             art = part("art").look(),
@@ -109,7 +119,7 @@ private class Part(private val data: JsonObject, private val path: String) {
             horizon = part("horizon").run { HorizonLook(color("sky"), color("ground"), color("on_sky"), color("on_ground"), color("wings")) },
             nearArea = colorOrNull("near_area"),
             presenceIcon = color("presence_icon"),
-            shares = colors("shares"),
+            shares = colors("shares", SHARES),
             knob = part("knob").run { KnobLook(color("fill"), color("notch"), color("line")) },
             pads = part("cell").cells(),
             keys = part("keys").run {
@@ -128,12 +138,10 @@ private class Part(private val data: JsonObject, private val path: String) {
         part("off").run { CellLook(color("fill"), color("line"), color("bar"), color("rest"), color("ink"), color("ring")) },
         forTones("on") {
             val line = color("line")
-            val inks = colors("ink")
-            val rests = colors("rest")
-            val rings = colors("ring")
-            colors("fill").mapIndexed { i, fill ->
-                CellLook(fill, line, inks.getOrElse(i) { wrong("ink") }, rests.getOrElse(i) { wrong("rest") }, inks[i], rings.getOrElse(i) { wrong("ring") })
-            }
+            val inks = colors("ink", TENTHS)
+            val rests = colors("rest", TENTHS)
+            val rings = colors("ring", TENTHS)
+            colors("fill", TENTHS).take(TENTHS).mapIndexed { i, fill -> CellLook(fill, line, inks[i], rests[i], inks[i], rings[i]) }
         },
     )
 
@@ -144,7 +152,7 @@ private class Part(private val data: JsonObject, private val path: String) {
         val skeleton = part("skeleton")
         return Anywhere(
             scrim = scrim.color("color"),
-            scrimPercent = scrim.whole("percent"),
+            scrimPercent = scrim.percent("percent"),
             toast = toast.look(),
             toastAction = toast.color("action"),
             toastIcons = toast.tones("icon"),
@@ -156,17 +164,17 @@ private class Part(private val data: JsonObject, private val path: String) {
             skeletonTo = skeleton.color("to"),
             shade = perhaps("shade") { shade() },
             focusGlow = perhaps("focus_glow") {
-                FocusGlow(color("color"), whole("percent"), whole("width"), whole("line"), whole("percent_held"), whole("width_held"), whole("line_held"))
+                FocusGlow(color("color"), percent("percent"), whole("width"), whole("line"), percent("percent_held"), whole("width_held"), whole("line_held"))
             },
-            thumbShade = perhaps("thumb_shade") { ThumbShade(color("color"), whole("percent"), whole("down")) },
-            tabShine = perhaps("tab_shine") { TabShine(whole("percent"), whole("height")) },
+            thumbShade = perhaps("thumb_shade") { ThumbShade(color("color"), percent("percent"), whole("down")) },
+            tabShine = perhaps("tab_shine") { TabShine(percent("percent"), whole("height")) },
         )
     }
 
     // In place of a colour it may say that it is that of the box itself
     private fun shade() = Shade(
         if (text("color") == "fill") Color.Unspecified else color("color"),
-        whole("percent"),
+        percent("percent"),
         whole("width"),
         whole("down"),
     )
@@ -199,16 +207,16 @@ private class Part(private val data: JsonObject, private val path: String) {
             states = States(
                 states.word("focus", FocusMark.entries),
                 states.flag("held_fills"),
-                states.whole("pressed_mix"),
-                states.whole("disabled_opa"),
+                states.percent("pressed_mix"),
+                states.percent("disabled_opa"),
             ),
-            controlRound = whole("control_round"),
+            controlRound = percent("control_round"),
             cardRadius = whole("card_radius"),
             stroke = whole("stroke"),
             trackWidth = whole("track_width"),
             density = whole("density"),
             capitals = flag("capitals"),
-            motion = Motion(motion.whole("quick"), motion.whole("normal"), motion.whole("slow"), motion.flag("springy")),
+            motion = Motion(motion.whole("quick", MOST_TIME), motion.whole("normal", MOST_TIME), motion.whole("slow", MOST_TIME), motion.flag("springy")),
             oneBit = flag("one_bit"),
             trackEmpty = color("track_empty"),
             anywhere = part("anywhere").anywhere(),
@@ -249,7 +257,9 @@ internal fun readSkins(text: String): List<Skin> {
     } catch (reason: SerializationException) {
         throw IllegalArgumentException("It isn't JSON", reason)
     }
-    val all = (file as? JsonObject)?.get("skins") as? JsonArray
-    requireNotNull(all) { "It has no skins. What a person writes is a seed: arxenal-skin makes a file of it" }
+    val data = file as? JsonObject
+    // One skin by itself has colours where a file has skins
+    val all = if (data != null && "skins" !in data && "colors" in data) listOf(data) else data?.get("skins") as? JsonArray
+    require(!all.isNullOrEmpty()) { "It has no skins. What a person writes is a seed: arxenal-skin makes a file of it" }
     return all.mapIndexed { i, one -> readSkin(requireNotNull(one as? JsonObject) { "skin ${i + 1} isn't an object" }, "skin ${i + 1}") }
 }

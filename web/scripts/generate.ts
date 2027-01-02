@@ -617,28 +617,47 @@ export const skinIds = [${skins.map((skin) => JSON.stringify(skin.id)).join(", "
 export type SkinId = (typeof skinIds)[number];
 export const skins: Record<SkinId, Skin> = { ${skins.map(({ id }) => id).join(", ")} };
 `;
-/** What a part of a skin has to have: 1 for something, 0 for something that may be null, a number of colours, or the parts of it. Several names in one key have the same. */
-type Shape = number | { [names: string]: Shape };
+/** What a part of a skin has to be, as core/load.ts reads it. */
+type Shape = number | string | readonly string[] | { [names: string]: Shape };
 /** These can be left out where nothing is drawn: the optional ones of the types in core/theme.ts. All others have to be there. */
 const mayLack = /^(derived\.\w+\.(card|art|wheel|list\.window|avatar\.\w+|alert\.\w+|controls\.\w+\.\w+\.\w+)\.(fill|line|edge)|anywhere\.(toast\.line|switch\.\w+\.(fill|line)))$/;
+/** All that a word can be, as the kit may know more than its six skins use. */
+const skinSchema = (read("catalogue.schema.json") as { $defs: { skin: { properties: Record<"surface" | "track" | "thumb", { enum: string[] }> & { states: { properties: { focus: { enum: string[] } } } } } } }).$defs.skin.properties;
+const choices: Record<string, readonly string[]> = { surface: skinSchema.surface.enum, track: skinSchema.track.enum, thumb: skinSchema.thumb.enum, "states.focus": skinSchema.states.properties.focus.enum };
+function leafOf(some: readonly unknown[], path: string, none: boolean): Shape {
+  const [first] = some;
+  if (typeof first === "number") {
+    return /percent|_mix|_opa|control_round/.test(path) ? 100 : path.startsWith("motion.") ? 65_535 : 255;
+  }
+  if (typeof first === "boolean") {
+    return "yes";
+  }
+  if (path === "id" || path === "name") {
+    return "text";
+  }
+  return choices[path] ?? (path === "anywhere.shade.color" ? "fill" : mayLack.test(path) ? "perhaps" : none ? "none" : "color");
+}
 function shapeOf(all: readonly unknown[], path: readonly string[] = []): Shape {
   const some = all.filter((one) => one !== null && one !== undefined);
   const first = some[0];
   if (Array.isArray(first)) {
-    return Math.min(...some.map((one) => (one as unknown[]).length));
+    return `${Math.min(...some.map((one) => (one as unknown[]).length))}`;
   }
   if (typeof first !== "object" || !first) {
-    return some.length < all.length ? 0 : 1;
+    return leafOf(some, path.join("."), all.includes(null));
   }
   const same = new Map<string, string[]>();
-  for (const name of Object.keys(first).filter((one) => !mayLack.test([...path, one].join(".")))) {
+  for (const name of new Set(some.flatMap((one) => Object.keys(one as object)))) {
     const shape = JSON.stringify(shapeOf(some.map((one) => (one as Record<string, unknown>)[name]), [...path, name]));
     same.set(shape, [...(same.get(shape) ?? []), name]);
   }
   return Object.fromEntries([...[...same].map(([shape, names]) => [names.join(" "), JSON.parse(shape) as Shape]), ...(some.length < all.length ? [["?", 0]] : [])]);
 }
 const shapeText = () => `${header}
-/** What each skin has to have, for core/load.ts: 1 for something, 0 for something that may be null, a number of colours, or its parts by their names, with "?" if all of it may be null. */
+/**
+ * What each skin has to have, for core/load.ts. A number: a whole one, up to that. "color", and "none" if it may be null, "perhaps" if it may be left out, "fill" if it may be that word. "11": a list of at least so many
+ * colours. "yes": true or false. "text". A list: one of these words. Or its parts by their names, several in one key if they have the same, with "?" if all of it may be null.
+ */
 export const skinShape = ${JSON.stringify(shapeOf(skins))} as const;
 `;
 

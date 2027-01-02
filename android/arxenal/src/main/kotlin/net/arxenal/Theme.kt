@@ -511,7 +511,7 @@ public data class Skin(
 
     public companion object {
         /**
-         * All skins in the text of a file, such as the one that `arxenal-skin make` writes. It has the form of `skins.json` in the
+         * All skins in the text of a file, such as the one that `arxenal-skin make` writes, or one skin by itself. It has the form of `skins.json` in the
          * catalogue, with all that is derived from the colours.
          *
          * @throws IllegalArgumentException if it isn't one, or if something is missing or makes no sense. It says what.

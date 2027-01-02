@@ -34,6 +34,12 @@ enum Catalogue {
     static func commonMethods() throws -> [ArxValue] { try #require(read("../catalogue/components.json")["common_methods"]?.list) }
     static func skins() throws -> [ArxValue] { try #require(read("../catalogue/skins.json")["skins"]?.list) }
 
+    /// Those of the kit, and those of a file that an app reads while it runs, each with its data.
+    static func loaded() throws -> [(Skin, ArxValue)] {
+        let made = "../catalogue/seeds/examples/harbour.skin.json"
+        return Array(zip(Skin.all, try skins())) + Array(zip(try Skin.all(json: String(decoding: data(made), as: UTF8.self)), try #require(read(made)["skins"]?.list)))
+    }
+
     static func pages() throws -> [ArxValue] {
         return try FileManager.default.contentsOfDirectory(at: directory.appending(path: "pages"), includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }.sorted { $0.path < $1.path }.map { try ArxValue(json: Data(contentsOf: $0)) }
@@ -351,9 +357,8 @@ func camel(_ name: String) -> String {
             all["one_bit"] = ArxValue(skin.oneBit)
             return .object(all)
         }
-        let skins = try Catalogue.skins()
-        #expect(skins.count == Skin.all.count)
-        for (skin, data) in zip(Skin.all, skins) {
+        #expect(try Catalogue.skins().count == Skin.all.count)
+        for (skin, data) in try Catalogue.loaded() {
             guard case .object(var theirs) = data else { continue }
             #expect(theirs.removeValue(forKey: "derived") != nil && theirs.removeValue(forKey: "anywhere") != nil && theirs.removeValue(forKey: "track_empty") == ArxValue(skin.colors.trackEmpty))
             #expect(ours(skin) == .object(theirs), "\(skin.name)")
@@ -364,7 +369,7 @@ func camel(_ name: String) -> String {
 
     /// A few of the colours on each ground, by their names, as the order in which they are written could be wrong on both sides.
     @Test func groundsHaveTheirColours() throws {
-        for (skin, data) in zip(Skin.all, try Catalogue.skins()) {
+        for (skin, data) in try Catalogue.loaded() {
             for name in ["background", "surface", "raised"] {
                 let theirs = data["derived"]?[name], ground = skin.ground(try #require(theirs?["ground"]?.text.flatMap { ArxRGB($0) }))
                 func color(_ value: ArxRGB?) -> ArxValue? { value.map { ArxValue($0) } }
@@ -433,7 +438,7 @@ func camel(_ name: String) -> String {
     }
 
     @Test func whatIsTheSameEverywhere() throws {
-        for (skin, data) in zip(Skin.all, try Catalogue.skins()) {
+        for (skin, data) in try Catalogue.loaded() {
             let theirs = data["anywhere"], ours = skin.anywhere
             func color(_ value: ArxRGB?) -> ArxValue? { value.map { ArxValue($0) } }
             #expect(color(ours.scrim) == theirs?["scrim"]?["color"] && ArxValue(ours.scrimPercent) == theirs?["scrim"]?["percent"] && color(ours.toastIcon(.danger)) == theirs?["toast"]?["icon"]?["danger"])

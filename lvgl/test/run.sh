@@ -142,7 +142,7 @@ check)
         catalogue=$(mktemp -d)
         mkdir "$catalogue/cases" "$catalogue/pages"
         cp "$there/components.json" "$catalogue"
-        cp "$there/cases/shown_as.json" "$catalogue/cases"         # By hand
+        cp "$there/cases/shown_as.json" "$there/cases/skin_files.json" "$catalogue/cases"         # By hand
         for verb in $verbs; do
             write $verb
         done

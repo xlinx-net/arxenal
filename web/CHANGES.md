@@ -1,5 +1,10 @@
 # Changes
 
+## A file of skins is looked at more closely, 2027-01-01
+
+By rule 329 of `../docs/catalogue-round-2.md`, as on all platforms. `loadSkins()` also throws for what is there and makes no sense: a colour that isn't `#` and six digits, a number that isn't whole or is too large, a word that the kit doesn't know, and a file without any skin. It gave these to the page before. It
+takes one skin by itself now. What `arxenal-skin` writes is read as before.
+
 ## The package has another name, 2026-12-31
 
 `@arxenal/web` is `@xlinx/arxenal`, as that is the organization that it will be published under. The paths behind it are the same: `@xlinx/arxenal/net`, `@xlinx/arxenal/styles.css` and so on. An app changes its `package.json`
