@@ -623,11 +623,12 @@ struct Guess {
 static const std::vector<Guess> &guesses()
 {
     static const std::vector<Guess> all = {
-        {"page", {"page", "background page", "bg page", "surface page", "background", "bg", "background primary", "bg primary", "canvas", "background canvas", "background app", "background base"}},
+        {"page", {"page", "background page", "bg page", "surface page", "background", "bg", "background primary", "bg primary", "canvas", "background canvas", "background app", "background base", "body", "background body", "bg body"}},
         {"card", {"card", "background card", "bg card", "surface card", "surface", "background surface", "bg surface", "background secondary", "bg secondary", "surface primary", "surface container"}},
-        {"raised", {"raised", "background raised", "surface raised", "elevated", "background elevated", "surface elevated", "background tertiary", "bg tertiary", "surface secondary", "surface container high", "secondary"}},
+        {"raised", {"raised", "background raised", "bg raised", "surface raised", "elevated", "background elevated", "bg elevated", "surface elevated", "background tertiary", "bg tertiary", "surface secondary", "surface container high", "secondary"}},
         {"text", {"text", "text primary", "foreground", "fg", "foreground primary", "content primary", "on background", "on surface"}},
-        {"accent", {"accent", "brand", "primary", "brand primary", "accent primary", "action primary", "background brand", "interactive", "interactive primary"}},
+        // Where there is a brand and a primary, the brand is the logo's and the primary what can be done
+        {"accent", {"accent", "primary", "brand primary", "accent primary", "action primary", "background brand", "interactive", "interactive primary", "brand"}},
         {"danger", {"danger", "error", "destructive", "critical", "negative", "status error", "status danger", "feedback error", "feedback danger", "background danger"}},
         {"good", {"good", "success", "positive", "status success", "feedback success", "background success", "background positive"}},
         {"warning", {"warning", "caution", "attention", "status warning", "feedback warning", "background warning"}},
