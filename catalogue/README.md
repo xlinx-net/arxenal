@@ -15,6 +15,7 @@ This is the eighteenth round. [CHANGES.md](CHANGES.md) says what is new, in the 
 | `pages/` | Whole pages as options, the document each must give, and where the dial goes on them | `run.sh pages` |
 | `cases/stage.json` | The rules of the stage as sequences: what is done, and how it is after that | `run.sh stage` |
 | `cases/shown_as.json` | What an app asked for, what a device draws, and what that is told. And what comes of what somebody enters | By hand |
+| `cases/skin_files.json` | What comes of a file of skins that an app reads while it runs: which are read, and what is refused, by the skin and the place in it | By hand |
 | `cases/cards.json` | Which playing cards there are, a shuffle that is the same for the same seed, and where the signs lie | `run.sh card_cases` |
 | `cases/ids.json` | How ids come about | `run.sh ids` |
 | `cases/reasons.json` | Why a value won't do: ids, and words to translate | `run.sh reasons` |
@@ -33,7 +34,7 @@ This is the eighteenth round. [CHANGES.md](CHANGES.md) says what is new, in the 
 | `a2ui/README.md`, `a2ui/renderer.json`, `a2ui/cases/` | What a renderer of A2UI does on every platform: the rules, the tables it goes by, and the cases. See "Surfaces of an agent" | By hand. What comes of a case is written by the web's test, and read by a person |
 | `catalogue.schema.json` | What all these files may contain, and what each field means | By hand |
 | `skin.seed.schema.json` | What a seed may contain: a skin as a person writes it. See below | By hand |
-| `seeds/` | The six skins as seeds, and `examples/`: `harbour.json` is a seed, `harbour.skin.json` the skin that comes of it, for tests that load one | By hand, but for what `examples/` has from `arxenal-skin`: `run.sh example`. `run.sh` checks all of it |
+| `seeds/` | The six skins as seeds, and `examples/`: `harbour.json` is a seed, `harbour.skin.json` the skin that comes of it, for tests that load one. `variables.*` and `modes.*` are design tokens and what comes of them | By hand, but for what `examples/` has from `arxenal-skin`: `run.sh example`. `run.sh` checks all of it |
 | `NOTES.md` | What is good to know, and what is open | By hand |
 | `FORM.md` | A proposal for a form. Nothing of it is built | By hand |
 
@@ -44,7 +45,7 @@ To check them:
 ```sh
 uv run --with check-jsonschema check-jsonschema --schemafile catalogue.schema.json \
     components.json shown_as.json skins.json icons.json metrics.json seeds/examples/harbour.skin.json pages/*.json cases/*.json a2ui/basic.json
-uv run --with check-jsonschema check-jsonschema --schemafile skin.seed.schema.json seeds/*.json seeds/examples/harbour.json seeds/examples/variables.seed.json
+uv run --with check-jsonschema check-jsonschema --schemafile skin.seed.schema.json seeds/*.json seeds/examples/harbour.json seeds/examples/variables.seed.json seeds/examples/modes.seed.json
 uv run tools/shown_as.py --check
 uv run tools/stage.py --check
 uv run tools/a2ui.py --check <@a2ui/web_core>/src/v1_0/schemas
@@ -135,13 +136,17 @@ How a platform loads one while it runs:
 | | |
 | --- | --- |
 | LVGL | `load_skins(text)` in `arxenal/seed.hpp`, and `stage->set_skin(mine.for_dark(true)->skin())`. It takes a seed as well as what `arxenal-skin` made, and derives the colours itself |
-| Web | A skin is plain data: `<Stage skin={file.skins[0]}>`, and `skins[1]` for the light form |
+| Web | `loadSkins(file)` gives all skins of what `JSON.parse` or an import made of the file: `<Stage skin={loadSkins(file)[0]}>`, and `[1]` for the light form |
 | Swift | `Skin.all(json:)` gives all skins of the file, and `Skin(json:id:)` the one with that id, such as `harbour_dark` |
 | Android | `Skin.allFrom(text)` gives all skins of the file, and `Skin.from(JsonObject)` reads one of them |
 
-`seeds/examples/harbour.skin.json` is such a file. A platform's test loads both of its skins and draws something with them.
+Each also takes one skin by itself, an item of `skins` without the file around it. `seeds/examples/harbour.skin.json` is such a file. A platform's test loads both of its skins and draws something with them.
 
-**A file that an older `arxenal-skin` made** (139) can lack what a later round needs, such as `cards` in `derived`. LVGL derives that itself and reads any. A platform that reads `derived` looks for all that it needs when it loads the file, and not when it draws: it refuses with the id of the skin, what is missing, and that `arxenal-skin` makes the file again. Test it by taking `derived.surface.cards` away from `harbour_light`: the error has to name both.
+**The same file gives the same on each, or is refused by each** (329): `cases/skin_files.json`. What is read has exactly the colours and numbers of the file. What is refused is refused when it is loaded, with the id of the skin, or its number in the file if it has none, and the place that is wrong, such as `derived.surface.cards`. Nothing is guessed and nothing is mended:
+a colour is `#` and six digits, a number is whole, from 0 to 100 if it is a percentage, to 65535 for what moves and to 255 for all others, and a word is one that `catalogue.schema.json` has. That goes for what can be left out as well, if it is there. A file without any skin is refused, and so is a seed, except by LVGL, which makes the skins of it.
+**Who derives the colours itself, as LVGL does, doesn't look at what the file says of them:** the cases with `derived` come out there as if nothing had been changed.
+
+**A file that an older `arxenal-skin` made** (139) can lack what a later round needs, such as `cards` in `derived`. LVGL derives that itself and reads any. A platform that reads `derived` looks for all that it needs when it loads the file, and not when it draws: it refuses with the id of the skin, what is missing, and that `arxenal-skin` makes the file again.
 
 ### Design tokens
 
@@ -154,7 +159,11 @@ with a note, and never written.
 - **In**: aliases, `$ref` with a JSON pointer, `$extends` and `$root` are followed. Colours are converted from `srgb`, `srgb-linear`, `hsl`, `hwb`, `lab`, `lch`, `oklab`, `oklch`, `display-p3` and `xyz`; of `a98-rgb`, `prophoto-rgb` and `rec2020` the `hex` is taken, if there is
   one. A `rem` is 16 pixels. A colour that can be seen through is refused.
 - **A map** says which token is what: `{ "color.border.strong": "line", "color.bg": "dark.page" }`. `$seed` in it has what no token can say, such as `shape`. `seeds/examples/variables.*` has a file, its map and the seed that comes of them.
-- **Without a map the names are guessed.** The tool says so for each, and a map wins. The guess wasn't checked against real exports of any design tool. It leaves out words such as `color`, `semantic` and `default`, reads capitals, `/`, `-` and `_` alike, takes `dark` or `light` anywhere
+- **Modes.** The format has none. Where one file has them all the same, in an extension such as `"$extensions": { "<whose>": { "modes": { "Dark": … } } }`, each mode with `dark` or `light` in its name is that form. `seeds/examples/modes.*` is such a file, made up, and the seed that comes of it. Where each mode is a file of its own, each gives a seed
+  with one form: put `dark` and `light` of the two into one. A resolver, which only says which files go together, is refused.
+- **References that are spelled otherwise** than the token, such as `{Gray.900}` for `gray.900` or `{Scale 10}` for `scale-10`, are followed if only one token can be meant, with a note.
+- **`accent` isn't always one.** In some systems it is a quiet ground, and the colour of a button is `primary`. Say so in the map: `{ "primary": "accent" }`.
+- **Without a map the names are guessed.** The tool says so for each, and a map wins. It was tried with one published export of a design tool's variables, of 337 tokens, and gave a seed with both forms, its font and 27 colours without a map. Others will name theirs otherwise. It leaves out words such as `color`, `semantic` and `default`, reads capitals, `/`, `-` and `_` alike, takes `dark` or `light` anywhere
   in a name as the form, and then looks for, among others:
 
 | In a seed | Names |
@@ -191,7 +200,7 @@ at once, or after it rested. `point` is a finger on any place of a component, in
 component files, for the field that `into` names, wherever the dial is (313): the letter goes there, and brings the dial. `call` is the app calling a method. `refused`, by the id of a component, is the reason why what a person just did there came to nothing. In `offers`, `learning`, `assigned`, `control`, `held`, `passing` and `default` are there while they say something, `default` on a range too. A range whose `value` is null is one that nobody knows (133), and `at` is null with it; so is a toggle whose `on` is null, which a document leaves out. A reading has its `value`, a number, a text or null, and its `unit`. `takes_hold` on a range is what the app asks of all controls (152). `selected` is what a choice is set to, and `chosen` what of a list is, in the cases that are about that. `noticed` says whether anybody else could notice in this step that something had changed.
 
 `remember_key` gives the key of now a name, and an `operate` with that `key` was made for it. `"nan"` and `"infinity"` stand for the numbers, in `options` as well: `a_first_value_that_is_no_number`. `decided` has the
-numbers of the rules in `docs/catalogue-round-2.md`. The rules without a case are about one platform or can't be told as steps: 12 (keys and a screen reader), 13 (names), 15 (the tiny layout), 108 (exact values: `ranges.json` and `scales.json` have them), 144 (words that go by: `motion.json` has where they are), 207 and 264 to 270 (`shown_as.json`), 208, 209, 216, 251, 252, 261 and 263 (`a2ui/cases`), 210 and 212 to 215 (what is seen, or how it is written), 240 (what an app does with what it is told), 243, 244, 246, 248 and 249 (what is drawn, and how large), 253 (no component has such an option), 273, 288 and 324 to 327 (`shown_as.json`), 311 (a word for who hears a part), 315 and 318 (`a2ui/cases`), 317 (the cases of the components), 321 (the list of a year, in the cases that have a `date_picker`), 286 and 287 (what is seen, and what a finger gets), 289 (`fits.json`), 255 (what an app reads from the kit), 153 (how far a line spans: `series.json`), 113 (left to right), 116 (how deep a skin may be) and 139 (what a file of skins that won't do says). 134 (sections) is in the pages. Of 27 (a page that grows) only what the dial reaches is here, not its fades.
+numbers of the rules in `docs/catalogue-round-2.md`. The rules without a case are about one platform or can't be told as steps: 12 (keys and a screen reader), 13 (names), 15 (the tiny layout), 108 (exact values: `ranges.json` and `scales.json` have them), 144 (words that go by: `motion.json` has where they are), 207 and 264 to 270 (`shown_as.json`), 208, 209, 216, 251, 252, 261 and 263 (`a2ui/cases`), 210 and 212 to 215 (what is seen, or how it is written), 240 (what an app does with what it is told), 243, 244, 246, 248 and 249 (what is drawn, and how large), 253 (no component has such an option), 273, 288 and 324 to 327 (`shown_as.json`), 311 (a word for who hears a part), 315 and 318 (`a2ui/cases`), 317 (the cases of the components), 321 (the list of a year, in the cases that have a `date_picker`), 286 and 287 (what is seen, and what a finger gets), 289 (`fits.json`), 255 (what an app reads from the kit), 153 (how far a line spans: `series.json`), 113 (left to right) and 116 (how deep a skin may be). `skin_files.json` has 139 and 329. 134 (sections) is in the pages. Of 27 (a page that grows) only what the dial reaches is here, not its fades.
 
 ## Operations
 

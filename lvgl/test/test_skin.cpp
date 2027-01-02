@@ -349,6 +349,11 @@ static void tokens()
     const SeedFromTokens alone = seed_from_tokens(given, "");
     CHECK(alone.wrong.empty() && has(alone.notes, "No token can say the id"));
 
+    // One file for a dark and a light mode, as a tool exports it: without a map, and with references that are spelled otherwise
+    const SeedFromTokens modes = seed_from_tokens(file("seeds/examples/modes.tokens.json"), "");
+    CHECK(modes.wrong.empty() && modes.seed == file("seeds/examples/modes.seed.json") && hard_to_see(read_seed(modes.seed).seed).empty());
+    CHECK(has(modes.notes, "References are spelled otherwise") && has(modes.notes, "dark.accent is @color.background.brand.default [dark], by its name. That is a guess"));
+
     const auto of = [](const std::string &tokens, const std::string &names = "") { return seed_from_tokens(tokens, names); };
     const std::string page = R"("page":{"$type":"color","$value":{"colorSpace":"srgb","components":[0,0,0]}},)";
     const auto accent = [&](const std::string &token) {
@@ -383,6 +388,11 @@ static void tokens()
     const SeedFromTokens both = of(R"({"$type":"color","dark":{"bg":{"$value":"#000"},"text":{"$value":"#eee"}},"light":{"bg":{"$value":"#fff"}},"primary":{"$value":"#777777"}})");
     CHECK(both.wrong.empty() && read_seed(both.seed).seed.dark->accent == 0x777777u && read_seed(both.seed).seed.light->accent == 0x777777u && read_seed(both.seed).seed.dark->text == 0xEEEEEEu && !read_seed(both.seed).seed.light->text);
 
+    // A map names the token, and each mode of it goes to its form
+    const auto moded = [](const char *light, const char *dark) { return std::string(R"({"$type":"color","$value":")") + light + R"(","$extensions":{"any":{"modes":{"light":")" + light + R"(","Very dark":")" + dark + R"(","High contrast":"#123456"}}}})"; };
+    const SeedRead mapped = read_seed(of("{\"a\":" + moded("#fff", "#000") + ",\"b\":" + moded("#111", "#eee") + "}", R"({"a":"page","b":"accent"})").seed);
+    CHECK(mapped.wrong.empty() && mapped.seed.dark->page == 0u && mapped.seed.dark->accent == 0xEEEEEEu && mapped.seed.light->page == 0xFFFFFFu && mapped.seed.light->accent == 0x111111u);
+
     about = "wrong tokens";
     const std::tuple<const char *, const char *, const char *> wrong[] = {
         {"{", "", "aren't JSON"},
@@ -403,6 +413,8 @@ static void tokens()
         {R"({"a":{"$type":"color","$value":"#fff"}})", R"({"b":"page"})", "b isn't a token of this file"},
         {R"({"a":{"$type":"color","$value":"#fff"}})", R"({"a":"page"})", "No token was recognised as light.accent"},
         {R"({"a":{"$type":"color","$value":"#fff"}})", "[]", "The map isn't"},
+        {R"({"accent":{"$type":"color","$value":"{Sea Green}"},"sea-green":{"$value":"#fff"},"sea_green":{"$value":"#000"}})", "", "accent refers to Sea Green, which isn't a token"},     // Which of the two?
+        {R"({"version":"2025.10","sets":{},"resolutionOrder":[]})", "", "This is a resolver"},
     };
     for (const auto &[file_text, names, words] : wrong) {
         const SeedFromTokens one = of(file_text, names);

@@ -1,0 +1,213 @@
+{
+  "$description": "Made up, in the way in which one file is exported for several modes: the modes are in an extension, as the format has none, and references have the names that people see (Sea.900) where the tokens have others (sea.900)",
+  "@palette": {
+    "sea": {
+      "100": {
+        "$type": "color",
+        "$value": "#eef4f5"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "#dbe7e9"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "#c3d4d7"
+      },
+      "500": {
+        "$type": "color",
+        "$value": "#5d7278"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#1b3a44"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "#122b33"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "#0b1e25"
+      }
+    },
+    "coral": {
+      "300": {
+        "$type": "color",
+        "$value": "#ff9d80"
+      },
+      "700": {
+        "$type": "color",
+        "$value": "#a13a1b"
+      }
+    },
+    "pale-moss": {
+      "$type": "color",
+      "$value": "#7fd1a0"
+    },
+    "deep-moss": {
+      "$type": "color",
+      "$value": "#1f6b3f"
+    },
+    "white": {
+      "$type": "color",
+      "$value": "#ffffff"
+    }
+  },
+  "@color": {
+    "background": {
+      "default": {
+        "default": {
+          "$type": "color",
+          "$value": "{@palette.Sea.100}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.100}",
+                "Bay Dark": "{@palette.Sea.900}"
+              }
+            }
+          }
+        },
+        "default-hover": {
+          "$type": "color",
+          "$value": "{@palette.Sea.200}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.200}",
+                "Bay Dark": "{@palette.Sea.800}"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{@palette.White}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.White}",
+                "Bay Dark": "{@palette.Sea.800}"
+              }
+            }
+          }
+        },
+        "tertiary": {
+          "$type": "color",
+          "$value": "{@palette.Sea.200}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.200}",
+                "Bay Dark": "{@palette.Sea.700}"
+              }
+            }
+          }
+        }
+      },
+      "brand": {
+        "default": {
+          "$type": "color",
+          "$value": "{@palette.Coral.700}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Coral.700}",
+                "Bay Dark": "{@palette.Coral.300}"
+              }
+            }
+          }
+        }
+      },
+      "positive": {
+        "default": {
+          "$type": "color",
+          "$value": "{@palette.Deep Moss}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Deep Moss}",
+                "Bay Dark": "{@palette.Pale Moss}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "text": {
+      "default": {
+        "default": {
+          "$type": "color",
+          "$value": "{@palette.Sea.900}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.900}",
+                "Bay Dark": "{@palette.White}"
+              }
+            }
+          }
+        },
+        "secondary": {
+          "$type": "color",
+          "$value": "{@palette.Sea.500}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.500}",
+                "Bay Dark": "{@palette.Sea.300}"
+              }
+            }
+          }
+        }
+      },
+      "brand": {
+        "on-brand": {
+          "$type": "color",
+          "$value": "{@palette.White}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.White}",
+                "Bay Dark": "{@palette.Sea.900}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "default": {
+          "$type": "color",
+          "$value": "{@palette.Sea.500}",
+          "$extensions": {
+            "com.example.export": {
+              "modes": {
+                "Bay Light": "{@palette.Sea.500}",
+                "Bay Dark": "{@color.Text.Default.Secondary}"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@typography": {
+    "body": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "Poppins"
+      },
+      "size-small": {
+        "$type": "number",
+        "$value": 14
+      },
+      "size-medium": {
+        "$type": "number",
+        "$value": 18
+      }
+    }
+  }
+}
