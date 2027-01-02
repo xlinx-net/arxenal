@@ -1,6 +1,6 @@
 // Whether arxenal-skin as WebAssembly makes what the one for this computer makes, of the same seeds, to the byte:
 //   node test_wasm.mjs <arxenal-skin.mjs> <arxenal-skin> <catalogue>
-// Needs only Node. run.sh doesn't call it, as the build needs Emscripten: ../desktop/skin/README.md
+// Needs only Node. run.sh doesn't call it, as the build needs Emscripten; CI does: ../desktop/skin/README.md
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

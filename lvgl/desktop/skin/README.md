@@ -16,7 +16,7 @@ It has no rules of its own: `skin_of()` and `hard_to_see()` are in `../../seed.h
 
 ## As WebAssembly
 
-`run.sh` compiles and tests `wasm.cpp` as C++ only, and CI doesn't build it. It was built with Emscripten 7.0.5 and run in Node, and not in
+`run.sh` compiles and tests `wasm.cpp` as C++ only. CI builds it as WebAssembly if something in `lvgl/` or the workflow changed. It was built with Emscripten 7.0.5 and run in Node, and not in
 a browser yet. With Emscripten installed (`brew install emscripten`, or its SDK active):
 
 ```sh
